@@ -1,0 +1,110 @@
+[
+ { "nome": "The Design System Guide", "url": "https://thedesignsystem.guide", "tipo": "Guia", "desc": "Guia passo a passo para planejar, construir e manter um design system, do pitch à governança."
+ },
+ { "nome": "Design Systems Handbook", "url": "https://www.designbetter.co/design-systems-handbook", "tipo": "Guia", "desc": "Livro gratuito da InVision sobre como montar, escalar e manter um design system."
+ },
+ { "nome": "Atomic Design", "url": "https://atomicdesign.bradfrost.com", "tipo": "Guia", "desc": "Livro de Brad Frost sobre átomos, moléculas, organismos, templates e páginas."
+ },
+ { "nome": "DesignSystems.com", "url": "https://www.designsystems.com", "tipo": "Guia", "desc": "Publicação da Figma com histórias e práticas de times de design system."
+ },
+ { "nome": "Brad Frost Blog", "url": "https://bradfrost.com/blog/", "tipo": "Guia", "desc": "Artigos frequentes sobre governança, adoção e arquitetura de design systems."
+ },
+ { "nome": "Into Design Systems", "url": "https://www.intodesignsystems.com", "tipo": "Guia", "desc": "Conferência e cursos sobre tokens, Figma e operação de design systems."
+ },
+ { "nome": "Design Systems Collective", "url": "https://www.designsystemscollective.com", "tipo": "Guia", "desc": "Publicação no Medium com artigos da comunidade de design systems."
+ },
+ { "nome": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/", "tipo": "Guia", "desc": "Pesquisa de usabilidade e artigos sobre padrões de interface."
+ },
+ { "nome": "Laws of UX", "url": "https://lawsofux.com", "tipo": "Guia", "desc": "Princípios de psicologia aplicados a interfaces, um por página."
+ },
+ { "nome": "Design Systems Surf", "url": "https://designsystems.surf", "tipo": "Base de dados", "desc": "Base curada de design systems de grandes empresas com fundamentos e componentes."
+ },
+ { "nome": "Design Systems Repo", "url": "https://designsystemsrepo.com", "tipo": "Base de dados", "desc": "Repositório de design systems, artigos, ferramentas, livros e palestras."
+ },
+ { "nome": "Adele", "url": "https://adele.uxpin.com", "tipo": "Base de dados", "desc": "Tabela comparativa de design systems públicos: stack, componentes, tokens e documentação."
+ },
+ { "nome": "Awesome Design Systems", "url": "https://github.com/alexpate/awesome-design-systems", "tipo": "Base de dados", "desc": "Lista no GitHub com dezenas de design systems públicos e seus links."
+ },
+ { "nome": "Storybook Showcase", "url": "https://storybook.js.org/showcase", "tipo": "Base de dados", "desc": "Storybooks publicados por times de produto; bom para ver componentes em código."
+ },
+ { "nome": "Figma Community", "url": "https://www.figma.com/community", "tipo": "Base de dados", "desc": "Kits de UI e bibliotecas oficiais publicadas por empresas e pela comunidade."
+ },
+ { "nome": "The Component Gallery", "url": "https://component.gallery", "tipo": "Componentes", "desc": "Exemplos de cada componente em dezenas de design systems, com nomes alternativos."
+ },
+ { "nome": "Componly Collection", "url": "https://collection.componly.co", "tipo": "Componentes", "desc": "Coleção de componentes de design systems reais, organizada por tipo para comparar soluções."
+ },
+ { "nome": "Open UI", "url": "https://open-ui.org", "tipo": "Componentes", "desc": "Grupo do W3C que pesquisa nomes e anatomia de componentes comuns entre sistemas."
+ },
+ { "nome": "Mobbin", "url": "https://mobbin.com", "tipo": "Componentes", "desc": "Biblioteca de telas e fluxos reais de apps iOS, Android e web."
+ },
+ { "nome": "Page Flows", "url": "https://pageflows.com", "tipo": "Componentes", "desc": "Gravações de fluxos de produto: onboarding, checkout, configurações."
+ },
+ { "nome": "UI Patterns", "url": "https://ui-patterns.com", "tipo": "Componentes", "desc": "Catálogo de padrões de interface com problema, solução e exemplos."
+ },
+ { "nome": "Design System Checklist", "url": "https://www.designsystemchecklist.com", "tipo": "Checklist", "desc": "Checklist aberto que cobre linguagem visual, tokens, componentes, ferramentas e governança."
+ },
+ { "nome": "The A11Y Project Checklist", "url": "https://www.a11yproject.com/checklist/", "tipo": "Checklist", "desc": "Checklist prático baseado no WCAG para revisar telas e componentes."
+ },
+ { "nome": "Front-End Checklist", "url": "https://github.com/thedaviddias/Front-End-Checklist", "tipo": "Checklist", "desc": "Lista de verificação para HTML, CSS, performance e SEO antes de publicar."
+ },
+ { "nome": "Design Tokens Format (W3C)", "url": "https://www.designtokens.org/tr/drafts/format/", "tipo": "Tokens", "desc": "Especificação do formato de design tokens do W3C Design Tokens Community Group."
+ },
+ { "nome": "Style Dictionary", "url": "https://styledictionary.com", "tipo": "Tokens", "desc": "Transforma tokens em variáveis para CSS, iOS, Android e outras plataformas."
+ },
+ { "nome": "Tokens Studio", "url": "https://tokens.studio", "tipo": "Tokens", "desc": "Plugin e plataforma para gerenciar tokens no Figma e sincronizar com o código."
+ },
+ { "nome": "Open Props", "url": "https://open-props.style", "tipo": "Tokens", "desc": "Conjunto aberto de variáveis CSS prontas para cor, tamanho, sombra e movimento."
+ },
+ { "nome": "Material Theme Builder", "url": "https://material-foundation.github.io/material-theme-builder/", "tipo": "Tokens", "desc": "Gera esquemas de cor do Material 3 a partir de uma cor base."
+ },
+ { "nome": "Radix Colors", "url": "https://www.radix-ui.com/colors", "tipo": "Cor e tipografia", "desc": "Escalas de cor acessíveis com versões clara, escura e alfa."
+ },
+ { "nome": "Leonardo", "url": "https://leonardocolor.io", "tipo": "Cor e tipografia", "desc": "Ferramenta da Adobe para gerar paletas a partir de taxas de contraste."
+ },
+ { "nome": "Huetone", "url": "https://huetone.ardov.me", "tipo": "Cor e tipografia", "desc": "Editor de paletas em LCH com checagem de contraste APCA e WCAG."
+ },
+ { "nome": "Utopia", "url": "https://utopia.fyi", "tipo": "Cor e tipografia", "desc": "Escalas fluidas de tipografia e espaçamento com clamp()."
+ },
+ { "nome": "Typescale", "url": "https://typescale.com", "tipo": "Cor e tipografia", "desc": "Gera e visualiza escalas tipográficas por razão."
+ },
+ { "nome": "Modern Font Stacks", "url": "https://modernfontstacks.com", "tipo": "Cor e tipografia", "desc": "Pilhas de fontes do sistema prontas para usar sem baixar arquivos."
+ },
+ { "nome": "Lucide", "url": "https://lucide.dev", "tipo": "Ícones", "desc": "Biblioteca de ícones de traço, aberta e consistente."
+ },
+ { "nome": "Phosphor Icons", "url": "https://phosphoricons.com", "tipo": "Ícones", "desc": "Família de ícones com seis pesos, do thin ao duotone."
+ },
+ { "nome": "Heroicons", "url": "https://heroicons.com", "tipo": "Ícones", "desc": "Ícones SVG dos criadores do Tailwind CSS."
+ },
+ { "nome": "Material Symbols", "url": "https://fonts.google.com/icons", "tipo": "Ícones", "desc": "Fonte variável de ícones do Google com peso, preenchimento e grade ajustáveis."
+ },
+ { "nome": "Tabler Icons", "url": "https://tabler.io/icons", "tipo": "Ícones", "desc": "Mais de cinco mil ícones de traço livres."
+ },
+ { "nome": "SF Symbols", "url": "https://developer.apple.com/sf-symbols/", "tipo": "Ícones", "desc": "Biblioteca de símbolos da Apple, integrada à fonte San Francisco."
+ },
+ { "nome": "ARIA Authoring Practices", "url": "https://www.w3.org/WAI/ARIA/apg/", "tipo": "Acessibilidade", "desc": "Padrões de teclado e ARIA do W3C para cada widget: abas, combobox, modal, menu."
+ },
+ { "nome": "WCAG 2.2 Quick Reference", "url": "https://www.w3.org/WAI/WCAG22/quickref/", "tipo": "Acessibilidade", "desc": "Todos os critérios do WCAG 2.2 com técnicas e falhas comuns."
+ },
+ { "nome": "Inclusive Components", "url": "https://inclusive-components.design", "tipo": "Acessibilidade", "desc": "Artigos de Heydon Pickering sobre como construir componentes acessíveis."
+ },
+ { "nome": "WebAIM Contrast Checker", "url": "https://webaim.org/resources/contrastchecker/", "tipo": "Acessibilidade", "desc": "Confere a razão de contraste entre texto e fundo."
+ },
+ { "nome": "axe DevTools", "url": "https://www.deque.com/axe/", "tipo": "Acessibilidade", "desc": "Motor de testes automáticos de acessibilidade usado por muitos design systems."
+ },
+ { "nome": "MDN Web Docs", "url": "https://developer.mozilla.org", "tipo": "Acessibilidade", "desc": "Referência de HTML, CSS, JavaScript e ARIA."
+ },
+ { "nome": "Storybook", "url": "https://storybook.js.org", "tipo": "Ferramentas", "desc": "Ambiente para desenvolver, documentar e testar componentes isolados."
+ },
+ { "nome": "Chromatic", "url": "https://www.chromatic.com", "tipo": "Ferramentas", "desc": "Testes visuais e revisão de UI a partir do Storybook."
+ },
+ { "nome": "zeroheight", "url": "https://zeroheight.com", "tipo": "Ferramentas", "desc": "Plataforma para sites de documentação de design systems."
+ },
+ { "nome": "Supernova", "url": "https://www.supernova.io", "tipo": "Ferramentas", "desc": "Documentação, tokens e pipelines de código para design systems."
+ },
+ { "nome": "Knapsack", "url": "https://www.knapsack.cloud", "tipo": "Ferramentas", "desc": "Plataforma que conecta componentes em código, design e documentação."
+ },
+ { "nome": "Penpot", "url": "https://penpot.app", "tipo": "Ferramentas", "desc": "Ferramenta de design aberta com suporte nativo a tokens."
+ },
+ { "nome": "Figma Dev Mode", "url": "https://www.figma.com/dev-mode/", "tipo": "Ferramentas", "desc": "Modo do Figma para inspeção, Code Connect e handoff."
+ }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "acervo-design-systems",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Acervo de design systems públicos, diretórios, componentes e portais de desenvolvedores.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check-links": "node scripts/check-links.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

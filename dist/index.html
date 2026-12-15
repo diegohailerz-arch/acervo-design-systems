@@ -1,0 +1,534 @@
+<title>Acervo de Design Systems</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap">
+<style>
+/* Layout: sidebar fixa à esquerda + painel branco arredondado; seleção estilo Figma (alças azuis) como idioma visual */
+:root{
+  --bg:#ECEDEF; --panel:#FFFFFF; --soft:#F4F5F7; --fg:#131418; --muted:#6A6D76; --line:#E1E3E8;
+  --accent:#2E5BFF; --accent-soft:#E7EDFF; --ok:#14874B;
+  --display:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --pixel:"Silkscreen","Courier New",monospace;
+  --body:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C0D10; --panel:#16171B; --soft:#1E2025; --fg:#ECEDF0; --muted:#9295A0; --line:#2A2C33;
+  --accent:#7C98FF; --accent-soft:#1E2747; --ok:#4FC98A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C0D10; --panel:#16171B; --soft:#1E2025; --fg:#ECEDF0; --muted:#9295A0; --line:#2A2C33;
+  --accent:#7C98FF; --accent-soft:#1E2747; --ok:#4FC98A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;min-height:100vh;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+
+/* Sidebar */
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 18px 24px 28px;gap:36px}
+.mark{width:34px;height:34px;color:var(--fg)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{font-size:17px;color:var(--muted);padding:8px 10px;margin-left:-10px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;transition:color .15s,background .15s}
+.nav a:hover{color:var(--fg)}
+.nav a.on{color:var(--fg);background:var(--panel)}
+.nav a small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.side-foot{margin-top:auto;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:10px}
+.side-foot button{all:unset;cursor:pointer}
+.side-foot button:hover{color:var(--fg)}
+
+/* Main */
+.main{padding-block:10px;min-width:0}
+.panel{background:var(--panel);border-radius:20px;min-height:calc(100vh - 20px);padding:10px;position:relative}
+.view{display:flex;flex-direction:column;gap:10px}
+.searchbtn{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--fg);color:var(--panel);cursor:pointer;display:grid;place-items:center;z-index:3}
+.searchbtn:hover{transform:scale(1.05)}
+
+/* Hero */
+.hero{border:1px solid var(--line);border-radius:14px;padding:72px 24px 0;text-align:center;overflow:hidden}
+.hero h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,88px);line-height:.95;letter-spacing:-.045em;text-wrap:balance}
+.hero h1 .px{display:block;font-family:var(--pixel);font-weight:400;letter-spacing:-.02em;font-size:.92em;margin-top:.12em}
+.hero p{max-width:620px;margin:26px auto 0;color:var(--muted);font-size:clamp(16px,1.6vw,19px);text-wrap:balance}
+.explore{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:17px;font-weight:500}
+.explore .dot{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:transform .2s}
+.explore:hover .dot{transform:translateX(4px);background:var(--accent-soft);color:var(--accent)}
+
+/* Stage: UI primitives with Figma-like selection */
+.stage{position:relative;height:220px;margin:48px auto 0;max-width:900px}
+.prim{position:absolute;display:flex;align-items:center;justify-content:center;animation:bob 6s ease-in-out infinite}
+.sel{outline:1.5px solid var(--accent);outline-offset:6px}
+.sel::before,.sel::after,.sel>.h1,.sel>.h2{content:"";position:absolute;width:8px;height:8px;background:var(--panel);border:1.5px solid var(--accent)}
+.sel::before{top:-11px;left:-11px}.sel::after{bottom:-11px;right:-11px}
+.sel>.h1{top:-11px;right:-11px}.sel>.h2{bottom:-11px;left:-11px}
+.p-btn{left:4%;bottom:40px;background:var(--fg);color:var(--panel);border-radius:999px;padding:14px 26px;font-weight:600;font-size:16px}
+.p-tgl{left:24%;bottom:120px;width:64px;height:36px;border-radius:999px;background:var(--accent);animation-delay:-1s}
+.p-tgl i{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff}
+.p-card{left:37%;bottom:18px;width:200px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;flex-direction:column;align-items:stretch;gap:8px;box-shadow:0 12px 30px -12px rgba(20,20,40,.25);animation-delay:-2s}
+.p-card .img{height:62px;border-radius:8px;background:linear-gradient(135deg,var(--accent-soft),var(--soft))}
+.p-card .ln{height:8px;border-radius:4px;background:var(--line)}
+.p-card .ln.s{width:60%}
+.p-sld{left:64%;bottom:150px;width:150px;height:6px;border-radius:3px;background:var(--line);animation-delay:-3s}
+.p-sld b{position:absolute;left:0;top:0;height:6px;width:62%;background:var(--fg);border-radius:3px}
+.p-sld i{position:absolute;left:62%;top:-8px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--panel);border:2px solid var(--fg)}
+.p-chk{left:63%;bottom:46px;gap:10px;font-size:15px;animation-delay:-4s}
+.p-chk span{width:24px;height:24px;border-radius:6px;background:var(--ok);color:#fff;display:grid;place-items:center}
+.p-av{right:4%;bottom:96px;animation-delay:-1.5s}
+.p-av span{width:40px;height:40px;border-radius:50%;border:3px solid var(--panel);margin-left:-12px;display:grid;place-items:center;font-weight:600;font-size:13px;color:#fff}
+.p-badge{right:7%;bottom:26px;font-family:var(--mono);font-size:12px;background:var(--accent-soft);color:var(--accent);padding:5px 10px;border-radius:999px;animation-delay:-2.5s}
+.p-tip{left:13%;bottom:118px;font-size:12.5px;background:var(--fg);color:var(--panel);padding:6px 10px;border-radius:6px;animation-delay:-3.5s}
+.p-tip::after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--fg)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media (prefers-reduced-motion:reduce){.prim{animation:none}}
+
+/* Stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--soft);border-radius:14px;padding:30px;display:flex;flex-direction:column;gap:44px;transition:background .15s}
+.tile:hover{background:var(--accent-soft)}
+.tile .ico{width:56px;height:56px;display:grid;place-items:center;color:var(--fg)}
+.tile .row{display:flex;justify-content:space-between;align-items:baseline;font-size:19px;font-weight:500}
+.tile .row span{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Section */
+.sec{padding:40px 30px 20px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sec-h h2{margin:0;font-family:var(--display);font-size:clamp(30px,4vw,42px);letter-spacing:-.035em;font-weight:600;line-height:1.05}
+.sec-h a{font-family:var(--display);font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;color:var(--muted);font-weight:600}
+.sec-h a:hover{color:var(--fg)}
+.lede{color:var(--muted);max-width:640px;margin:-6px 0 22px}
+
+/* List rows */
+.list{display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto 24px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.list .item:first-child{border-top:0}
+.mono-badge{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;letter-spacing:-.02em}
+.item .t{font-size:18px;font-weight:500;letter-spacing:-.01em}
+.item .t em{font-style:normal;color:var(--muted);font-weight:400}
+.item .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+.links{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.links a:hover{color:var(--accent)}
+.go{color:var(--muted);display:grid;place-items:center}
+.item:hover .go{color:var(--accent)}
+
+/* Filters */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.field{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:10px;padding:0 12px;min-width:0}
+.field input{all:unset;flex:1;padding:11px 0;font-size:15px;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip:hover{color:var(--fg)}
+.chip.on{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);padding:6px 0 4px}
+.empty{padding:40px 0;color:var(--muted)}
+
+/* Grid of cards (directories / components / portals) */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--soft);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:background .15s}
+a.card:hover,.card.lnk:hover{background:var(--accent-soft)}
+.card h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .url{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:auto;overflow-wrap:anywhere}
+.card .kind{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.aka{display:flex;flex-wrap:wrap;gap:4px}
+.aka span{font-family:var(--mono);font-size:11px;background:var(--panel);border:1px solid var(--line);padding:2px 7px;border-radius:5px;color:var(--muted)}
+.glyph{height:72px;border-radius:10px;background:var(--panel);display:grid;place-items:center;border:1px solid var(--line)}
+
+/* Checklist */
+.cl-top{display:flex;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .3s}
+.pct{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cl-group{border-top:1px solid var(--line);padding:22px 0}
+.cl-group h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:10px}
+.cl-group h3 small{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+.cl-group > p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 24px}
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:14.5px}
+.cl input{appearance:none;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:5px;margin:2px 0 0;flex:none;display:grid;place-items:center;cursor:pointer}
+.cl input:checked{background:var(--accent);border-color:var(--accent)}
+.cl input:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.cl input:checked + span{color:var(--muted);text-decoration:line-through}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
+.ghost:hover{color:var(--fg)}
+
+/* About */
+.prose{max-width:660px;font-size:16px}
+.prose p{margin:0 0 14px}
+.prose h3{margin:28px 0 8px;font-size:18px}
+.prose a{color:var(--accent)}
+.note{background:var(--soft);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--muted)}
+
+/* Command palette */
+.pal{position:fixed;inset:0;background:rgba(10,12,18,.45);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;z-index:20}
+.pal-box{width:100%;max-width:600px;background:var(--panel);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden;border:1px solid var(--line)}
+.pal-box .field{border-radius:0;background:transparent;border-bottom:1px solid var(--line);padding:4px 18px}
+.pal-box .field input{font-size:17px;padding:14px 0}
+.pal-res{max-height:55vh;overflow:auto;padding:6px}
+.pal-res a{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px}
+.pal-res a:hover,.pal-res a.act{background:var(--soft)}
+.pal-res a small{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;flex:none}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);padding-left:max(10px,env(safe-area-inset-left,0px))}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;gap:14px;padding:14px 6px 4px;overflow-x:auto}
+  .nav{flex-direction:row;gap:2px}
+  .nav a{font-size:14.5px;white-space:nowrap;margin-left:0}
+  .nav a small{display:none}
+  .side-foot{display:none}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tile{flex-direction:row;align-items:center;gap:18px;padding:18px}
+  .tile .row{flex:1}
+  .stage{transform:scale(.62);transform-origin:center bottom;margin-top:0;height:200px;width:160%;margin-left:-30%;max-width:none}
+  .hero{padding-top:56px}
+}
+@media (max-width:560px){
+  .sec{padding:28px 14px 14px}
+  .item{grid-template-columns:34px minmax(0,1fr) 18px}
+  .item .links{grid-column:2/3;justify-content:flex-start}
+  .item .go{grid-row:1;grid-column:3}
+  .searchbtn{top:16px;right:16px;width:40px;height:40px}
+}
+.grouph{margin:30px 0 12px;font-size:19px;letter-spacing:-.01em;display:flex;gap:8px;align-items:baseline}
+.grouph:first-of-type{margin-top:6px}
+.grouph small{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+</style>
+
+<div class="app">
+  <aside class="side">
+    <a href="#inicio" aria-label="Início">
+      <svg class="mark" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true">
+        <rect x="15" y="2" width="4" height="4"/><rect x="9" y="8" width="3" height="3"/><rect x="22" y="8" width="3" height="3"/>
+        <rect x="15" y="9" width="4" height="4"/><rect x="2" y="15" width="4" height="4"/><rect x="9" y="15.5" width="3" height="3"/>
+        <rect x="15" y="15" width="4" height="4" fill="var(--accent)"/><rect x="22" y="15.5" width="3" height="3"/><rect x="28" y="15" width="4" height="4"/>
+        <rect x="15" y="21" width="4" height="4"/><rect x="9" y="23" width="3" height="3"/><rect x="22" y="23" width="3" height="3"/><rect x="15" y="28" width="4" height="4"/>
+      </svg>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" id="themeBtn">Alternar tema</button>
+      <span>Referências públicas, links para as fontes oficiais.</span>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="panel">
+      <button class="searchbtn" id="openPal" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="6" height="2"/><rect x="3" y="4" width="2" height="2"/><rect x="11" y="4" width="2" height="2"/><rect x="2" y="6" width="2" height="4"/><rect x="12" y="6" width="2" height="4"/><rect x="3" y="10" width="2" height="2"/><rect x="11" y="10" width="2" height="2"/><rect x="5" y="12" width="6" height="2"/><rect x="13" y="13" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/></svg>
+      </button>
+      <div id="view" class="view"></div>
+    </div>
+  </main>
+</div>
+
+<div class="pal" id="pal" hidden>
+  <div class="pal-box" role="dialog" aria-label="Buscar no acervo">
+    <label class="field"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="color:var(--muted)"><rect x="5" y="2" width="6" height="2"/><rect x="3" y="4" width="2" height="2"/><rect x="11" y="4" width="2" height="2"/><rect x="2" y="6" width="2" height="4"/><rect x="12" y="6" width="2" height="4"/><rect x="3" y="10" width="2" height="2"/><rect x="11" y="10" width="2" height="2"/><rect x="5" y="12" width="6" height="2"/><rect x="13" y="13" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/></svg>
+      <input id="palQ" placeholder="Sistemas, componentes, diretórios, portais…" autocomplete="off"><kbd>Esc</kbd></label>
+    <div class="pal-res" id="palRes"></div>
+  </div>
+</div>
+
+<script>
+/* Dados injetados por scripts/build.mjs a partir de data/*.json */
+const DATA = {"sistemas":[{"empresa":"Adobe","nome":"Spectrum","cat":"big","cor":"#EB1000","site":"https://spectrum.adobe.com","repo":"https://github.com/adobe/react-spectrum","docs":"https://react-spectrum.adobe.com","plataformas":"Web · React · Web Components","destaque":true},{"empresa":"Apple","nome":"Human Interface Guidelines","cat":"big","cor":"#1d1d1f","site":"https://developer.apple.com/design/human-interface-guidelines","figma":"https://developer.apple.com/design/resources/","plataformas":"iOS · macOS · visionOS · watchOS","destaque":true},{"empresa":"Atlassian","nome":"Design System","cat":"big","cor":"#1868DB","site":"https://atlassian.design","repo":"https://bitbucket.org/atlassian/atlassian-frontend-mirror","plataformas":"Web · React","destaque":true},{"empresa":"Google","nome":"Material Design 3","cat":"big","cor":"#4285F4","site":"https://m3.material.io","repo":"https://github.com/material-components/material-web","plataformas":"Android · Flutter · Web","destaque":true},{"empresa":"IBM","nome":"Carbon","cat":"big","cor":"#0F62FE","site":"https://carbondesignsystem.com","repo":"https://github.com/carbon-design-system/carbon","storybook":"https://react.carbondesignsystem.com","plataformas":"Web · React · Web Components","destaque":true},{"empresa":"Microsoft","nome":"Fluent 2","cat":"big","cor":"#0F6CBD","site":"https://fluent2.microsoft.design","repo":"https://github.com/microsoft/fluentui","storybook":"https://react.fluentui.dev","plataformas":"Web · Windows · iOS · Android","destaque":true},{"empresa":"Adobe","nome":"React Aria","cat":"oss","cor":"#EB1000","site":"https://react-spectrum.adobe.com/react-aria/","repo":"https://github.com/adobe/react-spectrum","plataformas":"Web · React (headless)"},{"empresa":"Alaska Airlines","nome":"Auro","cat":"cons","cor":"#01426A","site":"https://auro.alaskaair.com","repo":"https://github.com/AlaskaAirlines","plataformas":"Web Components"},{"empresa":"Amazon (AWS)","nome":"Cloudscape","cat":"big","cor":"#FF9900","site":"https://cloudscape.design","repo":"https://github.com/cloudscape-design/components","plataformas":"Web · React"},{"empresa":"Angular","nome":"Angular Material","cat":"oss","cor":"#DD0031","site":"https://material.angular.dev","repo":"https://github.com/angular/components","plataformas":"Web · Angular"},{"empresa":"Ant Group","nome":"Ant Design","cat":"oss","cor":"#1677FF","site":"https://ant.design","repo":"https://github.com/ant-design/ant-design","plataformas":"Web · React"},{"empresa":"Ariakit","nome":"Ariakit","cat":"oss","cor":"#007ACC","site":"https://ariakit.org","repo":"https://github.com/ariakit/ariakit","plataformas":"Web · React (headless)"},{"empresa":"Austrália","nome":"GOLD Design System","cat":"gov","cor":"#00698F","site":"https://gold.designsystemau.org","plataformas":"Web"},{"empresa":"Axis Bank","nome":"SubZero","cat":"fin","cor":"#97144D","site":"https://www.subzero.axis.bank.in","plataformas":"Web · Mobile"},{"empresa":"BBC","nome":"GEL","cat":"midia","cor":"#000000","site":"https://www.bbc.co.uk/gel","plataformas":"Web · Apps · TV"},{"empresa":"Bootstrap","nome":"Bootstrap","cat":"oss","cor":"#7952B3","site":"https://getbootstrap.com","repo":"https://github.com/twbs/bootstrap","plataformas":"Web · CSS/JS"},{"empresa":"British Gas","nome":"Nucleus","cat":"cons","cor":"#0A6EAE","site":"https://britishgas.design","plataformas":"Web Components"},{"empresa":"Bulma","nome":"Bulma","cat":"oss","cor":"#00D1B2","site":"https://bulma.io","repo":"https://github.com/jgthms/bulma","plataformas":"Web · CSS"},{"empresa":"ByteDance","nome":"Arco Design","cat":"oss","cor":"#165DFF","site":"https://arco.design","repo":"https://github.com/arco-design/arco-design","plataformas":"Web · React · Vue"},{"empresa":"ByteDance","nome":"Semi Design","cat":"oss","cor":"#0064FA","site":"https://semi.design","repo":"https://github.com/DouyinFE/semi-design","plataformas":"Web · React"},{"empresa":"Canonical","nome":"Vanilla","cat":"big","cor":"#E95420","site":"https://vanillaframework.io","repo":"https://github.com/canonical/vanilla-framework","plataformas":"Web · Sass"},{"empresa":"Catho","nome":"Quantum","cat":"cons","cor":"#1250C4","site":"https://catho.github.io/quantum/","repo":"https://github.com/catho/quantum","plataformas":"Web · React","br":true},{"empresa":"Chakra","nome":"Chakra UI","cat":"oss","cor":"#319795","site":"https://chakra-ui.com","repo":"https://github.com/chakra-ui/chakra-ui","plataformas":"Web · React"},{"empresa":"Chakra","nome":"Ark UI","cat":"oss","cor":"#EB5E41","site":"https://ark-ui.com","repo":"https://github.com/chakra-ui/ark","plataformas":"Web · React · Vue · Solid · Svelte"},{"empresa":"Cidade de Helsinque","nome":"Helsinki Design System","cat":"gov","cor":"#0000BF","site":"https://hds.hel.fi","repo":"https://github.com/City-of-Helsinki/helsinki-design-system","plataformas":"Web · React"},{"empresa":"Cisco","nome":"Momentum","cat":"big","cor":"#00BCEB","site":"https://momentum.design","plataformas":"Web · Desktop · Mobile"},{"empresa":"CMS (EUA)","nome":"CMS Design System","cat":"gov","cor":"#0071BC","site":"https://design.cms.gov","repo":"https://github.com/CMSgov/design-system","plataformas":"Web · React"},{"empresa":"Coinbase","nome":"CDS","cat":"fin","cor":"#0052FF","site":"https://cds.coinbase.com","repo":"https://github.com/coinbase/cds","plataformas":"Web · React Native"},{"empresa":"Contentful","nome":"Forma 36","cat":"saas","cor":"#0059C8","site":"https://f36.contentful.com","repo":"https://github.com/contentful/forma-36","plataformas":"Web · React"},{"empresa":"daisyUI","nome":"daisyUI","cat":"oss","cor":"#1AD1A5","site":"https://daisyui.com","repo":"https://github.com/saadeghi/daisyui","plataformas":"Web · Tailwind"},{"empresa":"Decathlon","nome":"Vitamin","cat":"cons","cor":"#3643BA","site":"https://www.decathlon.design","repo":"https://github.com/Decathlon/vitamin-web","plataformas":"Web · iOS · Android"},{"empresa":"Dell","nome":"Dell Design System","cat":"big","cor":"#0076CE","site":"https://www.delldesignsystem.com","plataformas":"Web"},{"empresa":"Deque","nome":"Cauldron","cat":"saas","cor":"#3C7AAE","site":"https://cauldron.dequelabs.com","repo":"https://github.com/dequelabs/cauldron","plataformas":"Web · React"},{"empresa":"Dynatrace","nome":"Strato","cat":"saas","cor":"#1496FF","site":"https://developer.dynatrace.com/design/about-strato-design-system/","plataformas":"Web · React"},{"empresa":"eBay","nome":"Playbook","cat":"cons","cor":"#E53238","site":"https://playbook.ebay.com","repo":"https://github.com/eBay/skin","plataformas":"Web · iOS · Android"},{"empresa":"Elastic","nome":"EUI","cat":"saas","cor":"#00BFB3","site":"https://eui.elastic.co","repo":"https://github.com/elastic/eui","plataformas":"Web · React"},{"empresa":"Element","nome":"Element Plus","cat":"oss","cor":"#409EFF","site":"https://element-plus.org","repo":"https://github.com/element-plus/element-plus","plataformas":"Web · Vue"},{"empresa":"Escócia","nome":"Scottish Government Design System","cat":"gov","cor":"#0065BD","site":"https://designsystem.gov.scot","plataformas":"Web"},{"empresa":"Esri","nome":"Calcite","cat":"big","cor":"#007AC2","site":"https://developers.arcgis.com/calcite-design-system/","repo":"https://github.com/Esri/calcite-design-system","plataformas":"Web Components"},{"empresa":"Firefox","nome":"Acorn","cat":"big","cor":"#FF7139","site":"https://acorn.firefox.com","plataformas":"Desktop · Android · iOS"},{"empresa":"Flowbite","nome":"Flowbite","cat":"oss","cor":"#1A56DB","site":"https://flowbite.com","repo":"https://github.com/themesberg/flowbite","plataformas":"Web · Tailwind"},{"empresa":"Fomantic","nome":"Semantic UI","cat":"oss","cor":"#35BDB2","site":"https://semantic-ui.com","repo":"https://github.com/Semantic-Org/Semantic-UI","plataformas":"Web · CSS/JS"},{"empresa":"Font Awesome","nome":"Web Awesome","cat":"oss","cor":"#0D6EFD","site":"https://webawesome.com","repo":"https://github.com/shoelace-style/webawesome","plataformas":"Web Components"},{"empresa":"Fremtind","nome":"Jøkul","cat":"fin","cor":"#1B1917","site":"https://jokul.fremtind.no","repo":"https://github.com/fremtind/jokul","plataformas":"Web · React"},{"empresa":"Freshworks","nome":"Crayons","cat":"saas","cor":"#2C5CC5","site":"https://crayons.freshworks.com","repo":"https://github.com/freshworks/crayons","plataformas":"Web Components"},{"empresa":"giffgaff","nome":"giffgaff design system","cat":"cons","cor":"#000000","site":"https://www.giffgaff.design","plataformas":"Web"},{"empresa":"GitHub","nome":"Primer","cat":"saas","cor":"#24292F","site":"https://primer.style","repo":"https://github.com/primer/react","plataformas":"Web · React · Rails"},{"empresa":"GitLab","nome":"Pajamas","cat":"saas","cor":"#FC6D26","site":"https://design.gitlab.com","repo":"https://gitlab.com/gitlab-org/gitlab-ui","plataformas":"Web · Vue"},{"empresa":"Goldman Sachs","nome":"GS Design System","cat":"fin","cor":"#7399C6","site":"https://design.gs.com","plataformas":"Web · React · Angular"},{"empresa":"GOV.UK","nome":"GOV.UK Design System","cat":"gov","cor":"#1D70B8","site":"https://design-system.service.gov.uk","repo":"https://github.com/alphagov/govuk-frontend","plataformas":"Web · Nunjucks"},{"empresa":"Governo da França","nome":"DSFR","cat":"gov","cor":"#000091","site":"https://www.systeme-de-design.gouv.fr","repo":"https://github.com/GouvernementFR/dsfr","plataformas":"Web · HTML/CSS"},{"empresa":"Governo da Itália","nome":"Designers Italia","cat":"gov","cor":"#0066CC","site":"https://designers.italia.it","repo":"https://github.com/italia/bootstrap-italia","plataformas":"Web · Bootstrap"},{"empresa":"Governo do Canadá","nome":"GC Design System","cat":"gov","cor":"#26374A","site":"https://design-system.alpha.canada.ca","repo":"https://github.com/cds-snc/gcds-components","plataformas":"Web Components"},{"empresa":"Governo dos EUA","nome":"USWDS","cat":"gov","cor":"#162E51","site":"https://designsystem.digital.gov","repo":"https://github.com/uswds/uswds","plataformas":"Web · HTML/CSS"},{"empresa":"Governo Federal","nome":"Padrão Digital de Governo (DS Gov.br)","cat":"gov","cor":"#1351B4","site":"https://www.gov.br/ds","repo":"https://gitlab.com/govbr-ds","plataformas":"Web · Web Components","br":true},{"empresa":"Grafana Labs","nome":"Saga","cat":"saas","cor":"#F46800","site":"https://grafana.com/developers/saga/","plataformas":"Web · React"},{"empresa":"Grommet","nome":"Grommet","cat":"oss","cor":"#7D4CDB","site":"https://v2.grommet.io","repo":"https://github.com/grommet/grommet","plataformas":"Web · React"},{"empresa":"HashiCorp","nome":"Helios","cat":"saas","cor":"#000000","site":"https://helios.hashicorp.design","repo":"https://github.com/hashicorp/design-system","plataformas":"Web · Ember"},{"empresa":"Heroku","nome":"Purple3","cat":"saas","cor":"#79589F","site":"https://design.herokai.com/purple3","plataformas":"Web · CSS"},{"empresa":"HeroUI","nome":"HeroUI","cat":"oss","cor":"#006FEE","site":"https://www.heroui.com","repo":"https://github.com/heroui-inc/heroui","plataformas":"Web · React · Tailwind"},{"empresa":"Holanda","nome":"NL Design System","cat":"gov","cor":"#154273","site":"https://nldesignsystem.nl","repo":"https://github.com/nl-design-system","plataformas":"Web Components · React"},{"empresa":"HPE","nome":"HPE Design System","cat":"big","cor":"#01A982","site":"https://design-system.hpe.design","repo":"https://github.com/grommet/hpe-design-system","plataformas":"Web · React"},{"empresa":"Infor","nome":"Infor Design System","cat":"saas","cor":"#DA1217","site":"https://design.infor.com","plataformas":"Web"},{"empresa":"Instructure","nome":"Instructure UI","cat":"saas","cor":"#E62429","site":"https://instructure.design","repo":"https://github.com/instructure/instructure-ui","plataformas":"Web · React"},{"empresa":"Intuit","nome":"Intuit Design System","cat":"fin","cor":"#236CFF","site":"https://designsystem.intuit.com","plataformas":"Web · Mobile"},{"empresa":"Ionic","nome":"Ionic Framework","cat":"oss","cor":"#3880FF","site":"https://ionicframework.com","repo":"https://github.com/ionic-team/ionic-framework","plataformas":"Mobile · Web Components"},{"empresa":"J.P. Morgan","nome":"Salt","cat":"fin","cor":"#1D1D1B","site":"https://www.saltdesignsystem.com","repo":"https://github.com/jpmorganchase/salt-ds","plataformas":"Web · React"},{"empresa":"jdan","nome":"98.css","cat":"oss","cor":"#008080","site":"https://jdan.github.io/98.css/","repo":"https://github.com/jdan/98.css","plataformas":"Web · CSS"},{"empresa":"JetBrains","nome":"IntelliJ Platform UI","cat":"big","cor":"#000000","site":"https://plugins.jetbrains.com/docs/intellij/ui-guidelines-welcome.html","repo":"https://github.com/JetBrains/ring-ui","plataformas":"Desktop · Web"},{"empresa":"JSTOR","nome":"Pharos","cat":"cons","cor":"#990000","site":"https://pharos.jstor.org","repo":"https://github.com/ithaka/pharos","plataformas":"Web Components"},{"empresa":"Kiwi.com","nome":"Orbit","cat":"cons","cor":"#00A991","site":"https://github.com/kiwicom/orbit","repo":"https://github.com/kiwicom/orbit","plataformas":"Web · React · iOS"},{"empresa":"Liferay","nome":"Lexicon","cat":"saas","cor":"#0B5FFF","site":"https://liferay.design","plataformas":"Web"},{"empresa":"LocalTapiola","nome":"Duet","cat":"fin","cor":"#0077DB","site":"https://www.duetds.com","plataformas":"Web Components"},{"empresa":"Mantine","nome":"Mantine","cat":"oss","cor":"#228BE6","site":"https://mantine.dev","repo":"https://github.com/mantinedev/mantine","plataformas":"Web · React"},{"empresa":"Microsoft","nome":"Windows Design","cat":"big","cor":"#0067C0","site":"https://learn.microsoft.com/en-us/windows/apps/design/","plataformas":"Windows · WinUI"},{"empresa":"monday.com","nome":"Vibe","cat":"saas","cor":"#6161FF","site":"https://vibe.monday.com","repo":"https://github.com/mondaycom/vibe","plataformas":"Web · React"},{"empresa":"MongoDB","nome":"LeafyGreen","cat":"saas","cor":"#00684A","site":"https://www.mongodb.design","repo":"https://github.com/mongodb/leafygreen-ui","plataformas":"Web · React"},{"empresa":"Morningstar","nome":"Product System","cat":"saas","cor":"#E50000","site":"https://design.morningstar.com/systems/product","plataformas":"Web · Vue"},{"empresa":"Mozilla","nome":"Protocol","cat":"big","cor":"#000000","site":"https://protocol.mozilla.org","repo":"https://github.com/mozilla/protocol","plataformas":"Web · CSS"},{"empresa":"MUI","nome":"Material UI","cat":"oss","cor":"#007FFF","site":"https://mui.com","repo":"https://github.com/mui/material-ui","plataformas":"Web · React"},{"empresa":"MUI","nome":"Base UI","cat":"oss","cor":"#111111","site":"https://base-ui.com","repo":"https://github.com/mui/base-ui","plataformas":"Web · React (headless)"},{"empresa":"News UK","nome":"NewsKit","cat":"midia","cor":"#0A68C1","site":"https://www.newskit.co.uk","repo":"https://github.com/newscorp-ghfb/newskit","plataformas":"Web · React"},{"empresa":"NHS","nome":"NHS Service Manual","cat":"gov","cor":"#005EB8","site":"https://service-manual.nhs.uk","repo":"https://github.com/nhsuk/nhsuk-frontend","plataformas":"Web"},{"empresa":"Nord Health","nome":"Nord","cat":"cons","cor":"#2E7CF6","site":"https://nordhealth.design","plataformas":"Web Components"},{"empresa":"NS (ferrovias NL)","nome":"Nessie","cat":"cons","cor":"#FFC917","site":"https://design.ns.nl","plataformas":"Web · iOS · Android"},{"empresa":"Nuxt","nome":"Nuxt UI","cat":"oss","cor":"#00DC82","site":"https://ui.nuxt.com","repo":"https://github.com/nuxt/ui","plataformas":"Web · Vue · Tailwind"},{"empresa":"Okta","nome":"Odyssey","cat":"saas","cor":"#191919","site":"https://odyssey.okta.design","repo":"https://github.com/okta/odyssey","plataformas":"Web · React"},{"empresa":"ONS (Reino Unido)","nome":"ONS Design System","cat":"gov","cor":"#206095","site":"https://service-manual.ons.gov.uk/design-system","plataformas":"Web"},{"empresa":"Ontário","nome":"Ontario Design System","cat":"gov","cor":"#1A1A1A","site":"https://designsystem.ontario.ca","plataformas":"Web"},{"empresa":"Oracle","nome":"Redwood","cat":"big","cor":"#C74634","site":"https://redwood.oracle.com","plataformas":"Web"},{"empresa":"Palantir","nome":"Blueprint","cat":"big","cor":"#2D72D2","site":"https://blueprintjs.com","repo":"https://github.com/palantir/blueprint","plataformas":"Web · React"},{"empresa":"Pega","nome":"Cosmos","cat":"saas","cor":"#2F4FCF","site":"https://design.pega.com","plataformas":"Web"},{"empresa":"Pinterest","nome":"Gestalt","cat":"saas","cor":"#E60023","site":"https://gestalt.pinterest.systems","repo":"https://github.com/pinterest/gestalt","plataformas":"Web · React"},{"empresa":"Porsche","nome":"Design System","cat":"cons","cor":"#010205","site":"https://designsystem.porsche.com","repo":"https://github.com/porsche-design-system/porsche-design-system","plataformas":"Web Components · React · Angular · Vue"},{"empresa":"PrimeTek","nome":"PrimeReact / PrimeVue","cat":"oss","cor":"#10B981","site":"https://primereact.org","repo":"https://github.com/primefaces/primereact","plataformas":"Web · React · Vue · Angular"},{"empresa":"Quasar","nome":"Quasar","cat":"oss","cor":"#1976D2","site":"https://quasar.dev","repo":"https://github.com/quasarframework/quasar","plataformas":"Web · Vue · Mobile"},{"empresa":"Red Hat","nome":"PatternFly","cat":"saas","cor":"#EE0000","site":"https://www.patternfly.org","repo":"https://github.com/patternfly/patternfly-react","plataformas":"Web · React"},{"empresa":"Red Hat","nome":"Red Hat Design System","cat":"saas","cor":"#EE0000","site":"https://ux.redhat.com","repo":"https://github.com/RedHat-UX/red-hat-design-system","plataformas":"Web Components"},{"empresa":"REI","nome":"Cedar","cat":"cons","cor":"#2E2E2B","site":"https://cedar.rei.com","repo":"https://github.com/rei/rei-cedar","plataformas":"Web · Vue"},{"empresa":"Sainsbury's","nome":"Fable","cat":"cons","cor":"#F06C00","site":"https://design-systems.sainsburys.co.uk","plataformas":"Web · React"},{"empresa":"Salesforce","nome":"Lightning Design System","cat":"big","cor":"#0176D3","site":"https://www.lightningdesignsystem.com","repo":"https://github.com/salesforce-ux/design-system","plataformas":"Web · LWC"},{"empresa":"Samsung","nome":"One UI","cat":"big","cor":"#1428A0","site":"https://design.samsung.com/global/contents/one-ui/","plataformas":"Android · Wearables"},{"empresa":"SAP","nome":"Fiori","cat":"big","cor":"#0070F2","site":"https://experience.sap.com/fiori-design/","repo":"https://github.com/SAP/fundamental-styles","plataformas":"Web · iOS · Android"},{"empresa":"SEB","nome":"Green","cat":"fin","cor":"#007E2D","site":"https://seb.io","repo":"https://github.com/seb-oss/green","plataformas":"Web · Angular · Web Components"},{"empresa":"SEEK","nome":"Braid","cat":"cons","cor":"#0D3880","site":"https://seek-oss.github.io/braid-design-system/","repo":"https://github.com/seek-oss/braid-design-system","plataformas":"Web · React"},{"empresa":"Segment","nome":"Evergreen","cat":"saas","cor":"#3366FF","site":"https://evergreen.segment.com","repo":"https://github.com/segmentio/evergreen","plataformas":"Web · React"},{"empresa":"ServiceNow","nome":"Horizon","cat":"saas","cor":"#032D42","site":"https://horizon.servicenow.com","plataformas":"Web"},{"empresa":"shadcn","nome":"shadcn/ui","cat":"oss","cor":"#18181B","site":"https://ui.shadcn.com","repo":"https://github.com/shadcn-ui/ui","plataformas":"Web · React · Tailwind"},{"empresa":"Shoelace","nome":"Shoelace","cat":"oss","cor":"#0284C7","site":"https://shoelace.style","repo":"https://github.com/shoelace-style/shoelace","plataformas":"Web Components"},{"empresa":"Shopify","nome":"Polaris","cat":"saas","cor":"#008060","site":"https://polaris.shopify.com","repo":"https://github.com/Shopify/polaris","plataformas":"Web · Web Components"},{"empresa":"Skeleton","nome":"Skeleton","cat":"oss","cor":"#0FBA81","site":"https://www.skeleton.dev","repo":"https://github.com/skeletonlabs/skeleton","plataformas":"Web · Svelte · React"},{"empresa":"Skyscanner","nome":"Backpack","cat":"cons","cor":"#0062E3","site":"https://www.skyscanner.design","repo":"https://github.com/Skyscanner/backpack","plataformas":"Web · iOS · Android"},{"empresa":"Sprout Social","nome":"Seeds","cat":"saas","cor":"#59CB59","site":"https://seeds.sproutsocial.com","plataformas":"Web · React"},{"empresa":"Stack Overflow","nome":"Stacks","cat":"saas","cor":"#F48024","site":"https://stackoverflow.design","repo":"https://github.com/StackExchange/Stacks","plataformas":"Web · CSS"},{"empresa":"Stripe","nome":"Stripe Apps UI","cat":"saas","cor":"#635BFF","site":"https://docs.stripe.com/stripe-apps/design","plataformas":"Web · React"},{"empresa":"Tailwind Labs","nome":"Headless UI","cat":"oss","cor":"#0EA5E9","site":"https://headlessui.com","repo":"https://github.com/tailwindlabs/headlessui","plataformas":"Web · React · Vue"},{"empresa":"Tencent","nome":"TDesign","cat":"oss","cor":"#0052D9","site":"https://tdesign.tencent.com","repo":"https://github.com/Tencent/tdesign","plataformas":"Web · Mobile · Mini-programas"},{"empresa":"The Guardian","nome":"Source","cat":"midia","cor":"#052962","site":"https://theguardian.design","repo":"https://github.com/guardian/csnx","plataformas":"Web · React"},{"empresa":"The Washington Post","nome":"WPDS","cat":"midia","cor":"#111111","site":"https://build.washingtonpost.com","plataformas":"Web · React"},{"empresa":"Thumbtack","nome":"Thumbprint","cat":"saas","cor":"#009FD9","site":"https://thumbprint.design","repo":"https://github.com/thumbtack/thumbprint","plataformas":"Web · iOS · Android"},{"empresa":"Twilio","nome":"Paste","cat":"saas","cor":"#F22F46","site":"https://paste.twilio.design","repo":"https://github.com/twilio-labs/paste","plataformas":"Web · React"},{"empresa":"Uber","nome":"Base","cat":"saas","cor":"#000000","site":"https://base.uber.com","repo":"https://github.com/uber/baseweb","plataformas":"Web · React · Mobile"},{"empresa":"VA (EUA)","nome":"VA.gov Design System","cat":"gov","cor":"#112E51","site":"https://design.va.gov","plataformas":"Web Components"},{"empresa":"Vercel","nome":"Geist","cat":"saas","cor":"#000000","site":"https://vercel.com/geist/introduction","plataformas":"Web · React"},{"empresa":"Visa","nome":"Visa Product Design System","cat":"fin","cor":"#1A1F71","site":"https://design.visa.com","plataformas":"Web · React · Angular · Mobile"},{"empresa":"VMware","nome":"Clarity","cat":"big","cor":"#0072A3","site":"https://clarity.design","repo":"https://github.com/vmware-clarity/core","plataformas":"Web · Angular · Web Components"},{"empresa":"VTEX","nome":"Shoreline","cat":"cons","cor":"#F71963","site":"https://shoreline.vtex.com","repo":"https://github.com/vtex/shoreline","plataformas":"Web · React","br":true},{"empresa":"VTEX","nome":"Styleguide","cat":"cons","cor":"#F71963","site":"https://styleguide.vtex.com","repo":"https://github.com/vtex/styleguide","plataformas":"Web · React","br":true},{"empresa":"Vuetify","nome":"Vuetify","cat":"oss","cor":"#1867C0","site":"https://vuetifyjs.com","repo":"https://github.com/vuetifyjs/vuetify","plataformas":"Web · Vue"},{"empresa":"W3C","nome":"W3C Design System","cat":"gov","cor":"#005A9C","site":"https://design-system.w3.org","plataformas":"Web"},{"empresa":"Wellhub (Gympass)","nome":"Yoga","cat":"cons","cor":"#D8385E","site":"https://gympass.github.io/yoga/","repo":"https://github.com/gympass/yoga","plataformas":"Web · React Native","br":true},{"empresa":"Westpac","nome":"GEL","cat":"fin","cor":"#DA1710","site":"https://gel.westpacgroup.com.au","plataformas":"Web · React"},{"empresa":"Wise","nome":"Wise Design","cat":"fin","cor":"#163300","site":"https://wise.design","plataformas":"Web · iOS · Android"},{"empresa":"Wonderflow","nome":"Wanda","cat":"saas","cor":"#2A2E5E","site":"https://design.wonderflow.ai","plataformas":"Web · React"},{"empresa":"Workday","nome":"Canvas","cat":"saas","cor":"#0875E1","site":"https://canvas.workday.com","repo":"https://github.com/Workday/canvas-kit","plataformas":"Web · React"},{"empresa":"WorkOS","nome":"Radix","cat":"oss","cor":"#111111","site":"https://www.radix-ui.com","repo":"https://github.com/radix-ui/primitives","plataformas":"Web · React (headless)"},{"empresa":"Yelp","nome":"Yelp Styleguide","cat":"cons","cor":"#D32323","site":"https://www.yelp.com/styleguide","plataformas":"Web"},{"empresa":"Zendesk","nome":"Garden","cat":"saas","cor":"#03363D","site":"https://garden.zendesk.com","repo":"https://github.com/zendeskgarden/react-components","storybook":"https://zendeskgarden.github.io/react-components/","plataformas":"Web · React"},{"empresa":"Zurb","nome":"Foundation","cat":"oss","cor":"#1779BA","site":"https://get.foundation","repo":"https://github.com/foundation/foundation-sites","plataformas":"Web · CSS/JS"}],"diretorios":[{"nome":"ARIA Authoring Practices","url":"https://www.w3.org/WAI/ARIA/apg/","tipo":"Acessibilidade","desc":"Padrões de teclado e ARIA do W3C para cada widget: abas, combobox, modal, menu."},{"nome":"axe DevTools","url":"https://www.deque.com/axe/","tipo":"Acessibilidade","desc":"Motor de testes automáticos de acessibilidade usado por muitos design systems."},{"nome":"Inclusive Components","url":"https://inclusive-components.design","tipo":"Acessibilidade","desc":"Artigos de Heydon Pickering sobre como construir componentes acessíveis."},{"nome":"MDN Web Docs","url":"https://developer.mozilla.org","tipo":"Acessibilidade","desc":"Referência de HTML, CSS, JavaScript e ARIA."},{"nome":"WCAG 2.2 Quick Reference","url":"https://www.w3.org/WAI/WCAG22/quickref/","tipo":"Acessibilidade","desc":"Todos os critérios do WCAG 2.2 com técnicas e falhas comuns."},{"nome":"WebAIM Contrast Checker","url":"https://webaim.org/resources/contrastchecker/","tipo":"Acessibilidade","desc":"Confere a razão de contraste entre texto e fundo."},{"nome":"Adele","url":"https://adele.uxpin.com","tipo":"Base de dados","desc":"Tabela comparativa de design systems públicos: stack, componentes, tokens e documentação."},{"nome":"Awesome Design Systems","url":"https://github.com/alexpate/awesome-design-systems","tipo":"Base de dados","desc":"Lista no GitHub com dezenas de design systems públicos e seus links."},{"nome":"Design Systems Repo","url":"https://designsystemsrepo.com","tipo":"Base de dados","desc":"Repositório de design systems, artigos, ferramentas, livros e palestras."},{"nome":"Design Systems Surf","url":"https://designsystems.surf","tipo":"Base de dados","desc":"Base curada de design systems de grandes empresas com fundamentos e componentes."},{"nome":"Figma Community","url":"https://www.figma.com/community","tipo":"Base de dados","desc":"Kits de UI e bibliotecas oficiais publicadas por empresas e pela comunidade."},{"nome":"Storybook Showcase","url":"https://storybook.js.org/showcase","tipo":"Base de dados","desc":"Storybooks publicados por times de produto; bom para ver componentes em código."},{"nome":"Design System Checklist","url":"https://www.designsystemchecklist.com","tipo":"Checklist","desc":"Checklist aberto que cobre linguagem visual, tokens, componentes, ferramentas e governança."},{"nome":"Front-End Checklist","url":"https://github.com/thedaviddias/Front-End-Checklist","tipo":"Checklist","desc":"Lista de verificação para HTML, CSS, performance e SEO antes de publicar."},{"nome":"The A11Y Project Checklist","url":"https://www.a11yproject.com/checklist/","tipo":"Checklist","desc":"Checklist prático baseado no WCAG para revisar telas e componentes."},{"nome":"Componly Collection","url":"https://collection.componly.co","tipo":"Componentes","desc":"Coleção de componentes de design systems reais, organizada por tipo para comparar soluções."},{"nome":"Mobbin","url":"https://mobbin.com","tipo":"Componentes","desc":"Biblioteca de telas e fluxos reais de apps iOS, Android e web."},{"nome":"Open UI","url":"https://open-ui.org","tipo":"Componentes","desc":"Grupo do W3C que pesquisa nomes e anatomia de componentes comuns entre sistemas."},{"nome":"Page Flows","url":"https://pageflows.com","tipo":"Componentes","desc":"Gravações de fluxos de produto: onboarding, checkout, configurações."},{"nome":"The Component Gallery","url":"https://component.gallery","tipo":"Componentes","desc":"Exemplos de cada componente em dezenas de design systems, com nomes alternativos."},{"nome":"UI Patterns","url":"https://ui-patterns.com","tipo":"Componentes","desc":"Catálogo de padrões de interface com problema, solução e exemplos."},{"nome":"Huetone","url":"https://huetone.ardov.me","tipo":"Cor e tipografia","desc":"Editor de paletas em LCH com checagem de contraste APCA e WCAG."},{"nome":"Leonardo","url":"https://leonardocolor.io","tipo":"Cor e tipografia","desc":"Ferramenta da Adobe para gerar paletas a partir de taxas de contraste."},{"nome":"Modern Font Stacks","url":"https://modernfontstacks.com","tipo":"Cor e tipografia","desc":"Pilhas de fontes do sistema prontas para usar sem baixar arquivos."},{"nome":"Radix Colors","url":"https://www.radix-ui.com/colors","tipo":"Cor e tipografia","desc":"Escalas de cor acessíveis com versões clara, escura e alfa."},{"nome":"Typescale","url":"https://typescale.com","tipo":"Cor e tipografia","desc":"Gera e visualiza escalas tipográficas por razão."},{"nome":"Utopia","url":"https://utopia.fyi","tipo":"Cor e tipografia","desc":"Escalas fluidas de tipografia e espaçamento com clamp()."},{"nome":"Chromatic","url":"https://www.chromatic.com","tipo":"Ferramentas","desc":"Testes visuais e revisão de UI a partir do Storybook."},{"nome":"Figma Dev Mode","url":"https://www.figma.com/dev-mode/","tipo":"Ferramentas","desc":"Modo do Figma para inspeção, Code Connect e handoff."},{"nome":"Knapsack","url":"https://www.knapsack.cloud","tipo":"Ferramentas","desc":"Plataforma que conecta componentes em código, design e documentação."},{"nome":"Penpot","url":"https://penpot.app","tipo":"Ferramentas","desc":"Ferramenta de design aberta com suporte nativo a tokens."},{"nome":"Storybook","url":"https://storybook.js.org","tipo":"Ferramentas","desc":"Ambiente para desenvolver, documentar e testar componentes isolados."},{"nome":"Supernova","url":"https://www.supernova.io","tipo":"Ferramentas","desc":"Documentação, tokens e pipelines de código para design systems."},{"nome":"zeroheight","url":"https://zeroheight.com","tipo":"Ferramentas","desc":"Plataforma para sites de documentação de design systems."},{"nome":"Atomic Design","url":"https://atomicdesign.bradfrost.com","tipo":"Guia","desc":"Livro de Brad Frost sobre átomos, moléculas, organismos, templates e páginas."},{"nome":"Brad Frost Blog","url":"https://bradfrost.com/blog/","tipo":"Guia","desc":"Artigos frequentes sobre governança, adoção e arquitetura de design systems."},{"nome":"Design Systems Collective","url":"https://www.designsystemscollective.com","tipo":"Guia","desc":"Publicação no Medium com artigos da comunidade de design systems."},{"nome":"Design Systems Handbook","url":"https://www.designbetter.co/design-systems-handbook","tipo":"Guia","desc":"Livro gratuito da InVision sobre como montar, escalar e manter um design system."},{"nome":"DesignSystems.com","url":"https://www.designsystems.com","tipo":"Guia","desc":"Publicação da Figma com histórias e práticas de times de design system."},{"nome":"Into Design Systems","url":"https://www.intodesignsystems.com","tipo":"Guia","desc":"Conferência e cursos sobre tokens, Figma e operação de design systems."},{"nome":"Laws of UX","url":"https://lawsofux.com","tipo":"Guia","desc":"Princípios de psicologia aplicados a interfaces, um por página."},{"nome":"Nielsen Norman Group","url":"https://www.nngroup.com/articles/","tipo":"Guia","desc":"Pesquisa de usabilidade e artigos sobre padrões de interface."},{"nome":"The Design System Guide","url":"https://thedesignsystem.guide","tipo":"Guia","desc":"Guia passo a passo para planejar, construir e manter um design system, do pitch à governança."},{"nome":"Heroicons","url":"https://heroicons.com","tipo":"Ícones","desc":"Ícones SVG dos criadores do Tailwind CSS."},{"nome":"Lucide","url":"https://lucide.dev","tipo":"Ícones","desc":"Biblioteca de ícones de traço, aberta e consistente."},{"nome":"Material Symbols","url":"https://fonts.google.com/icons","tipo":"Ícones","desc":"Fonte variável de ícones do Google com peso, preenchimento e grade ajustáveis."},{"nome":"Phosphor Icons","url":"https://phosphoricons.com","tipo":"Ícones","desc":"Família de ícones com seis pesos, do thin ao duotone."},{"nome":"SF Symbols","url":"https://developer.apple.com/sf-symbols/","tipo":"Ícones","desc":"Biblioteca de símbolos da Apple, integrada à fonte San Francisco."},{"nome":"Tabler Icons","url":"https://tabler.io/icons","tipo":"Ícones","desc":"Mais de cinco mil ícones de traço livres."},{"nome":"Design Tokens Format (W3C)","url":"https://www.designtokens.org/tr/drafts/format/","tipo":"Tokens","desc":"Especificação do formato de design tokens do W3C Design Tokens Community Group."},{"nome":"Material Theme Builder","url":"https://material-foundation.github.io/material-theme-builder/","tipo":"Tokens","desc":"Gera esquemas de cor do Material 3 a partir de uma cor base."},{"nome":"Open Props","url":"https://open-props.style","tipo":"Tokens","desc":"Conjunto aberto de variáveis CSS prontas para cor, tamanho, sombra e movimento."},{"nome":"Style Dictionary","url":"https://styledictionary.com","tipo":"Tokens","desc":"Transforma tokens em variáveis para CSS, iOS, Android e outras plataformas."},{"nome":"Tokens Studio","url":"https://tokens.studio","tipo":"Tokens","desc":"Plugin e plataforma para gerenciar tokens no Figma e sincronizar com o código."}],"componentes":[{"nome":"Accordion","slug":"accordion","aka":["Collapse","Disclosure","Details","Expander"],"desc":"Cabeçalhos que expandem e recolhem seções de conteúdo.","glifo":"acc"},{"nome":"Alert","slug":"alert","aka":["Notification","Banner","Callout","Message"],"desc":"Mensagem de destaque sobre o estado do sistema ou da tarefa.","glifo":"alert"},{"nome":"Avatar","slug":"avatar","aka":["Profile picture"],"desc":"Representação visual de uma pessoa ou entidade.","glifo":"av"},{"nome":"Badge","slug":"badge","aka":["Tag","Label","Chip"],"desc":"Rótulo curto para status, contagem ou categoria.","glifo":"badge"},{"nome":"Breadcrumbs","slug":"breadcrumbs","aka":["Breadcrumb trail"],"desc":"Caminho hierárquico até a página atual.","glifo":"crumb"},{"nome":"Button","slug":"button","aka":["CTA"],"desc":"Dispara uma ação ou evento.","glifo":"btn"},{"nome":"Button group","slug":"button-group","aka":["Toolbar"],"desc":"Conjunto de botões relacionados lado a lado.","glifo":"bgroup"},{"nome":"Card","slug":"card","aka":["Tile"],"desc":"Contêiner com conteúdo e ações sobre um assunto.","glifo":"card"},{"nome":"Carousel","slug":"carousel","aka":["Content slider","Slideshow"],"desc":"Sequência de itens navegável um de cada vez.","glifo":"car"},{"nome":"Checkbox","slug":"checkbox","aka":[],"desc":"Seleção de uma ou mais opções independentes.","glifo":"chk"},{"nome":"Color picker","slug":"color-picker","aka":[],"desc":"Escolha de cor por paleta, espectro ou código.","glifo":"color"},{"nome":"Combobox","slug":"combobox","aka":["Autocomplete","Autosuggest"],"desc":"Campo de texto com lista de sugestões filtradas.","glifo":"combo"},{"nome":"Date input","slug":"date-input","aka":[],"desc":"Campos separados para dia, mês e ano.","glifo":"dinput"},{"nome":"Datepicker","slug":"datepicker","aka":["Calendar","Datetime picker"],"desc":"Escolha de data por calendário ou digitação.","glifo":"date"},{"nome":"Drawer","slug":"drawer","aka":["Sheet","Tray","Flyout"],"desc":"Painel que desliza a partir de uma borda da tela.","glifo":"drawer"},{"nome":"Dropdown menu","slug":"dropdown-menu","aka":["Menu","Context menu","Select menu"],"desc":"Lista de ações revelada por um gatilho.","glifo":"menu"},{"nome":"Empty state","slug":"empty-state","aka":["Zero state","Blank slate"],"desc":"Orientação quando ainda não há conteúdo.","glifo":"empty"},{"nome":"Fieldset","slug":"fieldset","aka":[],"desc":"Agrupa campos relacionados de um formulário com legenda.","glifo":"fieldset"},{"nome":"File","slug":"file","aka":["Attachment","Download"],"desc":"Representa um arquivo anexado ou para baixar.","glifo":"filec"},{"nome":"File upload","slug":"file-upload","aka":["File input","Dropzone"],"desc":"Envio de arquivos por seleção ou arrastar e soltar.","glifo":"file"},{"nome":"Footer","slug":"footer","aka":[],"desc":"Rodapé com navegação secundária e informações legais.","glifo":"foot"},{"nome":"Form","slug":"form","aka":[],"desc":"Conjunto de campos para coletar e enviar dados.","glifo":"form"},{"nome":"Header","slug":"header","aka":["App bar","Top bar","Masthead"],"desc":"Topo com marca, navegação e ações globais.","glifo":"head"},{"nome":"Heading","slug":"heading","aka":["Title"],"desc":"Títulos que estruturam a hierarquia da página.","glifo":"heading"},{"nome":"Hero","slug":"hero","aka":["Jumbotron","Banner"],"desc":"Seção de abertura com mensagem principal.","glifo":"hero"},{"nome":"Icon","slug":"icon","aka":["Glyph","Symbol"],"desc":"Símbolo gráfico que comunica significado.","glifo":"icon"},{"nome":"Image","slug":"image","aka":["Picture"],"desc":"Imagem com proporção, carregamento e texto alternativo.","glifo":"img"},{"nome":"Label","slug":"label","aka":["Form label"],"desc":"Nome visível e acessível de um campo.","glifo":"label"},{"nome":"Link","slug":"link","aka":["Anchor","Hyperlink"],"desc":"Navega para outro lugar.","glifo":"link"},{"nome":"List","slug":"list","aka":[],"desc":"Itens relacionados em sequência.","glifo":"list"},{"nome":"Modal","slug":"modal","aka":["Dialog","Popup","Lightbox"],"desc":"Janela sobreposta que exige atenção antes de seguir.","glifo":"modal"},{"nome":"Navigation","slug":"navigation","aka":["Nav","Menu","Sidebar"],"desc":"Conjunto de links para as áreas do produto.","glifo":"nav"},{"nome":"Pagination","slug":"pagination","aka":["Pager"],"desc":"Divide conteúdo longo em páginas.","glifo":"pag"},{"nome":"Popover","slug":"popover","aka":["Overlay"],"desc":"Conteúdo flutuante ancorado a um elemento.","glifo":"pop"},{"nome":"Progress bar","slug":"progress-bar","aka":["Progress"],"desc":"Mostra o andamento de uma tarefa.","glifo":"prog"},{"nome":"Progress indicator","slug":"progress-indicator","aka":["Steps","Progress tracker","Timeline"],"desc":"Mostra etapas de um processo em sequência.","glifo":"step"},{"nome":"Quote","slug":"quote","aka":["Pull quote","Blockquote"],"desc":"Citação destacada do texto.","glifo":"quote"},{"nome":"Radio button","slug":"radio-button","aka":["Radio group"],"desc":"Escolha de uma única opção em um grupo.","glifo":"radio"},{"nome":"Rating","slug":"rating","aka":["Stars"],"desc":"Avaliação em escala, geralmente com estrelas.","glifo":"rate"},{"nome":"Rich text editor","slug":"rich-text-editor","aka":["RTE","WYSIWYG"],"desc":"Editor de texto com formatação.","glifo":"rte"},{"nome":"Search input","slug":"search-input","aka":["Search","Search bar"],"desc":"Campo para buscar conteúdo.","glifo":"search"},{"nome":"Segmented control","slug":"segmented-control","aka":["Toggle button group"],"desc":"Alterna entre poucas opções exclusivas.","glifo":"seg"},{"nome":"Select","slug":"select","aka":["Dropdown","Picker"],"desc":"Escolha de uma opção em uma lista fechada.","glifo":"select"},{"nome":"Separator","slug":"separator","aka":["Divider","Rule"],"desc":"Linha que separa grupos de conteúdo.","glifo":"sep"},{"nome":"Skeleton","slug":"skeleton","aka":["Skeleton loader","Placeholder"],"desc":"Silhueta do conteúdo enquanto carrega.","glifo":"skel"},{"nome":"Skip link","slug":"skip-link","aka":[],"desc":"Atalho de teclado para pular direto ao conteúdo.","glifo":"skip"},{"nome":"Slider","slug":"slider","aka":["Range input"],"desc":"Escolha de valor arrastando ao longo de uma trilha.","glifo":"sld"},{"nome":"Spinner","slug":"spinner","aka":["Loader","Activity indicator"],"desc":"Indica carregamento sem progresso definido.","glifo":"spin"},{"nome":"Stack","slug":"stack","aka":[],"desc":"Primitivo de layout que empilha itens com espaçamento fixo.","glifo":"stack"},{"nome":"Stepper","slug":"stepper","aka":["Counter","Quantity","Nudger"],"desc":"Aumenta ou diminui um número com botões de mais e menos.","glifo":"counter"},{"nome":"Table","slug":"table","aka":["Data table","Data grid"],"desc":"Dados em linhas e colunas.","glifo":"table"},{"nome":"Tabs","slug":"tabs","aka":["Tab bar","Tabbed interface"],"desc":"Alterna entre painéis no mesmo contexto.","glifo":"tabs"},{"nome":"Text input","slug":"text-input","aka":["Input","Text field"],"desc":"Campo para digitar uma linha de texto.","glifo":"input"},{"nome":"Textarea","slug":"textarea","aka":["Textbox","Multiline input"],"desc":"Campo para texto em várias linhas.","glifo":"area"},{"nome":"Toast","slug":"toast","aka":["Snackbar","Notification"],"desc":"Mensagem breve e temporária após uma ação.","glifo":"toast"},{"nome":"Toggle","slug":"toggle","aka":["Switch","Lightswitch"],"desc":"Liga e desliga uma configuração.","glifo":"tgl"},{"nome":"Tooltip","slug":"tooltip","aka":["Hint","Toggletip"],"desc":"Rótulo curto exibido ao passar o mouse ou focar.","glifo":"tip"},{"nome":"Tree view","slug":"tree-view","aka":["Tree"],"desc":"Hierarquia de itens que expandem e recolhem.","glifo":"tree"},{"nome":"Video","slug":"video","aka":["Video player"],"desc":"Reprodução de vídeo com controles acessíveis.","glifo":"video"},{"nome":"Visually hidden","slug":"visually-hidden","aka":["Screen reader only"],"desc":"Texto que só leitores de tela anunciam.","glifo":"vh"}],"portais":[{"nome":"Apple Developer","url":"https://developer.apple.com","grupo":"Plataformas","desc":"SDKs, HIG, recursos de design e kits de Figma e Sketch."},{"nome":"Android Developers","url":"https://developer.android.com","grupo":"Plataformas","desc":"Jetpack Compose, guias de Material e qualidade de apps."},{"nome":"Google for Developers","url":"https://developers.google.com","grupo":"Plataformas","desc":"APIs do Google, Maps, Firebase e Workspace."},{"nome":"Microsoft Learn","url":"https://learn.microsoft.com","grupo":"Plataformas","desc":"Windows, Azure, .NET e Fluent UI."},{"nome":"Meta for Developers","url":"https://developers.facebook.com","grupo":"Plataformas","desc":"APIs do Facebook, Instagram, WhatsApp e Graph API."},{"nome":"Samsung Developer","url":"https://developer.samsung.com","grupo":"Plataformas","desc":"SDKs para Galaxy, One UI, Tizen e SmartThings."},{"nome":"Claude Developer Platform","url":"https://docs.claude.com","grupo":"IA","desc":"Documentação da Anthropic: API do Claude, tool use, agentes e SDKs."},{"nome":"OpenAI Platform","url":"https://platform.openai.com/docs","grupo":"IA","desc":"Referência de API, guias e exemplos da OpenAI."},{"nome":"Google AI for Developers","url":"https://ai.google.dev","grupo":"IA","desc":"API do Gemini, AI Studio e guias de modelos."},{"nome":"Hugging Face Docs","url":"https://huggingface.co/docs","grupo":"IA","desc":"Transformers, Datasets, Hub e Inference."},{"nome":"Atlassian Developer","url":"https://developer.atlassian.com","grupo":"Produtividade e SaaS","desc":"APIs de Jira e Confluence, Forge e guias de UI para apps."},{"nome":"Adobe Developer","url":"https://developer.adobe.com","grupo":"Produtividade e SaaS","desc":"APIs de Creative Cloud, Firefly, Express e plugins com Spectrum."},{"nome":"Figma Developers","url":"https://developers.figma.com","grupo":"Produtividade e SaaS","desc":"Plugins, widgets, REST API e Dev Mode."},{"nome":"Slack API","url":"https://api.slack.com","grupo":"Produtividade e SaaS","desc":"Apps, Block Kit e Web API do Slack."},{"nome":"Notion Developers","url":"https://developers.notion.com","grupo":"Produtividade e SaaS","desc":"API pública e integrações do Notion."},{"nome":"Linear Developers","url":"https://linear.app/developers","grupo":"Produtividade e SaaS","desc":"API GraphQL, webhooks e SDK do Linear."},{"nome":"Salesforce Developers","url":"https://developer.salesforce.com","grupo":"Produtividade e SaaS","desc":"Lightning Web Components, APIs e Trailhead."},{"nome":"HubSpot Developers","url":"https://developers.hubspot.com","grupo":"Produtividade e SaaS","desc":"APIs de CRM, UI extensions e apps."},{"nome":"Zendesk Developers","url":"https://developer.zendesk.com","grupo":"Produtividade e SaaS","desc":"APIs de suporte, apps e Garden."},{"nome":"Intercom Developers","url":"https://developers.intercom.com","grupo":"Produtividade e SaaS","desc":"API, Messenger e Canvas Kit."},{"nome":"Discord Developers","url":"https://discord.com/developers/docs/intro","grupo":"Produtividade e SaaS","desc":"Bots, Activities e API do Discord."},{"nome":"Spotify for Developers","url":"https://developer.spotify.com","grupo":"Produtividade e SaaS","desc":"Web API, SDKs e guias de design para integrações."},{"nome":"Stripe Docs","url":"https://docs.stripe.com","grupo":"Pagamentos","desc":"Referência de API conhecida pela navegação em três colunas e exemplos lado a lado."},{"nome":"Shopify.dev","url":"https://shopify.dev","grupo":"Pagamentos","desc":"APIs, apps e extensões com componentes Polaris."},{"nome":"Plaid Docs","url":"https://plaid.com/docs/","grupo":"Pagamentos","desc":"Open finance: conexões bancárias, identidade e transações."},{"nome":"Mercado Pago Developers","url":"https://www.mercadopago.com.br/developers/pt","grupo":"Pagamentos","desc":"Checkout, Pix, assinaturas e APIs de pagamento no Brasil."},{"nome":"Twilio Docs","url":"https://www.twilio.com/docs","grupo":"Pagamentos","desc":"SMS, voz, WhatsApp e verificação."},{"nome":"GitHub Docs","url":"https://docs.github.com","grupo":"Infra e código","desc":"Plataforma, API REST e GraphQL, Actions."},{"nome":"AWS Documentation","url":"https://docs.aws.amazon.com","grupo":"Infra e código","desc":"Documentação de todos os serviços da AWS."},{"nome":"Cloudflare Docs","url":"https://developers.cloudflare.com","grupo":"Infra e código","desc":"Workers, Pages, R2 e rede."},{"nome":"Vercel Docs","url":"https://vercel.com/docs","grupo":"Infra e código","desc":"Deploy, Next.js e o design system Geist aplicado à documentação."},{"nome":"Netlify Docs","url":"https://docs.netlify.com","grupo":"Infra e código","desc":"Deploy, funções e formulários."},{"nome":"Supabase Docs","url":"https://supabase.com/docs","grupo":"Infra e código","desc":"Postgres, autenticação, storage e funções."},{"nome":"Docker Docs","url":"https://docs.docker.com","grupo":"Infra e código","desc":"Contêineres, Compose e build."},{"nome":"Sentry Docs","url":"https://docs.sentry.io","grupo":"Infra e código","desc":"Monitoramento de erros e performance."},{"nome":"Auth0 Docs","url":"https://auth0.com/docs","grupo":"Infra e código","desc":"Autenticação e autorização."},{"nome":"Algolia Docs","url":"https://www.algolia.com/doc/","grupo":"Infra e código","desc":"Busca e descoberta com InstantSearch."},{"nome":"Mapbox Docs","url":"https://docs.mapbox.com","grupo":"Infra e código","desc":"Mapas, navegação e estilos."},{"nome":"React","url":"https://react.dev","grupo":"Frameworks","desc":"Documentação oficial do React com exemplos interativos."},{"nome":"Next.js Docs","url":"https://nextjs.org/docs","grupo":"Frameworks","desc":"Framework React da Vercel."},{"nome":"Vue.js","url":"https://vuejs.org","grupo":"Frameworks","desc":"Guia e API do Vue."},{"nome":"Svelte","url":"https://svelte.dev/docs","grupo":"Frameworks","desc":"Documentação do Svelte e SvelteKit."},{"nome":"Tailwind CSS Docs","url":"https://tailwindcss.com/docs","grupo":"Frameworks","desc":"Referência de utilitários e configuração de tema."},{"nome":"Expo Docs","url":"https://docs.expo.dev","grupo":"Frameworks","desc":"React Native com Expo: SDK, Router e EAS."},{"nome":"Flutter Docs","url":"https://docs.flutter.dev","grupo":"Frameworks","desc":"Widgets, Material e Cupertino."}],"checklist":[{"titulo":"Planejamento","desc":"Antes de desenhar: escopo, patrocínio e quem vai usar.","itens":["Inventário da interface atual","Definir objetivos e métricas de sucesso","Conseguir patrocínio da liderança","Mapear times e produtos consumidores","Escolher modelo de time (central, federado, híbrido)","Definir princípios de design"]},{"titulo":"Linguagem visual","desc":"Fundamentos que todos os componentes herdam.","itens":["Paleta de cores com estados e contraste AA","Tipografia: famílias, escala e alturas de linha","Espaçamento e grid","Iconografia e regras de desenho","Elevação, sombras e camadas (z-index)","Raios de borda","Movimento: durações e curvas","Ilustração e fotografia","Tom de voz e microcopy"]},{"titulo":"Design tokens","desc":"Fonte única de verdade entre design e código.","itens":["Nomenclatura de tokens (base, semântico, componente)","Tokens de tema claro e escuro","Pipeline de exportação (ex.: Style Dictionary)","Sincronização Figma ↔ repositório","Documentação dos tokens"]},{"titulo":"Componentes","desc":"Para cada componente, os mesmos entregáveis.","itens":["Anatomia e variantes","Estados: hover, foco, ativo, desabilitado, erro","Comportamento de teclado e ARIA","Uso correto e incorreto (do / don't)","Responsividade","Conteúdo e limites de texto","Testes visuais e de acessibilidade"]},{"titulo":"Ferramentas","desc":"Onde o sistema vive e como é distribuído.","itens":["Biblioteca no Figma publicada","Repositório de código","Storybook ou playground","Pacote versionado (semver)","Changelog público","Site de documentação com busca","Templates e exemplos de páginas"]},{"titulo":"Governança","desc":"Como o sistema evolui sem perder coerência.","itens":["Processo de contribuição","Critérios de entrada de novos componentes","Roadmap público","Canal de suporte e office hours","Política de depreciação","Métricas de adoção"]}]};
+const SYS = DATA.sistemas, DIRS = DATA.diretorios, PORTALS = DATA.portais, COMPS = DATA.componentes, CHECK = DATA.checklist;
+const CATS = {all:"Todos",big:"Big tech",saas:"Produto e SaaS",fin:"Finanças",cons:"Varejo, viagem e consumo",midia:"Mídia",gov:"Governo",oss:"Open source",br:"Brasil"};
+
+/* ---------- Utilidades ---------- */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const host = u=>u.replace(/^https?:\/\//,"").replace(/\/$/,"");
+const initials = s=>s.replace(/\(.*?\)/g,"").replace(/[^A-Za-zÀ-ÿ0-9. ]/g,"").split(/[\s.]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const arrow = `<svg width="18" height="10" viewBox="0 0 18 10" fill="currentColor" aria-hidden="true"><rect x="0" y="4" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="8" y="4" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="12" y="8" width="2" height="2"/><rect x="14" y="2" width="2" height="2"/><rect x="14" y="6" width="2" height="2"/><rect x="16" y="4" width="2" height="2"/><rect x="12" y="4" width="2" height="2"/></svg>`;
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ext = (u,t,cls="")=>`<a class="${cls}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+
+const ROUTES = [
+ ["inicio","Início"],["sistemas","Sistemas",SYS.length],["diretorios","Diretórios",DIRS.length],
+ ["componentes","Componentes",COMPS.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
+];
+$("#nav").innerHTML = ROUTES.map(([id,l,c])=>`<a href="#${id}" data-r="${id}">${l}${c?`<small>${c}</small>`:""}</a>`).join("");
+
+function sysRow(s){
+  const links=[["Site",s.site],["Repositório",s.repo],["Storybook",s.storybook],["Docs dev",s.docs],["Recursos",s.figma]].filter(x=>x[1]);
+  return `<div class="item">
+    <span class="mono-badge" style="background:${s.cor}" aria-hidden="true">${esc(initials(s.empresa))}</span>
+    <div style="min-width:0"><a class="t" href="${s.site}" target="_blank" rel="noopener">${esc(s.empresa)} <em>${esc(s.nome)}</em></a>
+      <div class="meta">${esc(s.plataformas)} · ${CATS[s.cat]}${s.br?" · Brasil":""}</div></div>
+    <div class="links">${links.map(([l,u])=>ext(u,l)).join("")}</div>
+    <a class="go" href="${s.site}" target="_blank" rel="noopener" aria-label="Abrir ${esc(s.empresa)} ${esc(s.nome)}">${arrow}</a>
+  </div>`;
+}
+function linkCard(d,kind){return `<a class="card" href="${d.url}" target="_blank" rel="noopener"><span class="kind">${esc(kind)}</span><h3>${esc(d.nome)}</h3><p>${esc(d.desc)}</p><span class="url">${host(d.url)}</span></a>`}
+
+/* Glifos dos componentes, desenhados em HTML com tokens */
+function glyph(k){
+  const L='background:var(--line)',F='background:var(--fg)',A='background:var(--accent)',S='background:var(--soft)';
+  const bar=(w,bg=L,h=7)=>`<i style="display:block;width:${w}px;height:${h}px;border-radius:4px;${bg}"></i>`;
+  const col=(...x)=>`<span style="display:flex;flex-direction:column;gap:5px">${x.join("")}</span>`;
+  const g={
+   btn:`<span style="${F};color:var(--panel);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600">Salvar</span>`,
+   bgroup:`<span style="display:flex;border:1.5px solid var(--line);border-radius:7px;font-size:11px;overflow:hidden"><span style="padding:4px 9px">B</span><span style="padding:4px 9px;border-left:1.5px solid var(--line);font-style:italic">I</span><span style="padding:4px 9px;border-left:1.5px solid var(--line);text-decoration:underline">U</span></span>`,
+   tgl:`<span style="${A};width:40px;height:22px;border-radius:11px;position:relative"><i style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></i></span>`,
+   chk:`<span style="display:flex;gap:6px;align-items:center;font-size:12px"><i style="${A};width:16px;height:16px;border-radius:4px"></i>Aceito</span>`,
+   radio:`<span style="display:flex;gap:6px"><i style="width:16px;height:16px;border-radius:50%;border:5px solid var(--accent)"></i><i style="width:16px;height:16px;border-radius:50%;border:1.5px solid var(--muted)"></i></span>`,
+   sld:`<span style="width:110px;height:4px;${L};border-radius:2px;position:relative"><b style="position:absolute;inset:0 45% 0 0;${F};border-radius:2px"></b><i style="position:absolute;left:55%;top:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--panel);border:2px solid var(--fg)"></i></span>`,
+   badge:`<span style="background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px">Novo</span>`,
+   label:`<span style="font-size:12px;font-weight:600">E-mail <span style="color:var(--accent)">*</span></span>`,
+   av:`<span style="display:flex"><i style="width:28px;height:28px;border-radius:50%;background:#F59E0B;border:2px solid var(--panel)"></i><i style="width:28px;height:28px;border-radius:50%;${A};border:2px solid var(--panel);margin-left:-8px"></i><i style="width:28px;height:28px;border-radius:50%;background:#10B981;border:2px solid var(--panel);margin-left:-8px"></i></span>`,
+   tabs:`<span style="display:flex;gap:12px;font-size:12px;border-bottom:1px solid var(--line)"><b style="border-bottom:2px solid var(--fg);padding-bottom:4px">Geral</b><span style="color:var(--muted)">Uso</span><span style="color:var(--muted)">API</span></span>`,
+   input:`<span style="width:130px;height:28px;border:1.5px solid var(--accent);border-radius:7px;font-size:12px;padding:5px 8px;color:var(--muted)">Nome</span>`,
+   area:`<span style="width:130px;height:44px;border:1.5px solid var(--line);border-radius:7px;padding:6px 8px;position:relative">${col(bar(90),bar(60))}<i style="position:absolute;right:3px;bottom:3px;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted)"></i></span>`,
+   dinput:`<span style="display:flex;gap:5px;font-family:var(--mono);font-size:11px">${["DD","MM","AAAA"].map(x=>`<span style="border:1.5px solid var(--line);border-radius:5px;padding:4px 6px">${x}</span>`).join("")}</span>`,
+   prog:`<span style="width:120px;height:6px;${L};border-radius:3px;overflow:hidden"><b style="display:block;width:68%;height:100%;${A}"></b></span>`,
+   spin:`<span style="width:24px;height:24px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--fg)"></span>`,
+   tip:`<span style="${F};color:var(--panel);font-size:11px;padding:4px 8px;border-radius:5px">Copiar link</span>`,
+   pop:`<span style="width:110px;padding:8px;border-radius:8px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 16px -6px rgba(0,0,0,.3)">${col(bar(70,F),bar(90),bar(50))}</span>`,
+   toast:`<span style="${F};color:var(--panel);font-size:11px;padding:7px 10px;border-radius:8px;display:flex;gap:10px">Publicado <b style="opacity:.7">Desfazer</b></span>`,
+   alert:`<span style="display:flex;gap:8px;align-items:center;background:var(--accent-soft);border-radius:7px;padding:7px 10px;font-size:11px;color:var(--fg)"><b style="width:16px;height:16px;border-radius:50%;${A};color:#fff;display:grid;place-items:center;font-size:10px">i</b>Nova versão disponível</span>`,
+   seg:`<span style="display:flex;${S};border-radius:7px;padding:2px;font-size:11px"><b style="background:var(--panel);padding:3px 9px;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.15)">Dia</b><span style="padding:3px 9px;color:var(--muted)">Mês</span><span style="padding:3px 9px;color:var(--muted)">Ano</span></span>`,
+   step:`<span style="display:flex;align-items:center;gap:4px"><i style="width:12px;height:12px;border-radius:50%;${A}"></i><i style="width:24px;height:2px;${A}"></i><i style="width:12px;height:12px;border-radius:50%;${A}"></i><i style="width:24px;height:2px;${L}"></i><i style="width:12px;height:12px;border-radius:50%;border:2px solid var(--line)"></i></span>`,
+   counter:`<span style="display:flex;align-items:center;border:1.5px solid var(--line);border-radius:7px;font-size:13px;font-family:var(--mono)"><span style="padding:3px 10px">−</span><b style="padding:3px 10px;border-inline:1.5px solid var(--line)">2</b><span style="padding:3px 10px">+</span></span>`,
+   rate:`<span style="font-size:16px;letter-spacing:2px;color:#F59E0B">★★★★<span style="color:var(--line)">★</span></span>`,
+   crumb:`<span style="font-size:11px;color:var(--muted)">Início / Sistemas / <b style="color:var(--fg)">Carbon</b></span>`,
+   pag:`<span style="display:flex;gap:4px;font-size:11px;font-family:var(--mono)"><span style="padding:2px 6px">1</span><b style="${F};color:var(--panel);padding:2px 6px;border-radius:4px">2</b><span style="padding:2px 6px">3</span><span style="padding:2px 6px">…</span></span>`,
+   skel:`<span style="display:flex;gap:8px;align-items:center"><i style="width:26px;height:26px;border-radius:50%;${L}"></i>${col(bar(80),bar(50))}</span>`,
+   modal:`<span style="width:96px;height:56px;border-radius:7px;background:var(--panel);box-shadow:0 6px 18px -4px rgba(0,0,0,.3);border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:flex-end;padding:6px"><i style="width:28px;height:10px;border-radius:3px;${F}"></i></span>`,
+   drawer:`<span style="width:120px;height:56px;border-radius:6px;${S};display:flex;justify-content:flex-end;overflow:hidden"><span style="width:46px;background:var(--panel);border-left:1px solid var(--line);padding:6px">${col(bar(30,F,5),bar(26,L,5),bar(20,L,5))}</span></span>`,
+   select:`<span style="width:120px;height:28px;border:1.5px solid var(--line);border-radius:7px;font-size:12px;padding:5px 8px;display:flex;justify-content:space-between">Brasil <span style="color:var(--muted)">▾</span></span>`,
+   combo:`<span style="display:flex;flex-direction:column;gap:3px"><span style="width:120px;height:26px;border:1.5px solid var(--accent);border-radius:7px;font-size:12px;padding:4px 8px">Cur</span><span style="width:120px;border:1px solid var(--line);border-radius:6px;font-size:11px;padding:3px 8px;background:var(--panel)"><b>Cur</b>itiba</span></span>`,
+   menu:`<span style="width:100px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-size:11px;padding:3px;box-shadow:0 6px 16px -6px rgba(0,0,0,.25)"><span style="display:block;padding:3px 6px;${S};border-radius:4px">Editar</span><span style="display:block;padding:3px 6px">Duplicar</span><span style="display:block;padding:3px 6px;color:#D92D20">Excluir</span></span>`,
+   search:`<span style="width:130px;height:28px;${S};border-radius:999px;font-size:12px;padding:5px 10px;color:var(--muted)">⌕ Buscar</span>`,
+   sep:`<span style="width:120px;height:1px;${F}"></span>`,
+   link:`<span style="color:var(--accent);text-decoration:underline;font-size:13px">Ver documentação</span>`,
+   card:`<span style="width:84px;border:1px solid var(--line);border-radius:8px;padding:5px;display:flex;flex-direction:column;gap:4px"><i style="height:24px;border-radius:4px;background:var(--accent-soft)"></i>${bar(60,F,5)}${bar(40,L,5)}</span>`,
+   acc:`<span style="width:130px;font-size:11px;border-top:1px solid var(--line)"><span style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)"><b>Tokens</b>−</span><span style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);color:var(--muted)">Cores<span>+</span></span></span>`,
+   car:`<span style="display:flex;align-items:center;gap:6px"><span style="color:var(--muted)">‹</span><i style="width:70px;height:40px;border-radius:6px;background:var(--accent-soft)"></i><span style="color:var(--muted)">›</span></span>`,
+   date:`<span style="display:grid;grid-template-columns:repeat(5,12px);gap:3px">${Array.from({length:15},(_,i)=>`<i style="width:12px;height:12px;border-radius:3px;${i===7?A:L}"></i>`).join("")}</span>`,
+   color:`<span style="display:flex;gap:4px">${["#E5484D","#F59E0B","#30A46C","#0091FF","#8E4EC6"].map((c,i)=>`<i style="width:18px;height:18px;border-radius:50%;background:${c};${i===3?"outline:2px solid var(--fg);outline-offset:2px":""}"></i>`).join("")}</span>`,
+   empty:`<span style="display:flex;flex-direction:column;align-items:center;gap:5px"><i style="width:26px;height:20px;border:1.5px dashed var(--muted);border-radius:4px"></i><span style="font-size:10px;color:var(--muted)">Nada por aqui</span></span>`,
+   file:`<span style="width:120px;height:46px;border:1.5px dashed var(--accent);border-radius:8px;font-size:10px;color:var(--accent);display:grid;place-items:center">Arraste arquivos</span>`,
+   filec:`<span style="display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:11px"><b style="background:#D92D20;color:#fff;font-size:8px;padding:3px 3px;border-radius:3px">PDF</b>proposta.pdf</span>`,
+   fieldset:`<span style="border:1.5px solid var(--line);border-radius:6px;padding:10px 8px 6px;position:relative;width:110px"><b style="position:absolute;top:-7px;left:8px;background:var(--panel);font-size:10px;padding:0 3px">Endereço</b>${col(bar(90),bar(70))}</span>`,
+   form:`<span style="display:flex;flex-direction:column;gap:4px;width:100px">${bar(40,F,5)}<i style="height:12px;border:1.5px solid var(--line);border-radius:4px"></i>${bar(40,F,5)}<i style="height:12px;border:1.5px solid var(--line);border-radius:4px"></i></span>`,
+   head:`<span style="width:130px;height:24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between"><i style="width:16px;height:16px;border-radius:4px;${F}"></i><span style="display:flex;gap:5px">${bar(16)}${bar(16)}${bar(16)}</span></span>`,
+   foot:`<span style="width:130px;padding-top:8px;border-top:1px solid var(--line);display:flex;gap:10px">${col(bar(24,F,5),bar(30,L,4),bar(20,L,4))}${col(bar(24,F,5),bar(26,L,4),bar(30,L,4))}</span>`,
+   heading:`<span style="font-weight:700;font-size:20px;letter-spacing:-.03em">Aa <span style="font-size:14px">Aa</span> <span style="font-size:11px">Aa</span></span>`,
+   hero:`<span style="width:120px;height:52px;border-radius:7px;background:var(--accent-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">${bar(70,F,7)}${bar(40,A,8)}</span>`,
+   icon:`<span style="display:flex;gap:10px;color:var(--fg);font-size:16px">☆ ⚙ ✉</span>`,
+   img:`<span style="width:70px;height:46px;border-radius:6px;background:linear-gradient(160deg,var(--accent-soft) 55%,var(--line) 55%)"></span>`,
+   list:`<span style="display:flex;flex-direction:column;gap:5px">${[60,80,50].map(w=>`<span style="display:flex;gap:6px;align-items:center"><i style="width:5px;height:5px;border-radius:50%;${F}"></i>${bar(w)}</span>`).join("")}</span>`,
+   nav:`<span style="display:flex;flex-direction:column;gap:3px;width:90px;font-size:11px"><b style="${S};padding:2px 6px;border-radius:4px">Início</b><span style="padding:2px 6px;color:var(--muted)">Sistemas</span><span style="padding:2px 6px;color:var(--muted)">Sobre</span></span>`,
+   quote:`<span style="border-left:3px solid var(--accent);padding-left:8px;font-size:12px;font-style:italic">“Menos, porém melhor.”</span>`,
+   rte:`<span style="width:120px;border:1px solid var(--line);border-radius:6px;overflow:hidden"><span style="display:flex;gap:7px;padding:3px 6px;border-bottom:1px solid var(--line);font-size:10px"><b>B</b><i>I</i><u>U</u><span>≡</span></span><span style="display:block;padding:5px 6px">${bar(80)}</span></span>`,
+   skip:`<span style="${F};color:var(--panel);font-size:11px;padding:4px 8px;border-radius:4px;outline:2px solid var(--accent);outline-offset:2px">Pular para o conteúdo</span>`,
+   stack:`<span style="display:flex;flex-direction:column;gap:4px">${[0,1,2].map(()=>`<i style="width:70px;height:10px;border-radius:3px;background:var(--accent-soft);border:1px solid var(--accent)"></i>`).join("")}</span>`,
+   table:`<span style="display:grid;grid-template-columns:repeat(3,34px);gap:4px">${Array.from({length:9},(_,i)=>`<i style="height:7px;border-radius:3px;${i<3?F:L}"></i>`).join("")}</span>`,
+   tree:`<span style="font-size:11px;font-family:var(--mono);line-height:1.5">▾ src<br>&nbsp;&nbsp;▸ tokens<br>&nbsp;&nbsp;&nbsp;&nbsp;button.tsx</span>`,
+   video:`<span style="width:96px;height:54px;border-radius:6px;${F};display:grid;place-items:center;color:var(--panel);font-size:16px">▶</span>`,
+   vh:`<span style="font-size:11px;font-family:var(--mono);color:var(--muted);border:1.5px dashed var(--line);padding:4px 8px;border-radius:5px">sr-only</span>`
+  };
+  return g[k] || `<span style="width:56px;height:30px;border-radius:6px;border:1.5px dashed var(--line)"></span>`;
+}
+
+/* ---------- Views ---------- */
+let sysCat="all", sysQ="", compQ="", dirK="Todos", portalQ="";
+
+const V = {
+ inicio(){
+  const pop = SYS.filter(s=>s.destaque);
+  return `
+  <section class="hero">
+    <h1>Design Systems<span class="px">Acervo</span></h1>
+    <p>${SYS.length} design systems públicos de empresas como Apple, Adobe, Atlassian, IBM e Microsoft, com diretórios, componentes e portais de desenvolvedores em um só lugar.</p>
+    <a class="explore" href="#sistemas">Explorar <span class="dot">${arrow}</span></a>
+    <div class="stage" aria-hidden="true">
+      <div class="prim p-btn">Publicar</div>
+      <div class="prim p-tip">Ctrl + K</div>
+      <div class="prim p-tgl sel"><i></i><span class="h1"></span><span class="h2"></span></div>
+      <div class="prim p-card"><div class="img"></div><div class="ln"></div><div class="ln s"></div></div>
+      <div class="prim p-sld"><b></b><i></i></div>
+      <div class="prim p-chk"><span>✓</span>Tokens</div>
+      <div class="prim p-av"><span style="background:#F59E0B">AP</span><span style="background:var(--accent)">AT</span><span style="background:#EB1000">AD</span></div>
+      <div class="prim p-badge">v2.4.0</div>
+    </div>
+  </section>
+  <section class="tiles">
+    <a class="tile" href="#sistemas"><span class="ico"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor"><circle cx="28" cy="28" r="27"/><g fill="currentColor" stroke="none"><rect x="26.5" y="16" width="3" height="3"/><rect x="21" y="21" width="2.5" height="2.5"/><rect x="32.5" y="21" width="2.5" height="2.5"/><rect x="16" y="26.5" width="3" height="3"/><rect x="26.5" y="26.5" width="3" height="3"/><rect x="37" y="26.5" width="3" height="3"/><rect x="21" y="32.5" width="2.5" height="2.5"/><rect x="32.5" y="32.5" width="2.5" height="2.5"/><rect x="26.5" y="37" width="3" height="3"/></g></svg></span><span class="row">Design systems <span>${SYS.length}</span></span></a>
+    <a class="tile" href="#diretorios"><span class="ico"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor"><rect x="5" y="9" width="46" height="38"/><g fill="var(--panel)"><rect x="2" y="6" width="6" height="6"/><rect x="48" y="6" width="6" height="6"/><rect x="2" y="44" width="6" height="6"/><rect x="48" y="44" width="6" height="6"/></g><text x="28" y="34" text-anchor="middle" font-family="Silkscreen,monospace" font-size="15" fill="currentColor" stroke="none">Aa</text></svg></span><span class="row">Diretórios <span>${DIRS.length}</span></span></a>
+    <a class="tile" href="#componentes"><span class="ico"><svg width="64" height="56" viewBox="0 0 64 56" fill="none" stroke="currentColor"><rect x="1" y="14" width="62" height="28" rx="9"/><g fill="currentColor" stroke="none"><rect x="21" y="27" width="2.5" height="2.5"/><rect x="28" y="27" width="2.5" height="2.5"/><rect x="35" y="27" width="2.5" height="2.5"/><rect x="42" y="27" width="2.5" height="2.5"/></g></svg></span><span class="row">Componentes <span>${COMPS.length}</span></span></a>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>Sistemas em destaque</h2><a href="#sistemas">Ver todos</a></div>
+    <div class="list">${pop.map(sysRow).join("")}</div>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>Feitos no Brasil</h2><a href="#sistemas" data-cat="br">Ver todos</a></div>
+    <div class="list">${SYS.filter(s=>s.br).map(sysRow).join("")}</div>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>Portais de desenvolvedores</h2><a href="#portais">Ver todos</a></div>
+    <div class="grid">${["Apple Developer","Atlassian Developer","Adobe Developer","Claude Developer Platform"].map(n=>PORTALS.find(p=>p.nome===n)).filter(Boolean).map(p=>linkCard(p,p.grupo)).join("")}</div>
+  </section>`;
+ },
+ sistemas(){
+  const counts=Object.fromEntries(Object.keys(CATS).map(k=>[k,k==="all"?SYS.length:k==="br"?SYS.filter(s=>s.br).length:SYS.filter(s=>s.cat===k).length]));
+  return `<section class="sec">
+    <div class="sec-h"><h2>Sistemas</h2></div>
+    <p class="lede">Design systems públicos com documentação aberta. Cada linha leva ao site oficial e, quando existem, ao repositório, ao Storybook e aos recursos de design.</p>
+    <div class="tools">
+      <label class="field"><span style="color:var(--muted)">⌕</span><input id="sysQ" placeholder="Filtrar por empresa, nome ou plataforma (ex.: React, Vue, iOS)" value="${esc(sysQ)}"></label>
+    </div>
+    <div class="chips" id="sysChips" style="margin-bottom:10px">${Object.entries(CATS).map(([k,l])=>`<button class="chip ${k===sysCat?"on":""}" data-c="${k}">${l} <span style="opacity:.6">${counts[k]}</span></button>`).join("")}</div>
+    <div class="count" id="sysCount"></div>
+    <div class="list" id="sysList"></div>
+  </section>`;
+ },
+ diretorios(){
+  const kinds=["Todos",...new Set(DIRS.map(d=>d.tipo))];
+  return `<section class="sec">
+    <div class="sec-h"><h2>Diretórios</h2></div>
+    <p class="lede">Guias, bases de dados, ferramentas de tokens, ícones, acessibilidade e ferramentas para pesquisar e construir design systems.</p>
+    <div class="tools"><div class="chips" id="dirChips">${kinds.map(k=>`<button class="chip ${k===dirK?"on":""}" data-k="${k}">${k}</button>`).join("")}</div></div>
+    <div class="grid" id="dirGrid"></div>
+  </section>`;
+ },
+ componentes(){
+  return `<section class="sec">
+    <div class="sec-h"><h2>Componentes</h2></div>
+    <p class="lede">Os componentes mais comuns, com os nomes que cada sistema usa para eles. Cada card abre os exemplos reunidos no The Component Gallery.</p>
+    <div class="tools"><label class="field"><span style="color:var(--muted)">⌕</span><input id="compQ" placeholder="Busque por nome ou apelido: snackbar, switch, dialog…" value="${esc(compQ)}"></label></div>
+    <div class="count" id="compCount"></div>
+    <div class="grid" id="compGrid"></div>
+  </section>`;
+ },
+ portais(){
+  const groups=[...new Set(PORTALS.map(p=>p.grupo))];
+  return `<section class="sec">
+    <div class="sec-h"><h2>Portais de desenvolvedores</h2></div>
+    <p class="lede">Sites de documentação para devs. Servem de referência de navegação, referência de API, exemplos de código e busca.</p>
+    ${groups.map(g=>`<h3 class="grouph">${g} <small>${PORTALS.filter(p=>p.grupo===g).length}</small></h3><div class="grid">${PORTALS.filter(p=>p.grupo===g).map(p=>linkCard(p,"Portal dev")).join("")}</div>`).join("")}
+  </section>`;
+ },
+ checklist(){
+  return `<section class="sec">
+    <div class="sec-h"><h2>Checklist</h2></div>
+    <p class="lede">Roteiro para montar ou auditar um design system, baseado nas categorias do Design System Checklist. O progresso fica salvo neste navegador.</p>
+    <div class="cl-top"><div class="bar"><b id="clBar"></b></div><span class="pct" id="clPct"></span><button class="ghost" id="clReset" type="button">Limpar marcações</button></div>
+    ${CHECK.map((g,gi)=>`<div class="cl-group"><h3>${g.titulo} <small id="clg${gi}"></small></h3><p>${g.desc}</p>
+      <div class="cl">${g.itens.map((it,ii)=>{const id=`c${gi}-${ii}`;return `<label><input type="checkbox" id="${id}"><span>${it}</span></label>`}).join("")}</div></div>`).join("")}
+  </section>`;
+ },
+ sobre(){
+  return `<section class="sec"><div class="sec-h"><h2>Sobre</h2></div>
+   <div class="prose">
+    <p>Este acervo reúne em uma página ${SYS.length} design systems públicos, ${DIRS.length} diretórios e ferramentas, ${COMPS.length} componentes e ${PORTALS.length} portais de documentação para desenvolvedores.</p>
+    <h3>Fontes usadas como base</h3>
+    <p>${ext("https://thedesignsystem.guide","The Design System Guide")} (guia), ${ext("https://collection.componly.co","Componly")} (componentes), ${ext("https://www.designsystemchecklist.com","Design System Checklist")} (checklist), ${ext("https://designsystems.surf","Design Systems Surf")} (base de dados), ${ext("https://designsystemsrepo.com","Design Systems Repo")} (recursos) e ${ext("https://component.gallery","The Component Gallery")} (pesquisa de componentes).</p>
+    <h3>Como os links são mantidos</h3>
+    <p>Todos os links passam por um verificador automático antes de cada publicação. Links que retornam erro são corrigidos ou removidos. As iniciais coloridas substituem os logotipos das marcas.</p>
+    <div class="note">A Anthropic não publica um design system aberto. Ela aparece em Portais dev pela documentação da Claude Developer Platform.</div>
+    <h3>Atalhos</h3>
+    <p><kbd>Ctrl</kbd> + <kbd>K</kbd> ou <kbd>/</kbd> abre a busca geral.</p>
+   </div></section>`;
+ }
+};
+
+/* ---------- Comportamento por view ---------- */
+const AFTER = {
+ inicio(){ document.querySelector('[data-cat="br"]')?.addEventListener("click",()=>{sysCat="br"}) },
+ sistemas(){
+  const draw=()=>{
+   const q=sysQ.toLowerCase();
+   const r=SYS.filter(s=>(sysCat==="all"||(sysCat==="br"?s.br:s.cat===sysCat))&&(`${s.empresa} ${s.nome} ${s.plataformas}`.toLowerCase().includes(q)));
+   $("#sysList").innerHTML=r.length?r.map(sysRow).join(""):`<div class="empty">Nenhum sistema encontrado. Tente outro termo ou a categoria Todos.</div>`;
+   $("#sysCount").textContent=`${r.length} de ${SYS.length} sistemas`;
+  };
+  $("#sysQ").addEventListener("input",e=>{sysQ=e.target.value;draw()});
+  $("#sysChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;sysCat=b.dataset.c;
+   document.querySelectorAll("#sysChips .chip").forEach(c=>c.classList.toggle("on",c===b));draw()});
+  draw();
+ },
+ diretorios(){
+  const draw=()=>{$("#dirGrid").innerHTML=DIRS.filter(d=>dirK==="Todos"||d.tipo===dirK).map(d=>linkCard(d,d.tipo)).join("")};
+  $("#dirChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;dirK=b.dataset.k;
+   document.querySelectorAll("#dirChips .chip").forEach(c=>c.classList.toggle("on",c===b));draw()});
+  draw();
+ },
+ componentes(){
+  const draw=()=>{
+   const q=compQ.toLowerCase();
+   const r=COMPS.filter(c=>`${c.nome} ${c.aka.join(" ")} ${c.desc}`.toLowerCase().includes(q));
+   $("#compGrid").innerHTML=r.length?r.map(c=>`<a class="card" href="https://component.gallery/components/${c.slug}/" target="_blank" rel="noopener">
+     <div class="glyph">${glyph(c.glifo)}</div><h3>${c.nome}</h3><p>${c.desc}</p>${c.aka.length?`<div class="aka">${c.aka.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</a>`).join("")
+     :`<div class="empty">Nenhum componente com esse nome. Tente um apelido em inglês, como "dialog" ou "switch".</div>`;
+   $("#compCount").textContent=`${r.length} componentes`;
+  };
+  $("#compQ").addEventListener("input",e=>{compQ=e.target.value;draw()});
+  draw();
+ },
+ checklist(){
+  const total=CHECK.reduce((a,g)=>a+g.itens.length,0);
+  const done0=store.get("ds-check",{});
+  document.querySelectorAll(".cl input").forEach(i=>{i.checked=!!done0[i.id]});
+  const upd=()=>{
+   const done=store.get("ds-check",{});let n=0;
+   CHECK.forEach((g,gi)=>{let k=0;g.itens.forEach((_,ii)=>{if(done[`c${gi}-${ii}`])k++});n+=k;$("#clg"+gi).textContent=`${k}/${g.itens.length}`});
+   $("#clBar").style.width=(n/total*100)+"%";$("#clPct").textContent=`${n} de ${total} itens · ${Math.round(n/total*100)}%`;
+  };
+  $("#view").addEventListener("change",e=>{if(e.target.type!=="checkbox")return;const d=store.get("ds-check",{});d[e.target.id]=e.target.checked;store.set("ds-check",d);upd()});
+  $("#clReset").addEventListener("click",()=>{store.set("ds-check",{});document.querySelectorAll(".cl input").forEach(i=>i.checked=false);upd()});
+  upd();
+ }
+};
+
+function route(){
+  let r=location.hash.replace("#","");
+  if(!V[r]) r="inicio";
+  const view=$("#view"); const fresh=view.cloneNode(false); view.replaceWith(fresh);
+  fresh.innerHTML=V[r]();
+  AFTER[r]&&AFTER[r]();
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route); route();
+
+/* ---------- Tema ---------- */
+$("#themeBtn").addEventListener("click",()=>{
+  const cur=document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.dataset.theme = cur==="dark"?"light":"dark";
+});
+
+/* ---------- Busca geral ---------- */
+const INDEX=[
+ ...SYS.map(s=>({t:`${s.empresa} ${s.nome}`,x:s.plataformas,k:"Sistema",u:s.site})),
+ ...COMPS.map(c=>({t:c.nome,x:c.aka.join(" "),k:"Componente",u:`https://component.gallery/components/${c.slug}/`})),
+ ...DIRS.map(d=>({t:d.nome,x:d.tipo,k:"Diretório",u:d.url})),
+ ...PORTALS.map(p=>({t:p.nome,x:p.grupo,k:"Portal dev",u:p.url}))
+];
+let act=0;
+function palDraw(){
+  const q=$("#palQ").value.toLowerCase().trim();
+  const r=(q?INDEX.filter(i=>`${i.t} ${i.x||""}`.toLowerCase().includes(q)):INDEX.filter(i=>i.k==="Sistema").slice(0,8)).slice(0,40);
+  act=Math.min(act,Math.max(0,r.length-1));
+  $("#palRes").innerHTML=r.length?r.map((i,n)=>`<a href="${i.u}" target="_blank" rel="noopener" class="${n===act?"act":""}">${esc(i.t)}<small>${i.k}</small></a>`).join(""):`<div class="empty" style="padding:18px 12px">Nada encontrado para "${esc(q)}".</div>`;
+}
+function palOpen(){$("#pal").hidden=false;$("#palQ").value="";act=0;palDraw();$("#palQ").focus()}
+function palClose(){$("#pal").hidden=true}
+$("#openPal").addEventListener("click",palOpen);
+$("#pal").addEventListener("click",e=>{if(e.target.id==="pal")palClose()});
+$("#palQ").addEventListener("input",()=>{act=0;palDraw()});
+addEventListener("keydown",e=>{
+  const open=!$("#pal").hidden;
+  if((e.key==="k"&&(e.ctrlKey||e.metaKey))||(e.key==="/"&&!open&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))){e.preventDefault();palOpen();return}
+  if(!open)return;
+  const items=[...document.querySelectorAll("#palRes a")];
+  if(e.key==="Escape")palClose();
+  else if(e.key==="ArrowDown"){e.preventDefault();act=Math.min(act+1,items.length-1);palDraw()}
+  else if(e.key==="ArrowUp"){e.preventDefault();act=Math.max(act-1,0);palDraw()}
+  else if(e.key==="Enter"&&items[act]){items[act].click()}
+});
+</script>

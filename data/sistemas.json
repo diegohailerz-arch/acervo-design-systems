@@ -1,0 +1,280 @@
+[
+ { "empresa": "Apple", "nome": "Human Interface Guidelines", "cat": "big", "cor": "#1d1d1f", "site": "https://developer.apple.com/design/human-interface-guidelines", "figma": "https://developer.apple.com/design/resources/", "plataformas": "iOS · macOS · visionOS · watchOS", "destaque": true
+ },
+ { "empresa": "Adobe", "nome": "Spectrum", "cat": "big", "cor": "#EB1000", "site": "https://spectrum.adobe.com", "repo": "https://github.com/adobe/react-spectrum", "docs": "https://react-spectrum.adobe.com", "plataformas": "Web · React · Web Components", "destaque": true
+ },
+ { "empresa": "Atlassian", "nome": "Design System", "cat": "big", "cor": "#1868DB", "site": "https://atlassian.design", "repo": "https://bitbucket.org/atlassian/atlassian-frontend-mirror", "plataformas": "Web · React", "destaque": true
+ },
+ { "empresa": "Google", "nome": "Material Design 3", "cat": "big", "cor": "#4285F4", "site": "https://m3.material.io", "repo": "https://github.com/material-components/material-web", "plataformas": "Android · Flutter · Web", "destaque": true
+ },
+ { "empresa": "Microsoft", "nome": "Fluent 2", "cat": "big", "cor": "#0F6CBD", "site": "https://fluent2.microsoft.design", "repo": "https://github.com/microsoft/fluentui", "storybook": "https://react.fluentui.dev", "plataformas": "Web · Windows · iOS · Android", "destaque": true
+ },
+ { "empresa": "Microsoft", "nome": "Windows Design", "cat": "big", "cor": "#0067C0", "site": "https://learn.microsoft.com/en-us/windows/apps/design/", "plataformas": "Windows · WinUI"
+ },
+ { "empresa": "IBM", "nome": "Carbon", "cat": "big", "cor": "#0F62FE", "site": "https://carbondesignsystem.com", "repo": "https://github.com/carbon-design-system/carbon", "storybook": "https://react.carbondesignsystem.com", "plataformas": "Web · React · Web Components", "destaque": true
+ },
+ { "empresa": "Amazon (AWS)", "nome": "Cloudscape", "cat": "big", "cor": "#FF9900", "site": "https://cloudscape.design", "repo": "https://github.com/cloudscape-design/components", "plataformas": "Web · React"
+ },
+ { "empresa": "Salesforce", "nome": "Lightning Design System", "cat": "big", "cor": "#0176D3", "site": "https://www.lightningdesignsystem.com", "repo": "https://github.com/salesforce-ux/design-system", "plataformas": "Web · LWC"
+ },
+ { "empresa": "SAP", "nome": "Fiori", "cat": "big", "cor": "#0070F2", "site": "https://experience.sap.com/fiori-design/", "repo": "https://github.com/SAP/fundamental-styles", "plataformas": "Web · iOS · Android"
+ },
+ { "empresa": "Oracle", "nome": "Redwood", "cat": "big", "cor": "#C74634", "site": "https://redwood.oracle.com", "plataformas": "Web"
+ },
+ { "empresa": "Cisco", "nome": "Momentum", "cat": "big", "cor": "#00BCEB", "site": "https://momentum.design", "plataformas": "Web · Desktop · Mobile"
+ },
+ { "empresa": "Samsung", "nome": "One UI", "cat": "big", "cor": "#1428A0", "site": "https://design.samsung.com/global/contents/one-ui/", "plataformas": "Android · Wearables"
+ },
+ { "empresa": "Dell", "nome": "Dell Design System", "cat": "big", "cor": "#0076CE", "site": "https://www.delldesignsystem.com", "plataformas": "Web"
+ },
+ { "empresa": "HPE", "nome": "HPE Design System", "cat": "big", "cor": "#01A982", "site": "https://design-system.hpe.design", "repo": "https://github.com/grommet/hpe-design-system", "plataformas": "Web · React"
+ },
+ { "empresa": "VMware", "nome": "Clarity", "cat": "big", "cor": "#0072A3", "site": "https://clarity.design", "repo": "https://github.com/vmware-clarity/core", "plataformas": "Web · Angular · Web Components"
+ },
+ { "empresa": "JetBrains", "nome": "IntelliJ Platform UI", "cat": "big", "cor": "#000000", "site": "https://plugins.jetbrains.com/docs/intellij/ui-guidelines-welcome.html", "repo": "https://github.com/JetBrains/ring-ui", "plataformas": "Desktop · Web"
+ },
+ { "empresa": "Esri", "nome": "Calcite", "cat": "big", "cor": "#007AC2", "site": "https://developers.arcgis.com/calcite-design-system/", "repo": "https://github.com/Esri/calcite-design-system", "plataformas": "Web Components"
+ },
+ { "empresa": "Palantir", "nome": "Blueprint", "cat": "big", "cor": "#2D72D2", "site": "https://blueprintjs.com", "repo": "https://github.com/palantir/blueprint", "plataformas": "Web · React"
+ },
+ { "empresa": "Firefox", "nome": "Acorn", "cat": "big", "cor": "#FF7139", "site": "https://acorn.firefox.com", "plataformas": "Desktop · Android · iOS"
+ },
+ { "empresa": "Mozilla", "nome": "Protocol", "cat": "big", "cor": "#000000", "site": "https://protocol.mozilla.org", "repo": "https://github.com/mozilla/protocol", "plataformas": "Web · CSS"
+ },
+ { "empresa": "Canonical", "nome": "Vanilla", "cat": "big", "cor": "#E95420", "site": "https://vanillaframework.io", "repo": "https://github.com/canonical/vanilla-framework", "plataformas": "Web · Sass"
+ },
+ { "empresa": "GitHub", "nome": "Primer", "cat": "saas", "cor": "#24292F", "site": "https://primer.style", "repo": "https://github.com/primer/react", "plataformas": "Web · React · Rails"
+ },
+ { "empresa": "Shopify", "nome": "Polaris", "cat": "saas", "cor": "#008060", "site": "https://polaris.shopify.com", "repo": "https://github.com/Shopify/polaris", "plataformas": "Web · Web Components"
+ },
+ { "empresa": "Uber", "nome": "Base", "cat": "saas", "cor": "#000000", "site": "https://base.uber.com", "repo": "https://github.com/uber/baseweb", "plataformas": "Web · React · Mobile"
+ },
+ { "empresa": "Twilio", "nome": "Paste", "cat": "saas", "cor": "#F22F46", "site": "https://paste.twilio.design", "repo": "https://github.com/twilio-labs/paste", "plataformas": "Web · React"
+ },
+ { "empresa": "Workday", "nome": "Canvas", "cat": "saas", "cor": "#0875E1", "site": "https://canvas.workday.com", "repo": "https://github.com/Workday/canvas-kit", "plataformas": "Web · React"
+ },
+ { "empresa": "Elastic", "nome": "EUI", "cat": "saas", "cor": "#00BFB3", "site": "https://eui.elastic.co", "repo": "https://github.com/elastic/eui", "plataformas": "Web · React"
+ },
+ { "empresa": "GitLab", "nome": "Pajamas", "cat": "saas", "cor": "#FC6D26", "site": "https://design.gitlab.com", "repo": "https://gitlab.com/gitlab-org/gitlab-ui", "plataformas": "Web · Vue"
+ },
+ { "empresa": "Pinterest", "nome": "Gestalt", "cat": "saas", "cor": "#E60023", "site": "https://gestalt.pinterest.systems", "repo": "https://github.com/pinterest/gestalt", "plataformas": "Web · React"
+ },
+ { "empresa": "Zendesk", "nome": "Garden", "cat": "saas", "cor": "#03363D", "site": "https://garden.zendesk.com", "repo": "https://github.com/zendeskgarden/react-components", "storybook": "https://zendeskgarden.github.io/react-components/", "plataformas": "Web · React"
+ },
+ { "empresa": "Red Hat", "nome": "PatternFly", "cat": "saas", "cor": "#EE0000", "site": "https://www.patternfly.org", "repo": "https://github.com/patternfly/patternfly-react", "plataformas": "Web · React"
+ },
+ { "empresa": "Red Hat", "nome": "Red Hat Design System", "cat": "saas", "cor": "#EE0000", "site": "https://ux.redhat.com", "repo": "https://github.com/RedHat-UX/red-hat-design-system", "plataformas": "Web Components"
+ },
+ { "empresa": "monday.com", "nome": "Vibe", "cat": "saas", "cor": "#6161FF", "site": "https://vibe.monday.com", "repo": "https://github.com/mondaycom/vibe", "plataformas": "Web · React"
+ },
+ { "empresa": "Vercel", "nome": "Geist", "cat": "saas", "cor": "#000000", "site": "https://vercel.com/geist/introduction", "plataformas": "Web · React"
+ },
+ { "empresa": "Sprout Social", "nome": "Seeds", "cat": "saas", "cor": "#59CB59", "site": "https://seeds.sproutsocial.com", "plataformas": "Web · React"
+ },
+ { "empresa": "HashiCorp", "nome": "Helios", "cat": "saas", "cor": "#000000", "site": "https://helios.hashicorp.design", "repo": "https://github.com/hashicorp/design-system", "plataformas": "Web · Ember"
+ },
+ { "empresa": "Contentful", "nome": "Forma 36", "cat": "saas", "cor": "#0059C8", "site": "https://f36.contentful.com", "repo": "https://github.com/contentful/forma-36", "plataformas": "Web · React"
+ },
+ { "empresa": "Freshworks", "nome": "Crayons", "cat": "saas", "cor": "#2C5CC5", "site": "https://crayons.freshworks.com", "repo": "https://github.com/freshworks/crayons", "plataformas": "Web Components"
+ },
+ { "empresa": "Segment", "nome": "Evergreen", "cat": "saas", "cor": "#3366FF", "site": "https://evergreen.segment.com", "repo": "https://github.com/segmentio/evergreen", "plataformas": "Web · React"
+ },
+ { "empresa": "Stack Overflow", "nome": "Stacks", "cat": "saas", "cor": "#F48024", "site": "https://stackoverflow.design", "repo": "https://github.com/StackExchange/Stacks", "plataformas": "Web · CSS"
+ },
+ { "empresa": "MongoDB", "nome": "LeafyGreen", "cat": "saas", "cor": "#00684A", "site": "https://www.mongodb.design", "repo": "https://github.com/mongodb/leafygreen-ui", "plataformas": "Web · React"
+ },
+ { "empresa": "Grafana Labs", "nome": "Saga", "cat": "saas", "cor": "#F46800", "site": "https://grafana.com/developers/saga/", "plataformas": "Web · React"
+ },
+ { "empresa": "Okta", "nome": "Odyssey", "cat": "saas", "cor": "#191919", "site": "https://odyssey.okta.design", "repo": "https://github.com/okta/odyssey", "plataformas": "Web · React"
+ },
+ { "empresa": "Instructure", "nome": "Instructure UI", "cat": "saas", "cor": "#E62429", "site": "https://instructure.design", "repo": "https://github.com/instructure/instructure-ui", "plataformas": "Web · React"
+ },
+ { "empresa": "Morningstar", "nome": "Product System", "cat": "saas", "cor": "#E50000", "site": "https://design.morningstar.com/systems/product", "plataformas": "Web · Vue"
+ },
+ { "empresa": "Deque", "nome": "Cauldron", "cat": "saas", "cor": "#3C7AAE", "site": "https://cauldron.dequelabs.com", "repo": "https://github.com/dequelabs/cauldron", "plataformas": "Web · React"
+ },
+ { "empresa": "Thumbtack", "nome": "Thumbprint", "cat": "saas", "cor": "#009FD9", "site": "https://thumbprint.design", "repo": "https://github.com/thumbtack/thumbprint", "plataformas": "Web · iOS · Android"
+ },
+ { "empresa": "Pega", "nome": "Cosmos", "cat": "saas", "cor": "#2F4FCF", "site": "https://design.pega.com", "plataformas": "Web"
+ },
+ { "empresa": "ServiceNow", "nome": "Horizon", "cat": "saas", "cor": "#032D42", "site": "https://horizon.servicenow.com", "plataformas": "Web"
+ },
+ { "empresa": "Liferay", "nome": "Lexicon", "cat": "saas", "cor": "#0B5FFF", "site": "https://liferay.design", "plataformas": "Web"
+ },
+ { "empresa": "Infor", "nome": "Infor Design System", "cat": "saas", "cor": "#DA1217", "site": "https://design.infor.com", "plataformas": "Web"
+ },
+ { "empresa": "Wonderflow", "nome": "Wanda", "cat": "saas", "cor": "#2A2E5E", "site": "https://design.wonderflow.ai", "plataformas": "Web · React"
+ },
+ { "empresa": "Heroku", "nome": "Purple3", "cat": "saas", "cor": "#79589F", "site": "https://design.herokai.com/purple3", "plataformas": "Web · CSS"
+ },
+ { "empresa": "Stripe", "nome": "Stripe Apps UI", "cat": "saas", "cor": "#635BFF", "site": "https://docs.stripe.com/stripe-apps/design", "plataformas": "Web · React"
+ },
+ { "empresa": "Dynatrace", "nome": "Strato", "cat": "saas", "cor": "#1496FF", "site": "https://developer.dynatrace.com/design/about-strato-design-system/", "plataformas": "Web · React"
+ },
+ { "empresa": "Wise", "nome": "Wise Design", "cat": "fin", "cor": "#163300", "site": "https://wise.design", "plataformas": "Web · iOS · Android"
+ },
+ { "empresa": "Coinbase", "nome": "CDS", "cat": "fin", "cor": "#0052FF", "site": "https://cds.coinbase.com", "repo": "https://github.com/coinbase/cds", "plataformas": "Web · React Native"
+ },
+ { "empresa": "Visa", "nome": "Visa Product Design System", "cat": "fin", "cor": "#1A1F71", "site": "https://design.visa.com", "plataformas": "Web · React · Angular · Mobile"
+ },
+ { "empresa": "J.P. Morgan", "nome": "Salt", "cat": "fin", "cor": "#1D1D1B", "site": "https://www.saltdesignsystem.com", "repo": "https://github.com/jpmorganchase/salt-ds", "plataformas": "Web · React"
+ },
+ { "empresa": "Goldman Sachs", "nome": "GS Design System", "cat": "fin", "cor": "#7399C6", "site": "https://design.gs.com", "plataformas": "Web · React · Angular"
+ },
+ { "empresa": "Westpac", "nome": "GEL", "cat": "fin", "cor": "#DA1710", "site": "https://gel.westpacgroup.com.au", "plataformas": "Web · React"
+ },
+ { "empresa": "Axis Bank", "nome": "SubZero", "cat": "fin", "cor": "#97144D", "site": "https://www.subzero.axis.bank.in", "plataformas": "Web · Mobile"
+ },
+ { "empresa": "SEB", "nome": "Green", "cat": "fin", "cor": "#007E2D", "site": "https://seb.io", "repo": "https://github.com/seb-oss/green", "plataformas": "Web · Angular · Web Components"
+ },
+ { "empresa": "Fremtind", "nome": "Jøkul", "cat": "fin", "cor": "#1B1917", "site": "https://jokul.fremtind.no", "repo": "https://github.com/fremtind/jokul", "plataformas": "Web · React"
+ },
+ { "empresa": "LocalTapiola", "nome": "Duet", "cat": "fin", "cor": "#0077DB", "site": "https://www.duetds.com", "plataformas": "Web Components"
+ },
+ { "empresa": "Intuit", "nome": "Intuit Design System", "cat": "fin", "cor": "#236CFF", "site": "https://designsystem.intuit.com", "plataformas": "Web · Mobile"
+ },
+ { "empresa": "Porsche", "nome": "Design System", "cat": "cons", "cor": "#010205", "site": "https://designsystem.porsche.com", "repo": "https://github.com/porsche-design-system/porsche-design-system", "plataformas": "Web Components · React · Angular · Vue"
+ },
+ { "empresa": "Kiwi.com", "nome": "Orbit", "cat": "cons", "cor": "#00A991", "site": "https://github.com/kiwicom/orbit", "repo": "https://github.com/kiwicom/orbit", "plataformas": "Web · React · iOS"
+ },
+ { "empresa": "Skyscanner", "nome": "Backpack", "cat": "cons", "cor": "#0062E3", "site": "https://www.skyscanner.design", "repo": "https://github.com/Skyscanner/backpack", "plataformas": "Web · iOS · Android"
+ },
+ { "empresa": "Alaska Airlines", "nome": "Auro", "cat": "cons", "cor": "#01426A", "site": "https://auro.alaskaair.com", "repo": "https://github.com/AlaskaAirlines", "plataformas": "Web Components"
+ },
+ { "empresa": "Decathlon", "nome": "Vitamin", "cat": "cons", "cor": "#3643BA", "site": "https://www.decathlon.design", "repo": "https://github.com/Decathlon/vitamin-web", "plataformas": "Web · iOS · Android"
+ },
+ { "empresa": "REI", "nome": "Cedar", "cat": "cons", "cor": "#2E2E2B", "site": "https://cedar.rei.com", "repo": "https://github.com/rei/rei-cedar", "plataformas": "Web · Vue"
+ },
+ { "empresa": "Sainsbury's", "nome": "Fable", "cat": "cons", "cor": "#F06C00", "site": "https://design-systems.sainsburys.co.uk", "plataformas": "Web · React"
+ },
+ { "empresa": "eBay", "nome": "Playbook", "cat": "cons", "cor": "#E53238", "site": "https://playbook.ebay.com", "repo": "https://github.com/eBay/skin", "plataformas": "Web · iOS · Android"
+ },
+ { "empresa": "SEEK", "nome": "Braid", "cat": "cons", "cor": "#0D3880", "site": "https://seek-oss.github.io/braid-design-system/", "repo": "https://github.com/seek-oss/braid-design-system", "plataformas": "Web · React"
+ },
+ { "empresa": "Nord Health", "nome": "Nord", "cat": "cons", "cor": "#2E7CF6", "site": "https://nordhealth.design", "plataformas": "Web Components"
+ },
+ { "empresa": "giffgaff", "nome": "giffgaff design system", "cat": "cons", "cor": "#000000", "site": "https://www.giffgaff.design", "plataformas": "Web"
+ },
+ { "empresa": "British Gas", "nome": "Nucleus", "cat": "cons", "cor": "#0A6EAE", "site": "https://britishgas.design", "plataformas": "Web Components"
+ },
+ { "empresa": "NS (ferrovias NL)", "nome": "Nessie", "cat": "cons", "cor": "#FFC917", "site": "https://design.ns.nl", "plataformas": "Web · iOS · Android"
+ },
+ { "empresa": "JSTOR", "nome": "Pharos", "cat": "cons", "cor": "#990000", "site": "https://pharos.jstor.org", "repo": "https://github.com/ithaka/pharos", "plataformas": "Web Components"
+ },
+ { "empresa": "Yelp", "nome": "Yelp Styleguide", "cat": "cons", "cor": "#D32323", "site": "https://www.yelp.com/styleguide", "plataformas": "Web"
+ },
+ { "empresa": "BBC", "nome": "GEL", "cat": "midia", "cor": "#000000", "site": "https://www.bbc.co.uk/gel", "plataformas": "Web · Apps · TV"
+ },
+ { "empresa": "The Guardian", "nome": "Source", "cat": "midia", "cor": "#052962", "site": "https://theguardian.design", "repo": "https://github.com/guardian/csnx", "plataformas": "Web · React"
+ },
+ { "empresa": "The Washington Post", "nome": "WPDS", "cat": "midia", "cor": "#111111", "site": "https://build.washingtonpost.com", "plataformas": "Web · React"
+ },
+ { "empresa": "News UK", "nome": "NewsKit", "cat": "midia", "cor": "#0A68C1", "site": "https://www.newskit.co.uk", "repo": "https://github.com/newscorp-ghfb/newskit", "plataformas": "Web · React"
+ },
+ { "empresa": "GOV.UK", "nome": "GOV.UK Design System", "cat": "gov", "cor": "#1D70B8", "site": "https://design-system.service.gov.uk", "repo": "https://github.com/alphagov/govuk-frontend", "plataformas": "Web · Nunjucks"
+ },
+ { "empresa": "Governo dos EUA", "nome": "USWDS", "cat": "gov", "cor": "#162E51", "site": "https://designsystem.digital.gov", "repo": "https://github.com/uswds/uswds", "plataformas": "Web · HTML/CSS"
+ },
+ { "empresa": "Governo Federal", "nome": "Padrão Digital de Governo (DS Gov.br)", "cat": "gov", "cor": "#1351B4", "site": "https://www.gov.br/ds", "repo": "https://gitlab.com/govbr-ds", "plataformas": "Web · Web Components", "br": true
+ },
+ { "empresa": "Governo da França", "nome": "DSFR", "cat": "gov", "cor": "#000091", "site": "https://www.systeme-de-design.gouv.fr", "repo": "https://github.com/GouvernementFR/dsfr", "plataformas": "Web · HTML/CSS"
+ },
+ { "empresa": "Holanda", "nome": "NL Design System", "cat": "gov", "cor": "#154273", "site": "https://nldesignsystem.nl", "repo": "https://github.com/nl-design-system", "plataformas": "Web Components · React"
+ },
+ { "empresa": "Governo da Itália", "nome": "Designers Italia", "cat": "gov", "cor": "#0066CC", "site": "https://designers.italia.it", "repo": "https://github.com/italia/bootstrap-italia", "plataformas": "Web · Bootstrap"
+ },
+ { "empresa": "Governo do Canadá", "nome": "GC Design System", "cat": "gov", "cor": "#26374A", "site": "https://design-system.alpha.canada.ca", "repo": "https://github.com/cds-snc/gcds-components", "plataformas": "Web Components"
+ },
+ { "empresa": "Ontário", "nome": "Ontario Design System", "cat": "gov", "cor": "#1A1A1A", "site": "https://designsystem.ontario.ca", "plataformas": "Web"
+ },
+ { "empresa": "Escócia", "nome": "Scottish Government Design System", "cat": "gov", "cor": "#0065BD", "site": "https://designsystem.gov.scot", "plataformas": "Web"
+ },
+ { "empresa": "NHS", "nome": "NHS Service Manual", "cat": "gov", "cor": "#005EB8", "site": "https://service-manual.nhs.uk", "repo": "https://github.com/nhsuk/nhsuk-frontend", "plataformas": "Web"
+ },
+ { "empresa": "ONS (Reino Unido)", "nome": "ONS Design System", "cat": "gov", "cor": "#206095", "site": "https://service-manual.ons.gov.uk/design-system", "plataformas": "Web"
+ },
+ { "empresa": "Cidade de Helsinque", "nome": "Helsinki Design System", "cat": "gov", "cor": "#0000BF", "site": "https://hds.hel.fi", "repo": "https://github.com/City-of-Helsinki/helsinki-design-system", "plataformas": "Web · React"
+ },
+ { "empresa": "Austrália", "nome": "GOLD Design System", "cat": "gov", "cor": "#00698F", "site": "https://gold.designsystemau.org", "plataformas": "Web"
+ },
+ { "empresa": "CMS (EUA)", "nome": "CMS Design System", "cat": "gov", "cor": "#0071BC", "site": "https://design.cms.gov", "repo": "https://github.com/CMSgov/design-system", "plataformas": "Web · React"
+ },
+ { "empresa": "VA (EUA)", "nome": "VA.gov Design System", "cat": "gov", "cor": "#112E51", "site": "https://design.va.gov", "plataformas": "Web Components"
+ },
+ { "empresa": "W3C", "nome": "W3C Design System", "cat": "gov", "cor": "#005A9C", "site": "https://design-system.w3.org", "plataformas": "Web"
+ },
+ { "empresa": "VTEX", "nome": "Shoreline", "cat": "cons", "cor": "#F71963", "site": "https://shoreline.vtex.com", "repo": "https://github.com/vtex/shoreline", "plataformas": "Web · React", "br": true
+ },
+ { "empresa": "VTEX", "nome": "Styleguide", "cat": "cons", "cor": "#F71963", "site": "https://styleguide.vtex.com", "repo": "https://github.com/vtex/styleguide", "plataformas": "Web · React", "br": true
+ },
+ { "empresa": "Wellhub (Gympass)", "nome": "Yoga", "cat": "cons", "cor": "#D8385E", "site": "https://gympass.github.io/yoga/", "repo": "https://github.com/gympass/yoga", "plataformas": "Web · React Native", "br": true
+ },
+ { "empresa": "Catho", "nome": "Quantum", "cat": "cons", "cor": "#1250C4", "site": "https://catho.github.io/quantum/", "repo": "https://github.com/catho/quantum", "plataformas": "Web · React", "br": true
+ },
+ { "empresa": "Ant Group", "nome": "Ant Design", "cat": "oss", "cor": "#1677FF", "site": "https://ant.design", "repo": "https://github.com/ant-design/ant-design", "plataformas": "Web · React"
+ },
+ { "empresa": "WorkOS", "nome": "Radix", "cat": "oss", "cor": "#111111", "site": "https://www.radix-ui.com", "repo": "https://github.com/radix-ui/primitives", "plataformas": "Web · React (headless)"
+ },
+ { "empresa": "shadcn", "nome": "shadcn/ui", "cat": "oss", "cor": "#18181B", "site": "https://ui.shadcn.com", "repo": "https://github.com/shadcn-ui/ui", "plataformas": "Web · React · Tailwind"
+ },
+ { "empresa": "MUI", "nome": "Material UI", "cat": "oss", "cor": "#007FFF", "site": "https://mui.com", "repo": "https://github.com/mui/material-ui", "plataformas": "Web · React"
+ },
+ { "empresa": "MUI", "nome": "Base UI", "cat": "oss", "cor": "#111111", "site": "https://base-ui.com", "repo": "https://github.com/mui/base-ui", "plataformas": "Web · React (headless)"
+ },
+ { "empresa": "Adobe", "nome": "React Aria", "cat": "oss", "cor": "#EB1000", "site": "https://react-spectrum.adobe.com/react-aria/", "repo": "https://github.com/adobe/react-spectrum", "plataformas": "Web · React (headless)"
+ },
+ { "empresa": "Tailwind Labs", "nome": "Headless UI", "cat": "oss", "cor": "#0EA5E9", "site": "https://headlessui.com", "repo": "https://github.com/tailwindlabs/headlessui", "plataformas": "Web · React · Vue"
+ },
+ { "empresa": "Chakra", "nome": "Chakra UI", "cat": "oss", "cor": "#319795", "site": "https://chakra-ui.com", "repo": "https://github.com/chakra-ui/chakra-ui", "plataformas": "Web · React"
+ },
+ { "empresa": "Chakra", "nome": "Ark UI", "cat": "oss", "cor": "#EB5E41", "site": "https://ark-ui.com", "repo": "https://github.com/chakra-ui/ark", "plataformas": "Web · React · Vue · Solid · Svelte"
+ },
+ { "empresa": "Mantine", "nome": "Mantine", "cat": "oss", "cor": "#228BE6", "site": "https://mantine.dev", "repo": "https://github.com/mantinedev/mantine", "plataformas": "Web · React"
+ },
+ { "empresa": "Ariakit", "nome": "Ariakit", "cat": "oss", "cor": "#007ACC", "site": "https://ariakit.org", "repo": "https://github.com/ariakit/ariakit", "plataformas": "Web · React (headless)"
+ },
+ { "empresa": "HeroUI", "nome": "HeroUI", "cat": "oss", "cor": "#006FEE", "site": "https://www.heroui.com", "repo": "https://github.com/heroui-inc/heroui", "plataformas": "Web · React · Tailwind"
+ },
+ { "empresa": "daisyUI", "nome": "daisyUI", "cat": "oss", "cor": "#1AD1A5", "site": "https://daisyui.com", "repo": "https://github.com/saadeghi/daisyui", "plataformas": "Web · Tailwind"
+ },
+ { "empresa": "Flowbite", "nome": "Flowbite", "cat": "oss", "cor": "#1A56DB", "site": "https://flowbite.com", "repo": "https://github.com/themesberg/flowbite", "plataformas": "Web · Tailwind"
+ },
+ { "empresa": "Font Awesome", "nome": "Web Awesome", "cat": "oss", "cor": "#0D6EFD", "site": "https://webawesome.com", "repo": "https://github.com/shoelace-style/webawesome", "plataformas": "Web Components"
+ },
+ { "empresa": "Shoelace", "nome": "Shoelace", "cat": "oss", "cor": "#0284C7", "site": "https://shoelace.style", "repo": "https://github.com/shoelace-style/shoelace", "plataformas": "Web Components"
+ },
+ { "empresa": "Bootstrap", "nome": "Bootstrap", "cat": "oss", "cor": "#7952B3", "site": "https://getbootstrap.com", "repo": "https://github.com/twbs/bootstrap", "plataformas": "Web · CSS/JS"
+ },
+ { "empresa": "Bulma", "nome": "Bulma", "cat": "oss", "cor": "#00D1B2", "site": "https://bulma.io", "repo": "https://github.com/jgthms/bulma", "plataformas": "Web · CSS"
+ },
+ { "empresa": "Zurb", "nome": "Foundation", "cat": "oss", "cor": "#1779BA", "site": "https://get.foundation", "repo": "https://github.com/foundation/foundation-sites", "plataformas": "Web · CSS/JS"
+ },
+ { "empresa": "Grommet", "nome": "Grommet", "cat": "oss", "cor": "#7D4CDB", "site": "https://v2.grommet.io", "repo": "https://github.com/grommet/grommet", "plataformas": "Web · React"
+ },
+ { "empresa": "Vuetify", "nome": "Vuetify", "cat": "oss", "cor": "#1867C0", "site": "https://vuetifyjs.com", "repo": "https://github.com/vuetifyjs/vuetify", "plataformas": "Web · Vue"
+ },
+ { "empresa": "Quasar", "nome": "Quasar", "cat": "oss", "cor": "#1976D2", "site": "https://quasar.dev", "repo": "https://github.com/quasarframework/quasar", "plataformas": "Web · Vue · Mobile"
+ },
+ { "empresa": "Nuxt", "nome": "Nuxt UI", "cat": "oss", "cor": "#00DC82", "site": "https://ui.nuxt.com", "repo": "https://github.com/nuxt/ui", "plataformas": "Web · Vue · Tailwind"
+ },
+ { "empresa": "PrimeTek", "nome": "PrimeReact / PrimeVue", "cat": "oss", "cor": "#10B981", "site": "https://primereact.org", "repo": "https://github.com/primefaces/primereact", "plataformas": "Web · React · Vue · Angular"
+ },
+ { "empresa": "Angular", "nome": "Angular Material", "cat": "oss", "cor": "#DD0031", "site": "https://material.angular.dev", "repo": "https://github.com/angular/components", "plataformas": "Web · Angular"
+ },
+ { "empresa": "Ionic", "nome": "Ionic Framework", "cat": "oss", "cor": "#3880FF", "site": "https://ionicframework.com", "repo": "https://github.com/ionic-team/ionic-framework", "plataformas": "Mobile · Web Components"
+ },
+ { "empresa": "Element", "nome": "Element Plus", "cat": "oss", "cor": "#409EFF", "site": "https://element-plus.org", "repo": "https://github.com/element-plus/element-plus", "plataformas": "Web · Vue"
+ },
+ { "empresa": "ByteDance", "nome": "Arco Design", "cat": "oss", "cor": "#165DFF", "site": "https://arco.design", "repo": "https://github.com/arco-design/arco-design", "plataformas": "Web · React · Vue"
+ },
+ { "empresa": "ByteDance", "nome": "Semi Design", "cat": "oss", "cor": "#0064FA", "site": "https://semi.design", "repo": "https://github.com/DouyinFE/semi-design", "plataformas": "Web · React"
+ },
+ { "empresa": "Tencent", "nome": "TDesign", "cat": "oss", "cor": "#0052D9", "site": "https://tdesign.tencent.com", "repo": "https://github.com/Tencent/tdesign", "plataformas": "Web · Mobile · Mini-programas"
+ },
+ { "empresa": "Fomantic", "nome": "Semantic UI", "cat": "oss", "cor": "#35BDB2", "site": "https://semantic-ui.com", "repo": "https://github.com/Semantic-Org/Semantic-UI", "plataformas": "Web · CSS/JS"
+ },
+ { "empresa": "Skeleton", "nome": "Skeleton", "cat": "oss", "cor": "#0FBA81", "site": "https://www.skeleton.dev", "repo": "https://github.com/skeletonlabs/skeleton", "plataformas": "Web · Svelte · React"
+ },
+ { "empresa": "jdan", "nome": "98.css", "cat": "oss", "cor": "#008080", "site": "https://jdan.github.io/98.css/", "repo": "https://github.com/jdan/98.css", "plataformas": "Web · CSS"
+ }
+]

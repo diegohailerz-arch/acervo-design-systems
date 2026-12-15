@@ -1,0 +1,48 @@
+# Acervo de Design Systems
+
+Página única que reúne design systems públicos, diretórios de referência, componentes e portais de desenvolvedores.
+
+## Estrutura
+
+```
+data/
+  sistemas.json      design systems (empresa, nome, categoria, links)
+  diretorios.json    guias, bases de dados, tokens, ícones, acessibilidade, ferramentas
+  componentes.json   componentes com nomes alternativos e slug do component.gallery
+  portais.json       portais de documentação para desenvolvedores
+  checklist.json     itens do checklist, agrupados
+src/index.html       página (HTML, CSS e JS); recebe os dados no build
+scripts/build.mjs    valida os dados e gera dist/index.html
+scripts/check-links.mjs  testa todos os links dos arquivos em data/
+dist/index.html      página pronta, um arquivo só, abre direto no navegador
+```
+
+## Uso
+
+```bash
+npm run build        # gera dist/index.html
+npm run check-links  # lista links quebrados (404, DNS, certificado) e bloqueados para robôs
+```
+
+Sem dependências: só Node 18 ou mais novo.
+
+## Como adicionar um design system
+
+Inclua um objeto em `data/sistemas.json`:
+
+```json
+{ "empresa": "Empresa", "nome": "Nome do sistema", "cat": "saas", "cor": "#123456",
+  "site": "https://...", "repo": "https://...", "storybook": "https://...",
+  "plataformas": "Web · React", "br": true, "destaque": false }
+```
+
+- `cat`: `big`, `saas`, `fin`, `cons`, `midia`, `gov` ou `oss`
+- `br: true` coloca o sistema no filtro Brasil
+- `destaque: true` mostra na página inicial
+- `repo`, `storybook`, `figma` e `docs` são opcionais
+
+Depois rode `npm run check-links` e `npm run build`.
+
+## Fontes
+
+The Design System Guide, Componly, Design System Checklist, Design Systems Surf, Design Systems Repo e The Component Gallery, mais os sites oficiais de cada sistema.
