@@ -20,6 +20,7 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 | Busca Ctrl+K, tema, roteamento por hash | `src/rotas.js` |
 | Cores do site, sidebar, cards de lista | `src/base.css` (tokens `--bg --fg --accent…` no topo) |
 | Casca HTML (sidebar, painel, busca) | `src/index.html` |
+| Redirecionamento do GitHub Pages para `dist/` | `index.html` (raiz; não mexer) |
 | Vitrine estilo Apple (calendário, anéis, ajustes…) | `src/secoes/vitrine.{css,js}` — tokens `--vt-*` |
 | Gráficos (22 tipos, um `function` por tipo) | `src/secoes/graficos.{css,js}` — prefixo `gx-` |
 | Animações (20 cards) | `src/secoes/animacoes.{css,js}` — prefixo `an-` |
