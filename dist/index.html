@@ -1777,6 +1777,7 @@ const MAXW=560;
 let gifencP=null;const gifenc=()=>gifencP||(gifencP=import(GIFENC).catch(e=>{gifencP=null;throw e}));
 const shot=()=>window.acervoLoad(SHOT,"modernScreenshot");
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let dlNs=null;try{window.claude?.use?.("downloads").then(n=>{dlNs=n}).catch(()=>{})}catch(e){}
 
 /* Recomeça as animações CSS e Web Animations do card, para o GIF pegar do início */
 function restart(el){
@@ -1819,8 +1820,13 @@ async function gravar(el,sec,btn){
     const blob=new Blob([enc.bytes()],{type:"image/gif"}),url=URL.createObjectURL(blob);box.dataset.url=url;
     const nome=(el.querySelector("h3")?.textContent||"componente").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
     box.querySelector(".gif-box").innerHTML=`<h3>GIF pronto</h3><img src="${url}" alt="GIF gravado de ${nome}" width="${w}" height="${h}">
-      <p>${w} × ${h} px · ${frames.length} quadros · ${(blob.size/1024).toFixed(0)} KB. Se o botão Baixar não funcionar aqui, clique com o botão direito na imagem e escolha "Salvar imagem como".</p>
-      <div class="gif-actions"><button class="vt-btn plain" data-close>Fechar</button><a class="vt-btn" href="${url}" download="${nome||"componente"}.gif">Baixar GIF</a></div>`;
+      <p>${w} × ${h} px · ${frames.length} quadros · ${(blob.size/1024).toFixed(0)} KB</p><p id="gifSaveMsg" hidden></p>
+      <div class="gif-actions"><button class="vt-btn plain" data-close>Fechar</button><a class="vt-btn" id="gifSave" href="${url}" download="${nome||"componente"}.gif">Baixar GIF</a></div>`;
+    /* Dentro do Claude o download passa pela permissão "downloads"; fora dele, o link normal baixa */
+    const save=box.querySelector("#gifSave"),sm=box.querySelector("#gifSaveMsg");
+    save.addEventListener("click",e=>{if(!dlNs)return;e.preventDefault();
+      dlNs.save({filename:`${nome||"componente"}.gif`,data:blob}).then(()=>{sm.hidden=false;sm.textContent="GIF salvo."})
+        .catch(err=>{sm.hidden=false;sm.textContent=err&&err.code==="declined"?"Download cancelado.":err&&err.code==="rate_limited"?"Já há um download aguardando confirmação.":"Não deu para baixar aqui. Clique com o botão direito na imagem e escolha Salvar imagem como."})});
   }catch(e){
     el.classList.remove("gif-rec");box.style.visibility="";
     box.querySelector(".gif-box").innerHTML=`<h3>Não foi possível gravar</h3><p>${String(e.message||e)}. Verifique a conexão: a gravação baixa duas bibliotecas na primeira vez.</p><div class="gif-actions"><button class="vt-btn" data-close>Fechar</button></div>`;
