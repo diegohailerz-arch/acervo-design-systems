@@ -14,7 +14,7 @@ const ext = (u,t,cls="")=>`<a class="${cls}" href="${u}" target="_blank" rel="no
 
 const ROUTES = [
  ["inicio","Início"],["sistemas","Sistemas",SYS.length],["diretorios","Diretórios",DIRS.length],
- ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["interacoes","Interações"],["laboratorio","Laboratório"],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
+ ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["interacoes","Interações"],["laboratorio","Laboratório"],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
 ];
 $("#nav").innerHTML = ROUTES.map(([id,l,c])=>`<a href="#${id}" data-r="${id}">${l}${c?`<small>${c}</small>`:""}</a>`).join("");
 

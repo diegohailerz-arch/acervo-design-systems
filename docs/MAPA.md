@@ -53,16 +53,16 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:270` bloco componentes()
 - `src/app.js:282` bloco checklist()
 
-## src/rotas.js (54 linhas)
+## src/rotas.js (55 linhas)
 
 - `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
 - `src/rotas.js:3` função route()
 - `src/rotas.js:19` Tema
 - `src/rotas.js:25` Busca geral
 - `src/rotas.js:26` constante INDEX
-- `src/rotas.js:33` função palDraw()
-- `src/rotas.js:39` função palOpen()
-- `src/rotas.js:40` função palClose()
+- `src/rotas.js:34` função palDraw()
+- `src/rotas.js:40` função palOpen()
+- `src/rotas.js:41` função palClose()
 
 ## src/secoes/animacoes.css (300 linhas)
 
@@ -343,6 +343,29 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/mola.js:57` função segmentado()
 - `src/secoes/mola.js:69` Para demos por tempo: posiciona a pílula entre os botões a e b, com progresso p
 
+## src/secoes/videos.css (69 linhas)
+
+- `src/secoes/videos.css:1` Launch videos: grade de referências e ficha com brief, capítulos e créditos. Prefixo lv
+- `src/secoes/videos.css:11` Grade
+- `src/secoes/videos.css:24` Ficha
+
+## src/secoes/videos.js (125 linhas)
+
+- `src/secoes/videos.js:3` constante VID
+- `src/secoes/videos.js:4` Categorias do Lowkey, agrupadas em três eixos
+- `src/secoes/videos.js:5` constante GRUPOS
+- `src/secoes/videos.js:10` constante ROT
+- `src/secoes/videos.js:11` constante ORD
+- `src/secoes/videos.js:12` constante PAPEL
+- `src/secoes/videos.js:22` função filtrar()
+- `src/secoes/videos.js:35` página #videos
+- `src/secoes/videos.js:52` Ficha do vídeo
+- `src/secoes/videos.js:53` função ficha()
+- `src/secoes/videos.js:78` O post incorporado avisa a própria altura; o palco acompanha para não sobrar faixa vazia
+- `src/secoes/videos.js:83` função tecla()
+- `src/secoes/videos.js:93` Incorporação oficial do post: o vídeo toca a partir do X, na conta de quem publicou
+- `src/secoes/videos.js:109` comportamento #videos
+
 ## src/secoes/vitrine.css (164 linhas)
 
 - `src/secoes/vitrine.css:1` Vitrine: componentes no estilo das interfaces da Apple. Tokens próprios, escopados em .vt
@@ -399,9 +422,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/vitrine.js:272` Roda de horário
 - `src/secoes/vitrine.js:280` Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js)
 
-## scripts/build.mjs (46 linhas)
+## scripts/build.mjs (48 linhas)
 
-- `scripts/build.mjs:38` constante ORDEM
+- `scripts/build.mjs:40` constante ORDEM
 
 ## scripts/buscar.mjs (28 linhas)
 

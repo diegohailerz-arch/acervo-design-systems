@@ -31,6 +31,24 @@ CLAUDE.md            guia para IA: onde fica cada coisa e convenções
 dist/index.html      página pronta, um arquivo só, abre direto no navegador
 ```
 
+### `data/videos.json` (Launch videos)
+
+Um item por vídeo de lançamento. Base: [lowkey.so](https://lowkey.so/) (catálogo, categorias, capítulos e números); `brief` é texto próprio em português.
+
+| Campo | O que é |
+|---|---|
+| `id` | `empresa/slug`, igual ao caminho no Lowkey |
+| `titulo`, `empresa`, `data` (AAAA-MM-DD), `dur` (segundos), `formato` (`16:9`, `1:1`, `4:5`) | identificação |
+| `mux`, `thumbT` | id da miniatura em `image.mux.com` e o segundo do quadro (padrão 5) |
+| `post`, `web` | post original no X (é ele que toca na ficha) e site da empresa |
+| `views`, `curtidas` | como exibidos no Lowkey na data da coleta (`14.2M`, `29.1k`) |
+| `cats` | slugs das categorias do Lowkey; rótulos e eixos (Tipo, Estilo, Setor) em `GRUPOS`, `src/secoes/videos.js` |
+| `creditos` | `[{papel, nome, url}]` |
+| `caps` | `[[segundo, "nome do capítulo"], …]` |
+| `brief` | até 320 caracteres: o que foi lançado e como o vídeo conta |
+
+`check-links.mjs` não testa `post` nem `web` (o X bloqueia robôs).
+
 ## Uso
 
 ```bash

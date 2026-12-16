@@ -27,7 +27,8 @@ const INDEX=[
  ...SYS.map(s=>({t:`${s.empresa} ${s.nome}`,x:s.plataformas,k:"Sistema",u:s.site})),
  ...COMPS.map(c=>({t:c.nome,x:c.aka.join(" "),k:"Componente",u:`https://component.gallery/components/${c.slug}/`})),
  ...DIRS.map(d=>({t:d.nome,x:d.tipo,k:"Diretório",u:d.url})),
- ...PORTALS.map(p=>({t:p.nome,x:p.grupo,k:"Portal dev",u:p.url}))
+ ...PORTALS.map(p=>({t:p.nome,x:p.grupo,k:"Portal dev",u:p.url})),
+ ...DATA.videos.map(v=>({t:`${v.empresa} · ${v.titulo}`,x:"launch video lançamento",k:"Launch video",u:v.post}))
 ];
 let act=0;
 function palDraw(){
