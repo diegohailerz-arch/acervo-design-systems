@@ -287,6 +287,45 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/graficos.js:254` página #graficos
 - `src/secoes/graficos.js:260` comportamento #graficos
 
+## src/secoes/interacoes-mais.css (109 linhas)
+
+- `src/secoes/interacoes-mais.css:1` Interações 19 a 28 (interacoes-mais.js). Prefixo ix
+- `src/secoes/interacoes-mais.css:3` 19 Curtir
+- `src/secoes/interacoes-mais.css:16` 20 Deslizar para arquivar
+- `src/secoes/interacoes-mais.css:26` 21 Puxar para atualizar
+- `src/secoes/interacoes-mais.css:36` 22 Cartão com inclinação 3D
+- `src/secoes/interacoes-mais.css:44` 23 Avaliação por estrelas
+- `src/secoes/interacoes-mais.css:55` 24 Acordeão
+- `src/secoes/interacoes-mais.css:64` 25 Avisos empilhados
+- `src/secoes/interacoes-mais.css:74` 26 Painel com degraus
+- `src/secoes/interacoes-mais.css:88` 27 Botão com estados
+- `src/secoes/interacoes-mais.css:99` 28 Adicionar ao carrinho
+
+## src/secoes/interacoes-mais.js (196 linhas)
+
+- `src/secoes/interacoes-mais.js:7` constante CHECK
+- `src/secoes/interacoes-mais.js:8` constante ITENS
+- `src/secoes/interacoes-mais.js:10` Centro de um elemento em coordenadas de outro
+- `src/secoes/interacoes-mais.js:12` Odômetro: colunas de 0 a 9 que rolam de a para b
+- `src/secoes/interacoes-mais.js:13` função odoSet()
+- `src/secoes/interacoes-mais.js:20` 19. Curtir
+- `src/secoes/interacoes-mais.js:21` constante FAISCAS
+- `src/secoes/interacoes-mais.js:22` constante CORACAO
+- `src/secoes/interacoes-mais.js:40` 20. Deslizar para arquivar
+- `src/secoes/interacoes-mais.js:41` constante LINHAS
+- `src/secoes/interacoes-mais.js:64` 21. Puxar para atualizar
+- `src/secoes/interacoes-mais.js:82` 22. Cartão com inclinação 3D
+- `src/secoes/interacoes-mais.js:97` 23. Avaliação por estrelas
+- `src/secoes/interacoes-mais.js:98` constante NOTAS
+- `src/secoes/interacoes-mais.js:113` 24. Acordeão
+- `src/secoes/interacoes-mais.js:114` constante FAQ
+- `src/secoes/interacoes-mais.js:127` 25. Avisos empilhados
+- `src/secoes/interacoes-mais.js:128` constante AVISOS
+- `src/secoes/interacoes-mais.js:146` 26. Painel que sobe com degraus
+- `src/secoes/interacoes-mais.js:147` constante DEGRAUS
+- `src/secoes/interacoes-mais.js:164` 27. Botão com estados
+- `src/secoes/interacoes-mais.js:179` 28. Adicionar ao carrinho
+
 ## src/secoes/interacoes.css (147 linhas)
 
 - `src/secoes/interacoes.css:10` 1 Botão magnético
@@ -308,7 +347,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/interacoes.css:140` 17 Cookie
 - `src/secoes/interacoes.css:144` 18 Dock com lupa
 
-## src/secoes/interacoes.js (297 linhas)
+## src/secoes/interacoes.js (298 linhas)
 
 - `src/secoes/interacoes.js:8` constante CHECK
 - `src/secoes/interacoes.js:9` constante ITENS
@@ -341,8 +380,8 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/interacoes.js:261` constante BITES
 - `src/secoes/interacoes.js:274` 18. Dock com lupa
 - `src/secoes/interacoes.js:275` constante DOCK
-- `src/secoes/interacoes.js:288` página #interacoes
-- `src/secoes/interacoes.js:293` comportamento #interacoes
+- `src/secoes/interacoes.js:289` página #interacoes
+- `src/secoes/interacoes.js:294` comportamento #interacoes
 
 ## src/secoes/laboratorio.css (38 linhas)
 

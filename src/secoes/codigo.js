@@ -58,9 +58,9 @@ function recortar(src,sec,el){
   if(sec==="interacoes"){
     const id=el.id.replace(/^ix-/,""),i=corpo.indexOf(`def({id:"${id}"`);if(i<0)return null;
     const ini=corpo.lastIndexOf("\n/*",i),fim=corpo.indexOf("\n});",i);
-    return{cabecalho:corpo.slice(0,corpo.search(/\n\/\* 1\./)).trim(),bloco:corpo.slice(ini,fim+4).trim(),
+    return{cabecalho:corpo.slice(0,corpo.search(/\n\/\* \d+\./)).trim(),bloco:corpo.slice(ini,fim+4).trim(),
       liga:`/* Montagem: liga a interação ao card */\nconst card=document.getElementById(${JSON.stringify(el.id)});\ncard.querySelectorAll(".vt-seg").forEach(Mola.segmentado);ITENS[0].init(card);`,
-      nota:"Interação completa (init e demo), com os helpers do topo de interacoes.js. Precisa do mola.js, incluído no .html baixado."};
+      nota:`Interação completa (init e demo), com os helpers do topo de ${el.dataset.fonte||"interacoes"}.js.`+" Precisa do mola.js, incluído no .html baixado."};
   }
   const iV=corpo.indexOf(`V.${sec}=`),iA=corpo.indexOf(`AFTER.${sec}=`);if(iA<0)return null;
   const cabecalho=corpo.slice(0,iV<0?iA:iV).trim();
@@ -123,7 +123,7 @@ function abrir(el,sec){
    <p>HTML do card, o CSS que ele usa (com os tokens de tema) e o JS do comportamento. O arquivo .html baixado roda sozinho, sem depender deste site.</p>
    <div class="codigo-tabs" role="tablist"><button class="on" data-t="html">HTML</button><button data-t="css">CSS</button><button data-t="js">JS</button></div>
    <pre class="codigo-pre"><code></code></pre><p class="codigo-nota"></p>
-   <div class="gif-actions"><a class="vt-btn plain" href="${REPO}${sec}.js" target="_blank" rel="noopener">Ver a seção no GitHub</a><button class="vt-btn plain" data-close>Fechar</button><button class="vt-btn tinted" data-copiar>Copiar aba</button><a class="vt-btn" data-baixar download="${slug}.html">Baixar .html</a></div></div>`;
+   <div class="gif-actions"><a class="vt-btn plain" href="${REPO}${el.dataset.fonte||sec}.js" target="_blank" rel="noopener">Ver a seção no GitHub</a><button class="vt-btn plain" data-close>Fechar</button><button class="vt-btn tinted" data-copiar>Copiar aba</button><a class="vt-btn" data-baixar download="${slug}.html">Baixar .html</a></div></div>`;
   m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]")){URL.revokeObjectURL(m.dataset.url||"");m.remove()}});
   document.body.appendChild(m);
   const code=m.querySelector("code"),nota=m.querySelector(".codigo-nota"),tabs=m.querySelectorAll(".codigo-tabs button"),baixar=m.querySelector("[data-baixar]");
@@ -137,7 +137,7 @@ function abrir(el,sec){
   baixar.addEventListener("click",e=>{if(!dlNs)return;e.preventDefault();dlNs.save({filename:`${slug}.html`,data:blob}).then(()=>{nota.hidden=false;nota.textContent="Arquivo salvo."})
     .catch(err=>{nota.hidden=false;nota.textContent=err&&err.code==="declined"?"Download cancelado.":"Não deu para baixar aqui. Use Copiar aba em cada aba."})});
   mostrar();
-  Promise.all([fonte(sec),fonte("mola").catch(()=>"")]).then(([src,mola])=>{
+  Promise.all([fonte(el.dataset.fonte||sec),fonte("mola").catch(()=>"")]).then(([src,mola])=>{
     const rec=recortar(src,sec,el);
     abas.js=rec&&rec.bloco?[rec.cabecalho,rec.bloco,rec.liga].filter(Boolean).join("\n\n"):"";
     notas.js=rec?rec.nota:"Não achei o trecho deste card no código-fonte. Veja a seção inteira no GitHub.";

@@ -1,4 +1,4 @@
-/* ---------- Interações: 18 microinterações com física de mola (receitas d3motion) ----------
+/* ---------- Interações 1 a 18 com física de mola (receitas d3motion); 19 em diante ficam em interacoes-mais.js ----------
    Cada item tem: html, init(el) que liga a versão interativa, e demo(t) que desenha o estado no segundo t.
    demo(t) é pura (mesmo t, mesmo quadro): o botão Gravar GIF usa para gravar quadro a quadro. */
 (function(){
@@ -285,12 +285,13 @@ def({id:"dock",titulo:"Dock com lupa",desc:"Passe o mouse sobre o dock: os ícon
     draw(escala(x));cur.style.transform=`translate(${dr.left-sr.left+x}px,${dr.top-sr.top+dock.clientHeight-30}px)`},reset(){m.forEach(x=>x.fixar(1));draw(m.map(()=>1))}}}
 });
 
+const todos=()=>[...ITENS,...(window.acervoIxMais||[])];
 V.interacoes=()=>`<section class="sec"><div class="vt">
- <div class="vt-intro"><div><h2>Interações</h2><p>Dezoito microinterações com física de mola de verdade: rigidez e amortecimento em vez de curvas fixas. Cada card mostra o preset de mola que usa. O botão GIF grava cada uma quadro a quadro, a 25 quadros por segundo.</p></div><span class="vt-tag">Receitas do d3motion</span></div>
- <div class="an-grid">${ITENS.map(o=>`<div class="an-card ix" id="ix-${o.id}"><div class="an-stage">${o.html}</div><div class="an-meta"><div><h3>${o.titulo}</h3><p>${o.desc}</p><span class="ix-mola">Mola: ${o.mola}</span></div></div></div>`).join("")}</div>
+ <div class="vt-intro"><div><h2>Interações</h2><p>${todos().length} microinterações com física de mola de verdade: rigidez e amortecimento em vez de curvas fixas. Cada card mostra o preset de mola que usa. O botão GIF grava cada uma quadro a quadro, a 25 quadros por segundo.</p></div><span class="vt-tag">Receitas do d3motion</span></div>
+ <div class="an-grid">${todos().map(o=>`<div class="an-card ix" id="ix-${o.id}"${o.fonte?` data-fonte="${o.fonte}"`:""}><div class="an-stage">${o.html}</div><div class="an-meta"><div><h3>${o.titulo}</h3><p>${o.desc}</p><span class="ix-mola">Mola: ${o.mola}</span></div></div></div>`).join("")}</div>
 </div></section>`;
 
-AFTER.interacoes=()=>{document.querySelectorAll(".ix .vt-seg").forEach(Mola.segmentado);ITENS.forEach(o=>{const el=document.getElementById("ix-"+o.id);if(!el)return;
+AFTER.interacoes=()=>{document.querySelectorAll(".ix .vt-seg").forEach(Mola.segmentado);todos().forEach(o=>{const el=document.getElementById("ix-"+o.id);if(!el)return;
   try{const api=o.init(el);el.__dur=o.dur;el.__renderAt=t=>{el.classList.add("ix-demo");api.demo(t)};el.__fim=()=>{el.classList.remove("ix-demo");api.reset()}}
   catch(e){console.error("Interação "+o.id,e)}})};
 })();

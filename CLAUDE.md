@@ -23,7 +23,7 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 | Redirecionamento do GitHub Pages para `dist/` | `index.html` (raiz; não mexer) |
 | Palco da página inicial (cursores Diego e Lais usando switch, slider, checkbox e botão; quadro de seleção estilo Figma) | `src/secoes/palco.{css,js}` — prefixo `pl-`; markup em `V.inicio` (`src/app.js`); para quando sai da página ou a aba some; movimento reduzido mostra quadro parado |
 | Molas e tokens de movimento (presets follow/settle/soft/lead/trail/pop/fade, `Mola.criar/animar/segmentado`, curvas `Mola.t`) | `src/secoes/mola.{css,js}` — carrega antes de todas as seções |
-| Interações (18 microinterações com mola; cada uma tem `init` e `demo(t)`) | `src/secoes/interacoes.{css,js}` — prefixo `ix-` |
+| Interações (28 microinterações com mola; cada uma tem `init` e `demo(t)`) | `src/secoes/interacoes.{css,js}` (1 a 18) + `interacoes-mais.{css,js}` (19 em diante, exporta `window.acervoIxMais`; o card ganha `data-fonte` para o botão Código ler o arquivo certo) — prefixo `ix-` |
 | Vitrine estilo Apple (calendário, anéis, ajustes…) | `src/secoes/vitrine.{css,js}` — tokens `--vt-*` |
 | Gráficos (22 tipos, um `function` por tipo) | `src/secoes/graficos.{css,js}` — prefixo `gx-` |
 | Animações (38 cards) | `src/secoes/animacoes.{css,js}` + `animacoes-mais.css` (cards 31 a 38) — prefixo `an-` |
