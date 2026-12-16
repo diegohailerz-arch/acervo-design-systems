@@ -3,10 +3,10 @@
 Gerado por `scripts/mapa.mjs` em cada build. Não edite à mão.
 Use `arquivo:linha` para abrir só o trecho que importa.
 
-## src/index.html (47 linhas)
+## src/index.html (48 linhas)
 
-- `src/index.html:7` __CSS__
-- `src/index.html:45` __JS__
+- `src/index.html:8` __CSS__
+- `src/index.html:46` __JS__
 
 ## src/base.css (194 linhas)
 
