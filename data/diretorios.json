@@ -142,5 +142,33 @@
  { "nome": "Schedule-X", "url": "https://schedule-x.dev", "tipo": "Gráficos e calendários", "desc": "Calendário de eventos moderno com arrastar e soltar."
  },
  { "nome": "Material 3 Date pickers", "url": "https://m3.material.io/components/date-pickers/overview", "tipo": "Gráficos e calendários", "desc": "Especificação do Google para seletores de data."
+ },
+ { "nome": "Motion", "url": "https://motion.dev", "tipo": "Animação e motion", "desc": "Biblioteca de animação para React e JavaScript (antigo Framer Motion), com molas, gestos e layout animado."
+ },
+ { "nome": "Anime.js", "url": "https://animejs.com", "tipo": "Animação e motion", "desc": "Motor de animação em JavaScript com timelines, stagger, SVG e rolagem."
+ },
+ { "nome": "Lottie Web", "url": "https://github.com/airbnb/lottie-web", "tipo": "Animação e motion", "desc": "Toca no navegador animações exportadas do After Effects, com o mesmo arquivo em iOS e Android."
+ },
+ { "nome": "Motion Canvas", "url": "https://motion-canvas.io", "tipo": "Animação e motion", "desc": "Animações e vídeos explicativos escritos em TypeScript, com editor de linha do tempo."
+ },
+ { "nome": "Remotion", "url": "https://www.remotion.dev", "tipo": "Animação e motion", "desc": "Vídeos programados em React, renderizados em MP4."
+ },
+ { "nome": "Remotion Agent Skills", "url": "https://github.com/remotion-dev/skills", "tipo": "Animação e motion", "desc": "Skills oficiais do Remotion para agentes como o Claude Code criarem vídeos."
+ },
+ { "nome": "Manim", "url": "https://www.manim.community", "tipo": "Animação e motion", "desc": "Framework em Python para animações matemáticas e didáticas."
+ },
+ { "nome": "Konva", "url": "https://konvajs.org", "tipo": "Animação e motion", "desc": "Canvas interativo para editores de design, quadros brancos e diagramas."
+ },
+ { "nome": "Two.js", "url": "https://two.js.org", "tipo": "Animação e motion", "desc": "API de desenho 2D que renderiza em SVG, Canvas ou WebGL."
+ },
+ { "nome": "Lume", "url": "https://lume.io", "tipo": "Animação e motion", "desc": "Elementos HTML em 3D acelerados pela GPU."
+ },
+ { "nome": "Shifty", "url": "https://jeremyckahn.github.io/shifty/doc/", "tipo": "Animação e motion", "desc": "Motor de tweening leve e rápido em TypeScript."
+ },
+ { "nome": "TweenJS", "url": "https://github.com/CreateJS/TweenJS", "tipo": "Animação e motion", "desc": "Biblioteca clássica de tweening da suíte CreateJS."
+ },
+ { "nome": "gifenc", "url": "https://github.com/mattdesl/gifenc", "tipo": "Animação e motion", "desc": "Codificador de GIF rápido em JavaScript, para exportar animações."
+ },
+ { "nome": "affectUI", "url": "https://www.affectui.com", "tipo": "Componentes", "desc": "Componentes React para interfaces de agentes de IA: chamadas de ferramenta, rastros, aprovações e handoffs."
  }
 ]
