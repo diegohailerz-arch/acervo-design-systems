@@ -1,0 +1,32 @@
+/* Áudio: mesa de sons de interface e referências. Prefixo au- */
+.au-painel{background:var(--soft);border-radius:16px;padding:18px;margin-bottom:6px}
+.au-painel .tools{margin-bottom:6px}
+.au-painel .chip{background:var(--panel)}
+.au-painel .chip.on{background:var(--fg)}
+.au-vol{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-left:auto}
+.au-vol input{width:120px;accent-color:var(--accent)}
+.au-nota{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:720px}
+.au-nota code{font-family:var(--mono);font-size:12.5px;background:var(--soft);padding:1px 6px;border-radius:5px;color:var(--fg)}
+.au-painel .au-nota code{background:var(--panel)}
+.au-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.au-som{all:unset;cursor:pointer;box-sizing:border-box;background:var(--panel);border-radius:14px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;min-width:0;transition:transform var(--duration-quick) var(--ease-smooth-out),box-shadow var(--duration-quick) var(--ease-smooth-out)}
+.au-som:hover{box-shadow:0 0 0 1.5px var(--line)}
+.au-som:active{transform:scale(var(--scale-medium))}
+.au-som:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.au-roll{position:relative;display:block;height:56px;border-radius:9px;background:var(--soft);overflow:hidden}
+.au-roll svg{display:block;width:100%;height:100%}
+.au-tr path{stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
+.au-ru rect{fill:var(--muted);opacity:.7}
+.au-cur{position:absolute;top:0;bottom:0;left:2%;width:2px;background:var(--fg);opacity:0}
+.au-som.tocando .au-cur{animation:au-cursor var(--d) linear}
+.au-som.tocando{box-shadow:0 0 0 1.5px var(--accent)}
+@keyframes au-cursor{from{left:2%;opacity:1}to{left:98%;opacity:1}}
+.au-nome{font-weight:600;font-size:16px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.au-nome small{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.au-uso{font-size:13.5px;color:var(--muted);line-height:1.4}
+.au-regras{margin:0 0 6px;padding:0;list-style:none;counter-reset:r;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.au-regras li{counter-increment:r;background:var(--soft);border-radius:14px;padding:16px 18px;font-size:14.5px;color:var(--muted)}
+.au-regras li::before{content:counter(r,decimal-leading-zero);display:block;font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:6px}
+.au-regras b{color:var(--fg);font-weight:600}
+@media (max-width:560px){.au-vol{margin-left:0}.au-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.au-som{transition:none}.au-som.tocando .au-cur{animation:none}}

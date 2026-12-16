@@ -31,6 +31,20 @@ CLAUDE.md            guia para IA: onde fica cada coisa e convenções
 dist/index.html      página pronta, um arquivo só, abre direto no navegador
 ```
 
+### `data/audio.json` e `data/sons.json` (Áudio)
+
+`audio.json`: referências de som em produto, no mesmo esquema de `diretorios.json` (`nome`, `url`, `tipo`, `desc`). Tipos: Diretrizes, Sons de interface, Motores e componentes, Listas.
+
+`sons.json`: receitas dos sons de interface tocados na página, sintetizados com Web Audio (não há arquivos de áudio no repositório).
+
+| Campo | O que é |
+|---|---|
+| `id`, `nome`, `uso` | identificador usado em `acervoSom.tocar(id)`, rótulo e quando usar |
+| `notas` | `[[início s, duração s, frequência inicial Hz, frequência final Hz ou 0, ganho relativo], …]`; frequência final diferente de 0 faz o tom deslizar |
+| `ruido` | opcional, `[início s, duração s]` de um estalo de ruído filtrado (tecla) |
+
+O timbre vem do kit (`KITS` em `src/secoes/audio.js`: onda, ataque, cauda, harmônico, ganho), não da receita.
+
 ### `data/videos.json` (Launch videos)
 
 Um item por vídeo de lançamento. Base: [lowkey.so](https://lowkey.so/) (catálogo, categorias, capítulos e números); `brief` é texto próprio em português.

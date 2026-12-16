@@ -1,0 +1,16 @@
+[
+{"id": "toque", "nome": "Toque", "uso": "Confirma o toque em um botão. É o mais frequente, então é o mais curto e baixo.", "notas": [[0, 0.05, 660, 0, 0.8]]},
+{"id": "tique", "nome": "Tique", "uso": "Passo de slider, seletor ou rolagem com encaixe.", "notas": [[0, 0.018, 1800, 0, 0.35]]},
+{"id": "tecla", "nome": "Tecla", "uso": "Digitação em teclado na tela.", "notas": [[0, 0.03, 320, 0, 0.5]], "ruido": [0, 0.02]},
+{"id": "ligar", "nome": "Ligar", "uso": "Chave ou opção ativada: o tom sobe.", "notas": [[0, 0.06, 520, 0, 0.8], [0.06, 0.09, 780, 0, 0.8]]},
+{"id": "desligar", "nome": "Desligar", "uso": "Chave ou opção desativada: o tom desce.", "notas": [[0, 0.06, 780, 0, 0.8], [0.06, 0.09, 520, 0, 0.8]]},
+{"id": "abrir", "nome": "Abrir", "uso": "Menu, folha ou janela entrando.", "notas": [[0, 0.12, 392, 587, 0.8]]},
+{"id": "fechar", "nome": "Fechar", "uso": "Menu, folha ou janela saindo. Mais curto que abrir.", "notas": [[0, 0.09, 587, 392, 0.7]]},
+{"id": "enviar", "nome": "Enviar", "uso": "Mensagem ou formulário despachado.", "notas": [[0, 0.18, 300, 1200, 0.7]]},
+{"id": "excluir", "nome": "Excluir", "uso": "Item removido ou ação desfeita.", "notas": [[0, 0.2, 500, 120, 0.8]]},
+{"id": "sucesso", "nome": "Sucesso", "uso": "Tarefa concluída. É raro, então pode ser mais longo e melódico.", "notas": [[0, 0.08, 523.25, 0, 0.8], [0.08, 0.08, 659.25, 0, 0.8], [0.16, 0.22, 783.99, 0, 0.9]]},
+{"id": "aviso", "nome": "Aviso", "uso": "Pede atenção sem bloquear.", "notas": [[0, 0.09, 440, 0, 0.8], [0.14, 0.12, 440, 0, 0.8]]},
+{"id": "erro", "nome": "Erro", "uso": "Ação recusada. Grave e seco, sem assustar.", "notas": [[0, 0.12, 220, 0, 1], [0.13, 0.16, 196, 0, 1]]},
+{"id": "notificacao", "nome": "Notificação", "uso": "Algo chegou enquanto a pessoa fazia outra coisa.", "notas": [[0, 0.12, 880, 0, 0.7], [0.1, 0.32, 1174.66, 0, 0.7]]},
+{"id": "pronto", "nome": "Pronto", "uso": "Carregamento ou envio terminou em segundo plano.", "notas": [[0, 0.07, 587.33, 0, 0.7], [0.09, 0.2, 880, 0, 0.8]]}
+]

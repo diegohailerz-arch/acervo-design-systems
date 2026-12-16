@@ -53,16 +53,16 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:270` bloco componentes()
 - `src/app.js:282` bloco checklist()
 
-## src/rotas.js (55 linhas)
+## src/rotas.js (56 linhas)
 
 - `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
 - `src/rotas.js:3` função route()
 - `src/rotas.js:19` Tema
 - `src/rotas.js:25` Busca geral
 - `src/rotas.js:26` constante INDEX
-- `src/rotas.js:34` função palDraw()
-- `src/rotas.js:40` função palOpen()
-- `src/rotas.js:41` função palClose()
+- `src/rotas.js:35` função palDraw()
+- `src/rotas.js:41` função palOpen()
+- `src/rotas.js:42` função palClose()
 
 ## src/secoes/animacoes.css (300 linhas)
 
@@ -132,6 +132,25 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/animacoes.js:223` Aplausos
 - `src/secoes/animacoes.js:231` Linha do tempo
 - `src/secoes/animacoes.js:237` Botões Repetir
+
+## src/secoes/audio.css (33 linhas)
+
+- `src/secoes/audio.css:1` Áudio: mesa de sons de interface e referências. Prefixo au
+
+## src/secoes/audio.js (107 linhas)
+
+- `src/secoes/audio.js:3` constante SONS
+- `src/secoes/audio.js:5` constante KITS
+- `src/secoes/audio.js:13` Motor
+- `src/secoes/audio.js:14` função motor()
+- `src/secoes/audio.js:20` função osc()
+- `src/secoes/audio.js:26` função chiado()
+- `src/secoes/audio.js:33` Toca um som pelo id. Devolve a duração em segundos (0 se o navegador não tem Web Audio)
+- `src/secoes/audio.js:34` função tocar()
+- `src/secoes/audio.js:47` Partitura do som: tempo no eixo x, altura (log) no eixo y
+- `src/secoes/audio.js:48` função partitura()
+- `src/secoes/audio.js:60` página #audio
+- `src/secoes/audio.js:88` comportamento #audio
 
 ## src/secoes/codigo.css (14 linhas)
 
@@ -422,9 +441,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/vitrine.js:272` Roda de horário
 - `src/secoes/vitrine.js:280` Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js)
 
-## scripts/build.mjs (48 linhas)
+## scripts/build.mjs (50 linhas)
 
-- `scripts/build.mjs:40` constante ORDEM
+- `scripts/build.mjs:42` constante ORDEM
 
 ## scripts/buscar.mjs (28 linhas)
 

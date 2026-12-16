@@ -27,6 +27,7 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 | Gráficos (22 tipos, um `function` por tipo) | `src/secoes/graficos.{css,js}` — prefixo `gx-` |
 | Animações (30 cards) | `src/secoes/animacoes.{css,js}` — prefixo `an-` |
 | Laboratório (Motion, Anime.js, Konva, Two.js, Lottie) | `src/secoes/laboratorio.{css,js}` — prefixo `lab-` |
+| Áudio (mesa de sons de interface sintetizados com Web Audio em 3 kits, princípios e referências) | `data/sons.json` (receitas) + `data/audio.json` (referências) + `src/secoes/audio.{css,js}` — prefixo `au-`; API global `acervoSom.tocar/kit/volume` |
 | Launch videos (grade com filtros Tipo/Estilo/Setor, ficha com brief, capítulos, créditos e o post do X incorporado) | `data/videos.json` + `src/secoes/videos.{css,js}` — prefixo `lv-`; base lowkey.so |
 | Botão Gravar GIF | `src/secoes/gif.{css,js}` — prefixo `gif-` |
 | Botão Código (HTML + CSS recortado + JS recortado do GitHub, baixa .html independente) | `src/secoes/codigo.{css,js}` — prefixo `codigo-`; o recorte de JS depende dos comentários `/* Nome */` nos blocos de `AFTER.<seção>` e dos ids dos cards |
@@ -38,7 +39,7 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 - **Dados novos vão em `data/*.json`**, nunca no código. Esquema de cada arquivo no `README.md`. Categorias de sistema (`cat`): `big saas fin cons midia gov oss`; `br: true` = Brasil; `destaque: true` = página inicial.
 - **Seção nova**: crie `src/secoes/<nome>.css` e `.js`, registre em `ORDEM` (`scripts/build.mjs`) e em `ROUTES` (`src/app.js`). No JS, defina `V.<nome> = () => html` e `AFTER.<nome> = () => { ... }` dentro de um IIFE.
 - **Cores só por token** (`var(--vt-s1)` etc.), com versões clara e escura. Séries de gráfico: `--vt-s1..s4` (validadas para daltonismo); nunca crie uma quinta cor, agrupe em "Outros".
-- Cada seção usa seu prefixo de classe (`vt- gx- an- ix- lab- lv- gif- codigo-`) para não colidir.
+- Cada seção usa seu prefixo de classe (`vt- gx- an- ix- lab- au- lv- gif- codigo-`) para não colidir.
 - **Movimento:** nada de `ease`/`cubic-bezier` soltos. Use `var(--mola-*)` (molas) ou os tokens `--duration-* --ease-smooth-out --scale-* --blur-* --distance-*` de `mola.css`. Animação guiada por JS usa `Mola.criar` + `Mola.animar`. Abrir é mais lento que fechar.
 - **GIF quadro a quadro:** um card que define `el.__renderAt(t)`, `el.__dur` (segundos) e `el.__fim()` é gravado frame a frame (veja `interacoes.js`).
 - Bibliotecas externas só de `cdn.jsdelivr.net`/`cdnjs`, com versão exata, carregadas sob demanda via `window.acervoLoad(url, global)`.
