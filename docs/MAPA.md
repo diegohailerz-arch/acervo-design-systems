@@ -8,21 +8,21 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/index.html:8` __CSS__
 - `src/index.html:47` __JS__
 
-## src/base.css (196 linhas)
+## src/base.css (207 linhas)
 
 - `src/base.css:27` Sidebar
-- `src/base.css:40` Main
-- `src/base.css:47` Hero
-- `src/base.css:56` Stage: UI primitives with Figma-like selection
-- `src/base.css:83` Stat tiles
-- `src/base.css:91` Section
-- `src/base.css:99` List rows
-- `src/base.css:112` Filters
-- `src/base.css:123` Grid of cards (directories / components / portals)
-- `src/base.css:136` Checklist
-- `src/base.css:154` About
-- `src/base.css:161` Command palette
-- `src/base.css:172` Responsive
+- `src/base.css:51` Main
+- `src/base.css:58` Hero
+- `src/base.css:67` Stage: UI primitives with Figma-like selection
+- `src/base.css:94` Stat tiles
+- `src/base.css:102` Section
+- `src/base.css:110` List rows
+- `src/base.css:123` Filters
+- `src/base.css:134` Grid of cards (directories / components / portals)
+- `src/base.css:147` Checklist
+- `src/base.css:165` About
+- `src/base.css:172` Command palette
+- `src/base.css:183` Responsive
 
 ## src/app.js (300 linhas)
 
@@ -56,16 +56,18 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:273` bloco componentes()
 - `src/app.js:285` bloco checklist()
 
-## src/rotas.js (56 linhas)
+## src/rotas.js (70 linhas)
 
 - `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
 - `src/rotas.js:3` função route()
-- `src/rotas.js:19` Tema
-- `src/rotas.js:25` Busca geral
-- `src/rotas.js:26` constante INDEX
-- `src/rotas.js:35` função palDraw()
-- `src/rotas.js:41` função palOpen()
-- `src/rotas.js:42` função palClose()
+- `src/rotas.js:19` Barra lateral: degradê nas bordas quando há mais itens e trilho fino que aparece ao rolar
+- `src/rotas.js:29` Item ativo sempre visível
+- `src/rotas.js:33` Tema
+- `src/rotas.js:39` Busca geral
+- `src/rotas.js:40` constante INDEX
+- `src/rotas.js:49` função palDraw()
+- `src/rotas.js:55` função palOpen()
+- `src/rotas.js:56` função palClose()
 
 ## src/secoes/animacoes.css (300 linhas)
 

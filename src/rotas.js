@@ -16,6 +16,20 @@ ROUTES.forEach(([id,,c])=>{if(c||typeof V[id]!=="function")return;let n=0;
 
 addEventListener("hashchange",route); route();
 
+/* Barra lateral: degradê nas bordas quando há mais itens e trilho fino que aparece ao rolar */
+(()=>{const s=document.querySelector(".side");if(!s)return;
+  s.style.position=getComputedStyle(s).position==="static"?"relative":"";
+  const t=document.createElement("i");t.className="side-trilho";t.setAttribute("aria-hidden","true");s.appendChild(t);let parado;
+  const medir=()=>{const sh=s.scrollHeight,ch=s.clientHeight,st=s.scrollTop,vertical=sh>ch+2&&getComputedStyle(s).flexDirection==="column";
+    s.classList.toggle("rolavel",vertical);s.classList.toggle("mais-cima",vertical&&st>2);s.classList.toggle("mais-baixo",vertical&&st+ch<sh-2);
+    if(!vertical){t.style.height="0";return}
+    const h=Math.max(36,ch*ch/sh),y=st+(st/(sh-ch))*(ch-h-16)+8;t.style.height=h+"px";t.style.transform=`translateY(${y}px)`};
+  s.addEventListener("scroll",()=>{medir();s.classList.add("rolando");clearTimeout(parado);parado=setTimeout(()=>s.classList.remove("rolando"),700)},{passive:true});
+  addEventListener("resize",medir);new ResizeObserver(medir).observe(s);medir();
+  /* Item ativo sempre visível */
+  addEventListener("hashchange",()=>{const a=s.querySelector("#nav a.on");if(a)a.scrollIntoView({block:"nearest",behavior:"smooth"})});
+})();
+
 /* ---------- Tema ---------- */
 $("#themeBtn").addEventListener("click",()=>{
   const cur=document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");

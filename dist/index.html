@@ -32,7 +32,18 @@ button{font:inherit;color:inherit}
   padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
 
 /* Sidebar */
-.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 18px 24px 28px;gap:36px;overflow-y:auto;scrollbar-width:thin}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 18px 24px 28px;gap:36px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;
+  --fade-top:0px;--fade-bot:0px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fade-top),#000 calc(100% - var(--fade-bot)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fade-top),#000 calc(100% - var(--fade-bot)),transparent 100%);
+  transition:--fade-top var(--duration-fast) var(--ease-smooth-out),--fade-bot var(--duration-fast) var(--ease-smooth-out)}
+.side::-webkit-scrollbar{display:none}
+/* Barra de rolagem própria: some as bordas com degradê quando há mais conteúdo e mostra um trilho fino só ao passar o mouse ou rolar */
+@property --fade-top{syntax:"<length>";inherits:false;initial-value:0px}
+@property --fade-bot{syntax:"<length>";inherits:false;initial-value:0px}
+.side.mais-cima{--fade-top:40px}
+.side.mais-baixo{--fade-bot:48px}
+.side-trilho{position:absolute;right:4px;top:0;width:3px;border-radius:3px;background:var(--muted);opacity:0;pointer-events:none;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
+.side.rolavel:hover .side-trilho,.side.rolando .side-trilho{opacity:.45}
+.side.rolando .side-trilho{opacity:.7}
 @media (max-height:820px) and (min-width:861px){.side{gap:20px;padding-top:20px}.nav{gap:0}.nav a{padding:6px 10px;font-size:16px}}
 .mark{width:34px;height:34px;color:var(--fg)}
 .nav{display:flex;flex-direction:column;gap:4px}
@@ -3439,6 +3450,20 @@ ROUTES.forEach(([id,,c])=>{if(c||typeof V[id]!=="function")return;let n=0;
   const a=document.querySelector(`#nav a[data-r="${id}"]`);if(n&&a&&!a.querySelector("small"))a.insertAdjacentHTML("beforeend",`<small>${n}</small>`)});
 
 addEventListener("hashchange",route); route();
+
+/* Barra lateral: degradê nas bordas quando há mais itens e trilho fino que aparece ao rolar */
+(()=>{const s=document.querySelector(".side");if(!s)return;
+  s.style.position=getComputedStyle(s).position==="static"?"relative":"";
+  const t=document.createElement("i");t.className="side-trilho";t.setAttribute("aria-hidden","true");s.appendChild(t);let parado;
+  const medir=()=>{const sh=s.scrollHeight,ch=s.clientHeight,st=s.scrollTop,vertical=sh>ch+2&&getComputedStyle(s).flexDirection==="column";
+    s.classList.toggle("rolavel",vertical);s.classList.toggle("mais-cima",vertical&&st>2);s.classList.toggle("mais-baixo",vertical&&st+ch<sh-2);
+    if(!vertical){t.style.height="0";return}
+    const h=Math.max(36,ch*ch/sh),y=st+(st/(sh-ch))*(ch-h-16)+8;t.style.height=h+"px";t.style.transform=`translateY(${y}px)`};
+  s.addEventListener("scroll",()=>{medir();s.classList.add("rolando");clearTimeout(parado);parado=setTimeout(()=>s.classList.remove("rolando"),700)},{passive:true});
+  addEventListener("resize",medir);new ResizeObserver(medir).observe(s);medir();
+  /* Item ativo sempre visível */
+  addEventListener("hashchange",()=>{const a=s.querySelector("#nav a.on");if(a)a.scrollIntoView({block:"nearest",behavior:"smooth"})});
+})();
 
 /* ---------- Tema ---------- */
 $("#themeBtn").addEventListener("click",()=>{
