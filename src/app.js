@@ -167,8 +167,8 @@ const V = {
       <div class="prim p-av" data-nome="Avatar group"><span style="background:#F59E0B">AP</span><span style="background:var(--accent)">AT</span><span style="background:#EB1000">AD</span></div>
       <div class="prim p-badge" data-nome="Badge"><span class="pl-ver">v2.4.0</span></div>
       <div class="pl-sel"><span class="pl-tag"></span><i></i><i></i><i></i><i></i></div>
-      <div class="pl-cur pl-ana"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Ana</span></div>
-      <div class="pl-cur pl-voce"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Você</span></div>
+      <div class="pl-cur pl-lais"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Lais</span></div>
+      <div class="pl-cur pl-diego"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Diego</span></div>
     </div>
   </section>
   <section class="tiles">

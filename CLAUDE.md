@@ -21,7 +21,7 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 | Cores do site, sidebar, cards de lista | `src/base.css` (tokens `--bg --fg --accent…` no topo) |
 | Casca HTML (sidebar, painel, busca) | `src/index.html` |
 | Redirecionamento do GitHub Pages para `dist/` | `index.html` (raiz; não mexer) |
-| Palco da página inicial (cursores Você e Ana usando switch, slider, checkbox e botão; quadro de seleção estilo Figma) | `src/secoes/palco.{css,js}` — prefixo `pl-`; markup em `V.inicio` (`src/app.js`); para quando sai da página ou a aba some; movimento reduzido mostra quadro parado |
+| Palco da página inicial (cursores Diego e Lais usando switch, slider, checkbox e botão; quadro de seleção estilo Figma) | `src/secoes/palco.{css,js}` — prefixo `pl-`; markup em `V.inicio` (`src/app.js`); para quando sai da página ou a aba some; movimento reduzido mostra quadro parado |
 | Molas e tokens de movimento (presets follow/settle/soft/lead/trail/pop/fade, `Mola.criar/animar/segmentado`, curvas `Mola.t`) | `src/secoes/mola.{css,js}` — carrega antes de todas as seções |
 | Interações (18 microinterações com mola; cada uma tem `init` e `demo(t)`) | `src/secoes/interacoes.{css,js}` — prefixo `ix-` |
 | Vitrine estilo Apple (calendário, anéis, ajustes…) | `src/secoes/vitrine.{css,js}` — tokens `--vt-*` |
