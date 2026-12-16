@@ -106,5 +106,41 @@
  { "nome": "Penpot", "url": "https://penpot.app", "tipo": "Ferramentas", "desc": "Ferramenta de design aberta com suporte nativo a tokens."
  },
  { "nome": "Figma Dev Mode", "url": "https://www.figma.com/dev-mode/", "tipo": "Ferramentas", "desc": "Modo do Figma para inspeção, Code Connect e handoff."
+ },
+ { "nome": "Swift Charts", "url": "https://developer.apple.com/documentation/charts", "tipo": "Gráficos e calendários", "desc": "Framework da Apple para gráficos em SwiftUI, a referência do visual dos apps nativos."
+ },
+ { "nome": "HIG: Charting data", "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data", "tipo": "Gráficos e calendários", "desc": "Diretrizes da Apple sobre quando e como usar gráficos."
+ },
+ { "nome": "HIG: Pickers", "url": "https://developer.apple.com/design/human-interface-guidelines/pickers", "tipo": "Gráficos e calendários", "desc": "Diretrizes da Apple para seletores de data, hora e listas."
+ },
+ { "nome": "shadcn/ui Charts", "url": "https://ui.shadcn.com/charts", "tipo": "Gráficos e calendários", "desc": "Gráficos prontos sobre Recharts com tema e tooltip consistentes."
+ },
+ { "nome": "Tremor", "url": "https://www.tremor.so", "tipo": "Gráficos e calendários", "desc": "Componentes de dashboard e gráficos em React e Tailwind."
+ },
+ { "nome": "Recharts", "url": "https://recharts.org", "tipo": "Gráficos e calendários", "desc": "Biblioteca de gráficos em React baseada em SVG."
+ },
+ { "nome": "visx", "url": "https://airbnb.io/visx", "tipo": "Gráficos e calendários", "desc": "Primitivas de visualização do Airbnb sobre D3 e React."
+ },
+ { "nome": "Nivo", "url": "https://nivo.rocks", "tipo": "Gráficos e calendários", "desc": "Gráficos ricos para React com SVG, Canvas e HTML."
+ },
+ { "nome": "Observable Plot", "url": "https://observablehq.com/plot/", "tipo": "Gráficos e calendários", "desc": "Gráficos exploratórios concisos, dos criadores do D3."
+ },
+ { "nome": "D3", "url": "https://d3js.org", "tipo": "Gráficos e calendários", "desc": "Base de quase toda visualização sob medida na web."
+ },
+ { "nome": "Apache ECharts", "url": "https://echarts.apache.org", "tipo": "Gráficos e calendários", "desc": "Gráficos interativos com muitos tipos e grande volume de dados."
+ },
+ { "nome": "Chart.js", "url": "https://www.chartjs.org", "tipo": "Gráficos e calendários", "desc": "Gráficos em Canvas simples de configurar."
+ },
+ { "nome": "Highcharts", "url": "https://www.highcharts.com", "tipo": "Gráficos e calendários", "desc": "Biblioteca comercial madura, com foco em acessibilidade."
+ },
+ { "nome": "React DayPicker", "url": "https://daypicker.dev", "tipo": "Gráficos e calendários", "desc": "Calendário e seletor de datas para React, acessível e personalizável."
+ },
+ { "nome": "React Aria Calendar", "url": "https://react-spectrum.adobe.com/react-aria/Calendar.html", "tipo": "Gráficos e calendários", "desc": "Calendário acessível da Adobe, sem estilo próprio."
+ },
+ { "nome": "FullCalendar", "url": "https://fullcalendar.io", "tipo": "Gráficos e calendários", "desc": "Agenda completa com visões de mês, semana, dia e lista."
+ },
+ { "nome": "Schedule-X", "url": "https://schedule-x.dev", "tipo": "Gráficos e calendários", "desc": "Calendário de eventos moderno com arrastar e soltar."
+ },
+ { "nome": "Material 3 Date pickers", "url": "https://m3.material.io/components/date-pickers/overview", "tipo": "Gráficos e calendários", "desc": "Especificação do Google para seletores de data."
  }
 ]

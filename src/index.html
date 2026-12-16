@@ -195,6 +195,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .grouph{margin:30px 0 12px;font-size:19px;letter-spacing:-.01em;display:flex;gap:8px;align-items:baseline}
 .grouph:first-of-type{margin-top:6px}
 .grouph small{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+/*__VITRINE_CSS__*/
 </style>
 
 <div class="app">
@@ -248,7 +249,7 @@ const ext = (u,t,cls="")=>`<a class="${cls}" href="${u}" target="_blank" rel="no
 
 const ROUTES = [
  ["inicio","Início"],["sistemas","Sistemas",SYS.length],["diretorios","Diretórios",DIRS.length],
- ["componentes","Componentes",COMPS.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
+ ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
 ];
 $("#nav").innerHTML = ROUTES.map(([id,l,c])=>`<a href="#${id}" data-r="${id}">${l}${c?`<small>${c}</small>`:""}</a>`).join("");
 
@@ -399,7 +400,7 @@ const V = {
  componentes(){
   return `<section class="sec">
     <div class="sec-h"><h2>Componentes</h2></div>
-    <p class="lede">Os componentes mais comuns, com os nomes que cada sistema usa para eles. Cada card abre os exemplos reunidos no The Component Gallery.</p>
+    <p class="lede">Os componentes mais comuns, com os nomes que cada sistema usa para eles. Cada card abre os exemplos reunidos no The Component Gallery. Para ver componentes prontos e interativos, abra a <a href="#vitrine" style="color:var(--accent)">Vitrine</a>.</p>
     <div class="tools"><label class="field"><span style="color:var(--muted)">⌕</span><input id="compQ" placeholder="Busque por nome ou apelido: snackbar, switch, dialog…" value="${esc(compQ)}"></label></div>
     <div class="count" id="compCount"></div>
     <div class="grid" id="compGrid"></div>
@@ -484,6 +485,8 @@ const AFTER = {
   upd();
  }
 };
+
+/*__VITRINE_JS__*/
 
 function route(){
   let r=location.hash.replace("#","");
