@@ -378,7 +378,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 | Arquivo | Itens | Por categoria |
 |---|---|---|
 | sistemas.json | 139 | big 22 · saas 34 · fin 11 · cons 19 · midia 4 · gov 16 · oss 33 · Brasil 5 |
-| diretorios.json | 97 | Guia 9 · Base de dados 6 · Componentes 9 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 6 · Acessibilidade 6 · Ferramentas 7 · Gráficos e calendários 19 · Animação e motion 15 · Inspiração 5 · UI kits e recursos 1 |
+| diretorios.json | 121 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 7 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 16 · Inspiração 11 · UI kits e recursos 5 |
 | componentes.json | 60 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 

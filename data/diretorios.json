@@ -192,5 +192,53 @@
  { "nome": "Transitions.dev", "url": "https://transitions.dev", "tipo": "Animação e motion", "desc": "Coleção de transições CSS prontas, com tokens de movimento (duração, escala, blur) e skills para agentes de IA."
  },
  { "nome": "D3 Motion", "url": "https://d3motion.pro", "tipo": "Animação e motion", "desc": "Sistema de interações com física de mola e animações determinísticas exportáveis em MP4."
+ },
+ { "nome": "Kobra", "url": "https://kobra.systems", "tipo": "Componentes", "desc": "120+ componentes React com movimento, som e teclado, para shadcn/ui sobre Base UI e Tailwind."
+ },
+ { "nome": "Libraries.dev", "url": "https://libraries.dev", "tipo": "Componentes", "desc": "Bibliotecas de efeitos de UI (bordas animadas, metal líquido, visualizador de voz) e modelos locais para React e SwiftUI."
+ },
+ { "nome": "beUI", "url": "https://beui.dev", "tipo": "Componentes", "desc": "Componentes animados grátis para React, Next.js e React Native, instalados pela CLI do shadcn."
+ },
+ { "nome": "Reverse UI", "url": "https://reverseui.com", "tipo": "Componentes", "desc": "Coleção premium de 50+ componentes animados e estilizados, prontos para integrar."
+ },
+ { "nome": "Evil Charts", "url": "https://evilcharts.com", "tipo": "Gráficos e calendários", "desc": "Gráficos React animados e open source sobre Recharts, ECharts e shadcn/ui, para copiar e colar."
+ },
+ { "nome": "Ola", "url": "https://github.com/franciscop/ola", "tipo": "Animação e motion", "desc": "Biblioteca mínima para interpolar números com suavidade, útil para contadores e valores animados."
+ },
+ { "nome": "DialKit", "url": "https://dialkit.dev", "tipo": "Ferramentas", "desc": "Controles ao vivo para ajustar movimento, layout, cor e tempo de animação direto na interface (React, Svelte, Vue, JS)."
+ },
+ { "nome": "Premotio", "url": "https://premotio.com", "tipo": "Ferramentas", "desc": "Transforma um design pronto em vídeo de motion em loop com presets, sem editor de vídeo."
+ },
+ { "nome": "Shotreel", "url": "https://shotreel.app", "tipo": "Ferramentas", "desc": "Converte imagens e clipes curtos em vídeos de vitrine em loop no navegador, com 20 modelos grátis."
+ },
+ { "nome": "DotForge", "url": "https://dotforge.vercel.app", "tipo": "Ferramentas", "desc": "Construtor de animações dithered em tempo real com 50+ efeitos e presets."
+ },
+ { "nome": "Toolcraft", "url": "https://toolcraft.sh", "tipo": "Ferramentas", "desc": "Starter kit open source e biblioteca de UI para criar apps de design próprios com IA."
+ },
+ { "nome": "Readymag", "url": "https://readymag.com", "tipo": "Ferramentas", "desc": "Ferramenta de design para sites editoriais e portfólios com animação e tipografia livres."
+ },
+ { "nome": "Ideogram", "url": "https://ideogram.ai", "tipo": "Ferramentas", "desc": "Geração e edição de imagens por IA com boa tipografia, útil para mockups e capas."
+ },
+ { "nome": "Sceneries", "url": "https://sceneries.ai", "tipo": "Inspiração", "desc": "Imagens de IA com direção de arte e o prompt exato de cada uma."
+ },
+ { "nome": "Refero", "url": "https://refero.design", "tipo": "Inspiração", "desc": "Dezenas de milhares de telas reais de web e iOS, com busca por padrão, fluxo e componente."
+ },
+ { "nome": "Vibrant Design", "url": "https://vibrant.design", "tipo": "Inspiração", "desc": "Sites, seções e UI curados em moodboards que viram notas de build para agentes de código."
+ },
+ { "nome": "Lowkey", "url": "https://lowkey.so", "tipo": "Inspiração", "desc": "Os melhores vídeos de lançamento de produto: hooks, demos e CTAs, com brief para copiar."
+ },
+ { "nome": "profiles.gallery", "url": "https://profiles.gallery", "tipo": "Inspiração", "desc": "857 perfis de startups com banners, logos, vídeos de lançamento e imagens OG bem desenhados."
+ },
+ { "nome": "DesignBookmark", "url": "https://designbookmark.com", "tipo": "Inspiração", "desc": "Busca em 2.900+ ferramentas e sites de design, com botões, menus e inputs animados em Motion."
+ },
+ { "nome": "Neat Icons", "url": "https://neaticons.com", "tipo": "Ícones", "desc": "8.676 ícones (1.446 × 6 estilos) numa grade de 24px, em Figma, SVG e React, com variantes RTL."
+ },
+ { "nome": "Backgrounds Supply", "url": "https://backgrounds.supply", "tipo": "UI kits e recursos", "desc": "Coleção de fundos, wallpapers e gradientes feitos à mão e por IA, com ferramentas de fundo animado."
+ },
+ { "nome": "Whirrls", "url": "https://whirrls.com", "tipo": "UI kits e recursos", "desc": "Ilustrações decorativas desenhadas à mão e elementos gráficos para projetos visuais."
+ },
+ { "nome": "Slidshift", "url": "https://slidshift.com", "tipo": "UI kits e recursos", "desc": "1.180 slides de apresentação em 45 categorias para Figma, PowerPoint, Keynote e IA; 135 grátis."
+ },
+ { "nome": "ASCII Magic", "url": "https://ascii-magic.com/ascii", "tipo": "UI kits e recursos", "desc": "734 animações ASCII em 24 categorias (UI, gráficos, diagramas, 3D), com embed e exportação em GIF."
  }
 ]
