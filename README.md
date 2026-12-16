@@ -12,6 +12,10 @@ data/
   portais.json       portais de documentação para desenvolvedores
   checklist.json     itens do checklist, agrupados
 src/index.html       página (HTML, CSS e JS); recebe os dados no build
+src/secoes/          seções interativas, cada uma com .css e .js:
+  vitrine            calendário, gráficos, anéis, ajustes, seletores (estilo Apple)
+  graficos           17 tipos de gráfico com tooltip, animação e tabela
+  animacoes          20 elementos de UI animados (molas, gestos, microinterações)
 scripts/build.mjs    valida os dados e gera dist/index.html
 scripts/check-links.mjs  testa todos os links dos arquivos em data/
 dist/index.html      página pronta, um arquivo só, abre direto no navegador

@@ -1,5 +1,5 @@
 // Gera dist/index.html juntando src/index.html com os dados de data/*.json. Uso: node scripts/build.mjs
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,8 +32,11 @@ data.componentes.sort((a, b) => a.nome.localeCompare(b.nome, "en"));
 const tpl = readFileSync(join(root, "src", "index.html"), "utf8");
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 mkdirSync(join(root, "dist"), { recursive: true });
-const vcss = readFileSync(join(root, "src", "vitrine.css"), "utf8");
-const vjs = readFileSync(join(root, "src", "vitrine.js"), "utf8");
-const out = tpl.replace("/*__DATA__*/null", () => json).replace("/*__VITRINE_CSS__*/", () => vcss).replace("/*__VITRINE_JS__*/", () => vjs);
+// Seções extras: cada par src/secoes/<nome>.css + <nome>.js entra na página na ordem ORDEM
+const ORDEM = ["vitrine", "graficos", "animacoes"];
+const sec = ext => ORDEM.filter(n => existsSync(join(root, "src", "secoes", `${n}.${ext}`))).map(n => readFileSync(join(root, "src", "secoes", `${n}.${ext}`), "utf8")).join("\n");
+const vcss = sec("css");
+const vjs = sec("js");
+const out = tpl.replace("/*__DATA__*/null", () => json).replace("/*__SECOES_CSS__*/", () => vcss).replace("/*__SECOES_JS__*/", () => vjs);
 writeFileSync(join(root, "dist", "index.html"), out);
 console.log(`dist/index.html · ${data.sistemas.length} sistemas · ${data.diretorios.length} diretórios · ${data.componentes.length} componentes · ${data.portais.length} portais`);

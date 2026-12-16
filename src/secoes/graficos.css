@@ -1,0 +1,51 @@
+/* Gráficos: usa os tokens --vt-* da Vitrine */
+.gx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.gx-card{background:var(--vt-card);border-radius:20px;padding:20px;box-shadow:var(--vt-shadow);min-width:0;display:flex;flex-direction:column;gap:12px}
+.gx-card.s12{grid-column:span 12}.gx-card.s8{grid-column:span 8}.gx-card.s6{grid-column:span 6}.gx-card.s4{grid-column:span 4}
+.gx-type{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--vt-blue)}
+.gx-card h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.gx-card .vt-sub{margin-top:-6px}
+.gx-chart{position:relative}
+.gx-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.gx-chart text{font-family:var(--vt-font);font-size:11px;fill:var(--vt-ink2);font-variant-numeric:tabular-nums}
+.gx-chart text.ink{fill:var(--vt-ink);font-weight:600}
+.gx-chart text.big{font-family:var(--vt-round);font-size:26px;font-weight:700;fill:var(--vt-ink)}
+.gx-chart .mk{transition:opacity .15s}
+.gx-chart:has(.mk:hover) .mk:not(:hover){opacity:.4}
+.gx-chart .col .rule,.gx-chart .col .pt{opacity:0;transition:opacity .1s}
+.gx-chart .col:hover .rule,.gx-chart .col:hover .pt{opacity:1}
+.gx-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.gx-legend span{display:inline-flex;align-items:center;gap:6px}
+.gx-legend i{width:10px;height:10px;border-radius:3px}
+.gx-legend i.ln{height:3px;border-radius:2px;width:14px}
+.gx-card details{font-size:13px}
+.gx-card summary{cursor:pointer;color:var(--vt-blue);list-style:none;width:max-content}
+.gx-card summary::-webkit-details-marker{display:none}
+.gx-card details[open] summary{margin-bottom:8px}
+.gx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-column:span 12}
+.gx-kpi{background:var(--vt-card);border-radius:20px;padding:18px;box-shadow:var(--vt-shadow);display:flex;flex-direction:column;gap:6px;min-width:0}
+.gx-kpi .vt-big{font-size:28px}
+.gx-delta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;width:max-content}
+.gx-delta.up{color:var(--vt-green);background:color-mix(in srgb,var(--vt-green) 14%,transparent)}
+.gx-delta.down{color:var(--vt-red);background:color-mix(in srgb,var(--vt-red) 14%,transparent)}
+.gx-heat-legend{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--vt-ink2)}
+.gx-heat-legend i{width:12px;height:12px;border-radius:3px}
+.gx-replay{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--vt-blue);background:var(--vt-blue-soft);padding:8px 14px;border-radius:999px}
+
+/* Animações de entrada (desligadas com movimento reduzido) */
+@keyframes gx-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes gx-grow-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes gx-grow-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gx-pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes gx-fade{from{opacity:0}to{opacity:1}}
+@keyframes gx-spin-in{from{transform:rotate(-90deg) scale(.85);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+.gx-anim .a-draw{stroke-dasharray:1;animation:gx-draw 1.1s cubic-bezier(.4,0,.2,1) both}
+.gx-anim .a-y{transform-box:fill-box;transform-origin:50% 100%;animation:gx-grow-y .7s cubic-bezier(.2,.8,.2,1) both}
+.gx-anim .a-x{transform-box:fill-box;transform-origin:0 50%;animation:gx-grow-x .7s cubic-bezier(.2,.8,.2,1) both}
+.gx-anim .a-pop{transform-box:fill-box;transform-origin:center;animation:gx-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+.gx-anim .a-fade{animation:gx-fade .8s ease both}
+.gx-anim .a-spin{transform-box:view-box;transform-origin:center;animation:gx-spin-in .9s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.gx-anim *{animation:none!important}}
+
+@media (max-width:1100px){.gx-card.s8,.gx-card.s6,.gx-card.s4{grid-column:span 12}.gx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.gx-card{padding:16px}.gx-kpis{grid-template-columns:minmax(0,1fr)}}
