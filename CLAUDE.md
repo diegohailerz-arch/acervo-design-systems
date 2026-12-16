@@ -44,6 +44,9 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 node scripts/build.mjs        # gera dist/index.html e docs/MAPA.md
 node scripts/check-links.mjs  # só se mexeu em data/; 0 quebrados para seguir
 git add -A && git commit      # um commit por mudança
+git push                      # GitHub Pages republica em ~1 min
 ```
+
+Site público: https://diegohailerz-arch.github.io/acervo-design-systems/ · Repo: https://github.com/diegohailerz-arch/acervo-design-systems
 
 Depois republicar `dist/index.html` no artifact https://claude.ai/artifact/R3YdPx7mkRZcV71KdGLTgg (mesmo `url`, com `capabilities: {downloads: true}` já gravado).
