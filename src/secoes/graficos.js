@@ -1,4 +1,4 @@
-/* ---------- Gráficos: 17 tipos com tooltip, animação de entrada e tabela (dados de exemplo) ---------- */
+/* ---------- Gráficos: 22 tipos com tooltip, animação de entrada e tabela (dados de exemplo) ---------- */
 (function(){
 const C=["var(--vt-s1)","var(--vt-s2)","var(--vt-s3)","var(--vt-s4)"], GRAY="var(--vt-free)";
 const SEQ=[12,30,50,72,100].map(p=>`color-mix(in oklab, var(--vt-s1) ${p}%, var(--vt-card))`);
@@ -190,10 +190,71 @@ function radial(){
   return card({tipo:"Barras radiais",titulo:"Estoque por categoria",sub:"% do nível ideal",span:"s4",svg:svg(220,200,"Barras radiais do estoque por categoria",`<g class="a-spin">${body}</g>`),legend:legend(R.map(([n,v],i)=>[`${n} ${v}%`,C[i]])),table:table(["Categoria","%"],R)});
 }
 
+function downBar(cx,w,t,b,rr=4){rr=Math.min(rr,(b-t)/2,w/2);if(b-t<=0)return"";const l=cx-w/2,R=cx+w/2;return`M${l},${t}V${b-rr}Q${l},${b} ${l+rr},${b}H${R-rr}Q${R},${b} ${R},${b-rr}V${t}Z`}
+
+/* 18. Barras divergentes */
+function diverging(){
+  const M=MES3.slice(0,8),E=M.map(()=>30+r()*25),S=M.map(()=>-(18+r()*22));
+  const W=420,H=240,ml=4,mr=40,mt=12,mb=24,iw=W-ml-mr,ih=H-mt-mb,mx=60,y=v=>mt+ih/2-v/mx*(ih/2),bw=Math.min(22,iw/M.length*.5);
+  const body=grid(W,ml,mr,y,[-mx,-mx/2,0,mx/2,mx],t=>nf(t))+`<line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--vt-ink2)"/>`
+   +M.map((m,i)=>{const cx=ml+(i+.5)*iw/M.length;return `<path class="mk a-y" style="animation-delay:${i*.05}s" ${tip(m,[[C[0],"Entradas","R$ "+nf(E[i])+" mil"],[C[1],"Saídas","R$ "+nf(-S[i])+" mil"],["","Saldo","R$ "+nf(E[i]+S[i])+" mil"]])} d="${topBar(cx,bw,y(E[i]),y(0)-1)}" fill="${C[0]}"/>
+     <path class="mk a-y" style="animation-delay:${i*.05}s;transform-origin:50% 0" ${tip(m,[[C[1],"Saídas","R$ "+nf(-S[i])+" mil"]])} d="${downBar(cx,bw,y(0)+1,y(S[i]))}" fill="${C[1]}"/><text x="${cx}" y="${H-6}" text-anchor="middle">${m}</text>`}).join("");
+  return card({tipo:"Barras divergentes",titulo:"Fluxo de caixa",sub:"R$ mil por mês: entradas para cima, saídas para baixo",svg:svg(W,H,"Barras divergentes de entradas e saídas",body),legend:legend([["Entradas",C[0]],["Saídas",C[1]]]),table:table(["Mês","Entradas","Saídas","Saldo"],M.map((m,i)=>[m,nf(E[i]),nf(-S[i]),nf(E[i]+S[i])]))});
+}
+
+/* 19. Barras com linha de meta (mesma unidade, um eixo só) */
+function combo(){
+  const R=MES3.map((_,i)=>320+Math.cos(i/11*2*Math.PI)*90+r()*50),T=MES3.map((_,i)=>330+Math.cos(i/11*2*Math.PI)*80);
+  const W=900,H=260,ml=4,mr=44,mt=12,mb=24,iw=W-ml-mr,ih=H-mt-mb,max=nice(Math.max(...R,...T)*1.05),y=v=>mt+ih-v/max*ih,x=i=>ml+(i+.5)*iw/12,bw=Math.min(22,iw/12*.55);
+  const body=grid(W,ml,mr,y,[0,max/2,max],t=>nf(t))+MES3.map((m,i)=>{const ok=R[i]>=T[i];return `<path class="mk a-y" style="animation-delay:${i*.04}s" ${tip(m,[[C[0],"Gerado",nf(R[i])+" MWh"],["var(--vt-ink)","Meta",nf(T[i])+" MWh"],["",ok?"✓ Acima da meta":"✕ Abaixo da meta",""]])} d="${topBar(x(i),bw,y(R[i]),mt+ih)}" fill="${C[0]}" fill-opacity="${ok?1:.45}"/><text x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`}).join("")
+   +`<path class="a-draw" pathLength="1" d="${mono(T.map((t,i)=>[x(i),y(t)]))}" fill="none" stroke="var(--vt-ink)" stroke-width="2" stroke-dasharray="1" stroke-linecap="round"/>`+T.map((t,i)=>`<circle cx="${x(i)}" cy="${y(t)}" r="3" fill="var(--vt-card)" stroke="var(--vt-ink)" stroke-width="1.5"/>`).join("");
+  const n=R.filter((v,i)=>v>=T[i]).length;
+  return card({tipo:"Barras com meta",titulo:"Geração x meta mensal",sub:`MWh por mês. ${n} de 12 meses acima da meta; barras claras ficaram abaixo`,span:"s12",svg:svg(W,H,"Barras de geração mensal com linha de meta",body),legend:legend([["Gerado",C[0]],["Meta","var(--vt-ink)",1]]),table:table(["Mês","Gerado","Meta"],MES3.map((m,i)=>[m,nf(R[i]),nf(T[i])]))});
+}
+
+/* 20. Fluxo (Sankey de um nível) */
+function sankey(){
+  const D=[["Manutenção",38],["Implantação",27],["Monitoramento",21],["Consultoria",14]],tot=100;
+  const W=420,H=240,x0=70,x1=300,nw=14,gap=10,top=12,ih=H-top*2-gap*(D.length-1);let ys=top,yt=top;
+  const body=`<rect x="${x0-nw}" y="${top}" width="${nw}" height="${ih+gap*(D.length-1)}" rx="4" fill="var(--vt-ink2)"/><text x="${x0-nw-6}" y="${H/2-4}" text-anchor="end" class="ink">Receita</text><text x="${x0-nw-6}" y="${H/2+10}" text-anchor="end">R$ 213 mil</text>`
+   +D.map(([n,v],i)=>{const h=v/tot*ih,sy=ys,ty=yt;ys+=h;yt+=h+gap;const k=(x1-x0)/2;
+     return `<path class="mk a-fade" style="animation-delay:${i*.1}s" ${tip(n,[[C[i],"",v+"% · R$ "+nf(213*v/100)+" mil"]])} d="M${x0},${sy}C${x0+k},${sy} ${x1-k},${ty} ${x1},${ty}V${ty+h}C${x1-k},${ty+h} ${x0+k},${sy+h} ${x0},${sy+h}Z" fill="${C[i]}" fill-opacity=".35"/>
+      <rect x="${x1}" y="${ty}" width="${nw}" height="${h}" rx="4" fill="${C[i]}"/><text x="${x1+nw+8}" y="${ty+h/2}" class="ink">${n}</text><text x="${x1+nw+8}" y="${ty+h/2+14}">${v}%</text>`}).join("");
+  return card({tipo:"Fluxo (Sankey)",titulo:"Para onde vai a receita",sub:"Receita recorrente do mês por linha de serviço",svg:svg(W,H,"Fluxo da receita por linha de serviço",body),table:table(["Linha","%","R$ mil"],D.map(([n,v])=>[n,v,nf(213*v/100)]))});
+}
+
+/* 21. Orçamento por categoria (progresso com status) */
+function budget(){
+  const B=[["Equipe de campo",86,120],["Peças e inversores",118,110],["Veículos",41,60],["Software",19,24],["Treinamento",6,15]];
+  const W=420,rowH=44,H=B.length*rowH,iw=W-8;
+  const body=B.map(([n,g,o],i)=>{const p=g/o,yy=i*rowH,st=p>1?["var(--vt-red)","✕ Estourou"]:p>.85?["var(--vt-s2)","! Atenção"]:["var(--vt-green)","✓ No limite"];
+    return `<text x="0" y="${yy+14}" class="ink">${n}</text><text x="${iw}" y="${yy+14}" text-anchor="end">R$ ${nf(g)} de ${nf(o)} mil · <tspan style="fill:${st[0]};font-weight:600">${st[1]}</tspan></text>
+     <rect x="0" y="${yy+22}" width="${iw}" height="10" rx="5" fill="var(--vt-fill)"/><rect class="mk a-x" style="animation-delay:${i*.08}s" ${tip(n,[["","Gasto","R$ "+nf(g)+" mil"],["","Orçado","R$ "+nf(o)+" mil"],["","Uso",nf(p*100)+"%"]])} x="0" y="${yy+22}" width="${Math.min(1,p)*iw}" height="10" rx="5" fill="${p>1?"var(--vt-red)":C[0]}"/>`}).join("");
+  return card({tipo:"Progresso por categoria",titulo:"Orçamento do trimestre",sub:"Gasto contra orçado; o status vem escrito, não só na cor",svg:svg(W,H,"Barras de progresso do orçamento por categoria",body),table:table(["Categoria","Gasto","Orçado","%"],B.map(([n,g,o])=>[n,nf(g),nf(o),nf(g/o*100)+"%"]))});
+}
+
+/* 22. Previsão com faixa de incerteza */
+function forecast(){
+  const N=18,F=6,hist=Array.from({length:N},(_,i)=>150+i*6+Math.sin(i/2)*12+r()*10),last=hist[N-1];
+  const fc=Array.from({length:F+1},(_,k)=>last+k*7),band=fc.map((v,k)=>k*6);
+  const W=560,H=240,ml=4,mr=44,mt=12,mb=24,iw=W-ml-mr,ih=H-mt-mb,mn=100,max=Math.ceil(Math.max(...fc.map((v,k)=>v+band[k]))/50)*50,y=v=>mt+ih-(v-mn)/(max-mn)*ih,x=i=>ml+i/(N+F-1)*iw;
+  const lab=i=>{const d=new Date(2026,0,1);d.setMonth(d.getMonth()+i-12);return `${MES3[d.getMonth()]}/${String(d.getFullYear()).slice(2)}`};
+  const up=fc.map((v,k)=>[x(N-1+k),y(v+band[k])]),dn=fc.map((v,k)=>[x(N-1+k),y(v-band[k])]).reverse();
+  const cols=Array.from({length:N+F},(_,i)=>{const isF=i>=N-1&&i>N-1,k=i-(N-1),v=i<N?hist[i]:fc[k];
+    return `<g class="col" ${tip(lab(i),i<N?[[C[0],"Real",nf(v)+" clientes"]]:[[C[2],"Previsão",nf(v)+" clientes"],["","Faixa",`${nf(v-band[k])} a ${nf(v+band[k])}`]])}><rect x="${x(i)-iw/(N+F-1)/2}" y="${mt}" width="${iw/(N+F-1)}" height="${ih}" fill="transparent"/><line class="rule" x1="${x(i)}" x2="${x(i)}" y1="${mt}" y2="${mt+ih}" stroke="var(--vt-ink3)"/><circle class="pt" cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${i<N?C[0]:C[2]}" stroke="var(--vt-card)" stroke-width="2"/></g>`}).join("");
+  const body=grid(W,ml,mr,y,[mn,(mn+max)/2,max],t=>nf(t))
+   +`<rect x="${x(N-1)}" y="${mt}" width="${x(N+F-1)-x(N-1)}" height="${ih}" fill="var(--vt-fill)" opacity=".5"/><text x="${x(N-1)+6}" y="${mt+14}">previsão</text>`
+   +`<path class="a-fade" d="M${up.map(p=>p.join(",")).join("L")}L${dn.map(p=>p.join(",")).join("L")}Z" fill="${C[2]}" fill-opacity=".18"/>`
+   +`<path class="a-draw" pathLength="1" d="${mono(hist.map((v,i)=>[x(i),y(v)]))}" fill="none" stroke="${C[0]}" stroke-width="2" stroke-linecap="round"/>`
+   +`<path d="${mono(fc.map((v,k)=>[x(N-1+k),y(v)]))}" fill="none" stroke="${C[2]}" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>`
+   +Array.from({length:N+F},(_,i)=>i%3===0?`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${lab(i)}</text>`:"").join("")+cols;
+  return card({tipo:"Previsão",titulo:"Clientes ativos e projeção",sub:"18 meses reais e 6 projetados, com faixa de incerteza",span:"s8",svg:svg(W,H,"Linha de clientes com previsão e faixa de incerteza",body),legend:legend([["Real",C[0],1],["Previsão",C[2],1],["Faixa provável",`color-mix(in srgb,${C[2]} 30%,transparent)`]]),table:table(["Mês","Clientes","Tipo"],Array.from({length:N+F},(_,i)=>[lab(i),nf(i<N?hist[i]:fc[i-N+1]),i<N?"Real":"Previsão"]))});
+}
+
 V.graficos=()=>`<section class="sec"><div class="vt">
-  <div class="vt-intro"><div><h2>Gráficos</h2><p>Dezessete tipos de gráfico no mesmo padrão visual: tooltip ao passar o mouse, animação de entrada, legenda e tabela com os dados. As cores foram testadas para daltonismo nos temas claro e escuro.</p></div>
+  <div class="vt-intro"><div><h2>Gráficos</h2><p>Vinte e dois tipos de gráfico no mesmo padrão visual: tooltip ao passar o mouse, animação de entrada, legenda e tabela com os dados. As cores foram testadas para daltonismo nos temas claro e escuro.</p></div>
   <div style="display:flex;gap:8px;align-items:center"><span class="vt-tag">Dados de exemplo</span><button class="gx-replay" id="gxReplay">Repetir animações</button></div></div>
-  <div class="gx-grid gx-anim" id="gxGrid">${kpis()}${multiLine()}${donut()}${stackedArea()}${gauge()}${grouped()}${stacked()}${ranking()}${range()}${heat()}${scatter()}${histo()}${funnel()}${waterfall()}${bullet()}${radial()}${gantt()}</div>
+  <div class="gx-grid gx-anim" id="gxGrid">${kpis()}${multiLine()}${donut()}${stackedArea()}${gauge()}${forecast()}${radial()}${combo()}${grouped()}${stacked()}${diverging()}${sankey()}${ranking()}${range()}${heat()}${scatter()}${histo()}${funnel()}${waterfall()}${bullet()}${budget()}${gantt()}</div>
 </div></section>`;
 
 AFTER.graficos=()=>{

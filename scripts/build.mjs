@@ -29,14 +29,16 @@ data.sistemas.sort((a, b) => (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0) || a.em
 data.diretorios.sort((a, b) => a.tipo.localeCompare(b.tipo, "pt-BR") || a.nome.localeCompare(b.nome, "pt-BR"));
 data.componentes.sort((a, b) => a.nome.localeCompare(b.nome, "en"));
 
-const tpl = readFileSync(join(root, "src", "index.html"), "utf8");
+// Montagem: src/index.html (casca) + src/base.css + secoes/*.css  |  src/app.js + secoes/*.js + src/rotas.js
+const src = f => readFileSync(join(root, "src", f), "utf8");
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 mkdirSync(join(root, "dist"), { recursive: true });
-// Seções extras: cada par src/secoes/<nome>.css + <nome>.js entra na página na ordem ORDEM
+// Seções extras: cada par src/secoes/<nome>.css + <nome>.js entra na página nesta ordem
 const ORDEM = ["vitrine", "graficos", "animacoes", "laboratorio", "gif"];
-const sec = ext => ORDEM.filter(n => existsSync(join(root, "src", "secoes", `${n}.${ext}`))).map(n => readFileSync(join(root, "src", "secoes", `${n}.${ext}`), "utf8")).join("\n");
-const vcss = sec("css");
-const vjs = sec("js");
-const out = tpl.replace("/*__DATA__*/null", () => json).replace("/*__SECOES_CSS__*/", () => vcss).replace("/*__SECOES_JS__*/", () => vjs);
+const sec = ext => ORDEM.filter(n => existsSync(join(root, "src", "secoes", `${n}.${ext}`))).map(n => src(`secoes/${n}.${ext}`)).join("\n");
+const css = src("base.css") + "\n" + sec("css");
+const js = (src("app.js") + "\n" + sec("js") + "\n" + src("rotas.js")).replace("/*__DATA__*/null", () => json);
+const out = src("index.html").replace("/*__CSS__*/", () => css).replace("/*__JS__*/", () => js);
 writeFileSync(join(root, "dist", "index.html"), out);
 console.log(`dist/index.html · ${data.sistemas.length} sistemas · ${data.diretorios.length} diretórios · ${data.componentes.length} componentes · ${data.portais.length} portais`);
+await import("./mapa.mjs");

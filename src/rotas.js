@@ -1,0 +1,48 @@
+/* Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras. */
+
+function route(){
+  let r=location.hash.replace("#","");
+  if(!V[r]) r="inicio";
+  const view=$("#view"); const fresh=view.cloneNode(false); view.replaceWith(fresh);
+  fresh.innerHTML=V[r]();
+  AFTER[r]&&AFTER[r]();
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route); route();
+
+/* ---------- Tema ---------- */
+$("#themeBtn").addEventListener("click",()=>{
+  const cur=document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.dataset.theme = cur==="dark"?"light":"dark";
+});
+
+/* ---------- Busca geral ---------- */
+const INDEX=[
+ ...SYS.map(s=>({t:`${s.empresa} ${s.nome}`,x:s.plataformas,k:"Sistema",u:s.site})),
+ ...COMPS.map(c=>({t:c.nome,x:c.aka.join(" "),k:"Componente",u:`https://component.gallery/components/${c.slug}/`})),
+ ...DIRS.map(d=>({t:d.nome,x:d.tipo,k:"Diretório",u:d.url})),
+ ...PORTALS.map(p=>({t:p.nome,x:p.grupo,k:"Portal dev",u:p.url}))
+];
+let act=0;
+function palDraw(){
+  const q=$("#palQ").value.toLowerCase().trim();
+  const r=(q?INDEX.filter(i=>`${i.t} ${i.x||""}`.toLowerCase().includes(q)):INDEX.filter(i=>i.k==="Sistema").slice(0,8)).slice(0,40);
+  act=Math.min(act,Math.max(0,r.length-1));
+  $("#palRes").innerHTML=r.length?r.map((i,n)=>`<a href="${i.u}" target="_blank" rel="noopener" class="${n===act?"act":""}">${esc(i.t)}<small>${i.k}</small></a>`).join(""):`<div class="empty" style="padding:18px 12px">Nada encontrado para "${esc(q)}".</div>`;
+}
+function palOpen(){$("#pal").hidden=false;$("#palQ").value="";act=0;palDraw();$("#palQ").focus()}
+function palClose(){$("#pal").hidden=true}
+$("#openPal").addEventListener("click",palOpen);
+$("#pal").addEventListener("click",e=>{if(e.target.id==="pal")palClose()});
+$("#palQ").addEventListener("input",()=>{act=0;palDraw()});
+addEventListener("keydown",e=>{
+  const open=!$("#pal").hidden;
+  if((e.key==="k"&&(e.ctrlKey||e.metaKey))||(e.key==="/"&&!open&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))){e.preventDefault();palOpen();return}
+  if(!open)return;
+  const items=[...document.querySelectorAll("#palRes a")];
+  if(e.key==="Escape")palClose();
+  else if(e.key==="ArrowDown"){e.preventDefault();act=Math.min(act+1,items.length-1);palDraw()}
+  else if(e.key==="ArrowUp"){e.preventDefault();act=Math.max(act-1,0);palDraw()}
+  else if(e.key==="Enter"&&items[act]){items[act].click()}
+});

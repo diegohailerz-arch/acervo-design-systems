@@ -1,0 +1,306 @@
+# Mapa do repositório
+
+Gerado por `scripts/mapa.mjs` em cada build. Não edite à mão.
+Use `arquivo:linha` para abrir só o trecho que importa.
+
+## src/index.html (47 linhas)
+
+- `src/index.html:7` __CSS__
+- `src/index.html:45` __JS__
+
+## src/base.css (194 linhas)
+
+- `src/base.css:27` Sidebar
+- `src/base.css:39` Main
+- `src/base.css:46` Hero
+- `src/base.css:55` Stage: UI primitives with Figma-like selection
+- `src/base.css:82` Stat tiles
+- `src/base.css:90` Section
+- `src/base.css:98` List rows
+- `src/base.css:111` Filters
+- `src/base.css:122` Grid of cards (directories / components / portals)
+- `src/base.css:134` Checklist
+- `src/base.css:152` About
+- `src/base.css:159` Command palette
+- `src/base.css:170` Responsive
+
+## src/app.js (254 linhas)
+
+- `src/app.js:1` Dados injetados por scripts/build.mjs a partir de data/*.json
+- `src/app.js:2` constante DATA
+- `src/app.js:3` constante SYS
+- `src/app.js:4` constante CATS
+- `src/app.js:6` Utilidades
+- `src/app.js:15` constante ROUTES
+- `src/app.js:21` função sysRow()
+- `src/app.js:31` função linkCard()
+- `src/app.js:33` Glifos dos componentes, desenhados em HTML com tokens
+- `src/app.js:34` função glyph()
+- `src/app.js:103` Views
+- `src/app.js:107` bloco inicio()
+- `src/app.js:143` bloco sistemas()
+- `src/app.js:156` bloco diretorios()
+- `src/app.js:165` bloco componentes()
+- `src/app.js:174` bloco portais()
+- `src/app.js:182` bloco checklist()
+- `src/app.js:191` bloco sobre()
+- `src/app.js:206` Comportamento por view
+- `src/app.js:207` constante AFTER
+- `src/app.js:208` bloco inicio()
+- `src/app.js:209` bloco sistemas()
+- `src/app.js:221` bloco diretorios()
+- `src/app.js:227` bloco componentes()
+- `src/app.js:239` bloco checklist()
+
+## src/rotas.js (49 linhas)
+
+- `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
+- `src/rotas.js:3` função route()
+- `src/rotas.js:14` Tema
+- `src/rotas.js:20` Busca geral
+- `src/rotas.js:21` constante INDEX
+- `src/rotas.js:28` função palDraw()
+- `src/rotas.js:34` função palOpen()
+- `src/rotas.js:35` função palClose()
+
+## src/secoes/animacoes.css (225 linhas)
+
+- `src/secoes/animacoes.css:1` Animações: elementos de UI com movimento. Usa os tokens --vt-*
+- `src/secoes/animacoes.css:13` 1 Ilha dinâmica
+- `src/secoes/animacoes.css:28` 2 Notificações
+- `src/secoes/animacoes.css:38` 3 Botão com estados
+- `src/secoes/animacoes.css:48` 4 Curtir
+- `src/secoes/animacoes.css:61` 5 Indicadores de carregamento
+- `src/secoes/animacoes.css:78` 6 Anel de download
+- `src/secoes/animacoes.css:88` 7 Skeleton
+- `src/secoes/animacoes.css:100` 8 Contador rolante
+- `src/secoes/animacoes.css:106` 9 Tab bar
+- `src/secoes/animacoes.css:115` 10 Accordion
+- `src/secoes/animacoes.css:126` 11 Aparelho (sheet e lista)
+- `src/secoes/animacoes.css:140` 12 Deslizar para excluir
+- `src/secoes/animacoes.css:150` 13 Cartão 3D
+- `src/secoes/animacoes.css:158` 14 Carrossel
+- `src/secoes/animacoes.css:167` 15 Chat
+- `src/secoes/animacoes.css:177` 16 Play/pause
+- `src/secoes/animacoes.css:189` 17 Confete
+- `src/secoes/animacoes.css:194` 18 Menu de contexto
+- `src/secoes/animacoes.css:206` 19 Lista de tarefas
+- `src/secoes/animacoes.css:217` 20 Texto que aparece
+
+## src/secoes/animacoes.js (155 linhas)
+
+- `src/secoes/animacoes.js:1` Animações: 20 elementos de UI com movimento
+- `src/secoes/animacoes.js:16` constante NOTIFS
+- `src/secoes/animacoes.js:19` página #animacoes
+- `src/secoes/animacoes.js:44` comportamento #animacoes
+- `src/secoes/animacoes.js:48` Ilha
+- `src/secoes/animacoes.js:52` Notificações
+- `src/secoes/animacoes.js:59` Botão com estados
+- `src/secoes/animacoes.js:63` Curtir
+- `src/secoes/animacoes.js:66` Download
+- `src/secoes/animacoes.js:73` Skeleton
+- `src/secoes/animacoes.js:79` Odômetro
+- `src/secoes/animacoes.js:84` Tab bar
+- `src/secoes/animacoes.js:89` Accordion
+- `src/secoes/animacoes.js:92` Folha arrastável
+- `src/secoes/animacoes.js:100` Deslizar para excluir
+- `src/secoes/animacoes.js:110` Cartão 3D
+- `src/secoes/animacoes.js:116` Carrossel
+- `src/secoes/animacoes.js:120` Conversa
+- `src/secoes/animacoes.js:126` Play
+- `src/secoes/animacoes.js:129` Confete
+- `src/secoes/animacoes.js:140` Menu de contexto
+- `src/secoes/animacoes.js:146` Título
+- `src/secoes/animacoes.js:150` Botões Repetir
+
+## src/secoes/gif.css (19 linhas)
+
+- `src/secoes/gif.css:1` Gravação de GIF: botão em cada card e janela com o resultado
+
+## src/secoes/gif.js (75 linhas)
+
+- `src/secoes/gif.js:1` Gravar GIF: botão em cada card da Vitrine, Gráficos, Animações e Laboratório
+- `src/secoes/gif.js:3` constante SHOT
+- `src/secoes/gif.js:4` constante GIFENC
+- `src/secoes/gif.js:5` constante SECOES
+- `src/secoes/gif.js:6` constante DUR
+- `src/secoes/gif.js:7` constante MAXW
+- `src/secoes/gif.js:14` Recomeça as animações CSS e Web Animations do card, para o GIF pegar do início
+- `src/secoes/gif.js:15` função restart()
+- `src/secoes/gif.js:20` função modal()
+- `src/secoes/gif.js:68` função decorar()
+
+## src/secoes/graficos.css (52 linhas)
+
+- `src/secoes/graficos.css:1` Gráficos: usa os tokens --vt-* da Vitrine
+- `src/secoes/graficos.css:35` Animações de entrada (desligadas com movimento reduzido)
+
+## src/secoes/graficos.js (270 linhas)
+
+- `src/secoes/graficos.js:1` Gráficos: 22 tipos com tooltip, animação de entrada e tabela (dados de exemplo)
+- `src/secoes/graficos.js:4` constante SEQ
+- `src/secoes/graficos.js:8` função rng()
+- `src/secoes/graficos.js:10` constante MES3
+- `src/secoes/graficos.js:11` função nice()
+- `src/secoes/graficos.js:12` função grid()
+- `src/secoes/graficos.js:13` função topBar()
+- `src/secoes/graficos.js:14` função rightBar()
+- `src/secoes/graficos.js:15` função mono()
+- `src/secoes/graficos.js:23` 1. Linhas múltiplas
+- `src/secoes/graficos.js:24` função multiLine()
+- `src/secoes/graficos.js:37` 2. Rosca
+- `src/secoes/graficos.js:38` função donut()
+- `src/secoes/graficos.js:47` 3. Área empilhada
+- `src/secoes/graficos.js:48` função stackedArea()
+- `src/secoes/graficos.js:60` 4. Medidor
+- `src/secoes/graficos.js:61` função gauge()
+- `src/secoes/graficos.js:69` 5. Barras agrupadas
+- `src/secoes/graficos.js:70` função grouped()
+- `src/secoes/graficos.js:78` 6. Barras empilhadas
+- `src/secoes/graficos.js:79` função stacked()
+- `src/secoes/graficos.js:88` 7. Ranking horizontal
+- `src/secoes/graficos.js:89` função ranking()
+- `src/secoes/graficos.js:96` 8. Faixa (mín–máx)
+- `src/secoes/graficos.js:97` função range()
+- `src/secoes/graficos.js:104` 9. Mapa de calor (calendário)
+- `src/secoes/graficos.js:105` função heat()
+- `src/secoes/graficos.js:117` 10. Dispersão
+- `src/secoes/graficos.js:118` função scatter()
+- `src/secoes/graficos.js:126` 11. Histograma
+- `src/secoes/graficos.js:127` função histo()
+- `src/secoes/graficos.js:134` 12. Funil
+- `src/secoes/graficos.js:135` função funnel()
+- `src/secoes/graficos.js:143` 13. Cascata
+- `src/secoes/graficos.js:144` função waterfall()
+- `src/secoes/graficos.js:154` 14. Bullet
+- `src/secoes/graficos.js:155` função bullet()
+- `src/secoes/graficos.js:166` 15. Linha do tempo (Gantt)
+- `src/secoes/graficos.js:167` função gantt()
+- `src/secoes/graficos.js:176` 16. KPIs com sparkline
+- `src/secoes/graficos.js:177` função kpis()
+- `src/secoes/graficos.js:186` 17. Barras radiais
+- `src/secoes/graficos.js:187` função radial()
+- `src/secoes/graficos.js:193` função downBar()
+- `src/secoes/graficos.js:195` 18. Barras divergentes
+- `src/secoes/graficos.js:196` função diverging()
+- `src/secoes/graficos.js:205` 19. Barras com linha de meta (mesma unidade, um eixo só)
+- `src/secoes/graficos.js:206` função combo()
+- `src/secoes/graficos.js:215` 20. Fluxo (Sankey de um nível)
+- `src/secoes/graficos.js:216` função sankey()
+- `src/secoes/graficos.js:226` 21. Orçamento por categoria (progresso com status)
+- `src/secoes/graficos.js:227` função budget()
+- `src/secoes/graficos.js:236` 22. Previsão com faixa de incerteza
+- `src/secoes/graficos.js:237` função forecast()
+- `src/secoes/graficos.js:254` página #graficos
+- `src/secoes/graficos.js:260` comportamento #graficos
+
+## src/secoes/laboratorio.css (38 linhas)
+
+- `src/secoes/laboratorio.css:1` Laboratório: demos com bibliotecas externas. Reusa .an-card/.an-stage/.an-meta
+- `src/secoes/laboratorio.css:11` Motion: bola com mola
+- `src/secoes/laboratorio.css:16` Motion: lista
+- `src/secoes/laboratorio.css:21` Anime.js: grade
+- `src/secoes/laboratorio.css:25` Anime.js: traço
+- `src/secoes/laboratorio.css:28` Konva
+- `src/secoes/laboratorio.css:31` Two.js
+- `src/secoes/laboratorio.css:35` Lottie
+
+## src/secoes/laboratorio.js (142 linhas)
+
+- `src/secoes/laboratorio.js:1` Laboratório: demos reais com Motion, Anime.js, Konva, Two.js e Lottie
+- `src/secoes/laboratorio.js:3` constante CDN
+- `src/secoes/laboratorio.js:4` constante LIBS
+- `src/secoes/laboratorio.js:11` Carrega um script uma vez só; compartilhado com a gravação de GIF
+- `src/secoes/laboratorio.js:22` Animação Lottie feita à mão: anel que pulsa, ponto que quica e quadrado girando
+- `src/secoes/laboratorio.js:26` constante LOTTIE
+- `src/secoes/laboratorio.js:35` constante ITENS
+- `src/secoes/laboratorio.js:37` página #laboratorio
+- `src/secoes/laboratorio.js:74` comportamento #laboratorio
+- `src/secoes/laboratorio.js:79` Motion
+- `src/secoes/laboratorio.js:92` Anime.js
+- `src/secoes/laboratorio.js:102` Konva
+- `src/secoes/laboratorio.js:118` Two.js
+- `src/secoes/laboratorio.js:130` Lottie
+
+## src/secoes/vitrine.css (159 linhas)
+
+- `src/secoes/vitrine.css:1` Vitrine: componentes no estilo das interfaces da Apple. Tokens próprios, escopados em .vt
+- `src/secoes/vitrine.css:41` Segmented control
+- `src/secoes/vitrine.css:48` Calendar
+- `src/secoes/vitrine.css:75` Charts
+- `src/secoes/vitrine.css:89` Rings
+- `src/secoes/vitrine.css:99` Storage bar
+- `src/secoes/vitrine.css:108` Settings list
+- `src/secoes/vitrine.css:121` Switch
+- `src/secoes/vitrine.css:127` Slider
+- `src/secoes/vitrine.css:133` Stepper
+- `src/secoes/vitrine.css:140` Wheel picker
+- `src/secoes/vitrine.css:149` Buttons
+
+## src/secoes/vitrine.js (281 linhas)
+
+- `src/secoes/vitrine.js:1` Vitrine: componentes no estilo Apple (dados de exemplo)
+- `src/secoes/vitrine.js:3` constante MESES
+- `src/secoes/vitrine.js:4` constante MES3
+- `src/secoes/vitrine.js:5` constante DIAS
+- `src/secoes/vitrine.js:6` constante DIAS3
+- `src/secoes/vitrine.js:13` Gerador determinístico para os dados de exemplo
+- `src/secoes/vitrine.js:14` função rng()
+- `src/secoes/vitrine.js:16` Eventos de exemplo, relativos a hoje
+- `src/secoes/vitrine.js:17` constante HOJE
+- `src/secoes/vitrine.js:19` constante EVENTOS
+- `src/secoes/vitrine.js:29` função calHTML()
+- `src/secoes/vitrine.js:45` função eventsHTML()
+- `src/secoes/vitrine.js:54` Dados dos gráficos
+- `src/secoes/vitrine.js:55` função geracao()
+- `src/secoes/vitrine.js:62` constante PER
+- `src/secoes/vitrine.js:65` Curva monotônica (Fritsch–Carlson): não passa abaixo de zero entre pontos
+- `src/secoes/vitrine.js:66` função monotone()
+- `src/secoes/vitrine.js:77` função niceMax()
+- `src/secoes/vitrine.js:79` função lineChart()
+- `src/secoes/vitrine.js:112` constante TELA
+- `src/secoes/vitrine.js:114` função barChart()
+- `src/secoes/vitrine.js:134` constante ANEIS
+- `src/secoes/vitrine.js:135` função ringsSVG()
+- `src/secoes/vitrine.js:143` constante ARMAZ
+- `src/secoes/vitrine.js:144` constante TOTAL
+- `src/secoes/vitrine.js:146` constante ICON
+- `src/secoes/vitrine.js:157` função isDark()
+- `src/secoes/vitrine.js:159` página #vitrine
+- `src/secoes/vitrine.js:227` comportamento #vitrine
+- `src/secoes/vitrine.js:228` Calendário
+- `src/secoes/vitrine.js:243` Linha
+- `src/secoes/vitrine.js:252` Barras
+- `src/secoes/vitrine.js:256` Redesenha ao mudar a largura
+- `src/secoes/vitrine.js:261` Slider
+- `src/secoes/vitrine.js:264` Stepper
+- `src/secoes/vitrine.js:269` Modo escuro pelo switch
+- `src/secoes/vitrine.js:272` Roda de horário
+
+## scripts/build.mjs (45 linhas)
+
+- `scripts/build.mjs:37` constante ORDEM
+
+## scripts/buscar.mjs (28 linhas)
+
+- (sem marcadores)
+
+## scripts/check-links.mjs (44 linhas)
+
+- `scripts/check-links.mjs:8` constante LINK_KEYS
+- `scripts/check-links.mjs:9` constante UA
+
+## scripts/mapa.mjs (52 linhas)
+
+- `scripts/mapa.mjs:18` constante RX
+
+## Dados (data/*.json)
+
+| Arquivo | Itens | Por categoria |
+|---|---|---|
+| sistemas.json | 139 | big 22 · saas 34 · fin 11 · cons 19 · midia 4 · gov 16 · oss 33 · Brasil 5 |
+| diretorios.json | 95 | Guia 9 · Base de dados 6 · Componentes 9 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 6 · Acessibilidade 6 · Ferramentas 7 · Gráficos e calendários 19 · Animação e motion 13 · Inspiração 5 · UI kits e recursos 1 |
+| componentes.json | 60 | — |
+| portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
+
+Para achar um item: `node scripts/buscar.mjs <termo>` (mostra arquivo:linha).

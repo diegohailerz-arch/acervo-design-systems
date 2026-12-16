@@ -169,6 +169,24 @@
  },
  { "nome": "gifenc", "url": "https://github.com/mattdesl/gifenc", "tipo": "Animação e motion", "desc": "Codificador de GIF rápido em JavaScript, para exportar animações."
  },
- { "nome": "affectUI", "url": "https://www.affectui.com", "tipo": "Componentes", "desc": "Componentes React para interfaces de agentes de IA: chamadas de ferramenta, rastros, aprovações e handoffs."
+ { "nome": "affectUI", "url": "https://www.affectui.com", "tipo": "Componentes", "desc": "Mais de 150 componentes React para produtos de IA: chamadas de ferramenta, rastros, aprovações, telas e blocos. Um arquivo por componente."
+ },
+ { "nome": "Land-book", "url": "https://land-book.com", "tipo": "Inspiração", "desc": "Galeria de landing pages e sites, filtrável por tipo, estilo e setor."
+ },
+ { "nome": "Saaspo", "url": "https://saaspo.com", "tipo": "Inspiração", "desc": "Coleção de sites de empresas SaaS, organizada por seção da página."
+ },
+ { "nome": "Footer.design", "url": "https://www.footer.design", "tipo": "Inspiração", "desc": "Galeria dedicada só a rodapés de sites."
+ },
+ { "nome": "Inspora", "url": "https://www.inspora.design", "tipo": "Inspiração", "desc": "Referências curadas de sites, logos, apps e ícones."
+ },
+ { "nome": "60fps", "url": "https://60fps.design", "tipo": "Inspiração", "desc": "Animações de apps iOS gravadas e analisadas quadro a quadro."
+ },
+ { "nome": "Bencho", "url": "https://bencho.dev", "tipo": "Componentes", "desc": "Componentes interativos e microinterações em React, ajustáveis ao vivo, com código para copiar."
+ },
+ { "nome": "BoardUI", "url": "https://www.boardui.com", "tipo": "Componentes", "desc": "Design system em React para dashboards e produtos com agentes: 105 componentes e 19 cards de gráfico."
+ },
+ { "nome": "HorizonX", "url": "https://horizonx.so", "tipo": "UI kits e recursos", "desc": "Kits de UI no Figma, fundos animados com shader, texturas, mockups e componentes React."
+ },
+ { "nome": "Mebius Charts", "url": "https://www.mebius.design/freebies/charts", "tipo": "Gráficos e calendários", "desc": "62 gráficos animados em React e Figma, grátis para ver; só o código de 10 deles é MIT."
  }
 ]

@@ -1,0 +1,48 @@
+# Acervo de Design Systems
+
+Página única (HTML estático) com design systems, diretórios, componentes, portais dev, vitrine estilo Apple, gráficos, animações, laboratório de bibliotecas e gravação de GIF. Sem framework e sem dependências npm: só Node 18+.
+
+## Como achar algo sem ler tudo
+
+1. Abra `docs/MAPA.md`: lista cada função, seção e bloco com `arquivo:linha`.
+2. Ou rode `node scripts/buscar.mjs <termo>` (ignora acentos; `--dados` ou `--codigo` para filtrar).
+3. Leia só o trecho com `offset`/`limit`. Nenhum arquivo de código passa de ~300 linhas.
+
+**Nunca leia `dist/index.html`**: é gerado, tem ~220 KB e repete tudo de `src/` e `data/`.
+
+## Onde fica cada coisa
+
+| Quero mudar… | Arquivo |
+|---|---|
+| Um design system, diretório, componente ou portal | `data/sistemas.json`, `data/diretorios.json`, `data/componentes.json`, `data/portais.json` |
+| Itens do checklist | `data/checklist.json` |
+| Menu lateral, rotas, páginas de lista (Sistemas, Diretórios…) | `src/app.js` (`ROUTES`, `V`, `AFTER`) |
+| Busca Ctrl+K, tema, roteamento por hash | `src/rotas.js` |
+| Cores do site, sidebar, cards de lista | `src/base.css` (tokens `--bg --fg --accent…` no topo) |
+| Casca HTML (sidebar, painel, busca) | `src/index.html` |
+| Vitrine estilo Apple (calendário, anéis, ajustes…) | `src/secoes/vitrine.{css,js}` — tokens `--vt-*` |
+| Gráficos (22 tipos, um `function` por tipo) | `src/secoes/graficos.{css,js}` — prefixo `gx-` |
+| Animações (20 cards) | `src/secoes/animacoes.{css,js}` — prefixo `an-` |
+| Laboratório (Motion, Anime.js, Konva, Two.js, Lottie) | `src/secoes/laboratorio.{css,js}` — prefixo `lab-` |
+| Botão Gravar GIF | `src/secoes/gif.{css,js}` — prefixo `gif-` |
+| Montagem da página e validação dos dados | `scripts/build.mjs` |
+
+## Convenções
+
+- **Dados novos vão em `data/*.json`**, nunca no código. Esquema de cada arquivo no `README.md`. Categorias de sistema (`cat`): `big saas fin cons midia gov oss`; `br: true` = Brasil; `destaque: true` = página inicial.
+- **Seção nova**: crie `src/secoes/<nome>.css` e `.js`, registre em `ORDEM` (`scripts/build.mjs`) e em `ROUTES` (`src/app.js`). No JS, defina `V.<nome> = () => html` e `AFTER.<nome> = () => { ... }` dentro de um IIFE.
+- **Cores só por token** (`var(--vt-s1)` etc.), com versões clara e escura. Séries de gráfico: `--vt-s1..s4` (validadas para daltonismo); nunca crie uma quinta cor, agrupe em "Outros".
+- Cada seção usa seu prefixo de classe (`vt- gx- an- lab- gif-`) para não colidir.
+- Bibliotecas externas só de `cdn.jsdelivr.net`/`cdnjs`, com versão exata, carregadas sob demanda via `window.acervoLoad(url, global)`.
+- Não use `id` igual ao nome global de uma biblioteca (ex.: `id="lottie"` sobrescreve `window.lottie`).
+- Texto da interface em português do Brasil.
+
+## Fluxo de trabalho (sempre)
+
+```bash
+node scripts/build.mjs        # gera dist/index.html e docs/MAPA.md
+node scripts/check-links.mjs  # só se mexeu em data/; 0 quebrados para seguir
+git add -A && git commit      # um commit por mudança
+```
+
+Depois republicar `dist/index.html` no artifact https://claude.ai/artifact/R3YdPx7mkRZcV71KdGLTgg (mesmo `url`, com `capabilities: {downloads: true}` já gravado).

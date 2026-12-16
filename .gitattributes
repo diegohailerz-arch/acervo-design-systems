@@ -1,0 +1,6 @@
+# Fins de linha LF em todos os arquivos de texto (evita avisos e diffs falsos no Windows)
+* text=auto eol=lf
+
+# Arquivos gerados: o GitHub esconde do diff e das estatísticas de linguagem
+dist/** linguist-generated=true -diff
+docs/MAPA.md linguist-generated=true

@@ -11,15 +11,22 @@ data/
   componentes.json   componentes com nomes alternativos e slug do component.gallery
   portais.json       portais de documentação para desenvolvedores
   checklist.json     itens do checklist, agrupados
-src/index.html       página (HTML, CSS e JS); recebe os dados no build
+src/index.html       casca HTML (sidebar, painel, busca)
+src/base.css         tokens de tema e estilos das páginas de lista
+src/app.js           dados, rotas (ROUTES), páginas de lista (V/AFTER)
+src/rotas.js         roteamento por hash, tema e busca Ctrl+K
 src/secoes/          seções interativas, cada uma com .css e .js:
   vitrine            calendário, gráficos, anéis, ajustes, seletores (estilo Apple)
-  graficos           17 tipos de gráfico com tooltip, animação e tabela
+  graficos           22 tipos de gráfico com tooltip, animação e tabela
   animacoes          20 elementos de UI animados (molas, gestos, microinterações)
   laboratorio        demos com Motion, Anime.js, Konva, Two.js e Lottie (carregadas sob demanda)
   gif                botão Gravar GIF em todos os cards (modern-screenshot + gifenc)
 scripts/build.mjs    valida os dados e gera dist/index.html
 scripts/check-links.mjs  testa todos os links dos arquivos em data/
+scripts/mapa.mjs     gera docs/MAPA.md (índice arquivo:linha; roda no build)
+scripts/buscar.mjs   busca um termo em data/, src/ e scripts/
+docs/MAPA.md         índice gerado para achar código sem ler tudo
+CLAUDE.md            guia para IA: onde fica cada coisa e convenções
 dist/index.html      página pronta, um arquivo só, abre direto no navegador
 ```
 
@@ -28,6 +35,7 @@ dist/index.html      página pronta, um arquivo só, abre direto no navegador
 ```bash
 npm run build        # gera dist/index.html
 npm run check-links  # lista links quebrados (404, DNS, certificado) e bloqueados para robôs
+npm run buscar -- termo   # acha arquivo:linha de qualquer coisa
 ```
 
 Sem dependências: só Node 18 ou mais novo.
