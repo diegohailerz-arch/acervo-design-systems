@@ -1,0 +1,18 @@
+/* Gravação de GIF: botão em cada card e janela com o resultado */
+.gif-host{position:relative}
+.gif-btn{all:unset;cursor:pointer;position:absolute;right:10px;bottom:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;font-family:var(--vt-font);font-size:12px;font-weight:600;color:var(--vt-ink);background:color-mix(in srgb,var(--vt-card) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:5px 10px 5px 8px;box-shadow:0 0 0 .5px var(--vt-sep),0 4px 12px -4px rgba(0,0,0,.2);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.gif-host:hover > .gif-btn,.gif-btn:focus-visible,.gif-btn.busy{opacity:1;transform:none}
+@media (hover:none){.gif-btn{opacity:1;transform:none}}
+.gif-btn i{width:9px;height:9px;border-radius:50%;background:var(--vt-red)}
+.gif-btn.busy i{animation:gif-blink 1s infinite}
+@keyframes gif-blink{50%{opacity:.25}}
+.gif-host.gif-rec{outline:2px solid var(--vt-red);outline-offset:3px}
+.gif-modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.gif-box{background:var(--vt-card);color:var(--vt-ink);border-radius:20px;max-width:min(640px,100%);max-height:100%;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px;font-family:var(--vt-font);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.gif-box h3{margin:0;font-size:17px}
+.gif-box img{max-width:100%;border-radius:12px;background:var(--vt-bg);align-self:center}
+.gif-box p{margin:0;font-size:13px;color:var(--vt-ink2)}
+.gif-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.gif-actions a,.gif-actions button{font-size:14px;padding:9px 14px;border-radius:10px;text-decoration:none}
+.gif-progress{height:6px;border-radius:3px;background:var(--vt-fill);overflow:hidden}
+.gif-progress b{display:block;height:100%;width:0;background:var(--vt-blue);transition:width .2s}

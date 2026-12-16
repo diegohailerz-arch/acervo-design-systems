@@ -1,0 +1,37 @@
+/* Laboratório: demos com bibliotecas externas. Reusa .an-card/.an-stage/.an-meta */
+.lab-lib{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--vt-blue)}
+.lab-lib a{color:inherit;text-decoration:none}
+.lab-lib a:hover{text-decoration:underline}
+.lab-code{margin:0 8px 8px;background:var(--vt-bg);border-radius:12px;font-family:var(--mono);font-size:11.5px;line-height:1.55;color:var(--vt-ink2);padding:10px 12px;overflow-x:auto;white-space:pre}
+.lab-code b{color:var(--vt-ink);font-weight:500}
+.lab-status{font-size:12px;color:var(--vt-ink3)}
+.lab-ctrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.lab-ctrls .vt-btn{font-size:13px;padding:7px 12px;border-radius:9px}
+
+/* Motion: bola com mola */
+.lab-ball{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5AC8FA,var(--vt-s1) 60%);box-shadow:0 12px 24px -10px var(--vt-s1);cursor:grab;touch-action:none;will-change:transform}
+.lab-ball:active{cursor:grabbing}
+.lab-anchor{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--vt-ink3);left:50%;top:50%;margin:-4px}
+
+/* Motion: lista */
+.lab-list{width:100%;max-width:260px;display:flex;flex-direction:column;gap:6px;min-height:170px}
+.lab-list div{background:var(--vt-card);border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:10px;font-size:14px;box-shadow:var(--vt-shadow)}
+.lab-list i{width:26px;height:26px;border-radius:8px;flex:none}
+
+/* Anime.js: grade */
+.lab-dots{display:grid;grid-template-columns:repeat(14,1fr);gap:8px;width:100%;max-width:300px}
+.lab-dots span{aspect-ratio:1;border-radius:50%;background:var(--vt-ink3);cursor:pointer;will-change:transform}
+
+/* Anime.js: traço */
+.lab-draw svg{width:100%;max-width:260px;height:auto;overflow:visible}
+
+/* Konva */
+.lab-konva{width:100%;height:240px;border-radius:12px;background:var(--vt-card);overflow:hidden}
+
+/* Two.js */
+.lab-two{width:100%;height:220px}
+.lab-two svg{width:100%;height:100%}
+
+/* Lottie */
+.lab-lottie{width:150px;height:150px}
+.lab-range{width:160px}

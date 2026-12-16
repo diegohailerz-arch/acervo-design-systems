@@ -33,7 +33,7 @@ const tpl = readFileSync(join(root, "src", "index.html"), "utf8");
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 mkdirSync(join(root, "dist"), { recursive: true });
 // Seções extras: cada par src/secoes/<nome>.css + <nome>.js entra na página na ordem ORDEM
-const ORDEM = ["vitrine", "graficos", "animacoes"];
+const ORDEM = ["vitrine", "graficos", "animacoes", "laboratorio", "gif"];
 const sec = ext => ORDEM.filter(n => existsSync(join(root, "src", "secoes", `${n}.${ext}`))).map(n => readFileSync(join(root, "src", "secoes", `${n}.${ext}`), "utf8")).join("\n");
 const vcss = sec("css");
 const vjs = sec("js");
