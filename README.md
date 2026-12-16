@@ -45,6 +45,22 @@ dist/index.html      página pronta, um arquivo só, abre direto no navegador
 
 O timbre vem do kit (`KITS` em `src/secoes/audio.js`: onda, ataque, cauda, harmônico, ganho), não da receita.
 
+### `data/trilha-elementos.json` e `data/trilha-cues.json` (Trilha sonora)
+
+Elementos de cinema sintetizados e cues (trilhas montadas). Roteiro completo em `docs/TRILHA.md`.
+
+| Arquivo | Campo | O que é |
+|---|---|---|
+| elementos | `id`, `nome`, `uso` | identificador, rótulo e quando usar |
+| elementos | `sala` | quanto do som vai para a reverberação (0 a 1) |
+| elementos | `camadas` | lista de camadas `osc` (`onda`, `ini`, `dur`, `f: [inicial, final]`, `g`, `atk`, opcionais `det` em cents e `lp: [inicial, final]`) ou `ruido` (`filtro`, `ini`, `dur`, `f`, `g`, `atk`, `q`). `atk` é a fração da duração até o pico: perto de 0 é golpe, perto de 1 é crescendo |
+| cues | `id`, `nome`, `desc`, `dur` | identificação e duração total em segundos |
+| cues | `eventos` | `[[segundo, id do elemento, ganho], …]` |
+
+Exportar: botão "Baixar WAV" na página ou `node scripts/trilha.mjs <cue|elemento|arquivo.json> saida.wav` (WAV 48 kHz estéreo).
+
+Os tipos de `data/audio.json` listados em `TRILHA_TIPOS` (`src/app.js`) aparecem na página Trilha sonora; os demais, na página Áudio.
+
 ### `data/videos.json` (Launch videos)
 
 Um item por vídeo de lançamento. Base: [lowkey.so](https://lowkey.so/) (catálogo, categorias, capítulos e números); `brief` é texto próprio em português.

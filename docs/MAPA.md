@@ -3,55 +3,58 @@
 Gerado por `scripts/mapa.mjs` em cada build. Não edite à mão.
 Use `arquivo:linha` para abrir só o trecho que importa.
 
-## src/index.html (48 linhas)
+## src/index.html (49 linhas)
 
 - `src/index.html:8` __CSS__
-- `src/index.html:46` __JS__
+- `src/index.html:47` __JS__
 
-## src/base.css (195 linhas)
+## src/base.css (196 linhas)
 
 - `src/base.css:27` Sidebar
-- `src/base.css:39` Main
-- `src/base.css:46` Hero
-- `src/base.css:55` Stage: UI primitives with Figma-like selection
-- `src/base.css:82` Stat tiles
-- `src/base.css:90` Section
-- `src/base.css:98` List rows
-- `src/base.css:111` Filters
-- `src/base.css:122` Grid of cards (directories / components / portals)
-- `src/base.css:135` Checklist
-- `src/base.css:153` About
-- `src/base.css:160` Command palette
-- `src/base.css:171` Responsive
+- `src/base.css:40` Main
+- `src/base.css:47` Hero
+- `src/base.css:56` Stage: UI primitives with Figma-like selection
+- `src/base.css:83` Stat tiles
+- `src/base.css:91` Section
+- `src/base.css:99` List rows
+- `src/base.css:112` Filters
+- `src/base.css:123` Grid of cards (directories / components / portals)
+- `src/base.css:136` Checklist
+- `src/base.css:154` About
+- `src/base.css:161` Command palette
+- `src/base.css:172` Responsive
 
-## src/app.js (297 linhas)
+## src/app.js (300 linhas)
 
 - `src/app.js:1` Dados injetados por scripts/build.mjs a partir de data/*.json
 - `src/app.js:2` constante DATA
 - `src/app.js:3` constante SYS
 - `src/app.js:4` constante CATS
 - `src/app.js:6` Utilidades
-- `src/app.js:15` constante ROUTES
-- `src/app.js:21` função sysRow()
-- `src/app.js:31` função linkCard()
-- `src/app.js:33` Glifos dos componentes, desenhados em HTML com tokens
-- `src/app.js:34` função glyph()
-- `src/app.js:99` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
-- `src/app.js:146` Views
-- `src/app.js:150` bloco inicio()
-- `src/app.js:186` bloco sistemas()
-- `src/app.js:199` bloco diretorios()
-- `src/app.js:208` bloco componentes()
-- `src/app.js:217` bloco portais()
-- `src/app.js:225` bloco checklist()
-- `src/app.js:234` bloco sobre()
-- `src/app.js:249` Comportamento por view
-- `src/app.js:250` constante AFTER
-- `src/app.js:251` bloco inicio()
-- `src/app.js:252` bloco sistemas()
-- `src/app.js:264` bloco diretorios()
-- `src/app.js:270` bloco componentes()
-- `src/app.js:282` bloco checklist()
+- `src/app.js:15` Tipos de data/audio.json que pertencem à página Trilha sonora; o resto fica em Áudio
+- `src/app.js:16` constante TRILHA_TIPOS
+- `src/app.js:17` constante REFS_TRILHA
+- `src/app.js:18` constante ROUTES
+- `src/app.js:24` função sysRow()
+- `src/app.js:34` função linkCard()
+- `src/app.js:36` Glifos dos componentes, desenhados em HTML com tokens
+- `src/app.js:37` função glyph()
+- `src/app.js:102` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
+- `src/app.js:149` Views
+- `src/app.js:153` bloco inicio()
+- `src/app.js:189` bloco sistemas()
+- `src/app.js:202` bloco diretorios()
+- `src/app.js:211` bloco componentes()
+- `src/app.js:220` bloco portais()
+- `src/app.js:228` bloco checklist()
+- `src/app.js:237` bloco sobre()
+- `src/app.js:252` Comportamento por view
+- `src/app.js:253` constante AFTER
+- `src/app.js:254` bloco inicio()
+- `src/app.js:255` bloco sistemas()
+- `src/app.js:267` bloco diretorios()
+- `src/app.js:273` bloco componentes()
+- `src/app.js:285` bloco checklist()
 
 ## src/rotas.js (56 linhas)
 
@@ -137,7 +140,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 
 - `src/secoes/audio.css:1` Áudio: mesa de sons de interface e referências. Prefixo au
 
-## src/secoes/audio.js (107 linhas)
+## src/secoes/audio.js (125 linhas)
 
 - `src/secoes/audio.js:3` constante SONS
 - `src/secoes/audio.js:5` constante KITS
@@ -147,10 +150,11 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/audio.js:26` função chiado()
 - `src/secoes/audio.js:33` Toca um som pelo id. Devolve a duração em segundos (0 se o navegador não tem Web Audio)
 - `src/secoes/audio.js:34` função tocar()
-- `src/secoes/audio.js:47` Partitura do som: tempo no eixo x, altura (log) no eixo y
-- `src/secoes/audio.js:48` função partitura()
-- `src/secoes/audio.js:60` página #audio
-- `src/secoes/audio.js:88` comportamento #audio
+- `src/secoes/audio.js:46` constante COM_SOM
+- `src/secoes/audio.js:65` Partitura do som: tempo no eixo x, altura (log) no eixo y
+- `src/secoes/audio.js:66` função partitura()
+- `src/secoes/audio.js:78` página #audio
+- `src/secoes/audio.js:106` comportamento #audio
 
 ## src/secoes/codigo.css (14 linhas)
 
@@ -362,6 +366,33 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/mola.js:57` função segmentado()
 - `src/secoes/mola.js:69` Para demos por tempo: posiciona a pílula entre os botões a e b, com progresso p
 
+## src/secoes/trilha.css (43 linhas)
+
+- `src/secoes/trilha.css:10` Linha do tempo
+- `src/secoes/trilha.css:23` Elementos
+
+## src/secoes/trilha.js (163 linhas)
+
+- `src/secoes/trilha.js:3` constante ELEM
+- `src/secoes/trilha.js:4` constante TIPOS
+- `src/secoes/trilha.js:5` constante TAXA
+- `src/secoes/trilha.js:11` Motor: funciona igual num AudioContext (ao vivo) e num OfflineAudioContext (exportação)
+- `src/secoes/trilha.js:12` função sala()
+- `src/secoes/trilha.js:18` função mesa()
+- `src/secoes/trilha.js:25` função env()
+- `src/secoes/trilha.js:31` função camada()
+- `src/secoes/trilha.js:53` Exportação: renderiza fora do tempo real e empacota em WAV 16 bits estéreo 48 kHz
+- `src/secoes/trilha.js:61` função wav()
+- `src/secoes/trilha.js:80` Ao vivo
+- `src/secoes/trilha.js:82` função vivo()
+- `src/secoes/trilha.js:83` função parar()
+- `src/secoes/trilha.js:84` função tocar()
+- `src/secoes/trilha.js:93` Desenhos
+- `src/secoes/trilha.js:94` função forma()
+- `src/secoes/trilha.js:106` função linha()
+- `src/secoes/trilha.js:114` página #trilha
+- `src/secoes/trilha.js:146` comportamento #trilha
+
 ## src/secoes/videos.css (69 linhas)
 
 - `src/secoes/videos.css:1` Launch videos: grade de referências e ficha com brief, capítulos e créditos. Prefixo lv
@@ -441,9 +472,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/vitrine.js:272` Roda de horário
 - `src/secoes/vitrine.js:280` Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js)
 
-## scripts/build.mjs (50 linhas)
+## scripts/build.mjs (54 linhas)
 
-- `scripts/build.mjs:42` constante ORDEM
+- `scripts/build.mjs:46` constante ORDEM
 
 ## scripts/buscar.mjs (28 linhas)
 
@@ -457,6 +488,10 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 ## scripts/mapa.mjs (52 linhas)
 
 - `scripts/mapa.mjs:18` constante RX
+
+## scripts/trilha.mjs (66 linhas)
+
+- (sem marcadores)
 
 ## Dados (data/*.json)
 

@@ -12,9 +12,12 @@ const arrow = `<svg width="18" height="10" viewBox="0 0 18 10" fill="currentColo
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ext = (u,t,cls="")=>`<a class="${cls}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
+/* Tipos de data/audio.json que pertencem à página Trilha sonora; o resto fica em Áudio */
+const TRILHA_TIPOS = ["Efeitos de cinema","Música livre","Instrumentos e samples","IA generativa","Compor por código","Mixagem e entrega","Teoria de trilha"];
+const REFS_TRILHA = DATA.audio.filter(r=>TRILHA_TIPOS.includes(r.tipo)), REFS_AUDIO = DATA.audio.filter(r=>!TRILHA_TIPOS.includes(r.tipo));
 const ROUTES = [
  ["inicio","Início"],["sistemas","Sistemas",SYS.length],["diretorios","Diretórios",DIRS.length],
- ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["interacoes","Interações"],["laboratorio","Laboratório"],["audio","Áudio",DATA.sons.length+DATA.audio.length],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
+ ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["interacoes","Interações"],["laboratorio","Laboratório"],["audio","Áudio",DATA.sons.length+REFS_AUDIO.length],["trilha","Trilha sonora",DATA.trilhaElementos.length+DATA.trilhaCues.length+REFS_TRILHA.length],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
 ];
 $("#nav").innerHTML = ROUTES.map(([id,l,c])=>`<a href="#${id}" data-r="${id}">${l}${c?`<small>${c}</small>`:""}</a>`).join("");
 

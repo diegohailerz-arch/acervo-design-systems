@@ -1,0 +1,42 @@
+/* Trilha sonora: linha do tempo das cues e mesa de elementos de cinema. Prefixo tr- (reusa .au-regras e .lv-fonte) */
+.tr-painel{background:var(--soft);border-radius:16px;padding:18px;margin-bottom:6px}
+.tr-painel .chip{background:var(--panel)}
+.tr-painel .chip.on{background:var(--fg)}
+.tr-acoes{margin-left:auto}
+.tr-nota{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:760px}
+.tr-nota code{font-family:var(--mono);font-size:12.5px;background:var(--soft);padding:1px 6px;border-radius:5px;color:var(--fg)}
+.tr-msg{color:var(--accent);font-family:var(--mono);font-size:12px}
+
+/* Linha do tempo */
+.tr-linha{position:relative;background:var(--panel);border-radius:12px;padding:26px 14px 12px 104px;overflow:hidden}
+.tr-regua{position:absolute;top:6px;left:104px;right:14px;height:14px}
+.tr-regua i{position:absolute;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--muted);transform:translateX(-50%)}
+.tr-faixa{position:relative;height:22px;display:flex;align-items:center}
+.tr-faixa + .tr-faixa{border-top:1px solid var(--line)}
+.tr-faixa>span{position:absolute;left:-90px;width:84px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-faixa>div{position:relative;flex:1;height:100%}
+.tr-faixa b{position:absolute;top:5px;bottom:5px;border-radius:4px;background:var(--accent);min-width:3px}
+.tr-agulha{position:absolute;top:22px;bottom:8px;left:104px;width:2px;background:var(--fg);opacity:0;pointer-events:none}
+.tr-linha.tocando .tr-agulha{animation:tr-agulha var(--d) linear}
+@keyframes tr-agulha{from{left:104px;opacity:1}to{left:calc(100% - 14px);opacity:1}}
+
+/* Elementos */
+.tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tr-elem{background:var(--soft);border-radius:14px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;min-width:0;align-items:flex-start}
+.tr-roll{all:unset;cursor:pointer;position:relative;display:block;width:100%;height:64px;border-radius:9px;background:var(--panel);overflow:hidden;transition:transform var(--duration-quick) var(--ease-smooth-out)}
+.tr-roll:active{transform:scale(var(--scale-small))}
+.tr-roll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tr-roll svg{display:block;width:100%;height:100%}
+.tr-os,.tr-ru{fill:none;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tr-os{stroke:var(--accent)}
+.tr-ru{stroke:var(--muted);stroke-dasharray:2 5}
+.tr-cur{position:absolute;top:0;bottom:0;left:2%;width:2px;background:var(--fg);opacity:0}
+.tr-elem.tocando .tr-cur{animation:au-cursor var(--d) linear}
+.tr-elem.tocando .tr-roll{box-shadow:0 0 0 1.5px var(--accent)}
+.tr-nome{width:100%;font-weight:600;font-size:16px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tr-nome small{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted)}
+.tr-uso{font-size:13.5px;color:var(--muted);line-height:1.4;flex:1}
+.tr-elem .chip{padding:3px 10px;font-family:var(--mono);font-size:11px;background:var(--panel)}
+@media (max-width:560px){.tr-linha{padding-left:14px}.tr-regua{left:14px}.tr-faixa>span{display:none}.tr-agulha{left:14px}.tr-acoes{margin-left:0}
+  @keyframes tr-agulha{from{left:14px;opacity:1}to{left:calc(100% - 14px);opacity:1}}}
+@media (prefers-reduced-motion:reduce){.tr-linha.tocando .tr-agulha,.tr-elem.tocando .tr-cur{animation:none}.tr-roll{transition:none}}

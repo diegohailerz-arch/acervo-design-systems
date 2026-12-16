@@ -25,7 +25,8 @@ button{font:inherit;color:inherit}
   padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
 
 /* Sidebar */
-.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 18px 24px 28px;gap:36px}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 18px 24px 28px;gap:36px;overflow-y:auto;scrollbar-width:thin}
+@media (max-height:820px) and (min-width:861px){.side{gap:20px;padding-top:20px}.nav{gap:0}.nav a{padding:6px 10px;font-size:16px}}
 .mark{width:34px;height:34px;color:var(--fg)}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav a{font-size:17px;color:var(--muted);padding:8px 10px;margin-left:-10px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;transition:color .15s,background .15s}

@@ -1,6 +1,6 @@
 /* Áudio: sistema de sons de interface sintetizado com Web Audio (sem arquivos) e referências de som em produto */
 (()=>{
-const SONS = DATA.sons, REFS = DATA.audio;
+const SONS = DATA.sons, REFS = REFS_AUDIO;
 /* Kits: o mesmo conjunto de eventos com timbres diferentes, como um tema claro/escuro para o ouvido */
 const KITS = {
   suave:  {nome:"Suave",  onda:"sine",     ataque:.008, cauda:1,   harm:0,   ganho:1,   desc:"Senoide pura, ataque macio."},
@@ -42,6 +42,24 @@ function tocar(id,quando=0){
   if(s.ruido)chiado(t0+s.ruido[0],s.ruido[1],.22*k.ganho);
   return tempo(s);
 }
+/* Sons nas demonstrações (Vitrine, Animações, Interações): desligado por padrão, ligado pelo botão da barra lateral */
+const COM_SOM = ["vitrine","animacoes","interacoes","laboratorio"];
+let somLigado = store.get("som",false), ultimo = 0;
+const naDemo = e=>somLigado && COM_SOM.includes(location.hash.slice(1)) && e.target.closest && e.target.closest("#view") && !e.target.closest(".gif-btn,.codigo-btn");
+const raro = (id,ms)=>{const t=performance.now();if(t-ultimo<ms)return;ultimo=t;tocar(id)};
+document.addEventListener("change",e=>{if(!naDemo(e))return;const t=e.target;
+  if(t.matches("input[type=checkbox],input[type=radio]"))tocar(t.checked?"ligar":"desligar")},true);
+document.addEventListener("input",e=>{if(!naDemo(e))return;const t=e.target;
+  if(t.matches("input[type=range]"))raro("tique",45);else if(t.matches("input:not([type=checkbox]):not([type=radio]),textarea"))raro("tecla",30)},true);
+document.addEventListener("click",e=>{if(!naDemo(e))return;const b=e.target.closest("button,[role=button],[role=switch],[role=tab],summary");if(!b||b.disabled)return;
+  const p=b.getAttribute("aria-pressed")||b.getAttribute("aria-checked");
+  if(b.matches("[role=switch]"))setTimeout(()=>tocar(b.getAttribute("aria-checked")==="true"?"ligar":"desligar"),0);
+  else if(b.matches("summary"))tocar(b.parentElement.open?"fechar":"abrir");
+  else raro("toque",40)},true);
+const somBtn = document.querySelector("#somBtn");
+const pintar = ()=>{if(somBtn){somBtn.textContent=`Som: ${somLigado?"ligado":"desligado"}`;somBtn.setAttribute("aria-pressed",somLigado)}};
+if(somBtn)somBtn.addEventListener("click",()=>{somLigado=!somLigado;store.set("som",somLigado);pintar();if(somLigado)tocar("ligar")});
+pintar();
 window.acervoSom = {tocar, kits:Object.keys(KITS), kit:k=>{if(KITS[k])kit=k}, volume:v=>{vol=v;if(master)master.gain.value=v}};
 
 /* Partitura do som: tempo no eixo x, altura (log) no eixo y */

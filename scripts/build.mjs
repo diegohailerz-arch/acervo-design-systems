@@ -15,10 +15,12 @@ const data = {
   videos: read("videos.json"),
   audio: read("audio.json"),
   sons: read("sons.json"),
+  trilhaElementos: read("trilha-elementos.json"),
+  trilhaCues: read("trilha-cues.json"),
 };
 
 // Validação mínima: campos obrigatórios e URLs absolutas
-const req = { sistemas: ["empresa", "nome", "cat", "cor", "site", "plataformas"], diretorios: ["nome", "url", "tipo", "desc"], componentes: ["nome", "aka", "desc", "glifo"], portais: ["nome", "url", "grupo", "desc"], checklist: ["titulo", "itens"], audio: ["nome", "url", "tipo", "desc"], sons: ["id", "nome", "uso", "notas"], videos: ["id", "titulo", "empresa", "data", "dur", "formato", "mux", "post", "views", "curtidas", "cats", "creditos", "caps", "brief"] };
+const req = { sistemas: ["empresa", "nome", "cat", "cor", "site", "plataformas"], diretorios: ["nome", "url", "tipo", "desc"], componentes: ["nome", "aka", "desc", "glifo"], portais: ["nome", "url", "grupo", "desc"], checklist: ["titulo", "itens"], audio: ["nome", "url", "tipo", "desc"], sons: ["id", "nome", "uso", "notas"], trilhaElementos: ["id", "nome", "uso", "sala", "camadas"], trilhaCues: ["id", "nome", "dur", "desc", "eventos"], videos: ["id", "titulo", "empresa", "data", "dur", "formato", "mux", "post", "views", "curtidas", "cats", "creditos", "caps", "brief"] };
 const cats = new Set(["big", "saas", "fin", "cons", "midia", "gov", "oss"]);
 const errors = [];
 for (const [k, rows] of Object.entries(data)) rows.forEach((r, i) => {
@@ -27,6 +29,8 @@ for (const [k, rows] of Object.entries(data)) rows.forEach((r, i) => {
   if (k === "sistemas" && !cats.has(r.cat)) errors.push(`sistemas[${i}] cat inválida: ${r.cat}`);
   if (k === "componentes" && !r.slug && !(r.url && r.fonte)) errors.push(`componentes[${i}] precisa de "slug" (component.gallery) ou "url" + "fonte"`);
 });
+{ const ids = new Set(data.trilhaElementos.map(e => e.id));
+  for (const c of data.trilhaCues) for (const ev of c.eventos) if (!ids.has(ev[1])) errors.push(`trilhaCues "${c.id}": elemento desconhecido "${ev[1]}"`); }
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 
 data.sistemas.sort((a, b) => (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0) || a.empresa.localeCompare(b.empresa, "pt-BR"));
@@ -39,11 +43,11 @@ const src = f => readFileSync(join(root, "src", f), "utf8");
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 mkdirSync(join(root, "dist"), { recursive: true });
 // Seções extras: cada par src/secoes/<nome>.css + <nome>.js entra na página nesta ordem
-const ORDEM = ["mola", "vitrine", "graficos", "animacoes", "interacoes", "laboratorio", "audio", "videos", "gif", "codigo"];
+const ORDEM = ["mola", "vitrine", "graficos", "animacoes", "interacoes", "laboratorio", "audio", "trilha", "videos", "gif", "codigo"];
 const sec = ext => ORDEM.filter(n => existsSync(join(root, "src", "secoes", `${n}.${ext}`))).map(n => src(`secoes/${n}.${ext}`)).join("\n");
 const css = src("base.css") + "\n" + sec("css");
 const js = (src("app.js") + "\n" + sec("js") + "\n" + src("rotas.js")).replace("/*__DATA__*/null", () => json);
 const out = src("index.html").replace("/*__CSS__*/", () => css).replace("/*__JS__*/", () => js);
 writeFileSync(join(root, "dist", "index.html"), out);
-console.log(`dist/index.html · ${data.sistemas.length} sistemas · ${data.diretorios.length} diretórios · ${data.componentes.length} componentes · ${data.portais.length} portais · ${data.videos.length} launch videos · ${data.sons.length} sons · ${data.audio.length} referências de áudio`);
+console.log(`dist/index.html · ${data.sistemas.length} sistemas · ${data.diretorios.length} diretórios · ${data.componentes.length} componentes · ${data.portais.length} portais · ${data.videos.length} launch videos · ${data.sons.length} sons · ${data.audio.length} referências de áudio · ${data.trilhaElementos.length} elementos e ${data.trilhaCues.length} cues de trilha`);
 await import("./mapa.mjs");
