@@ -15,13 +15,14 @@ const data = {
 };
 
 // Validação mínima: campos obrigatórios e URLs absolutas
-const req = { sistemas: ["empresa", "nome", "cat", "cor", "site", "plataformas"], diretorios: ["nome", "url", "tipo", "desc"], componentes: ["nome", "slug", "aka", "desc"], portais: ["nome", "url", "grupo", "desc"], checklist: ["titulo", "itens"] };
+const req = { sistemas: ["empresa", "nome", "cat", "cor", "site", "plataformas"], diretorios: ["nome", "url", "tipo", "desc"], componentes: ["nome", "aka", "desc", "glifo"], portais: ["nome", "url", "grupo", "desc"], checklist: ["titulo", "itens"] };
 const cats = new Set(["big", "saas", "fin", "cons", "midia", "gov", "oss"]);
 const errors = [];
 for (const [k, rows] of Object.entries(data)) rows.forEach((r, i) => {
   for (const f of req[k]) if (r[f] === undefined || r[f] === "") errors.push(`${k}[${i}] sem "${f}"`);
   for (const f of ["site", "repo", "storybook", "figma", "docs", "url"]) if (r[f] && !/^https:\/\//.test(r[f])) errors.push(`${k}[${i}].${f} não é https`);
   if (k === "sistemas" && !cats.has(r.cat)) errors.push(`sistemas[${i}] cat inválida: ${r.cat}`);
+  if (k === "componentes" && !r.slug && !(r.url && r.fonte)) errors.push(`componentes[${i}] precisa de "slug" (component.gallery) ou "url" + "fonte"`);
 });
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 

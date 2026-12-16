@@ -129,6 +129,7 @@ a.card:hover,.card.lnk:hover{background:var(--accent-soft)}
 .card .kind{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 .aka{display:flex;flex-wrap:wrap;gap:4px}
 .aka span{font-family:var(--mono);font-size:11px;background:var(--panel);border:1px solid var(--line);padding:2px 7px;border-radius:5px;color:var(--muted)}
+.aka .src{margin-left:auto;background:var(--accent-soft);border-color:transparent;color:var(--accent)}
 .glyph{height:72px;border-radius:10px;background:var(--panel);display:grid;place-items:center;border:1px solid var(--line)}
 
 /* Checklist */

@@ -8,7 +8,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/index.html:8` __CSS__
 - `src/index.html:46` __JS__
 
-## src/base.css (194 linhas)
+## src/base.css (195 linhas)
 
 - `src/base.css:27` Sidebar
 - `src/base.css:39` Main
@@ -19,12 +19,12 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/base.css:98` List rows
 - `src/base.css:111` Filters
 - `src/base.css:122` Grid of cards (directories / components / portals)
-- `src/base.css:134` Checklist
-- `src/base.css:152` About
-- `src/base.css:159` Command palette
-- `src/base.css:170` Responsive
+- `src/base.css:135` Checklist
+- `src/base.css:153` About
+- `src/base.css:160` Command palette
+- `src/base.css:171` Responsive
 
-## src/app.js (254 linhas)
+## src/app.js (297 linhas)
 
 - `src/app.js:1` Dados injetados por scripts/build.mjs a partir de data/*.json
 - `src/app.js:2` constante DATA
@@ -36,21 +36,22 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:31` função linkCard()
 - `src/app.js:33` Glifos dos componentes, desenhados em HTML com tokens
 - `src/app.js:34` função glyph()
-- `src/app.js:103` Views
-- `src/app.js:107` bloco inicio()
-- `src/app.js:143` bloco sistemas()
-- `src/app.js:156` bloco diretorios()
-- `src/app.js:165` bloco componentes()
-- `src/app.js:174` bloco portais()
-- `src/app.js:182` bloco checklist()
-- `src/app.js:191` bloco sobre()
-- `src/app.js:206` Comportamento por view
-- `src/app.js:207` constante AFTER
-- `src/app.js:208` bloco inicio()
-- `src/app.js:209` bloco sistemas()
-- `src/app.js:221` bloco diretorios()
-- `src/app.js:227` bloco componentes()
-- `src/app.js:239` bloco checklist()
+- `src/app.js:99` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
+- `src/app.js:146` Views
+- `src/app.js:150` bloco inicio()
+- `src/app.js:186` bloco sistemas()
+- `src/app.js:199` bloco diretorios()
+- `src/app.js:208` bloco componentes()
+- `src/app.js:217` bloco portais()
+- `src/app.js:225` bloco checklist()
+- `src/app.js:234` bloco sobre()
+- `src/app.js:249` Comportamento por view
+- `src/app.js:250` constante AFTER
+- `src/app.js:251` bloco inicio()
+- `src/app.js:252` bloco sistemas()
+- `src/app.js:264` bloco diretorios()
+- `src/app.js:270` bloco componentes()
+- `src/app.js:282` bloco checklist()
 
 ## src/rotas.js (49 linhas)
 
@@ -356,9 +357,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/vitrine.js:272` Roda de horário
 - `src/secoes/vitrine.js:280` Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js)
 
-## scripts/build.mjs (45 linhas)
+## scripts/build.mjs (46 linhas)
 
-- `scripts/build.mjs:37` constante ORDEM
+- `scripts/build.mjs:38` constante ORDEM
 
 ## scripts/buscar.mjs (28 linhas)
 
@@ -379,7 +380,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 |---|---|---|
 | sistemas.json | 139 | big 22 · saas 34 · fin 11 · cons 19 · midia 4 · gov 16 · oss 33 · Brasil 5 |
 | diretorios.json | 121 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 7 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 16 · Inspiração 11 · UI kits e recursos 5 |
-| componentes.json | 60 | — |
+| componentes.json | 102 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 
 Para achar um item: `node scripts/buscar.mjs <termo>` (mostra arquivo:linha).

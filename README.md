@@ -8,7 +8,7 @@ Página única que reúne design systems públicos, diretórios de referência, 
 data/
   sistemas.json      design systems (empresa, nome, categoria, links)
   diretorios.json    guias, bases de dados, tokens, ícones, acessibilidade, ferramentas
-  componentes.json   componentes com nomes alternativos e slug do component.gallery
+  componentes.json   padrões de componente com nomes alternativos; `slug` aponta para o component.gallery, ou `url` + `fonte` para outra biblioteca de referência (Kobra, beUI…)
   portais.json       portais de documentação para desenvolvedores
   checklist.json     itens do checklist, agrupados
 src/index.html       casca HTML (sidebar, painel, busca)
