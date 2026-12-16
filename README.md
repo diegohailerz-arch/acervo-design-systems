@@ -21,6 +21,7 @@ src/secoes/          seções interativas, cada uma com .css e .js:
   animacoes          20 elementos de UI animados (molas, gestos, microinterações)
   laboratorio        demos com Motion, Anime.js, Konva, Two.js e Lottie (carregadas sob demanda)
   gif                botão Gravar GIF em todos os cards (modern-screenshot + gifenc)
+  codigo             botão Código em todos os cards: HTML do card, CSS recortado das folhas da página e JS recortado da seção (lido do GitHub); baixa um .html que roda sozinho
 scripts/build.mjs    valida os dados e gera dist/index.html
 scripts/check-links.mjs  testa todos os links dos arquivos em data/
 scripts/mapa.mjs     gera docs/MAPA.md (índice arquivo:linha; roda no build)

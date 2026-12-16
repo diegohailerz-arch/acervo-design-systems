@@ -1,0 +1,13 @@
+/* Código: botão em cada card e janela com o HTML, o CSS e o JS do componente para levar a outro projeto */
+.codigo-btn{all:unset;cursor:pointer;position:absolute;right:10px;bottom:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;font-family:var(--vt-font);font-size:12px;font-weight:600;color:var(--vt-ink);background:color-mix(in srgb,var(--vt-card) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:5px 10px;box-shadow:0 0 0 .5px var(--vt-sep),0 4px 12px -4px rgba(0,0,0,.2);opacity:0;transform:translateY(4px);transition:opacity var(--duration-fast) var(--ease-smooth-out),transform var(--duration-fast) var(--ease-smooth-out)}
+.codigo-btn i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--vt-blue)}
+.gif-host:hover > .codigo-btn,.codigo-btn:focus-visible{opacity:1;transform:none}
+@media (hover:none){.codigo-btn{opacity:1;transform:none}}
+.gif-host > .gif-btn{right:88px}
+.gif-box.codigo{max-width:min(880px,100%);width:100%}
+.codigo-tabs{display:flex;gap:4px;background:var(--vt-fill);border-radius:9px;padding:3px;align-self:flex-start}
+.codigo-tabs button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:5px 12px;border-radius:7px;color:var(--vt-ink2)}
+.codigo-tabs button.on{background:var(--vt-card);color:var(--vt-ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.codigo-tabs button small{font-family:var(--mono);font-weight:400;font-size:10px;margin-left:5px;color:var(--vt-ink2)}
+.codigo-pre{margin:0;max-height:min(48vh,440px);overflow:auto;background:var(--vt-bg);border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--vt-ink);-webkit-user-select:text;user-select:text;tab-size:2}
+.codigo-nota{font-size:12px!important}

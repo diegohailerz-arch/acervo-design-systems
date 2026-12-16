@@ -667,6 +667,82 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 @keyframes an-word{to{opacity:1;transform:none;filter:none}}
 .an-type .grad{background:linear-gradient(90deg,var(--vt-s1),var(--vt-s3));-webkit-background-clip:text;background-clip:text;color:transparent}
 
+/* 21 Texto embaralhado */
+.an-scr{font-family:var(--mono);font-size:18px;font-weight:600;letter-spacing:.02em;color:var(--vt-ink);white-space:pre;text-align:center}
+.an-scr i{font-style:normal;color:var(--vt-blue);opacity:.65}
+
+/* 22 Texto em streaming */
+.an-stream{font-size:15px;line-height:1.5;max-width:260px;min-height:4.5em;color:var(--vt-ink)}
+.an-stream span{display:inline-block;animation:an-in var(--duration-fast) var(--ease-smooth-out) both}
+.an-stream .cur{display:inline-block;width:2px;height:1em;background:var(--vt-blue);vertical-align:-.15em;animation:an-blink 1s linear infinite}
+@keyframes an-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+/* 23 Visualizador de voz */
+.an-voice{all:unset;cursor:pointer;display:flex;gap:5px;align-items:center;height:64px;padding:0 14px;border-radius:32px;background:var(--vt-card);box-shadow:var(--vt-shadow)}
+.an-voice i{width:6px;height:6px;border-radius:3px;background:var(--vt-ink3);transition:background var(--duration-fast)}
+.an-voice.on i{background:var(--vt-blue)}
+
+/* 24 Borda luminosa */
+.an-beam{position:relative;width:220px;border-radius:18px;padding:2px;overflow:hidden;background:var(--vt-sep)}
+.an-beam::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px;background:conic-gradient(from 0deg,transparent 0 72%,var(--vt-blue) 90%,transparent);animation:an-rot 3s linear infinite}
+.an-beam .in{position:relative;background:var(--vt-card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.an-beam .in b{font-family:var(--vt-round);font-size:30px;letter-spacing:-.02em;line-height:1.1}
+
+/* 25 Menu gooey */
+.an-goo{position:relative;width:220px;height:150px}
+.an-goo .liq{position:absolute;inset:0;filter:url(#an-goo-f)}
+.an-goo i,.an-goo b{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%}
+.an-goo i{transform:scale(.5);transition:transform var(--duration-fast) var(--mola-fade)}
+.an-goo.open i{transform:translate(var(--tx),var(--ty)) scale(1);transition:transform var(--mola-pop-t) var(--mola-pop) var(--d)}
+.an-goo b{width:56px;height:56px;margin:-28px;background:var(--vt-blue)}
+.an-goo button{all:unset;cursor:pointer;position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;color:#fff;font-size:32px;line-height:1;display:grid;place-items:center;z-index:1;transition:transform var(--mola-settle-t) var(--mola-settle)}
+.an-goo.open button{transform:rotate(45deg)}
+
+/* 26 Pilha de cartões */
+.an-deck{position:relative;width:210px;height:140px;margin-bottom:24px;touch-action:none}
+.an-deck .cd{position:absolute;inset:0;border-radius:16px;color:#fff;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;cursor:grab;user-select:none;box-shadow:0 12px 30px -14px rgba(0,0,0,.5);transition:transform var(--mola-settle-t) var(--mola-settle)}
+.an-deck .cd[data-i="0"]{z-index:3}.an-deck .cd[data-i="1"]{transform:translateY(12px) scale(.94);z-index:2;pointer-events:none}.an-deck .cd[data-i="2"]{transform:translateY(24px) scale(.88);z-index:1;pointer-events:none}
+.an-deck .cd.drag{transition:none}
+.an-deck .cd b{font-size:16px}.an-deck .cd span{font-size:12px;opacity:.85}
+
+/* 27 Menu radial */
+.an-rad{position:relative;width:200px;height:176px;display:grid;place-items:center}
+.an-rad button{all:unset;cursor:pointer;width:56px;height:56px;border-radius:50%;background:var(--vt-ink);color:var(--vt-card);display:grid;place-items:center;font-size:30px;line-height:1;position:relative;z-index:1;touch-action:none;user-select:none;transition:transform var(--mola-settle-t) var(--mola-settle)}
+.an-rad.open button{transform:rotate(45deg)}
+.an-rad i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--vt-card);box-shadow:var(--vt-shadow);display:grid;place-items:center;color:var(--vt-blue);cursor:pointer;opacity:0;transform:scale(.3);transition:transform var(--duration-fast) var(--mola-fade),opacity var(--duration-quick)}
+.an-rad i svg{width:20px;height:20px;fill:currentColor}
+.an-rad.open i{opacity:1;transform:rotate(var(--a)) translateY(-66px) rotate(calc(var(--a)*-1)) scale(1);transition:transform var(--mola-pop-t) var(--mola-pop) var(--d),opacity var(--duration-quick) var(--d)}
+
+/* 28 Estrelas */
+.an-stars{display:flex;gap:2px}
+.an-stars button{all:unset;cursor:pointer;position:relative;width:42px;height:42px;display:grid;place-items:center;transition:transform var(--mola-pop-t) var(--mola-pop)}
+.an-stars button:hover{transform:scale(1.35) rotate(-8deg)}
+.an-stars svg{width:30px;height:30px;fill:var(--vt-fill2);transition:fill var(--duration-quick)}
+.an-stars button.on svg{fill:var(--vt-s2)}
+.an-stars .burst{position:absolute;inset:0;pointer-events:none}
+.an-stars .burst i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--vt-s2);opacity:0}
+.an-stars button.pop .burst i{animation:an-burst var(--duration-very-slow) var(--ease-smooth-out) forwards}
+
+/* 29 Aplausos */
+.an-clap-w{position:relative;display:grid;place-items:center}
+.an-clap{all:unset;cursor:pointer;width:72px;height:72px;border-radius:50%;background:var(--vt-card);box-shadow:var(--vt-shadow);display:grid;place-items:center;font-size:32px;user-select:none;transition:transform var(--mola-pop-t) var(--mola-pop)}
+.an-clap:active{transform:scale(.86)}
+.an-clap-b{position:absolute;top:0;width:44px;height:44px;border-radius:50%;background:var(--vt-blue);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity var(--duration-fast) var(--mola-fade)}
+.an-clap-b.on{opacity:1}
+
+/* 30 Linha do tempo */
+.an-tl{display:flex;align-items:center;width:100%;max-width:280px;padding-bottom:28px}
+.an-tl .st{position:relative;width:28px;height:28px;border-radius:50%;border:2px solid var(--vt-sep);background:var(--vt-card);display:grid;place-items:center;flex:none;box-sizing:border-box;transition:background var(--duration-fast),border-color var(--duration-fast),transform var(--mola-pop-t) var(--mola-pop)}
+.an-tl .st.done{background:var(--vt-blue);border-color:var(--vt-blue);transform:scale(1.12)}
+.an-tl .st svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.an-tl .st path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset var(--duration-slow) var(--ease-smooth-out) var(--duration-quick)}
+.an-tl .st.done path{stroke-dashoffset:0}
+.an-tl .st span{position:absolute;top:32px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:var(--vt-ink2);transition:color var(--duration-fast)}
+.an-tl .st.done span{color:var(--vt-ink)}
+.an-tl .ln{flex:1;height:2px;background:var(--vt-sep);position:relative;overflow:hidden}
+.an-tl .ln::after{content:"";position:absolute;inset:0;background:var(--vt-blue);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-very-slow) var(--ease-smooth-out)}
+.an-tl .ln.fill::after{transform:scaleX(1)}
+
 @media (max-width:700px){.an-card.wide{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){.an-grid *,.an-grid *::before,.an-grid *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
@@ -873,6 +949,20 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .gif-actions a,.gif-actions button{font-size:14px;padding:9px 14px;border-radius:10px;text-decoration:none}
 .gif-progress{height:6px;border-radius:3px;background:var(--vt-fill);overflow:hidden}
 .gif-progress b{display:block;height:100%;width:0;background:var(--vt-blue);transition:width .2s}
+
+/* Código: botão em cada card e janela com o HTML, o CSS e o JS do componente para levar a outro projeto */
+.codigo-btn{all:unset;cursor:pointer;position:absolute;right:10px;bottom:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;font-family:var(--vt-font);font-size:12px;font-weight:600;color:var(--vt-ink);background:color-mix(in srgb,var(--vt-card) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:5px 10px;box-shadow:0 0 0 .5px var(--vt-sep),0 4px 12px -4px rgba(0,0,0,.2);opacity:0;transform:translateY(4px);transition:opacity var(--duration-fast) var(--ease-smooth-out),transform var(--duration-fast) var(--ease-smooth-out)}
+.codigo-btn i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--vt-blue)}
+.gif-host:hover > .codigo-btn,.codigo-btn:focus-visible{opacity:1;transform:none}
+@media (hover:none){.codigo-btn{opacity:1;transform:none}}
+.gif-host > .gif-btn{right:88px}
+.gif-box.codigo{max-width:min(880px,100%);width:100%}
+.codigo-tabs{display:flex;gap:4px;background:var(--vt-fill);border-radius:9px;padding:3px;align-self:flex-start}
+.codigo-tabs button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:5px 12px;border-radius:7px;color:var(--vt-ink2)}
+.codigo-tabs button.on{background:var(--vt-card);color:var(--vt-ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.codigo-tabs button small{font-family:var(--mono);font-weight:400;font-size:10px;margin-left:5px;color:var(--vt-ink2)}
+.codigo-pre{margin:0;max-height:min(48vh,440px);overflow:auto;background:var(--vt-bg);border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--vt-ink);-webkit-user-select:text;user-select:text;tab-size:2}
+.codigo-nota{font-size:12px!important}
 
 </style>
 
@@ -1839,7 +1929,7 @@ AFTER.graficos=()=>{
 };
 })();
 
-/* ---------- Animações: 20 elementos de UI com movimento ---------- */
+/* ---------- Animações: 30 elementos de UI com movimento ---------- */
 (function(){
 const ico={
  chev:`<svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5 6.5 6.5l-5 5"/></svg>`,
@@ -1880,6 +1970,16 @@ V.animacoes=()=>`<section class="sec"><div class="vt">
  ${card("ctx","Menu de contexto","Clique no cartão: ele cresce, o fundo desfoca e o menu abre com zoom.",`<button class="an-ctx-target" id="ctxT"><b>Relatório.pdf</b><div class="vt-sub">2,4 MB · ontem</div></button><div class="an-ctx-back" id="ctxB"></div><div class="an-ctx" id="ctxM"><button>Compartilhar <span>↗</span></button><button>Duplicar <span>⧉</span></button><button>Renomear <span>✎</span></button><button class="red">Apagar <span>⌫</span></button></div>`,false)}
  ${card("todo","Lista de tarefas","O círculo enche com mola e o texto é riscado da esquerda para a direita.",`<div class="an-todo">${["Revisar paleta de cores","Documentar o botão","Publicar versão 2.4","Avisar o time"].map((t,i)=>`<label><input type="checkbox" ${i===0?"checked":""}><span>${t}</span></label>`).join("")}</div>`,false)}
  ${card("type","Título que aparece","Palavras entram uma a uma, saindo do desfoque.",`<div class="an-type" id="typeT"></div>`)}
+ ${card("scramble","Texto embaralhado","Caracteres aleatórios se resolvem letra a letra, da esquerda para a direita.",`<div class="an-scr" id="scr" aria-live="polite"></div>`)}
+ ${card("stream","Texto em streaming","As palavras chegam uma a uma, como a resposta de um assistente, com o cursor piscando.",`<div class="an-stream" id="stream"></div>`)}
+ ${card("voice","Visualizador de voz","Doze barras seguem uma voz simulada com molas rápidas. Clique para pausar ou retomar.",`<button class="an-voice on" id="voice" aria-pressed="true" aria-label="Pausar">${Array.from({length:12},()=>"<i></i>").join("")}</button>`,false)}
+ ${card("beam","Borda luminosa","Um feixe em gradiente cônico percorre a borda do cartão sem parar.",`<div class="an-beam"><div class="in"><span class="vt-eyebrow">Plano</span><b>Pro</b><span class="vt-sub">Relatórios, alertas e API</span></div></div>`,false)}
+ ${card("gooey","Menu gooey","O botão abre quatro bolhas que se fundem como líquido (filtro SVG). Abre com a mola pop e fecha com a fade.",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="an-goo-f"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7"/></filter></svg><div class="an-goo" id="goo"><div class="liq">${[["-78px","-6px","s1"],["-40px","-58px","s2"],["40px","-58px","s3"],["78px","-6px","s4"]].map(([x,y,c],i)=>`<i style="--tx:${x};--ty:${y};--d:calc(var(--duration-stagger)*${i});background:var(--vt-${c})"></i>`).join("")}<b></b></div><button aria-expanded="false" aria-label="Abrir ações">+</button></div>`,false)}
+ ${card("deck","Pilha de cartões","Arraste o cartão da frente para o lado, ou clique nele, e o próximo sobe com mola.",`<div class="an-deck" id="deck">${[["var(--vt-s1)","var(--vt-s3)","Usina Araucária","412 kW agora"],["var(--vt-s2)","var(--vt-red)","Usina Toledo","Geração −18%"],["var(--vt-s4)","var(--vt-s1)","Usina Cascavel","Chamado aberto"]].map(([a,b,t,s])=>`<div class="cd" style="background:linear-gradient(135deg,${a},${b})"><b>${t}</b><span>${s}</span></div>`).join("")}</div>`,false)}
+ ${card("radial","Menu radial","Clique ou segure o botão: seis ações surgem em círculo, uma após a outra.",`<div class="an-rad" id="rad">${["home","chart","bolt","user","heart","play"].map((k,i)=>`<i style="--a:${i*60}deg;--d:calc(var(--duration-stagger)*${i})" role="button" tabindex="0">${ico[k]}</i>`).join("")}<button aria-expanded="false" aria-label="Abrir menu">+</button></div>`,false)}
+ ${card("stars","Avaliação por estrelas","As estrelas crescem com mola ao passar o mouse e soltam partículas ao escolher.",`<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div class="an-stars" id="stars">${[1,2,3,4,5].map(n=>`<button aria-label="${n} estrela${n>1?"s":""}"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span class="burst">${Array.from({length:6},(_,i)=>`<i style="--a:${i*60}deg"></i>`).join("")}</span></button>`).join("")}</div><span class="vt-sub" id="starsL">Toque para avaliar</span></div>`,false)}
+ ${card("clap","Aplausos","Cada clique soma mais um no balão, que sobe com mola e some. A contagem fica.",`<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:24px"><div class="an-clap-w"><span class="an-clap-b" id="clapB">+1</span><button class="an-clap" id="clap" aria-label="Aplaudir">👏</button></div><span class="an-count" id="clapN">0</span><span class="vt-sub">aplausos</span></div>`,false)}
+ ${card("timeline","Linha do tempo","Quatro etapas se completam em sequência: a linha enche e o check é desenhado.",`<div class="an-tl" id="tl">${["Pedido","Análise","Instalação","Ativa"].map((l,i)=>`${i?'<i class="ln"></i>':""}<div class="st"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>${l}</span></div>`).join("")}</div>`)}
  </div></div></section>`;
 
 AFTER.animacoes=()=>{
@@ -2000,9 +2100,75 @@ AFTER.animacoes=()=>{
   const ty=$("#typeT");const runType=()=>{ty.innerHTML=["Design","que","se","move","<span class='grad'>com","propósito.</span>"].join(" ").replace(/<span class='grad'>(.*?)<\/span>/,(m,g)=>g.split(" ").map(w=>`§${w}`).join(" ")).split(" ").map((w,i)=>`<span class="${w[0]==="§"?"grad":""}" style="animation-delay:${i*.12}s">${w.replace("§","")}</span>`).join(" ")};
   runType();
 
+  /* Texto embaralhado */
+  /* Cada letra tem o próprio quadro de resolução, crescente da esquerda para a direita; até lá mostra um glifo aleatório */
+  const scr=$("#scr"),SCR="Design systems vivos",GL="#%&*+=?@/|~^-_";let scrI=null;
+  const runScr=()=>{clearInterval(scrI);if(Mola.reduzir()){scr.textContent=SCR;return}const ends=[...SCR].map((_,i)=>6+i*2+Math.random()*6|0);let f=0;
+    scrI=setInterval(()=>{if(!alive())return clearInterval(scrI);scr.innerHTML=[...SCR].map((ch,i)=>ch===" "||f>=ends[i]?ch:`<i>${GL[Math.random()*GL.length|0]}</i>`).join("");if(++f>Math.max(...ends))clearInterval(scrI)},45)};
+  runScr();
+
+  /* Texto em streaming */
+  const stm=$("#stream"),STM="Resumo da semana: 14 usinas em operação, geração 6% acima da meta e dois chamados fechados antes do prazo.".split(" ");let stmG=0;
+  const runStm=()=>{const g=++stmG;stm.innerHTML=`<i class="cur"></i>`;if(Mola.reduzir()){stm.textContent=STM.join(" ");return}let t=0;
+    STM.forEach((w,i)=>{t+=70+Math.random()*110;later(()=>{if(!alive()||g!==stmG)return;stm.querySelector(".cur").insertAdjacentHTML("beforebegin",`<span>${w}</span> `);if(i===STM.length-1)later(()=>{if(g===stmG)stm.querySelector(".cur")?.remove()},1200)},t)})};
+  runStm();
+
+  /* Visualizador de voz */
+  /* Uma mola "follow" por barra; a cada 85 ms um novo alvo vem de uma "voz" simulada (envelope senoidal com ruído) */
+  const vc=$("#voice"),vb=[...vc.children],vm=vb.map(()=>Mola.criar(6,"follow"));let vcI=null;
+  const anVc=Mola.animar(vm,()=>vb.forEach((b,i)=>b.style.height=vm[i].x.toFixed(1)+"px"));
+  const vcTick=()=>{if(!alive())return clearInterval(vcI);const e=.3+.7*Math.abs(Math.sin(performance.now()/430))*(.5+Math.random()*.5);vm.forEach((m,i)=>{m.alvo=6+e*42*(1-Math.abs(i-5.5)/7)*(.55+Math.random()*.45)});anVc.iniciar()};
+  const vcStart=()=>{clearInterval(vcI);if(Mola.reduzir()){vm.forEach((m,i)=>m.fixar(6+30*(1-Math.abs(i-5.5)/7)));anVc.iniciar();return}vcI=setInterval(vcTick,85);vcTick()};
+  vc.addEventListener("click",()=>{const on=vc.classList.toggle("on");vc.setAttribute("aria-pressed",on);vc.setAttribute("aria-label",on?"Pausar":"Retomar");if(on)vcStart();else{clearInterval(vcI);vm.forEach(m=>m.alvo=6);anVc.iniciar()}});
+  vcStart();
+
+  /* Menu gooey */
+  const goo=$("#goo"),gooB=goo.querySelector("button");gooB.addEventListener("click",()=>{const on=goo.classList.toggle("open");gooB.setAttribute("aria-expanded",on)});
+
+  /* Pilha de cartões */
+  /* Arrastar move o cartão da frente direto; ao soltar, "settle" traz de volta ou "soft" joga para fora e o cartão vai para o fim da pilha */
+  const dk=$("#deck");let cds=[...dk.children],fl=0,dg=0;const mx=Mola.criar(0,"settle");
+  const lay=()=>cds.forEach((c,i)=>c.dataset.i=i);lay();
+  const drawDk=()=>{const f=cds[0];f.style.transform=`translateX(${mx.x}px) rotate(${mx.x*.06}deg)`;
+    if(fl&&Math.abs(mx.x)>320){fl=0;f.classList.remove("drag");f.style.transform="";cds.push(cds.shift());mx.fixar(0);lay()}else if(!fl&&!dg&&mx.parada())f.classList.remove("drag")};
+  const anDk=Mola.animar([mx],drawDk);
+  const fling=d=>{fl=1;if(Mola.reduzir()){mx.fixar(d*400);drawDk();return}mx.preset("soft");mx.alvo=d*440;anDk.iniciar()};
+  dk.addEventListener("pointerdown",e=>{const f=cds[0];if(e.target.closest(".cd")!==f||fl)return;f.setPointerCapture(e.pointerId);anDk.parar();f.classList.add("drag");dg=1;const x0=e.clientX;let dx=0;
+    const mv=ev=>{dx=ev.clientX-x0;mx.fixar(dx);drawDk()};
+    const up=()=>{dg=0;f.removeEventListener("pointermove",mv);f.removeEventListener("pointerup",up);f.removeEventListener("pointercancel",up);
+      if(Math.abs(dx)<6)fling(1);else if(Math.abs(dx)>70)fling(Math.sign(dx));else{mx.preset("settle");mx.alvo=0;if(Mola.reduzir()){mx.fixar(0);drawDk()}else anDk.iniciar()}};
+    f.addEventListener("pointermove",mv);f.addEventListener("pointerup",up);f.addEventListener("pointercancel",up)});
+
+  /* Menu radial */
+  const rad=$("#rad"),radB=rad.querySelector("button");let radT=null,held=false;
+  const setRad=on=>{rad.classList.toggle("open",on);radB.setAttribute("aria-expanded",on)};
+  radB.addEventListener("pointerdown",()=>{held=false;radT=later(()=>{held=true;setRad(true)},420)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>radB.addEventListener(ev,()=>clearTimeout(radT)));
+  radB.addEventListener("click",()=>{if(held){held=false;return}setRad(!rad.classList.contains("open"))});
+  rad.addEventListener("click",e=>{if(e.target.closest("i"))setRad(false)});
+
+  /* Estrelas */
+  const stz=$("#stars"),stL=$("#starsL"),stB=[...stz.children];
+  stz.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=stB.indexOf(b)+1;stB.forEach((x,i)=>{x.classList.toggle("on",i<n);x.classList.remove("pop")});void b.offsetWidth;b.classList.add("pop");stL.textContent=`${n} de 5`});
+
+  /* Aplausos */
+  /* O balão sobe com a mola "pop" e cada clique dá um empurrão a mais; depois de 900 ms parado, some com a "fade" */
+  const cp=$("#clap"),cpB=$("#clapB"),cpN=$("#clapN");let claps=0,salva=0,cpT=null;const cy=Mola.criar(0,"pop");
+  const anCp=Mola.animar([cy],()=>{cpB.style.transform=`translateY(${cy.x}px)`});
+  cp.addEventListener("click",()=>{claps++;salva++;cpN.textContent=claps;cpB.textContent="+"+salva;cpB.classList.add("on");cy.alvo=-52;
+    if(Mola.reduzir()){cy.fixar(-52);cpB.style.transform="translateY(-52px)"}else{cy.empurrar(-260);anCp.iniciar()}
+    clearTimeout(cpT);cpT=later(()=>{cpB.classList.remove("on");salva=0;later(()=>{if(cpB.classList.contains("on"))return;anCp.parar();cy.fixar(0);cpB.style.transform=""},300)},900)});
+
+  /* Linha do tempo */
+  const tln=$("#tl"),tlS=[...tln.querySelectorAll(".st")],tlL=[...tln.querySelectorAll(".ln")];let tlG=0;
+  const runTl=()=>{const g=++tlG;tlS.forEach(s=>s.classList.remove("done"));tlL.forEach(l=>l.classList.remove("fill"));
+    tlS.forEach((s,i)=>{if(i)later(()=>{if(alive()&&g===tlG)tlL[i-1].classList.add("fill")},i*900-450);later(()=>{if(alive()&&g===tlG)s.classList.add("done")},i*900+150)})};
+  runTl();
+
   /* Botões Repetir */
   document.querySelector(".an-grid").addEventListener("click",e=>{const a=e.target.closest("[data-again]");if(!a)return;const k=a.dataset.again;
-    if(k==="dl")runDl();if(k==="sk")fill();if(k==="odo"){odoV+=Math.floor(Math.random()*9000)+800;setOdo(odoV)}if(k==="swipe")fillSwipe();if(k==="chat")runChat();if(k==="type")runType()});
+    if(k==="dl")runDl();if(k==="sk")fill();if(k==="odo"){odoV+=Math.floor(Math.random()*9000)+800;setOdo(odoV)}if(k==="swipe")fillSwipe();if(k==="chat")runChat();if(k==="type")runType();
+    if(k==="scramble")runScr();if(k==="stream")runStm();if(k==="timeline")runTl()});
 };
 })();
 
@@ -2537,6 +2703,162 @@ function decorar(sec){
 Object.keys(SECOES).forEach(sec=>{const orig=AFTER[sec];AFTER[sec]=(...a)=>{orig&&orig(...a);decorar(sec)}});
 })();
 
+/* ---------- Código: botão em cada card da Vitrine, Gráficos, Animações, Interações e Laboratório.
+   Entrega o HTML do card, o CSS que ele usa (recortado das folhas da página, com os tokens de tema)
+   e o JS do comportamento (recortado do código-fonte da seção, lido do GitHub). Baixa tudo num .html que roda sozinho. ---------- */
+(function(){
+const REPO="https://github.com/diegohailerz-arch/acervo-design-systems/blob/main/src/secoes/";
+const RAW="https://raw.githubusercontent.com/diegohailerz-arch/acervo-design-systems/main/src/secoes/";
+const SECOES={vitrine:".vt-card",graficos:".gx-card,.gx-kpi",animacoes:".an-card",interacoes:".an-card",laboratorio:".an-card"};
+const TAG="scr"+"ipt";   /* a tag montada em partes: o nome inteiro fecharia o <script> da própria página */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slugDe=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"componente";
+let dlNs=null;try{window.claude?.use?.("downloads").then(n=>{dlNs=n}).catch(()=>{})}catch(e){}
+const cacheSrc={};const fonte=n=>cacheSrc[n]||(cacheSrc[n]=fetch(RAW+n+".js").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).catch(e=>{delete cacheSrc[n];throw e}));
+
+/* ---------- CSS: só as regras que alcançam o card (e seus ancestrais até a seção), os tokens que elas usam e os keyframes ---------- */
+const PSEUDO=/::?[a-z-]+(\([^)]*\))?/g;
+function cssDoCard(el,anc){
+  const els=[...anc,el,...el.querySelectorAll("*")],classes=new Set();els.forEach(e=>e.classList&&e.classList.forEach(c=>classes.add(c)));
+  const pref=/^(vt|gx|an|ix|lab)-/;
+  const casa=sel=>{const s=sel.replace(/^:root(\[[^\]]*\]|:not\([^)]*\))?\s*/,"").replace(/\[[^\]]*\]/g,"").replace(PSEUDO,"").trim();
+    if(s){try{if(els.some(e=>e.matches(s)))return true}catch(e){}}
+    /* Sem casar (ex.: classe de estado ausente agora, como .ix-hold.ok): vale se todas as classes com prefixo de seção existem no card */
+    const pc=(sel.match(/\.[A-Za-z_-][\w-]*/g)||[]).map(c=>c.slice(1)).filter(c=>pref.test(c));
+    return pc.length>0&&pc.every(c=>classes.has(c))};
+  const kept=[],kf={},tok={l:{},da:{},df:{}};
+  const walk=(rules,media)=>{for(const r of rules){
+    if(r.type===1){const sel=r.selectorText;
+      if(/^(:root|html)\b/.test(sel)&&!/ /.test(sel)){const dst=/^:root\[data-theme="dark"\]/.test(sel)?tok.df:(/dark/.test(media)||/not\(\[data-theme="light"\]\)/.test(sel))?tok.da:tok.l;
+        for(const p of r.style)if(p.startsWith("--"))dst[p]=r.style.getPropertyValue(p);continue}
+      const sels=sel.split(/,(?![^(]*\))/).map(s=>s.trim()).filter(casa);
+      if(sels.length)kept.push({media,css:`${sels.join(",")}{${r.style.cssText}}`})}
+    else if(r.type===7)kf[r.name]=r.cssText;
+    else if(r.type===4)walk(r.cssRules,r.conditionText||r.media.mediaText);
+    else if(r.type===12)walk(r.cssRules,media)}};
+  for(const s of document.styleSheets){try{walk(s.cssRules,"")}catch(e){}}
+  const usados=new Set(),varsEm=s=>{for(const m of s.matchAll(/var\(\s*(--[\w-]+)/g))usados.add(m[1])};
+  kept.forEach(k=>varsEm(k.css));els.forEach(e=>{if(e.attributes)for(const a of e.attributes)varsEm(a.value)});   /* style, stroke, fill… */
+  const anims=new Set();kept.forEach(k=>{for(const m of k.css.matchAll(/animation(?:-name)?\s*:\s*([^;]+)/g))m[1].split(",").forEach(a=>{const n=a.trim().split(/\s+/).find(w=>kf[w]);if(n)anims.add(n)})});
+  anims.forEach(n=>varsEm(kf[n]));
+  const inline=document.documentElement.style;for(const p of inline)if(p.startsWith("--"))tok.l[p]=inline.getPropertyValue(p);
+  let mais=true;while(mais){mais=false;for(const v of [...usados])for(const b of [tok.l,tok.da,tok.df])if(b[v])for(const m of b[v].matchAll(/var\(\s*(--[\w-]+)/g))if(!usados.has(m[1])){usados.add(m[1]);mais=true}}
+  const bloco=b=>[...usados].filter(v=>b[v]!==undefined).map(v=>`  ${v}:${b[v].trim()};`).join("\n");
+  const partes=[],l=bloco(tok.l),da=bloco(tok.da),df=bloco(tok.df);
+  if(l)partes.push(`:root{\n${l}\n}`);
+  if(da)partes.push(`@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){\n${da}\n}}`);
+  if(df)partes.push(`:root[data-theme="dark"]{\n${df}\n}`);
+  partes.push(`*,*::before,*::after{box-sizing:border-box}\n[hidden]{display:none!important}`);
+  let cur=null,buf=[];const flush=()=>{if(buf.length)partes.push(cur?`@media ${cur}{\n${buf.join("\n")}\n}`:buf.join("\n"));buf=[]};
+  kept.forEach(k=>{if(k.media!==cur){flush();cur=k.media}buf.push((cur?"  ":"")+k.css)});flush();
+  anims.forEach(n=>partes.push(kf[n]));
+  return partes.join("\n\n");
+}
+
+/* ---------- JS: recorte do código-fonte da seção ---------- */
+function recortar(src,sec,el){
+  const ids=[el.id,...[...el.querySelectorAll("[id]")].map(n=>n.id),...[...el.querySelectorAll("[data-again],[data-lab-again]")].map(n=>n.dataset.again||n.dataset.labAgain)].filter(Boolean);
+  const re=ids.length?new RegExp(ids.map(i=>i.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")):null;
+  const corpo=src.replace(/^[\s\S]*?\(function\(\)\{\r?\n/,"").replace(/\r?\n\}\)\(\);\s*$/,"");
+  if(sec==="interacoes"){
+    const id=el.id.replace(/^ix-/,""),i=corpo.indexOf(`def({id:"${id}"`);if(i<0)return null;
+    const ini=corpo.lastIndexOf("\n/*",i),fim=corpo.indexOf("\n});",i);
+    return{cabecalho:corpo.slice(0,corpo.search(/\n\/\* 1\./)).trim(),bloco:corpo.slice(ini,fim+4).trim(),
+      liga:`/* Montagem: liga a interação ao card */\nconst card=document.getElementById(${JSON.stringify(el.id)});\ncard.querySelectorAll(".vt-seg").forEach(Mola.segmentado);ITENS[0].init(card);`,
+      nota:"Interação completa (init e demo), com os helpers do topo de interacoes.js. Precisa do mola.js, incluído no .html baixado."};
+  }
+  const iV=corpo.indexOf(`V.${sec}=`),iA=corpo.indexOf(`AFTER.${sec}=`);if(iA<0)return null;
+  const cabecalho=corpo.slice(0,iV<0?iA:iV).trim();
+  let after=corpo.slice(iA);after=after.slice(after.indexOf("{")+1).replace(/\r?\n\};?\s*$/,"");
+  const blocos=after.split(/\n(?=  \/\* )/);let pre=blocos[0].trim().startsWith("/*")?"":blocos.shift();
+  pre=pre.replace(/(alive=\(\)=>!!document\.getElementById\()"[^"]+"/,`$1"${el.id}"`);
+  const temAgain=!!el.querySelector("[data-again],[data-lab-again]");
+  const escolhidos=sec==="graficos"?blocos:blocos.filter(b=>(re&&re.test(b))||(temAgain&&/Repetir/.test(b)));
+  if(sec==="graficos")escolhidos.unshift(pre),pre="";
+  if(!escolhidos.length)return{cabecalho:"",bloco:"",liga:"",nota:"Este card é só HTML + CSS: a animação é feita em CSS (keyframes na aba CSS). Não precisa de JS."};
+  return{cabecalho,bloco:(pre?pre.trim()+"\n":"")+escolhidos.join("\n").trim(),liga:"",
+    nota:`Trecho de AFTER.${sec} escolhido pelos ids do card, mais os helpers do topo de ${sec}.js.${/Mola\./.test(cabecalho+escolhidos.join(""))?" Precisa do mola.js, incluído no .html baixado.":""}`};
+}
+const SHIM=`/* $ devolve um nó solto quando o elemento não existe: o bloco original também cuida de cards vizinhos que não vieram no recorte */
+const $=(s,r=document)=>r.querySelector(s)||document.createElement("div");
+window.acervoLoad=window.acervoLoad||((url,g)=>new Promise((ok,err)=>{if(g&&window[g]&&!(window[g] instanceof Element))return ok(window[g]);const s=document.createElement("script");s.src=url;s.onload=()=>ok(g?window[g]:true);s.onerror=()=>err(new Error("Não carregou "+url));document.head.appendChild(s)}));`;
+function jsFinal(sec,rec,mola){
+  if(!rec||!rec.bloco)return "";
+  const usaMola=mola&&/Mola\./.test(rec.cabecalho+rec.bloco+rec.liga);
+  const bloco=rec.bloco.replace(/document\.querySelector\(/g,"$(");
+  return (usaMola?`/* ===== mola.js: motor de molas do acervo ===== */\n${mola}\n\n`:"")+
+    `/* ===== ${sec}.js: recorte deste card ===== */\n(function(){\n${SHIM}\n${rec.cabecalho}\n\n${bloco}\n\n${rec.liga}\n})();`;
+}
+
+/* ---------- HTML do card com a cadeia de ancestrais (seção, grade) para o CSS alcançar ---------- */
+function htmlDoCard(el,anc){
+  const c=el.cloneNode(true);c.querySelectorAll(".gif-btn,.codigo-btn").forEach(n=>n.remove());c.classList.remove("gif-host","gif-rec");
+  let html=c.outerHTML;
+  anc.forEach((a,i)=>{const w=a.cloneNode(false);w.removeAttribute("style");if(i===0)w.style.cssText=`display:block;width:min(100%,${el.offsetWidth}px)`;w.innerHTML="\n"+html+"\n";html=w.outerHTML});
+  return html;
+}
+function pagina(nome,html,css,js,bg){
+  return `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(nome)} · Didi's Design Systems Archive</title>
+${/Geist|Silkscreen/.test(css)?`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap">\n`:""}<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:${bg}}
+${css}
+</style>
+</head>
+<body>
+${html}
+${js?`<${TAG}>\n${js.replace(/<\/script/gi,"<\\/script")}\n</${TAG}>`:""}
+</body>
+</html>
+`;
+}
+
+/* ---------- Janela ---------- */
+function abrir(el,sec){
+  const nome=el.querySelector("h3")?.textContent||el.querySelector(".vt-eyebrow")?.textContent||"componente",slug=slugDe(nome);
+  const anc=[];let a=el.parentElement;while(a&&a.id!=="view"&&a!==document.body){anc.push(a);a=a.parentElement}
+  const bg=getComputedStyle(el.closest(".vt")||document.body).backgroundColor;
+  const abas={html:htmlDoCard(el,anc),css:cssDoCard(el,anc),js:"Carregando o código-fonte no GitHub…"};
+  const m=document.createElement("div");m.className="gif-modal";
+  m.innerHTML=`<div class="gif-box codigo" role="dialog" aria-label="Código de ${esc(nome)}"><h3>Código de ${esc(nome)}</h3>
+   <p>HTML do card, o CSS que ele usa (com os tokens de tema) e o JS do comportamento. O arquivo .html baixado roda sozinho, sem depender deste site.</p>
+   <div class="codigo-tabs" role="tablist"><button class="on" data-t="html">HTML</button><button data-t="css">CSS</button><button data-t="js">JS</button></div>
+   <pre class="codigo-pre"><code></code></pre><p class="codigo-nota"></p>
+   <div class="gif-actions"><a class="vt-btn plain" href="${REPO}${sec}.js" target="_blank" rel="noopener">Ver a seção no GitHub</a><button class="vt-btn plain" data-close>Fechar</button><button class="vt-btn tinted" data-copiar>Copiar aba</button><a class="vt-btn" data-baixar download="${slug}.html">Baixar .html</a></div></div>`;
+  m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]")){URL.revokeObjectURL(m.dataset.url||"");m.remove()}});
+  document.body.appendChild(m);
+  const code=m.querySelector("code"),nota=m.querySelector(".codigo-nota"),tabs=m.querySelectorAll(".codigo-tabs button"),baixar=m.querySelector("[data-baixar]");
+  let aba="html",notas={html:"",css:"Regras que alcançam o card, tokens usados (claro e escuro) e keyframes. Tema escuro: ponha data-theme=\"dark\" no <html>.",js:""};
+  const mostrar=()=>{code.textContent=abas[aba];nota.textContent=notas[aba];nota.hidden=!notas[aba];tabs.forEach(b=>b.classList.toggle("on",b.dataset.t===aba))};
+  tabs.forEach(b=>b.addEventListener("click",()=>{aba=b.dataset.t;mostrar()}));
+  const kb=s=>`${(new Blob([s]).size/1024).toFixed(1)} KB`;
+  const arquivo=js=>{const txt=pagina(nome,abas.html,abas.css,js,bg),blob=new Blob([txt],{type:"text/html"});URL.revokeObjectURL(m.dataset.url||"");m.dataset.url=URL.createObjectURL(blob);baixar.href=m.dataset.url;baixar.textContent=`Baixar .html (${kb(txt)})`;return blob};
+  let blob=arquivo("");
+  m.querySelector("[data-copiar]").addEventListener("click",e=>{navigator.clipboard.writeText(abas[aba]).then(()=>{e.target.textContent="Copiado";setTimeout(()=>e.target.textContent="Copiar aba",1500)}).catch(()=>{nota.hidden=false;nota.textContent="Não deu para copiar: selecione o texto e use Ctrl+C."})});
+  baixar.addEventListener("click",e=>{if(!dlNs)return;e.preventDefault();dlNs.save({filename:`${slug}.html`,data:blob}).then(()=>{nota.hidden=false;nota.textContent="Arquivo salvo."})
+    .catch(err=>{nota.hidden=false;nota.textContent=err&&err.code==="declined"?"Download cancelado.":"Não deu para baixar aqui. Use Copiar aba em cada aba."})});
+  mostrar();
+  Promise.all([fonte(sec),fonte("mola").catch(()=>"")]).then(([src,mola])=>{
+    const rec=recortar(src,sec,el);
+    abas.js=rec&&rec.bloco?[rec.cabecalho,rec.bloco,rec.liga].filter(Boolean).join("\n\n"):"";
+    notas.js=rec?rec.nota:"Não achei o trecho deste card no código-fonte. Veja a seção inteira no GitHub.";
+    if(!abas.js)abas.js="/* "+notas.js+" */";
+    blob=arquivo(jsFinal(sec,rec,mola));
+  }).catch(e=>{abas.js="/* Não foi possível ler o código-fonte no GitHub ("+(e.message||e)+"). Verifique a conexão ou abra a seção pelo link abaixo. */";notas.js=""}).finally(()=>{if(m.isConnected)mostrar()});
+}
+
+function decorar(sec){
+  document.querySelectorAll(SECOES[sec]).forEach(el=>{if(el.querySelector(":scope > .codigo-btn"))return;el.classList.add("gif-host");
+    const b=document.createElement("button");b.className="codigo-btn";b.type="button";b.title="Ver e baixar o código deste componente";b.innerHTML="<i>&lt;/&gt;</i> Código";
+    b.addEventListener("click",e=>{e.stopPropagation();abrir(el,sec)});el.appendChild(b)});
+}
+Object.keys(SECOES).forEach(sec=>{const orig=AFTER[sec];AFTER[sec]=(...a)=>{orig&&orig(...a);decorar(sec)}});
+})();
+
 /* Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras. */
 
 function route(){
@@ -2548,6 +2870,11 @@ function route(){
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
   window.scrollTo(0,0);
 }
+/* Contagem das seções de demonstração na sidebar: cards contados no HTML da própria view (sem montá-la na página) */
+ROUTES.forEach(([id,,c])=>{if(c||typeof V[id]!=="function")return;let n=0;
+  try{n=(V[id]().match(/class="(vt-card|gx-card|gx-kpi|an-card)[ "]/g)||[]).length}catch(e){}
+  const a=document.querySelector(`#nav a[data-r="${id}"]`);if(n&&a&&!a.querySelector("small"))a.insertAdjacentHTML("beforeend",`<small>${n}</small>`)});
+
 addEventListener("hashchange",route); route();
 
 /* ---------- Tema ---------- */

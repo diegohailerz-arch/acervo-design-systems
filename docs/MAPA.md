@@ -53,18 +53,18 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:270` bloco componentes()
 - `src/app.js:282` bloco checklist()
 
-## src/rotas.js (49 linhas)
+## src/rotas.js (54 linhas)
 
 - `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
 - `src/rotas.js:3` função route()
-- `src/rotas.js:14` Tema
-- `src/rotas.js:20` Busca geral
-- `src/rotas.js:21` constante INDEX
-- `src/rotas.js:28` função palDraw()
-- `src/rotas.js:34` função palOpen()
-- `src/rotas.js:35` função palClose()
+- `src/rotas.js:19` Tema
+- `src/rotas.js:25` Busca geral
+- `src/rotas.js:26` constante INDEX
+- `src/rotas.js:33` função palDraw()
+- `src/rotas.js:39` função palOpen()
+- `src/rotas.js:40` função palClose()
 
-## src/secoes/animacoes.css (224 linhas)
+## src/secoes/animacoes.css (300 linhas)
 
 - `src/secoes/animacoes.css:1` Animações: elementos de UI com movimento. Usa os tokens --vt-*
 - `src/secoes/animacoes.css:12` 1 Ilha dinâmica
@@ -87,32 +87,74 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/animacoes.css:193` 18 Menu de contexto
 - `src/secoes/animacoes.css:205` 19 Lista de tarefas
 - `src/secoes/animacoes.css:216` 20 Texto que aparece
+- `src/secoes/animacoes.css:222` 21 Texto embaralhado
+- `src/secoes/animacoes.css:226` 22 Texto em streaming
+- `src/secoes/animacoes.css:232` 23 Visualizador de voz
+- `src/secoes/animacoes.css:237` 24 Borda luminosa
+- `src/secoes/animacoes.css:243` 25 Menu gooey
+- `src/secoes/animacoes.css:253` 26 Pilha de cartões
+- `src/secoes/animacoes.css:260` 27 Menu radial
+- `src/secoes/animacoes.css:268` 28 Estrelas
+- `src/secoes/animacoes.css:278` 29 Aplausos
+- `src/secoes/animacoes.css:285` 30 Linha do tempo
 
-## src/secoes/animacoes.js (167 linhas)
+## src/secoes/animacoes.js (243 linhas)
 
-- `src/secoes/animacoes.js:1` Animações: 20 elementos de UI com movimento
+- `src/secoes/animacoes.js:1` Animações: 30 elementos de UI com movimento
 - `src/secoes/animacoes.js:16` constante NOTIFS
 - `src/secoes/animacoes.js:19` página #animacoes
-- `src/secoes/animacoes.js:44` comportamento #animacoes
-- `src/secoes/animacoes.js:48` Ilha
-- `src/secoes/animacoes.js:52` Notificações
-- `src/secoes/animacoes.js:59` Botão com estados
-- `src/secoes/animacoes.js:63` Curtir
-- `src/secoes/animacoes.js:66` Download
-- `src/secoes/animacoes.js:73` Skeleton
-- `src/secoes/animacoes.js:79` Odômetro
-- `src/secoes/animacoes.js:84` Tab bar
-- `src/secoes/animacoes.js:96` Accordion
-- `src/secoes/animacoes.js:99` Folha arrastável
-- `src/secoes/animacoes.js:112` Deslizar para excluir
-- `src/secoes/animacoes.js:122` Cartão 3D
-- `src/secoes/animacoes.js:128` Carrossel
-- `src/secoes/animacoes.js:132` Conversa
-- `src/secoes/animacoes.js:138` Play
-- `src/secoes/animacoes.js:141` Confete
-- `src/secoes/animacoes.js:152` Menu de contexto
-- `src/secoes/animacoes.js:158` Título
-- `src/secoes/animacoes.js:162` Botões Repetir
+- `src/secoes/animacoes.js:54` comportamento #animacoes
+- `src/secoes/animacoes.js:58` Ilha
+- `src/secoes/animacoes.js:62` Notificações
+- `src/secoes/animacoes.js:69` Botão com estados
+- `src/secoes/animacoes.js:73` Curtir
+- `src/secoes/animacoes.js:76` Download
+- `src/secoes/animacoes.js:83` Skeleton
+- `src/secoes/animacoes.js:89` Odômetro
+- `src/secoes/animacoes.js:94` Tab bar
+- `src/secoes/animacoes.js:106` Accordion
+- `src/secoes/animacoes.js:109` Folha arrastável
+- `src/secoes/animacoes.js:122` Deslizar para excluir
+- `src/secoes/animacoes.js:132` Cartão 3D
+- `src/secoes/animacoes.js:138` Carrossel
+- `src/secoes/animacoes.js:142` Conversa
+- `src/secoes/animacoes.js:148` Play
+- `src/secoes/animacoes.js:151` Confete
+- `src/secoes/animacoes.js:162` Menu de contexto
+- `src/secoes/animacoes.js:168` Título
+- `src/secoes/animacoes.js:172` Texto embaralhado
+- `src/secoes/animacoes.js:179` Texto em streaming
+- `src/secoes/animacoes.js:185` Visualizador de voz
+- `src/secoes/animacoes.js:194` Menu gooey
+- `src/secoes/animacoes.js:197` Pilha de cartões
+- `src/secoes/animacoes.js:211` Menu radial
+- `src/secoes/animacoes.js:219` Estrelas
+- `src/secoes/animacoes.js:223` Aplausos
+- `src/secoes/animacoes.js:231` Linha do tempo
+- `src/secoes/animacoes.js:237` Botões Repetir
+
+## src/secoes/codigo.css (14 linhas)
+
+- (sem marcadores)
+
+## src/secoes/codigo.js (156 linhas)
+
+- `src/secoes/codigo.js:5` constante REPO
+- `src/secoes/codigo.js:6` constante RAW
+- `src/secoes/codigo.js:7` constante SECOES
+- `src/secoes/codigo.js:8` constante TAG
+- `src/secoes/codigo.js:15` constante PSEUDO
+- `src/secoes/codigo.js:16` função cssDoCard()
+- `src/secoes/codigo.js:53` JS: recorte do código-fonte da seção
+- `src/secoes/codigo.js:54` função recortar()
+- `src/secoes/codigo.js:77` constante SHIM
+- `src/secoes/codigo.js:80` função jsFinal()
+- `src/secoes/codigo.js:88` HTML do card com a cadeia de ancestrais (seção, grade) para o CSS alcançar
+- `src/secoes/codigo.js:89` função htmlDoCard()
+- `src/secoes/codigo.js:95` função pagina()
+- `src/secoes/codigo.js:115` Janela
+- `src/secoes/codigo.js:116` função abrir()
+- `src/secoes/codigo.js:149` função decorar()
 
 ## src/secoes/gif.css (19 linhas)
 

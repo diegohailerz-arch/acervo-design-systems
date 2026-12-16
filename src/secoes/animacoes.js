@@ -1,4 +1,4 @@
-/* ---------- Animações: 20 elementos de UI com movimento ---------- */
+/* ---------- Animações: 30 elementos de UI com movimento ---------- */
 (function(){
 const ico={
  chev:`<svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5 6.5 6.5l-5 5"/></svg>`,
@@ -39,6 +39,16 @@ V.animacoes=()=>`<section class="sec"><div class="vt">
  ${card("ctx","Menu de contexto","Clique no cartão: ele cresce, o fundo desfoca e o menu abre com zoom.",`<button class="an-ctx-target" id="ctxT"><b>Relatório.pdf</b><div class="vt-sub">2,4 MB · ontem</div></button><div class="an-ctx-back" id="ctxB"></div><div class="an-ctx" id="ctxM"><button>Compartilhar <span>↗</span></button><button>Duplicar <span>⧉</span></button><button>Renomear <span>✎</span></button><button class="red">Apagar <span>⌫</span></button></div>`,false)}
  ${card("todo","Lista de tarefas","O círculo enche com mola e o texto é riscado da esquerda para a direita.",`<div class="an-todo">${["Revisar paleta de cores","Documentar o botão","Publicar versão 2.4","Avisar o time"].map((t,i)=>`<label><input type="checkbox" ${i===0?"checked":""}><span>${t}</span></label>`).join("")}</div>`,false)}
  ${card("type","Título que aparece","Palavras entram uma a uma, saindo do desfoque.",`<div class="an-type" id="typeT"></div>`)}
+ ${card("scramble","Texto embaralhado","Caracteres aleatórios se resolvem letra a letra, da esquerda para a direita.",`<div class="an-scr" id="scr" aria-live="polite"></div>`)}
+ ${card("stream","Texto em streaming","As palavras chegam uma a uma, como a resposta de um assistente, com o cursor piscando.",`<div class="an-stream" id="stream"></div>`)}
+ ${card("voice","Visualizador de voz","Doze barras seguem uma voz simulada com molas rápidas. Clique para pausar ou retomar.",`<button class="an-voice on" id="voice" aria-pressed="true" aria-label="Pausar">${Array.from({length:12},()=>"<i></i>").join("")}</button>`,false)}
+ ${card("beam","Borda luminosa","Um feixe em gradiente cônico percorre a borda do cartão sem parar.",`<div class="an-beam"><div class="in"><span class="vt-eyebrow">Plano</span><b>Pro</b><span class="vt-sub">Relatórios, alertas e API</span></div></div>`,false)}
+ ${card("gooey","Menu gooey","O botão abre quatro bolhas que se fundem como líquido (filtro SVG). Abre com a mola pop e fecha com a fade.",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="an-goo-f"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7"/></filter></svg><div class="an-goo" id="goo"><div class="liq">${[["-78px","-6px","s1"],["-40px","-58px","s2"],["40px","-58px","s3"],["78px","-6px","s4"]].map(([x,y,c],i)=>`<i style="--tx:${x};--ty:${y};--d:calc(var(--duration-stagger)*${i});background:var(--vt-${c})"></i>`).join("")}<b></b></div><button aria-expanded="false" aria-label="Abrir ações">+</button></div>`,false)}
+ ${card("deck","Pilha de cartões","Arraste o cartão da frente para o lado, ou clique nele, e o próximo sobe com mola.",`<div class="an-deck" id="deck">${[["var(--vt-s1)","var(--vt-s3)","Usina Araucária","412 kW agora"],["var(--vt-s2)","var(--vt-red)","Usina Toledo","Geração −18%"],["var(--vt-s4)","var(--vt-s1)","Usina Cascavel","Chamado aberto"]].map(([a,b,t,s])=>`<div class="cd" style="background:linear-gradient(135deg,${a},${b})"><b>${t}</b><span>${s}</span></div>`).join("")}</div>`,false)}
+ ${card("radial","Menu radial","Clique ou segure o botão: seis ações surgem em círculo, uma após a outra.",`<div class="an-rad" id="rad">${["home","chart","bolt","user","heart","play"].map((k,i)=>`<i style="--a:${i*60}deg;--d:calc(var(--duration-stagger)*${i})" role="button" tabindex="0">${ico[k]}</i>`).join("")}<button aria-expanded="false" aria-label="Abrir menu">+</button></div>`,false)}
+ ${card("stars","Avaliação por estrelas","As estrelas crescem com mola ao passar o mouse e soltam partículas ao escolher.",`<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div class="an-stars" id="stars">${[1,2,3,4,5].map(n=>`<button aria-label="${n} estrela${n>1?"s":""}"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span class="burst">${Array.from({length:6},(_,i)=>`<i style="--a:${i*60}deg"></i>`).join("")}</span></button>`).join("")}</div><span class="vt-sub" id="starsL">Toque para avaliar</span></div>`,false)}
+ ${card("clap","Aplausos","Cada clique soma mais um no balão, que sobe com mola e some. A contagem fica.",`<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:24px"><div class="an-clap-w"><span class="an-clap-b" id="clapB">+1</span><button class="an-clap" id="clap" aria-label="Aplaudir">👏</button></div><span class="an-count" id="clapN">0</span><span class="vt-sub">aplausos</span></div>`,false)}
+ ${card("timeline","Linha do tempo","Quatro etapas se completam em sequência: a linha enche e o check é desenhado.",`<div class="an-tl" id="tl">${["Pedido","Análise","Instalação","Ativa"].map((l,i)=>`${i?'<i class="ln"></i>':""}<div class="st"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>${l}</span></div>`).join("")}</div>`)}
  </div></div></section>`;
 
 AFTER.animacoes=()=>{
@@ -159,8 +169,74 @@ AFTER.animacoes=()=>{
   const ty=$("#typeT");const runType=()=>{ty.innerHTML=["Design","que","se","move","<span class='grad'>com","propósito.</span>"].join(" ").replace(/<span class='grad'>(.*?)<\/span>/,(m,g)=>g.split(" ").map(w=>`§${w}`).join(" ")).split(" ").map((w,i)=>`<span class="${w[0]==="§"?"grad":""}" style="animation-delay:${i*.12}s">${w.replace("§","")}</span>`).join(" ")};
   runType();
 
+  /* Texto embaralhado */
+  /* Cada letra tem o próprio quadro de resolução, crescente da esquerda para a direita; até lá mostra um glifo aleatório */
+  const scr=$("#scr"),SCR="Design systems vivos",GL="#%&*+=?@/|~^-_";let scrI=null;
+  const runScr=()=>{clearInterval(scrI);if(Mola.reduzir()){scr.textContent=SCR;return}const ends=[...SCR].map((_,i)=>6+i*2+Math.random()*6|0);let f=0;
+    scrI=setInterval(()=>{if(!alive())return clearInterval(scrI);scr.innerHTML=[...SCR].map((ch,i)=>ch===" "||f>=ends[i]?ch:`<i>${GL[Math.random()*GL.length|0]}</i>`).join("");if(++f>Math.max(...ends))clearInterval(scrI)},45)};
+  runScr();
+
+  /* Texto em streaming */
+  const stm=$("#stream"),STM="Resumo da semana: 14 usinas em operação, geração 6% acima da meta e dois chamados fechados antes do prazo.".split(" ");let stmG=0;
+  const runStm=()=>{const g=++stmG;stm.innerHTML=`<i class="cur"></i>`;if(Mola.reduzir()){stm.textContent=STM.join(" ");return}let t=0;
+    STM.forEach((w,i)=>{t+=70+Math.random()*110;later(()=>{if(!alive()||g!==stmG)return;stm.querySelector(".cur").insertAdjacentHTML("beforebegin",`<span>${w}</span> `);if(i===STM.length-1)later(()=>{if(g===stmG)stm.querySelector(".cur")?.remove()},1200)},t)})};
+  runStm();
+
+  /* Visualizador de voz */
+  /* Uma mola "follow" por barra; a cada 85 ms um novo alvo vem de uma "voz" simulada (envelope senoidal com ruído) */
+  const vc=$("#voice"),vb=[...vc.children],vm=vb.map(()=>Mola.criar(6,"follow"));let vcI=null;
+  const anVc=Mola.animar(vm,()=>vb.forEach((b,i)=>b.style.height=vm[i].x.toFixed(1)+"px"));
+  const vcTick=()=>{if(!alive())return clearInterval(vcI);const e=.3+.7*Math.abs(Math.sin(performance.now()/430))*(.5+Math.random()*.5);vm.forEach((m,i)=>{m.alvo=6+e*42*(1-Math.abs(i-5.5)/7)*(.55+Math.random()*.45)});anVc.iniciar()};
+  const vcStart=()=>{clearInterval(vcI);if(Mola.reduzir()){vm.forEach((m,i)=>m.fixar(6+30*(1-Math.abs(i-5.5)/7)));anVc.iniciar();return}vcI=setInterval(vcTick,85);vcTick()};
+  vc.addEventListener("click",()=>{const on=vc.classList.toggle("on");vc.setAttribute("aria-pressed",on);vc.setAttribute("aria-label",on?"Pausar":"Retomar");if(on)vcStart();else{clearInterval(vcI);vm.forEach(m=>m.alvo=6);anVc.iniciar()}});
+  vcStart();
+
+  /* Menu gooey */
+  const goo=$("#goo"),gooB=goo.querySelector("button");gooB.addEventListener("click",()=>{const on=goo.classList.toggle("open");gooB.setAttribute("aria-expanded",on)});
+
+  /* Pilha de cartões */
+  /* Arrastar move o cartão da frente direto; ao soltar, "settle" traz de volta ou "soft" joga para fora e o cartão vai para o fim da pilha */
+  const dk=$("#deck");let cds=[...dk.children],fl=0,dg=0;const mx=Mola.criar(0,"settle");
+  const lay=()=>cds.forEach((c,i)=>c.dataset.i=i);lay();
+  const drawDk=()=>{const f=cds[0];f.style.transform=`translateX(${mx.x}px) rotate(${mx.x*.06}deg)`;
+    if(fl&&Math.abs(mx.x)>320){fl=0;f.classList.remove("drag");f.style.transform="";cds.push(cds.shift());mx.fixar(0);lay()}else if(!fl&&!dg&&mx.parada())f.classList.remove("drag")};
+  const anDk=Mola.animar([mx],drawDk);
+  const fling=d=>{fl=1;if(Mola.reduzir()){mx.fixar(d*400);drawDk();return}mx.preset("soft");mx.alvo=d*440;anDk.iniciar()};
+  dk.addEventListener("pointerdown",e=>{const f=cds[0];if(e.target.closest(".cd")!==f||fl)return;f.setPointerCapture(e.pointerId);anDk.parar();f.classList.add("drag");dg=1;const x0=e.clientX;let dx=0;
+    const mv=ev=>{dx=ev.clientX-x0;mx.fixar(dx);drawDk()};
+    const up=()=>{dg=0;f.removeEventListener("pointermove",mv);f.removeEventListener("pointerup",up);f.removeEventListener("pointercancel",up);
+      if(Math.abs(dx)<6)fling(1);else if(Math.abs(dx)>70)fling(Math.sign(dx));else{mx.preset("settle");mx.alvo=0;if(Mola.reduzir()){mx.fixar(0);drawDk()}else anDk.iniciar()}};
+    f.addEventListener("pointermove",mv);f.addEventListener("pointerup",up);f.addEventListener("pointercancel",up)});
+
+  /* Menu radial */
+  const rad=$("#rad"),radB=rad.querySelector("button");let radT=null,held=false;
+  const setRad=on=>{rad.classList.toggle("open",on);radB.setAttribute("aria-expanded",on)};
+  radB.addEventListener("pointerdown",()=>{held=false;radT=later(()=>{held=true;setRad(true)},420)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>radB.addEventListener(ev,()=>clearTimeout(radT)));
+  radB.addEventListener("click",()=>{if(held){held=false;return}setRad(!rad.classList.contains("open"))});
+  rad.addEventListener("click",e=>{if(e.target.closest("i"))setRad(false)});
+
+  /* Estrelas */
+  const stz=$("#stars"),stL=$("#starsL"),stB=[...stz.children];
+  stz.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=stB.indexOf(b)+1;stB.forEach((x,i)=>{x.classList.toggle("on",i<n);x.classList.remove("pop")});void b.offsetWidth;b.classList.add("pop");stL.textContent=`${n} de 5`});
+
+  /* Aplausos */
+  /* O balão sobe com a mola "pop" e cada clique dá um empurrão a mais; depois de 900 ms parado, some com a "fade" */
+  const cp=$("#clap"),cpB=$("#clapB"),cpN=$("#clapN");let claps=0,salva=0,cpT=null;const cy=Mola.criar(0,"pop");
+  const anCp=Mola.animar([cy],()=>{cpB.style.transform=`translateY(${cy.x}px)`});
+  cp.addEventListener("click",()=>{claps++;salva++;cpN.textContent=claps;cpB.textContent="+"+salva;cpB.classList.add("on");cy.alvo=-52;
+    if(Mola.reduzir()){cy.fixar(-52);cpB.style.transform="translateY(-52px)"}else{cy.empurrar(-260);anCp.iniciar()}
+    clearTimeout(cpT);cpT=later(()=>{cpB.classList.remove("on");salva=0;later(()=>{if(cpB.classList.contains("on"))return;anCp.parar();cy.fixar(0);cpB.style.transform=""},300)},900)});
+
+  /* Linha do tempo */
+  const tln=$("#tl"),tlS=[...tln.querySelectorAll(".st")],tlL=[...tln.querySelectorAll(".ln")];let tlG=0;
+  const runTl=()=>{const g=++tlG;tlS.forEach(s=>s.classList.remove("done"));tlL.forEach(l=>l.classList.remove("fill"));
+    tlS.forEach((s,i)=>{if(i)later(()=>{if(alive()&&g===tlG)tlL[i-1].classList.add("fill")},i*900-450);later(()=>{if(alive()&&g===tlG)s.classList.add("done")},i*900+150)})};
+  runTl();
+
   /* Botões Repetir */
   document.querySelector(".an-grid").addEventListener("click",e=>{const a=e.target.closest("[data-again]");if(!a)return;const k=a.dataset.again;
-    if(k==="dl")runDl();if(k==="sk")fill();if(k==="odo"){odoV+=Math.floor(Math.random()*9000)+800;setOdo(odoV)}if(k==="swipe")fillSwipe();if(k==="chat")runChat();if(k==="type")runType()});
+    if(k==="dl")runDl();if(k==="sk")fill();if(k==="odo"){odoV+=Math.floor(Math.random()*9000)+800;setOdo(odoV)}if(k==="swipe")fillSwipe();if(k==="chat")runChat();if(k==="type")runType();
+    if(k==="scramble")runScr();if(k==="stream")runStm();if(k==="timeline")runTl()});
 };
 })();

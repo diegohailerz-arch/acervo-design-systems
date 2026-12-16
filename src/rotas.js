@@ -9,6 +9,11 @@ function route(){
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
   window.scrollTo(0,0);
 }
+/* Contagem das seções de demonstração na sidebar: cards contados no HTML da própria view (sem montá-la na página) */
+ROUTES.forEach(([id,,c])=>{if(c||typeof V[id]!=="function")return;let n=0;
+  try{n=(V[id]().match(/class="(vt-card|gx-card|gx-kpi|an-card)[ "]/g)||[]).length}catch(e){}
+  const a=document.querySelector(`#nav a[data-r="${id}"]`);if(n&&a&&!a.querySelector("small"))a.insertAdjacentHTML("beforeend",`<small>${n}</small>`)});
+
 addEventListener("hashchange",route); route();
 
 /* ---------- Tema ---------- */
