@@ -48,6 +48,14 @@ const sec = ext => ORDEM.filter(n => existsSync(join(root, "src", "secoes", `${n
 const css = src("base.css") + "\n" + sec("css");
 const js = (src("app.js") + "\n" + sec("js") + "\n" + src("rotas.js")).replace("/*__DATA__*/null", () => json);
 const out = src("index.html").replace("/*__CSS__*/", () => css).replace("/*__JS__*/", () => js);
-writeFileSync(join(root, "dist", "index.html"), out);
+// Data da última atualização: só muda quando o conteúdo do site muda (hash do HTML sem a data)
+const { createHash } = await import("node:crypto");
+const hash = createHash("sha256").update(out).digest("hex").slice(0, 16);
+const anterior = existsSync(join(root, "dist", "index.html")) ? readFileSync(join(root, "dist", "index.html"), "utf8") : "";
+const velho = /<!--acervo:([0-9a-f]{16}) ([0-9T:.\-Z]+)-->/.exec(anterior);
+const quando = velho && velho[1] === hash ? velho[2] : new Date().toISOString();
+writeFileSync(join(root, "dist", "index.html"), out.replaceAll("__ATUALIZADO_ISO__", quando) + `
+<!--acervo:${hash} ${quando}-->
+`);
 console.log(`dist/index.html · ${data.sistemas.length} sistemas · ${data.diretorios.length} diretórios · ${data.componentes.length} componentes · ${data.portais.length} portais · ${data.videos.length} launch videos · ${data.sons.length} sons · ${data.audio.length} referências de áudio · ${data.trilhaElementos.length} elementos e ${data.trilhaCues.length} cues de trilha`);
 await import("./mapa.mjs");

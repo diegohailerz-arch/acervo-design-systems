@@ -16,6 +16,13 @@ ROUTES.forEach(([id,,c])=>{if(c||typeof V[id]!=="function")return;let n=0;
 
 addEventListener("hashchange",route); route();
 
+/* Data da última atualização: absoluta em pt-BR e relativa ("há 2 h"), atualizada a cada minuto */
+(()=>{const t=document.querySelector("#atualizado time");if(!t)return;const d=new Date(t.dateTime);if(isNaN(d))return;
+  const abs=d.toLocaleString("pt-BR",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).replace(/\.,? /g," ").replaceAll(" de "," ");
+  const rel=()=>{const s=(Date.now()-d)/1000,f=new Intl.RelativeTimeFormat("pt-BR",{numeric:"auto"});
+    return s<60?"agora":s<3600?f.format(-Math.round(s/60),"minute"):s<86400?f.format(-Math.round(s/3600),"hour"):s<2592000?f.format(-Math.round(s/86400),"day"):abs};
+  const pinta=()=>{t.textContent=rel();t.parentElement.title=`Atualizado em ${abs}. Abrir o histórico no GitHub.`};pinta();setInterval(pinta,60000)})();
+
 /* Barra lateral: degradê nas bordas quando há mais itens e trilho fino que aparece ao rolar */
 (()=>{const s=document.querySelector(".side");if(!s)return;
   s.style.position=getComputedStyle(s).position==="static"?"relative":"";

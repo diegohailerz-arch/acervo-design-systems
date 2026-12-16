@@ -57,10 +57,15 @@ button{font:inherit;color:inherit}
 
 /* Main */
 .main{padding-block:10px;min-width:0}
-.panel{background:var(--panel);border-radius:20px;min-height:calc(100vh - 20px);padding:10px;position:relative}
+.panel{background:var(--panel);border-radius:20px;min-height:calc(100vh - 20px);padding:52px 10px 10px;position:relative}
 .view{display:flex;flex-direction:column;gap:10px}
-.searchbtn{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--fg);color:var(--panel);cursor:pointer;display:grid;place-items:center;z-index:3}
+.searchbtn{position:absolute;top:8px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--fg);color:var(--panel);cursor:pointer;display:grid;place-items:center;z-index:3}
 .searchbtn:hover{transform:scale(1.05)}
+/* Data da última atualização (gerada no build), no topo do painel */
+.atualizado{position:absolute;top:14px;left:20px;z-index:3;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--soft);padding:5px 11px 5px 9px;border-radius:999px;transition:color var(--duration-quick) var(--ease-smooth-out)}
+.atualizado:hover{color:var(--fg)}
+.atualizado i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.atualizado time{color:var(--fg)}
 
 /* Hero */
 .hero{border:1px solid var(--line);border-radius:14px;padding:72px 24px 0;text-align:center;overflow:hidden}
@@ -206,7 +211,9 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
   .item{grid-template-columns:34px minmax(0,1fr) 18px}
   .item .links{grid-column:2/3;justify-content:flex-start}
   .item .go{grid-row:1;grid-column:3}
-  .searchbtn{top:16px;right:16px;width:40px;height:40px}
+  .searchbtn{top:10px;right:10px;width:38px;height:38px}
+  .atualizado{top:16px;left:14px;font-size:10.5px}
+  .panel{padding-top:56px}
 }
 .grouph{margin:30px 0 12px;font-size:19px;letter-spacing:-.01em;display:flex;gap:8px;align-items:baseline}
 .grouph:first-of-type{margin-top:6px}
@@ -1222,6 +1229,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
   </aside>
   <main class="main">
     <div class="panel">
+      <a class="atualizado" id="atualizado" href="https://github.com/diegohailerz-arch/acervo-design-systems/commits/main" target="_blank" rel="noopener" title="Histórico de alterações no GitHub"><i aria-hidden="true"></i>Atualizado <time datetime="2026-12-16T18:36:29.690Z">2026-12-16T18:36:29.690Z</time></a>
       <button class="searchbtn" id="openPal" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="6" height="2"/><rect x="3" y="4" width="2" height="2"/><rect x="11" y="4" width="2" height="2"/><rect x="2" y="6" width="2" height="4"/><rect x="12" y="6" width="2" height="4"/><rect x="3" y="10" width="2" height="2"/><rect x="11" y="10" width="2" height="2"/><rect x="5" y="12" width="6" height="2"/><rect x="13" y="13" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/></svg>
       </button>
@@ -3636,6 +3644,13 @@ ROUTES.forEach(([id,,c])=>{if(c||typeof V[id]!=="function")return;let n=0;
 
 addEventListener("hashchange",route); route();
 
+/* Data da última atualização: absoluta em pt-BR e relativa ("há 2 h"), atualizada a cada minuto */
+(()=>{const t=document.querySelector("#atualizado time");if(!t)return;const d=new Date(t.dateTime);if(isNaN(d))return;
+  const abs=d.toLocaleString("pt-BR",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).replace(/\.,? /g," ").replaceAll(" de "," ");
+  const rel=()=>{const s=(Date.now()-d)/1000,f=new Intl.RelativeTimeFormat("pt-BR",{numeric:"auto"});
+    return s<60?"agora":s<3600?f.format(-Math.round(s/60),"minute"):s<86400?f.format(-Math.round(s/3600),"hour"):s<2592000?f.format(-Math.round(s/86400),"day"):abs};
+  const pinta=()=>{t.textContent=rel();t.parentElement.title=`Atualizado em ${abs}. Abrir o histórico no GitHub.`};pinta();setInterval(pinta,60000)})();
+
 /* Barra lateral: degradê nas bordas quando há mais itens e trilho fino que aparece ao rolar */
 (()=>{const s=document.querySelector(".side");if(!s)return;
   s.style.position=getComputedStyle(s).position==="static"?"relative":"";
@@ -3689,3 +3704,5 @@ addEventListener("keydown",e=>{
 });
 
 </script>
+
+<!--acervo:8506aace7406f79b 2026-12-16T18:36:29.690Z-->
