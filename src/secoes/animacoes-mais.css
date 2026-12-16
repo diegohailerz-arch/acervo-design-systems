@@ -1,0 +1,66 @@
+/* Animações, parte 2: oito cards novos (faixa, máscara, morph, onda, holofote, traço, elemento compartilhado, FLIP). Prefixo an- */
+/* 31 Faixa infinita */
+.an-mq{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.an-mq .tr{display:flex;gap:10px;width:max-content;animation:an-mq 22s linear infinite}
+.an-mq:hover .tr{animation-play-state:paused}
+.an-mq span{font-family:var(--vt-round);font-weight:700;font-size:17px;padding:10px 16px;border-radius:12px;background:var(--vt-card);box-shadow:var(--vt-shadow);white-space:nowrap}
+@keyframes an-mq{to{transform:translateX(calc(-50% - 5px))}}
+
+/* 32 Revelação por máscara */
+.an-mask{font-family:var(--vt-round);font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.an-mask span{display:block;overflow:hidden;padding-bottom:.06em}
+.an-mask i{display:block;font-style:normal;transform:translateY(110%)}
+.an-mask.on i{animation:an-sobe var(--duration-very-slow) var(--mola-soft) both}
+.an-mask.on span:nth-child(2) i{animation-delay:120ms}.an-mask.on span:nth-child(3) i{animation-delay:240ms;color:var(--vt-blue)}
+@keyframes an-sobe{from{transform:translateY(110%)}to{transform:none}}
+
+/* 33 Forma que se transforma */
+.an-morph{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.an-morph svg{width:150px;height:150px;filter:drop-shadow(0 12px 20px color-mix(in srgb,var(--vt-s3) 35%,transparent))}
+.an-morph span{font-size:13px;font-weight:600;color:var(--vt-ink2)}
+.an-morph:focus-visible{outline:3px solid var(--vt-blue-soft);outline-offset:4px;border-radius:12px}
+
+/* 34 Onda na grade */
+.an-dots{display:grid;grid-template-columns:repeat(13,1fr);gap:9px;cursor:crosshair;padding:6px}
+.an-dots i{width:8px;height:8px;border-radius:50%;background:var(--vt-fill2)}
+.an-dots i.on{animation:an-ponto .8s var(--ease-smooth-out) var(--d,0ms) both}
+@keyframes an-ponto{30%{transform:scale(1.9);background:var(--vt-blue)}100%{transform:scale(1)}}
+
+/* 35 Holofote nos cartões */
+.an-spot{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:300px}
+.an-spot .c{position:relative;border-radius:14px;background:var(--vt-card);padding:14px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.an-spot .c::before,.an-spot .c::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
+.an-spot .c::before{padding:1.5px;background:radial-gradient(140px circle at var(--x,50%) var(--y,50%),var(--vt-blue),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.an-spot .c::after{background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),var(--vt-blue-soft),transparent 70%)}
+.an-spot:hover .c::before,.an-spot:hover .c::after{opacity:1}
+.an-spot b{font-size:14px;position:relative}.an-spot span{font-size:12px;color:var(--vt-ink2);position:relative}
+
+/* 36 Traço que se desenha */
+.an-draw{width:130px;height:130px;overflow:visible}
+.an-draw circle,.an-draw path{fill:transparent;stroke:var(--vt-blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.an-draw.on circle{animation:an-traca 1.2s var(--ease-smooth-out) forwards}
+.an-draw.on path{animation:an-traca 1s var(--ease-smooth-out) .5s forwards,an-enche .5s var(--ease-smooth-out) 1.4s forwards}
+@keyframes an-traca{to{stroke-dashoffset:0}}
+@keyframes an-enche{to{fill:var(--vt-blue)}}
+
+/* 37 Elemento compartilhado */
+.an-vtx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:300px}
+.an-vtx .t{all:unset;cursor:pointer;aspect-ratio:1;border-radius:14px;background:var(--c);display:flex;align-items:flex-end;padding:8px;box-sizing:border-box}
+.an-vtx .t span{font-size:11px;font-weight:600;color:#fff}
+.an-vtx .t:focus-visible{outline:3px solid var(--vt-blue-soft);outline-offset:2px}
+.an-vtx.aberto .t{visibility:hidden}
+.an-vtx .det{grid-column:1/-1;grid-row:1;cursor:pointer;background:var(--vt-card);border-radius:16px;overflow:hidden;box-shadow:var(--vt-shadow);padding-bottom:12px}
+.an-vtx .det .hd{height:70px}
+.an-vtx .det b{display:block;margin:10px 14px 2px;font-size:17px}
+.an-vtx .det p{margin:0 14px;font-size:12.5px;color:var(--vt-ink2)}
+::view-transition-group(an-vtx-cor){animation-duration:var(--mola-settle-t);animation-timing-function:var(--mola-settle)}
+
+/* 38 Lista que reordena */
+.an-flip{width:100%;max-width:290px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.an-flip ol{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:5px}
+.an-flip li{position:relative;display:flex;justify-content:space-between;background:var(--vt-card);border-radius:10px;padding:7px 12px;font-size:13.5px;overflow:hidden;will-change:transform}
+.an-flip li b,.an-flip li span{position:relative}
+.an-flip li span{color:var(--vt-ink2);font-variant-numeric:tabular-nums}
+.an-flip li i{position:absolute;left:0;top:0;bottom:0;background:var(--vt-blue-soft)}
+
+@media (prefers-reduced-motion:reduce){.an-mq .tr{animation:none}.an-mask i{transform:none}.an-mask.on i,.an-dots i.on,.an-draw.on circle,.an-draw.on path{animation:none}.an-draw circle,.an-draw path{stroke-dashoffset:0}.an-draw path{fill:var(--vt-blue)}::view-transition-group(an-vtx-cor){animation:none}}

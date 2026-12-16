@@ -1,4 +1,4 @@
-/* ---------- Animações: 30 elementos de UI com movimento ---------- */
+/* ---------- Animações: 38 elementos de UI com movimento ---------- */
 (function(){
 const ico={
  chev:`<svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5 6.5 6.5l-5 5"/></svg>`,
@@ -15,6 +15,10 @@ const card=(id,t,d,stage,again=true,wide=false)=>`<div class="an-card${wide?" wi
 
 const NOTIFS=[["Hub","#007AFF","Novo chamado aberto","Usina Cascavel · inversor 3 offline"],["Agenda","#FF3B30","Visita técnica em 30 min","Usina Araucária"],["Mensagens","#34C759","Ana","A proposta foi aprovada!"],["Solan IoT","#FF9500","Geração abaixo do esperado","Usina Toledo · −18%"]];
 let nIdx=0;
+const MQ=["Material","Carbon","Fluent","Polaris","Primer","Atlassian","Spectrum","Lightning","Base Web","Gov.br"];
+/* Formas do morph: raios de 12 pontos em volta do centro (círculo, flor, estrela, gota) */
+const FORMAS=[Array(12).fill(70),Array.from({length:12},(_,i)=>i%2?52:84),Array.from({length:12},(_,i)=>i%2?38:88),Array.from({length:12},(_,i)=>58+26*Math.cos(i/12*Math.PI*2))];
+const FORMAS_NOME=["Círculo","Flor","Estrela","Gota"];
 
 V.animacoes=()=>`<section class="sec"><div class="vt">
  <div class="vt-intro"><div><h2>Animações</h2><p>Elementos de interface com movimento: molas, transições de estado, gestos de arrastar e microinterações. Clique, arraste e passe o mouse. Quem ativou a redução de movimento no sistema vê as versões estáticas.</p></div><span class="vt-tag">Interativo</span></div>
@@ -49,6 +53,14 @@ V.animacoes=()=>`<section class="sec"><div class="vt">
  ${card("stars","Avaliação por estrelas","As estrelas crescem com mola ao passar o mouse e soltam partículas ao escolher.",`<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div class="an-stars" id="stars">${[1,2,3,4,5].map(n=>`<button aria-label="${n} estrela${n>1?"s":""}"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span class="burst">${Array.from({length:6},(_,i)=>`<i style="--a:${i*60}deg"></i>`).join("")}</span></button>`).join("")}</div><span class="vt-sub" id="starsL">Toque para avaliar</span></div>`,false)}
  ${card("clap","Aplausos","Cada clique soma mais um no balão, que sobe com mola e some. A contagem fica.",`<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:24px"><div class="an-clap-w"><span class="an-clap-b" id="clapB">+1</span><button class="an-clap" id="clap" aria-label="Aplaudir">👏</button></div><span class="an-count" id="clapN">0</span><span class="vt-sub">aplausos</span></div>`,false)}
  ${card("timeline","Linha do tempo","Quatro etapas se completam em sequência: a linha enche e o check é desenhado.",`<div class="an-tl" id="tl">${["Pedido","Análise","Instalação","Ativa"].map((l,i)=>`${i?'<i class="ln"></i>':""}<div class="st"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>${l}</span></div>`).join("")}</div>`)}
+ ${card("marquee","Faixa infinita","Nomes rolam sem fim e as bordas somem em degradê. Pare o ponteiro em cima para pausar.",`<div class="an-mq"><div class="tr">${MQ.concat(MQ).map(n=>`<span>${n}</span>`).join("")}</div></div>`,false)}
+ ${card("mask","Revelação por máscara","Cada linha do título sobe de dentro de uma máscara, uma depois da outra.",`<div class="an-mask" id="mask"><span><i>Design que</i></span><span><i>se move com</i></span><span><i>intenção.</i></span></div>`)}
+ ${card("morph","Forma que se transforma","Clique: os doze pontos do contorno viajam com mola até a próxima forma, girando junto.",`<button class="an-morph" id="morph" aria-label="Trocar forma"><svg viewBox="0 0 200 200"><defs><linearGradient id="an-morph-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--vt-s1)"/><stop offset="1" style="stop-color:var(--vt-s3)"/></linearGradient></defs><path id="morphP" fill="url(#an-morph-g)"/></svg><span id="morphN">Círculo</span></button>`,false)}
+ ${card("dots","Onda na grade","Clique em qualquer ponto: uma onda sai dali e atravessa a grade, com atraso pela distância.",`<div class="an-dots" id="dots">${Array.from({length:13*8},()=>"<i></i>").join("")}</div>`,false)}
+ ${card("spot","Holofote nos cartões","Uma luz segue o ponteiro e acende a borda dos cartões mais próximos.",`<div class="an-spot" id="spot">${[["Tokens","142 variáveis"],["Componentes","58 prontos"],["Padrões","21 fluxos"],["Ícones","1.204 SVGs"]].map(([a,b])=>`<div class="c"><b>${a}</b><span>${b}</span></div>`).join("")}</div>`,false)}
+ ${card("draw","Traço que se desenha","O contorno do logo é desenhado e depois preenchido, como numa vinheta.",`<svg class="an-draw" id="draw" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" pathLength="1"/><path d="M66 22 36 66h22l-6 32 32-46H62z" pathLength="1"/></svg>`)}
+ ${card("vtx","Elemento compartilhado","Clique numa cor: o quadrado vira o cabeçalho da página de detalhe (View Transitions). Clique de novo para voltar.",`<div class="an-vtx" id="vtx">${[["Azul","var(--vt-s1)"],["Laranja","var(--vt-s2)"],["Roxo","var(--vt-s3)"],["Verde","var(--vt-s4)"]].map(([n,c],i)=>`<button class="t" data-i="${i}" style="--c:${c}"><span>${n}</span></button>`).join("")}<div class="det" hidden><div class="hd"></div><b></b><p>Token de cor usado em gráficos, estados e destaques.</p></div></div>`,false)}
+ ${card("flip","Lista que reordena","Ordene a lista: cada linha viaja até o novo lugar com mola (técnica FLIP).",`<div class="an-flip"><div class="vt-seg" id="flipSeg"><button aria-pressed="true" data-o="nome">Nome</button><button aria-pressed="false" data-o="ger">Geração</button><button aria-pressed="false" data-o="mix">Misturar</button></div><ol id="flip">${[["Araucária",412],["Cascavel",298],["Londrina",187],["Maringá",355],["Toledo",241]].map(([n,v])=>`<li data-n="${n}" data-v="${v}"><b>${n}</b><span>${v} kW</span><i style="width:${v/4.12}%"></i></li>`).join("")}</ol></div>`,false)}
  </div></div></section>`;
 
 AFTER.animacoes=()=>{
@@ -234,9 +246,61 @@ AFTER.animacoes=()=>{
     tlS.forEach((s,i)=>{if(i)later(()=>{if(alive()&&g===tlG)tlL[i-1].classList.add("fill")},i*900-450);later(()=>{if(alive()&&g===tlG)s.classList.add("done")},i*900+150)})};
   runTl();
 
+  /* Revelação por máscara */
+  const mask=$("#mask");const runMask=()=>{mask.classList.remove("on");void mask.offsetWidth;mask.classList.add("on")};runMask();
+
+  /* Forma que se transforma */
+  const mfP=$("#morphP");let mfI=0,mfDe=FORMAS[0],mfRot=0,mfG=0;
+  const mfPath=(rs,rot)=>{const n=rs.length,pts=rs.map((r,i)=>{const a=i/n*Math.PI*2+rot;return[100+r*Math.cos(a),100+r*Math.sin(a)]});
+    let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+      d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+    return d+"Z"};
+  mfP.setAttribute("d",mfPath(mfDe,0));
+  $("#morph").addEventListener("click",()=>{const g=++mfG,de=mfDe,r0=mfRot;mfI=(mfI+1)%FORMAS.length;const para=FORMAS[mfI];$("#morphN").textContent=FORMAS_NOME[mfI];
+    if(Mola.reduzir()){mfDe=para;mfP.setAttribute("d",mfPath(para,r0));return}
+    const t0=performance.now(),dur=900;const tick=now=>{if(g!==mfG||!alive())return;const p=Math.min(1,(now-t0)/dur),k=Mola.t.spring(p);
+      mfDe=de.map((r,i)=>r+(para[i]-r)*k);mfRot=r0+Math.PI/6*k;mfP.setAttribute("d",mfPath(mfDe,mfRot));if(p<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick)});
+
+  /* Onda na grade */
+  const grade=$("#dots"),gradeI=[...grade.children];
+  const onda=(cx,cy)=>{const b=grade.getBoundingClientRect();gradeI.forEach(d=>{const r=d.getBoundingClientRect(),dist=Math.hypot(r.left+r.width/2-b.left-cx,r.top+r.height/2-b.top-cy);
+    d.style.setProperty("--d",Math.round(dist*2.2)+"ms");d.classList.remove("on");void d.offsetWidth;d.classList.add("on")})};
+  grade.addEventListener("click",e=>{const b=grade.getBoundingClientRect();onda(e.clientX-b.left,e.clientY-b.top)});
+  later(()=>{if(alive())onda(grade.offsetWidth/2,grade.offsetHeight/2)},600);
+
+  /* Holofote nos cartões */
+  const spot=$("#spot");
+  spot.addEventListener("pointermove",e=>{spot.querySelectorAll(".c").forEach(c=>{const b=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-b.left+"px");c.style.setProperty("--y",e.clientY-b.top+"px")})});
+  spot.addEventListener("pointerleave",()=>spot.querySelectorAll(".c").forEach(c=>{c.style.removeProperty("--x");c.style.removeProperty("--y")}));
+
+  /* Traço que se desenha */
+  const draw=$("#draw");const runDraw=()=>{draw.classList.remove("on");void draw.getBoundingClientRect();draw.classList.add("on")};runDraw();
+
+  /* Elemento compartilhado */
+  const vtx=$("#vtx"),vtxD=vtx.querySelector(".det");let vtxSel=null;
+  const vtxTroca=fn=>{if(!document.startViewTransition||Mola.reduzir())return fn();document.startViewTransition(fn)};
+  vtx.addEventListener("click",e=>{const t=e.target.closest(".t");
+    if(t&&!vtxSel){vtxSel=t;t.style.viewTransitionName="an-vtx-cor";
+      vtxTroca(()=>{t.style.viewTransitionName="";vtxD.querySelector(".hd").style.cssText=`background:${t.style.getPropertyValue("--c")};view-transition-name:an-vtx-cor`;
+        vtxD.querySelector("b").textContent=t.textContent.trim();vtx.classList.add("aberto");vtxD.hidden=false});return}
+    if(vtxSel&&e.target.closest(".det")){const t0=vtxSel;vtxSel=null;
+      vtxTroca(()=>{vtxD.querySelector(".hd").style.viewTransitionName="";vtxD.hidden=true;vtx.classList.remove("aberto");t0.style.viewTransitionName="an-vtx-cor"});
+      setTimeout(()=>{t0.style.viewTransitionName=""},700)}});
+
+  /* Lista que reordena */
+  const flip=$("#flip"),flipS=$("#flipSeg");Mola.segmentado(flipS);
+  flipS.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;flipS.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    const its=[...flip.children],antes=new Map(its.map(li=>[li,li.getBoundingClientRect().top]));
+    const ord=b.dataset.o==="nome"?its.sort((a,c)=>a.dataset.n.localeCompare(c.dataset.n)):b.dataset.o==="ger"?its.sort((a,c)=>c.dataset.v-a.dataset.v):its.sort(()=>Math.random()-.5);
+    ord.forEach(li=>flip.appendChild(li));if(Mola.reduzir())return;
+    const molas=ord.map(li=>{const m=Mola.criar(antes.get(li)-li.getBoundingClientRect().top,"settle");m.alvo=0;m.li=li;return m});
+    Mola.animar(molas,()=>molas.forEach(m=>{m.li.style.transform=`translateY(${m.x.toFixed(2)}px)`})).iniciar()});
+
   /* Botões Repetir */
   document.querySelector(".an-grid").addEventListener("click",e=>{const a=e.target.closest("[data-again]");if(!a)return;const k=a.dataset.again;
     if(k==="dl")runDl();if(k==="sk")fill();if(k==="odo"){odoV+=Math.floor(Math.random()*9000)+800;setOdo(odoV)}if(k==="swipe")fillSwipe();if(k==="chat")runChat();if(k==="type")runType();
-    if(k==="scramble")runScr();if(k==="stream")runStm();if(k==="timeline")runTl()});
+    if(k==="scramble")runScr();if(k==="mask")runMask();if(k==="draw")runDraw();if(k==="stream")runStm();if(k==="timeline")runTl()});
 };
 })();

@@ -1,244 +1,186 @@
 [
- { "nome": "The Design System Guide", "url": "https://thedesignsystem.guide", "tipo": "Guia", "desc": "Guia passo a passo para planejar, construir e manter um design system, do pitch à governança."
- },
- { "nome": "Design Systems Handbook", "url": "https://www.designbetter.co/design-systems-handbook", "tipo": "Guia", "desc": "Livro gratuito da InVision sobre como montar, escalar e manter um design system."
- },
- { "nome": "Atomic Design", "url": "https://atomicdesign.bradfrost.com", "tipo": "Guia", "desc": "Livro de Brad Frost sobre átomos, moléculas, organismos, templates e páginas."
- },
- { "nome": "DesignSystems.com", "url": "https://www.designsystems.com", "tipo": "Guia", "desc": "Publicação da Figma com histórias e práticas de times de design system."
- },
- { "nome": "Brad Frost Blog", "url": "https://bradfrost.com/blog/", "tipo": "Guia", "desc": "Artigos frequentes sobre governança, adoção e arquitetura de design systems."
- },
- { "nome": "Into Design Systems", "url": "https://www.intodesignsystems.com", "tipo": "Guia", "desc": "Conferência e cursos sobre tokens, Figma e operação de design systems."
- },
- { "nome": "Design Systems Collective", "url": "https://www.designsystemscollective.com", "tipo": "Guia", "desc": "Publicação no Medium com artigos da comunidade de design systems."
- },
- { "nome": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/", "tipo": "Guia", "desc": "Pesquisa de usabilidade e artigos sobre padrões de interface."
- },
- { "nome": "Laws of UX", "url": "https://lawsofux.com", "tipo": "Guia", "desc": "Princípios de psicologia aplicados a interfaces, um por página."
- },
- { "nome": "Design Systems Surf", "url": "https://designsystems.surf", "tipo": "Base de dados", "desc": "Base curada de design systems de grandes empresas com fundamentos e componentes."
- },
- { "nome": "Design Systems Repo", "url": "https://designsystemsrepo.com", "tipo": "Base de dados", "desc": "Repositório de design systems, artigos, ferramentas, livros e palestras."
- },
- { "nome": "Adele", "url": "https://adele.uxpin.com", "tipo": "Base de dados", "desc": "Tabela comparativa de design systems públicos: stack, componentes, tokens e documentação."
- },
- { "nome": "Awesome Design Systems", "url": "https://github.com/alexpate/awesome-design-systems", "tipo": "Base de dados", "desc": "Lista no GitHub com dezenas de design systems públicos e seus links."
- },
- { "nome": "Storybook Showcase", "url": "https://storybook.js.org/showcase", "tipo": "Base de dados", "desc": "Storybooks publicados por times de produto; bom para ver componentes em código."
- },
- { "nome": "Figma Community", "url": "https://www.figma.com/community", "tipo": "Base de dados", "desc": "Kits de UI e bibliotecas oficiais publicadas por empresas e pela comunidade."
- },
- { "nome": "The Component Gallery", "url": "https://component.gallery", "tipo": "Componentes", "desc": "Exemplos de cada componente em dezenas de design systems, com nomes alternativos."
- },
- { "nome": "Componly Collection", "url": "https://collection.componly.co", "tipo": "Componentes", "desc": "Coleção de componentes de design systems reais, organizada por tipo para comparar soluções."
- },
- { "nome": "Open UI", "url": "https://open-ui.org", "tipo": "Componentes", "desc": "Grupo do W3C que pesquisa nomes e anatomia de componentes comuns entre sistemas."
- },
- { "nome": "Mobbin", "url": "https://mobbin.com", "tipo": "Componentes", "desc": "Biblioteca de telas e fluxos reais de apps iOS, Android e web."
- },
- { "nome": "Page Flows", "url": "https://pageflows.com", "tipo": "Componentes", "desc": "Gravações de fluxos de produto: onboarding, checkout, configurações."
- },
- { "nome": "UI Patterns", "url": "https://ui-patterns.com", "tipo": "Componentes", "desc": "Catálogo de padrões de interface com problema, solução e exemplos."
- },
- { "nome": "Design System Checklist", "url": "https://www.designsystemchecklist.com", "tipo": "Checklist", "desc": "Checklist aberto que cobre linguagem visual, tokens, componentes, ferramentas e governança."
- },
- { "nome": "The A11Y Project Checklist", "url": "https://www.a11yproject.com/checklist/", "tipo": "Checklist", "desc": "Checklist prático baseado no WCAG para revisar telas e componentes."
- },
- { "nome": "Front-End Checklist", "url": "https://github.com/thedaviddias/Front-End-Checklist", "tipo": "Checklist", "desc": "Lista de verificação para HTML, CSS, performance e SEO antes de publicar."
- },
- { "nome": "Design Tokens Format (W3C)", "url": "https://www.designtokens.org/tr/drafts/format/", "tipo": "Tokens", "desc": "Especificação do formato de design tokens do W3C Design Tokens Community Group."
- },
- { "nome": "Style Dictionary", "url": "https://styledictionary.com", "tipo": "Tokens", "desc": "Transforma tokens em variáveis para CSS, iOS, Android e outras plataformas."
- },
- { "nome": "Tokens Studio", "url": "https://tokens.studio", "tipo": "Tokens", "desc": "Plugin e plataforma para gerenciar tokens no Figma e sincronizar com o código."
- },
- { "nome": "Open Props", "url": "https://open-props.style", "tipo": "Tokens", "desc": "Conjunto aberto de variáveis CSS prontas para cor, tamanho, sombra e movimento."
- },
- { "nome": "Material Theme Builder", "url": "https://material-foundation.github.io/material-theme-builder/", "tipo": "Tokens", "desc": "Gera esquemas de cor do Material 3 a partir de uma cor base."
- },
- { "nome": "Radix Colors", "url": "https://www.radix-ui.com/colors", "tipo": "Cor e tipografia", "desc": "Escalas de cor acessíveis com versões clara, escura e alfa."
- },
- { "nome": "Leonardo", "url": "https://leonardocolor.io", "tipo": "Cor e tipografia", "desc": "Ferramenta da Adobe para gerar paletas a partir de taxas de contraste."
- },
- { "nome": "Huetone", "url": "https://huetone.ardov.me", "tipo": "Cor e tipografia", "desc": "Editor de paletas em LCH com checagem de contraste APCA e WCAG."
- },
- { "nome": "Utopia", "url": "https://utopia.fyi", "tipo": "Cor e tipografia", "desc": "Escalas fluidas de tipografia e espaçamento com clamp()."
- },
- { "nome": "Typescale", "url": "https://typescale.com", "tipo": "Cor e tipografia", "desc": "Gera e visualiza escalas tipográficas por razão."
- },
- { "nome": "Modern Font Stacks", "url": "https://modernfontstacks.com", "tipo": "Cor e tipografia", "desc": "Pilhas de fontes do sistema prontas para usar sem baixar arquivos."
- },
- { "nome": "Lucide", "url": "https://lucide.dev", "tipo": "Ícones", "desc": "Biblioteca de ícones de traço, aberta e consistente."
- },
- { "nome": "Phosphor Icons", "url": "https://phosphoricons.com", "tipo": "Ícones", "desc": "Família de ícones com seis pesos, do thin ao duotone."
- },
- { "nome": "Heroicons", "url": "https://heroicons.com", "tipo": "Ícones", "desc": "Ícones SVG dos criadores do Tailwind CSS."
- },
- { "nome": "Material Symbols", "url": "https://fonts.google.com/icons", "tipo": "Ícones", "desc": "Fonte variável de ícones do Google com peso, preenchimento e grade ajustáveis."
- },
- { "nome": "Tabler Icons", "url": "https://tabler.io/icons", "tipo": "Ícones", "desc": "Mais de cinco mil ícones de traço livres."
- },
- { "nome": "SF Symbols", "url": "https://developer.apple.com/sf-symbols/", "tipo": "Ícones", "desc": "Biblioteca de símbolos da Apple, integrada à fonte San Francisco."
- },
- { "nome": "ARIA Authoring Practices", "url": "https://www.w3.org/WAI/ARIA/apg/", "tipo": "Acessibilidade", "desc": "Padrões de teclado e ARIA do W3C para cada widget: abas, combobox, modal, menu."
- },
- { "nome": "WCAG 2.2 Quick Reference", "url": "https://www.w3.org/WAI/WCAG22/quickref/", "tipo": "Acessibilidade", "desc": "Todos os critérios do WCAG 2.2 com técnicas e falhas comuns."
- },
- { "nome": "Inclusive Components", "url": "https://inclusive-components.design", "tipo": "Acessibilidade", "desc": "Artigos de Heydon Pickering sobre como construir componentes acessíveis."
- },
- { "nome": "WebAIM Contrast Checker", "url": "https://webaim.org/resources/contrastchecker/", "tipo": "Acessibilidade", "desc": "Confere a razão de contraste entre texto e fundo."
- },
- { "nome": "axe DevTools", "url": "https://www.deque.com/axe/", "tipo": "Acessibilidade", "desc": "Motor de testes automáticos de acessibilidade usado por muitos design systems."
- },
- { "nome": "MDN Web Docs", "url": "https://developer.mozilla.org", "tipo": "Acessibilidade", "desc": "Referência de HTML, CSS, JavaScript e ARIA."
- },
- { "nome": "Storybook", "url": "https://storybook.js.org", "tipo": "Ferramentas", "desc": "Ambiente para desenvolver, documentar e testar componentes isolados."
- },
- { "nome": "Chromatic", "url": "https://www.chromatic.com", "tipo": "Ferramentas", "desc": "Testes visuais e revisão de UI a partir do Storybook."
- },
- { "nome": "zeroheight", "url": "https://zeroheight.com", "tipo": "Ferramentas", "desc": "Plataforma para sites de documentação de design systems."
- },
- { "nome": "Supernova", "url": "https://www.supernova.io", "tipo": "Ferramentas", "desc": "Documentação, tokens e pipelines de código para design systems."
- },
- { "nome": "Knapsack", "url": "https://www.knapsack.cloud", "tipo": "Ferramentas", "desc": "Plataforma que conecta componentes em código, design e documentação."
- },
- { "nome": "Penpot", "url": "https://penpot.app", "tipo": "Ferramentas", "desc": "Ferramenta de design aberta com suporte nativo a tokens."
- },
- { "nome": "Figma Dev Mode", "url": "https://www.figma.com/dev-mode/", "tipo": "Ferramentas", "desc": "Modo do Figma para inspeção, Code Connect e handoff."
- },
- { "nome": "Swift Charts", "url": "https://developer.apple.com/documentation/charts", "tipo": "Gráficos e calendários", "desc": "Framework da Apple para gráficos em SwiftUI, a referência do visual dos apps nativos."
- },
- { "nome": "HIG: Charting data", "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data", "tipo": "Gráficos e calendários", "desc": "Diretrizes da Apple sobre quando e como usar gráficos."
- },
- { "nome": "HIG: Pickers", "url": "https://developer.apple.com/design/human-interface-guidelines/pickers", "tipo": "Gráficos e calendários", "desc": "Diretrizes da Apple para seletores de data, hora e listas."
- },
- { "nome": "shadcn/ui Charts", "url": "https://ui.shadcn.com/charts", "tipo": "Gráficos e calendários", "desc": "Gráficos prontos sobre Recharts com tema e tooltip consistentes."
- },
- { "nome": "Tremor", "url": "https://www.tremor.so", "tipo": "Gráficos e calendários", "desc": "Componentes de dashboard e gráficos em React e Tailwind."
- },
- { "nome": "Recharts", "url": "https://recharts.org", "tipo": "Gráficos e calendários", "desc": "Biblioteca de gráficos em React baseada em SVG."
- },
- { "nome": "visx", "url": "https://airbnb.io/visx", "tipo": "Gráficos e calendários", "desc": "Primitivas de visualização do Airbnb sobre D3 e React."
- },
- { "nome": "Nivo", "url": "https://nivo.rocks", "tipo": "Gráficos e calendários", "desc": "Gráficos ricos para React com SVG, Canvas e HTML."
- },
- { "nome": "Observable Plot", "url": "https://observablehq.com/plot/", "tipo": "Gráficos e calendários", "desc": "Gráficos exploratórios concisos, dos criadores do D3."
- },
- { "nome": "D3", "url": "https://d3js.org", "tipo": "Gráficos e calendários", "desc": "Base de quase toda visualização sob medida na web."
- },
- { "nome": "Apache ECharts", "url": "https://echarts.apache.org", "tipo": "Gráficos e calendários", "desc": "Gráficos interativos com muitos tipos e grande volume de dados."
- },
- { "nome": "Chart.js", "url": "https://www.chartjs.org", "tipo": "Gráficos e calendários", "desc": "Gráficos em Canvas simples de configurar."
- },
- { "nome": "Highcharts", "url": "https://www.highcharts.com", "tipo": "Gráficos e calendários", "desc": "Biblioteca comercial madura, com foco em acessibilidade."
- },
- { "nome": "React DayPicker", "url": "https://daypicker.dev", "tipo": "Gráficos e calendários", "desc": "Calendário e seletor de datas para React, acessível e personalizável."
- },
- { "nome": "React Aria Calendar", "url": "https://react-spectrum.adobe.com/react-aria/Calendar.html", "tipo": "Gráficos e calendários", "desc": "Calendário acessível da Adobe, sem estilo próprio."
- },
- { "nome": "FullCalendar", "url": "https://fullcalendar.io", "tipo": "Gráficos e calendários", "desc": "Agenda completa com visões de mês, semana, dia e lista."
- },
- { "nome": "Schedule-X", "url": "https://schedule-x.dev", "tipo": "Gráficos e calendários", "desc": "Calendário de eventos moderno com arrastar e soltar."
- },
- { "nome": "Material 3 Date pickers", "url": "https://m3.material.io/components/date-pickers/overview", "tipo": "Gráficos e calendários", "desc": "Especificação do Google para seletores de data."
- },
- { "nome": "Motion", "url": "https://motion.dev", "tipo": "Animação e motion", "desc": "Biblioteca de animação para React e JavaScript (antigo Framer Motion), com molas, gestos e layout animado."
- },
- { "nome": "Anime.js", "url": "https://animejs.com", "tipo": "Animação e motion", "desc": "Motor de animação em JavaScript com timelines, stagger, SVG e rolagem."
- },
- { "nome": "Lottie Web", "url": "https://github.com/airbnb/lottie-web", "tipo": "Animação e motion", "desc": "Toca no navegador animações exportadas do After Effects, com o mesmo arquivo em iOS e Android."
- },
- { "nome": "Motion Canvas", "url": "https://motion-canvas.io", "tipo": "Animação e motion", "desc": "Animações e vídeos explicativos escritos em TypeScript, com editor de linha do tempo."
- },
- { "nome": "Remotion", "url": "https://www.remotion.dev", "tipo": "Animação e motion", "desc": "Vídeos programados em React, renderizados em MP4."
- },
- { "nome": "Remotion Agent Skills", "url": "https://github.com/remotion-dev/skills", "tipo": "Animação e motion", "desc": "Skills oficiais do Remotion para agentes como o Claude Code criarem vídeos."
- },
- { "nome": "Manim", "url": "https://www.manim.community", "tipo": "Animação e motion", "desc": "Framework em Python para animações matemáticas e didáticas."
- },
- { "nome": "Konva", "url": "https://konvajs.org", "tipo": "Animação e motion", "desc": "Canvas interativo para editores de design, quadros brancos e diagramas."
- },
- { "nome": "Two.js", "url": "https://two.js.org", "tipo": "Animação e motion", "desc": "API de desenho 2D que renderiza em SVG, Canvas ou WebGL."
- },
- { "nome": "Lume", "url": "https://lume.io", "tipo": "Animação e motion", "desc": "Elementos HTML em 3D acelerados pela GPU."
- },
- { "nome": "Shifty", "url": "https://jeremyckahn.github.io/shifty/doc/", "tipo": "Animação e motion", "desc": "Motor de tweening leve e rápido em TypeScript."
- },
- { "nome": "TweenJS", "url": "https://github.com/CreateJS/TweenJS", "tipo": "Animação e motion", "desc": "Biblioteca clássica de tweening da suíte CreateJS."
- },
- { "nome": "gifenc", "url": "https://github.com/mattdesl/gifenc", "tipo": "Animação e motion", "desc": "Codificador de GIF rápido em JavaScript, para exportar animações."
- },
- { "nome": "affectUI", "url": "https://www.affectui.com", "tipo": "Componentes", "desc": "Mais de 150 componentes React para produtos de IA: chamadas de ferramenta, rastros, aprovações, telas e blocos. Um arquivo por componente."
- },
- { "nome": "Land-book", "url": "https://land-book.com", "tipo": "Inspiração", "desc": "Galeria de landing pages e sites, filtrável por tipo, estilo e setor."
- },
- { "nome": "Saaspo", "url": "https://saaspo.com", "tipo": "Inspiração", "desc": "Coleção de sites de empresas SaaS, organizada por seção da página."
- },
- { "nome": "Footer.design", "url": "https://www.footer.design", "tipo": "Inspiração", "desc": "Galeria dedicada só a rodapés de sites."
- },
- { "nome": "Inspora", "url": "https://www.inspora.design", "tipo": "Inspiração", "desc": "Referências curadas de sites, logos, apps e ícones."
- },
- { "nome": "60fps", "url": "https://60fps.design", "tipo": "Inspiração", "desc": "Animações de apps iOS gravadas e analisadas quadro a quadro."
- },
- { "nome": "Bencho", "url": "https://bencho.dev", "tipo": "Componentes", "desc": "Componentes interativos e microinterações em React, ajustáveis ao vivo, com código para copiar."
- },
- { "nome": "BoardUI", "url": "https://www.boardui.com", "tipo": "Componentes", "desc": "Design system em React para dashboards e produtos com agentes: 105 componentes e 19 cards de gráfico."
- },
- { "nome": "HorizonX", "url": "https://horizonx.so", "tipo": "UI kits e recursos", "desc": "Kits de UI no Figma, fundos animados com shader, texturas, mockups e componentes React."
- },
- { "nome": "Mebius Charts", "url": "https://www.mebius.design/freebies/charts", "tipo": "Gráficos e calendários", "desc": "62 gráficos animados em React e Figma, grátis para ver; só o código de 10 deles é MIT."
- },
- { "nome": "Transitions.dev", "url": "https://transitions.dev", "tipo": "Animação e motion", "desc": "Coleção de transições CSS prontas, com tokens de movimento (duração, escala, blur) e skills para agentes de IA."
- },
- { "nome": "D3 Motion", "url": "https://d3motion.pro", "tipo": "Animação e motion", "desc": "Sistema de interações com física de mola e animações determinísticas exportáveis em MP4."
- },
- { "nome": "Kobra", "url": "https://kobra.systems", "tipo": "Componentes", "desc": "120+ componentes React com movimento, som e teclado, para shadcn/ui sobre Base UI e Tailwind."
- },
- { "nome": "Libraries.dev", "url": "https://libraries.dev", "tipo": "Componentes", "desc": "Bibliotecas de efeitos de UI (bordas animadas, metal líquido, visualizador de voz) e modelos locais para React e SwiftUI."
- },
- { "nome": "beUI", "url": "https://beui.dev", "tipo": "Componentes", "desc": "Componentes animados grátis para React, Next.js e React Native, instalados pela CLI do shadcn."
- },
- { "nome": "Reverse UI", "url": "https://reverseui.com", "tipo": "Componentes", "desc": "Coleção premium de 50+ componentes animados e estilizados, prontos para integrar."
- },
- { "nome": "Evil Charts", "url": "https://evilcharts.com", "tipo": "Gráficos e calendários", "desc": "Gráficos React animados e open source sobre Recharts, ECharts e shadcn/ui, para copiar e colar."
- },
- { "nome": "Ola", "url": "https://github.com/franciscop/ola", "tipo": "Animação e motion", "desc": "Biblioteca mínima para interpolar números com suavidade, útil para contadores e valores animados."
- },
- { "nome": "DialKit", "url": "https://dialkit.dev", "tipo": "Ferramentas", "desc": "Controles ao vivo para ajustar movimento, layout, cor e tempo de animação direto na interface (React, Svelte, Vue, JS)."
- },
- { "nome": "Premotio", "url": "https://premotio.com", "tipo": "Ferramentas", "desc": "Transforma um design pronto em vídeo de motion em loop com presets, sem editor de vídeo."
- },
- { "nome": "Shotreel", "url": "https://shotreel.app", "tipo": "Ferramentas", "desc": "Converte imagens e clipes curtos em vídeos de vitrine em loop no navegador, com 20 modelos grátis."
- },
- { "nome": "DotForge", "url": "https://dotforge.vercel.app", "tipo": "Ferramentas", "desc": "Construtor de animações dithered em tempo real com 50+ efeitos e presets."
- },
- { "nome": "Toolcraft", "url": "https://toolcraft.sh", "tipo": "Ferramentas", "desc": "Starter kit open source e biblioteca de UI para criar apps de design próprios com IA."
- },
- { "nome": "Readymag", "url": "https://readymag.com", "tipo": "Ferramentas", "desc": "Ferramenta de design para sites editoriais e portfólios com animação e tipografia livres."
- },
- { "nome": "Ideogram", "url": "https://ideogram.ai", "tipo": "Ferramentas", "desc": "Geração e edição de imagens por IA com boa tipografia, útil para mockups e capas."
- },
- { "nome": "Sceneries", "url": "https://sceneries.ai", "tipo": "Inspiração", "desc": "Imagens de IA com direção de arte e o prompt exato de cada uma."
- },
- { "nome": "Refero", "url": "https://refero.design", "tipo": "Inspiração", "desc": "Dezenas de milhares de telas reais de web e iOS, com busca por padrão, fluxo e componente."
- },
- { "nome": "Vibrant Design", "url": "https://vibrant.design", "tipo": "Inspiração", "desc": "Sites, seções e UI curados em moodboards que viram notas de build para agentes de código."
- },
- { "nome": "Lowkey", "url": "https://lowkey.so", "tipo": "Inspiração", "desc": "Os melhores vídeos de lançamento de produto: hooks, demos e CTAs, com brief para copiar."
- },
- { "nome": "profiles.gallery", "url": "https://profiles.gallery", "tipo": "Inspiração", "desc": "857 perfis de startups com banners, logos, vídeos de lançamento e imagens OG bem desenhados."
- },
- { "nome": "DesignBookmark", "url": "https://designbookmark.com", "tipo": "Inspiração", "desc": "Busca em 2.900+ ferramentas e sites de design, com botões, menus e inputs animados em Motion."
- },
- { "nome": "Neat Icons", "url": "https://neaticons.com", "tipo": "Ícones", "desc": "8.676 ícones (1.446 × 6 estilos) numa grade de 24px, em Figma, SVG e React, com variantes RTL."
- },
- { "nome": "Backgrounds Supply", "url": "https://backgrounds.supply", "tipo": "UI kits e recursos", "desc": "Coleção de fundos, wallpapers e gradientes feitos à mão e por IA, com ferramentas de fundo animado."
- },
- { "nome": "Whirrls", "url": "https://whirrls.com", "tipo": "UI kits e recursos", "desc": "Ilustrações decorativas desenhadas à mão e elementos gráficos para projetos visuais."
- },
- { "nome": "Slidshift", "url": "https://slidshift.com", "tipo": "UI kits e recursos", "desc": "1.180 slides de apresentação em 45 categorias para Figma, PowerPoint, Keynote e IA; 135 grátis."
- },
- { "nome": "ASCII Magic", "url": "https://ascii-magic.com/ascii", "tipo": "UI kits e recursos", "desc": "734 animações ASCII em 24 categorias (UI, gráficos, diagramas, 3D), com embed e exportação em GIF."
- }
+{"nome": "The Design System Guide", "url": "https://thedesignsystem.guide", "tipo": "Guia", "desc": "Guia passo a passo para planejar, construir e manter um design system, do pitch à governança."},
+{"nome": "Design Systems Handbook", "url": "https://www.designbetter.co/design-systems-handbook", "tipo": "Guia", "desc": "Livro gratuito da InVision sobre como montar, escalar e manter um design system."},
+{"nome": "Atomic Design", "url": "https://atomicdesign.bradfrost.com", "tipo": "Guia", "desc": "Livro de Brad Frost sobre átomos, moléculas, organismos, templates e páginas."},
+{"nome": "DesignSystems.com", "url": "https://www.designsystems.com", "tipo": "Guia", "desc": "Publicação da Figma com histórias e práticas de times de design system."},
+{"nome": "Brad Frost Blog", "url": "https://bradfrost.com/blog/", "tipo": "Guia", "desc": "Artigos frequentes sobre governança, adoção e arquitetura de design systems."},
+{"nome": "Into Design Systems", "url": "https://www.intodesignsystems.com", "tipo": "Guia", "desc": "Conferência e cursos sobre tokens, Figma e operação de design systems."},
+{"nome": "Design Systems Collective", "url": "https://www.designsystemscollective.com", "tipo": "Guia", "desc": "Publicação no Medium com artigos da comunidade de design systems."},
+{"nome": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/", "tipo": "Guia", "desc": "Pesquisa de usabilidade e artigos sobre padrões de interface."},
+{"nome": "Laws of UX", "url": "https://lawsofux.com", "tipo": "Guia", "desc": "Princípios de psicologia aplicados a interfaces, um por página."},
+{"nome": "Design Systems Surf", "url": "https://designsystems.surf", "tipo": "Base de dados", "desc": "Base curada de design systems de grandes empresas com fundamentos e componentes."},
+{"nome": "Design Systems Repo", "url": "https://designsystemsrepo.com", "tipo": "Base de dados", "desc": "Repositório de design systems, artigos, ferramentas, livros e palestras."},
+{"nome": "Adele", "url": "https://adele.uxpin.com", "tipo": "Base de dados", "desc": "Tabela comparativa de design systems públicos: stack, componentes, tokens e documentação."},
+{"nome": "Awesome Design Systems", "url": "https://github.com/alexpate/awesome-design-systems", "tipo": "Base de dados", "desc": "Lista no GitHub com dezenas de design systems públicos e seus links."},
+{"nome": "Storybook Showcase", "url": "https://storybook.js.org/showcase", "tipo": "Base de dados", "desc": "Storybooks publicados por times de produto; bom para ver componentes em código."},
+{"nome": "Figma Community", "url": "https://www.figma.com/community", "tipo": "Base de dados", "desc": "Kits de UI e bibliotecas oficiais publicadas por empresas e pela comunidade."},
+{"nome": "The Component Gallery", "url": "https://component.gallery", "tipo": "Componentes", "desc": "Exemplos de cada componente em dezenas de design systems, com nomes alternativos."},
+{"nome": "Componly Collection", "url": "https://collection.componly.co", "tipo": "Componentes", "desc": "Coleção de componentes de design systems reais, organizada por tipo para comparar soluções."},
+{"nome": "Open UI", "url": "https://open-ui.org", "tipo": "Componentes", "desc": "Grupo do W3C que pesquisa nomes e anatomia de componentes comuns entre sistemas."},
+{"nome": "Mobbin", "url": "https://mobbin.com", "tipo": "Componentes", "desc": "Biblioteca de telas e fluxos reais de apps iOS, Android e web."},
+{"nome": "Page Flows", "url": "https://pageflows.com", "tipo": "Componentes", "desc": "Gravações de fluxos de produto: onboarding, checkout, configurações."},
+{"nome": "UI Patterns", "url": "https://ui-patterns.com", "tipo": "Componentes", "desc": "Catálogo de padrões de interface com problema, solução e exemplos."},
+{"nome": "Design System Checklist", "url": "https://www.designsystemchecklist.com", "tipo": "Checklist", "desc": "Checklist aberto que cobre linguagem visual, tokens, componentes, ferramentas e governança."},
+{"nome": "The A11Y Project Checklist", "url": "https://www.a11yproject.com/checklist/", "tipo": "Checklist", "desc": "Checklist prático baseado no WCAG para revisar telas e componentes."},
+{"nome": "Front-End Checklist", "url": "https://github.com/thedaviddias/Front-End-Checklist", "tipo": "Checklist", "desc": "Lista de verificação para HTML, CSS, performance e SEO antes de publicar."},
+{"nome": "Design Tokens Format (W3C)", "url": "https://www.designtokens.org/tr/drafts/format/", "tipo": "Tokens", "desc": "Especificação do formato de design tokens do W3C Design Tokens Community Group."},
+{"nome": "Style Dictionary", "url": "https://styledictionary.com", "tipo": "Tokens", "desc": "Transforma tokens em variáveis para CSS, iOS, Android e outras plataformas."},
+{"nome": "Tokens Studio", "url": "https://tokens.studio", "tipo": "Tokens", "desc": "Plugin e plataforma para gerenciar tokens no Figma e sincronizar com o código."},
+{"nome": "Open Props", "url": "https://open-props.style", "tipo": "Tokens", "desc": "Conjunto aberto de variáveis CSS prontas para cor, tamanho, sombra e movimento."},
+{"nome": "Material Theme Builder", "url": "https://material-foundation.github.io/material-theme-builder/", "tipo": "Tokens", "desc": "Gera esquemas de cor do Material 3 a partir de uma cor base."},
+{"nome": "Radix Colors", "url": "https://www.radix-ui.com/colors", "tipo": "Cor e tipografia", "desc": "Escalas de cor acessíveis com versões clara, escura e alfa."},
+{"nome": "Leonardo", "url": "https://leonardocolor.io", "tipo": "Cor e tipografia", "desc": "Ferramenta da Adobe para gerar paletas a partir de taxas de contraste."},
+{"nome": "Huetone", "url": "https://huetone.ardov.me", "tipo": "Cor e tipografia", "desc": "Editor de paletas em LCH com checagem de contraste APCA e WCAG."},
+{"nome": "Utopia", "url": "https://utopia.fyi", "tipo": "Cor e tipografia", "desc": "Escalas fluidas de tipografia e espaçamento com clamp()."},
+{"nome": "Typescale", "url": "https://typescale.com", "tipo": "Cor e tipografia", "desc": "Gera e visualiza escalas tipográficas por razão."},
+{"nome": "Modern Font Stacks", "url": "https://modernfontstacks.com", "tipo": "Cor e tipografia", "desc": "Pilhas de fontes do sistema prontas para usar sem baixar arquivos."},
+{"nome": "Lucide", "url": "https://lucide.dev", "tipo": "Ícones", "desc": "Biblioteca de ícones de traço, aberta e consistente."},
+{"nome": "Phosphor Icons", "url": "https://phosphoricons.com", "tipo": "Ícones", "desc": "Família de ícones com seis pesos, do thin ao duotone."},
+{"nome": "Heroicons", "url": "https://heroicons.com", "tipo": "Ícones", "desc": "Ícones SVG dos criadores do Tailwind CSS."},
+{"nome": "Material Symbols", "url": "https://fonts.google.com/icons", "tipo": "Ícones", "desc": "Fonte variável de ícones do Google com peso, preenchimento e grade ajustáveis."},
+{"nome": "Tabler Icons", "url": "https://tabler.io/icons", "tipo": "Ícones", "desc": "Mais de cinco mil ícones de traço livres."},
+{"nome": "SF Symbols", "url": "https://developer.apple.com/sf-symbols/", "tipo": "Ícones", "desc": "Biblioteca de símbolos da Apple, integrada à fonte San Francisco."},
+{"nome": "ARIA Authoring Practices", "url": "https://www.w3.org/WAI/ARIA/apg/", "tipo": "Acessibilidade", "desc": "Padrões de teclado e ARIA do W3C para cada widget: abas, combobox, modal, menu."},
+{"nome": "WCAG 2.2 Quick Reference", "url": "https://www.w3.org/WAI/WCAG22/quickref/", "tipo": "Acessibilidade", "desc": "Todos os critérios do WCAG 2.2 com técnicas e falhas comuns."},
+{"nome": "Inclusive Components", "url": "https://inclusive-components.design", "tipo": "Acessibilidade", "desc": "Artigos de Heydon Pickering sobre como construir componentes acessíveis."},
+{"nome": "WebAIM Contrast Checker", "url": "https://webaim.org/resources/contrastchecker/", "tipo": "Acessibilidade", "desc": "Confere a razão de contraste entre texto e fundo."},
+{"nome": "axe DevTools", "url": "https://www.deque.com/axe/", "tipo": "Acessibilidade", "desc": "Motor de testes automáticos de acessibilidade usado por muitos design systems."},
+{"nome": "MDN Web Docs", "url": "https://developer.mozilla.org", "tipo": "Acessibilidade", "desc": "Referência de HTML, CSS, JavaScript e ARIA."},
+{"nome": "Storybook", "url": "https://storybook.js.org", "tipo": "Ferramentas", "desc": "Ambiente para desenvolver, documentar e testar componentes isolados."},
+{"nome": "Chromatic", "url": "https://www.chromatic.com", "tipo": "Ferramentas", "desc": "Testes visuais e revisão de UI a partir do Storybook."},
+{"nome": "zeroheight", "url": "https://zeroheight.com", "tipo": "Ferramentas", "desc": "Plataforma para sites de documentação de design systems."},
+{"nome": "Supernova", "url": "https://www.supernova.io", "tipo": "Ferramentas", "desc": "Documentação, tokens e pipelines de código para design systems."},
+{"nome": "Knapsack", "url": "https://www.knapsack.cloud", "tipo": "Ferramentas", "desc": "Plataforma que conecta componentes em código, design e documentação."},
+{"nome": "Penpot", "url": "https://penpot.app", "tipo": "Ferramentas", "desc": "Ferramenta de design aberta com suporte nativo a tokens."},
+{"nome": "Figma Dev Mode", "url": "https://www.figma.com/dev-mode/", "tipo": "Ferramentas", "desc": "Modo do Figma para inspeção, Code Connect e handoff."},
+{"nome": "Swift Charts", "url": "https://developer.apple.com/documentation/charts", "tipo": "Gráficos e calendários", "desc": "Framework da Apple para gráficos em SwiftUI, a referência do visual dos apps nativos."},
+{"nome": "HIG: Charting data", "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data", "tipo": "Gráficos e calendários", "desc": "Diretrizes da Apple sobre quando e como usar gráficos."},
+{"nome": "HIG: Pickers", "url": "https://developer.apple.com/design/human-interface-guidelines/pickers", "tipo": "Gráficos e calendários", "desc": "Diretrizes da Apple para seletores de data, hora e listas."},
+{"nome": "shadcn/ui Charts", "url": "https://ui.shadcn.com/charts", "tipo": "Gráficos e calendários", "desc": "Gráficos prontos sobre Recharts com tema e tooltip consistentes."},
+{"nome": "Tremor", "url": "https://www.tremor.so", "tipo": "Gráficos e calendários", "desc": "Componentes de dashboard e gráficos em React e Tailwind."},
+{"nome": "Recharts", "url": "https://recharts.org", "tipo": "Gráficos e calendários", "desc": "Biblioteca de gráficos em React baseada em SVG."},
+{"nome": "visx", "url": "https://airbnb.io/visx", "tipo": "Gráficos e calendários", "desc": "Primitivas de visualização do Airbnb sobre D3 e React."},
+{"nome": "Nivo", "url": "https://nivo.rocks", "tipo": "Gráficos e calendários", "desc": "Gráficos ricos para React com SVG, Canvas e HTML."},
+{"nome": "Observable Plot", "url": "https://observablehq.com/plot/", "tipo": "Gráficos e calendários", "desc": "Gráficos exploratórios concisos, dos criadores do D3."},
+{"nome": "D3", "url": "https://d3js.org", "tipo": "Gráficos e calendários", "desc": "Base de quase toda visualização sob medida na web."},
+{"nome": "Apache ECharts", "url": "https://echarts.apache.org", "tipo": "Gráficos e calendários", "desc": "Gráficos interativos com muitos tipos e grande volume de dados."},
+{"nome": "Chart.js", "url": "https://www.chartjs.org", "tipo": "Gráficos e calendários", "desc": "Gráficos em Canvas simples de configurar."},
+{"nome": "Highcharts", "url": "https://www.highcharts.com", "tipo": "Gráficos e calendários", "desc": "Biblioteca comercial madura, com foco em acessibilidade."},
+{"nome": "React DayPicker", "url": "https://daypicker.dev", "tipo": "Gráficos e calendários", "desc": "Calendário e seletor de datas para React, acessível e personalizável."},
+{"nome": "React Aria Calendar", "url": "https://react-spectrum.adobe.com/react-aria/Calendar.html", "tipo": "Gráficos e calendários", "desc": "Calendário acessível da Adobe, sem estilo próprio."},
+{"nome": "FullCalendar", "url": "https://fullcalendar.io", "tipo": "Gráficos e calendários", "desc": "Agenda completa com visões de mês, semana, dia e lista."},
+{"nome": "Schedule-X", "url": "https://schedule-x.dev", "tipo": "Gráficos e calendários", "desc": "Calendário de eventos moderno com arrastar e soltar."},
+{"nome": "Material 3 Date pickers", "url": "https://m3.material.io/components/date-pickers/overview", "tipo": "Gráficos e calendários", "desc": "Especificação do Google para seletores de data."},
+{"nome": "Motion", "url": "https://motion.dev", "tipo": "Animação e motion", "desc": "Biblioteca de animação para React e JavaScript (antigo Framer Motion), com molas, gestos e layout animado."},
+{"nome": "Anime.js", "url": "https://animejs.com", "tipo": "Animação e motion", "desc": "Motor de animação em JavaScript com timelines, stagger, SVG e rolagem."},
+{"nome": "Lottie Web", "url": "https://github.com/airbnb/lottie-web", "tipo": "Animação e motion", "desc": "Toca no navegador animações exportadas do After Effects, com o mesmo arquivo em iOS e Android."},
+{"nome": "Motion Canvas", "url": "https://motion-canvas.io", "tipo": "Animação e motion", "desc": "Animações e vídeos explicativos escritos em TypeScript, com editor de linha do tempo."},
+{"nome": "Remotion", "url": "https://www.remotion.dev", "tipo": "Animação e motion", "desc": "Vídeos programados em React, renderizados em MP4."},
+{"nome": "Remotion Agent Skills", "url": "https://github.com/remotion-dev/skills", "tipo": "Animação e motion", "desc": "Skills oficiais do Remotion para agentes como o Claude Code criarem vídeos."},
+{"nome": "Manim", "url": "https://www.manim.community", "tipo": "Animação e motion", "desc": "Framework em Python para animações matemáticas e didáticas."},
+{"nome": "Konva", "url": "https://konvajs.org", "tipo": "Animação e motion", "desc": "Canvas interativo para editores de design, quadros brancos e diagramas."},
+{"nome": "Two.js", "url": "https://two.js.org", "tipo": "Animação e motion", "desc": "API de desenho 2D que renderiza em SVG, Canvas ou WebGL."},
+{"nome": "Lume", "url": "https://lume.io", "tipo": "Animação e motion", "desc": "Elementos HTML em 3D acelerados pela GPU."},
+{"nome": "Shifty", "url": "https://jeremyckahn.github.io/shifty/doc/", "tipo": "Animação e motion", "desc": "Motor de tweening leve e rápido em TypeScript."},
+{"nome": "TweenJS", "url": "https://github.com/CreateJS/TweenJS", "tipo": "Animação e motion", "desc": "Biblioteca clássica de tweening da suíte CreateJS."},
+{"nome": "gifenc", "url": "https://github.com/mattdesl/gifenc", "tipo": "Animação e motion", "desc": "Codificador de GIF rápido em JavaScript, para exportar animações."},
+{"nome": "affectUI", "url": "https://www.affectui.com", "tipo": "Componentes", "desc": "Mais de 150 componentes React para produtos de IA: chamadas de ferramenta, rastros, aprovações, telas e blocos. Um arquivo por componente."},
+{"nome": "Land-book", "url": "https://land-book.com", "tipo": "Inspiração", "desc": "Galeria de landing pages e sites, filtrável por tipo, estilo e setor."},
+{"nome": "Saaspo", "url": "https://saaspo.com", "tipo": "Inspiração", "desc": "Coleção de sites de empresas SaaS, organizada por seção da página."},
+{"nome": "Footer.design", "url": "https://www.footer.design", "tipo": "Inspiração", "desc": "Galeria dedicada só a rodapés de sites."},
+{"nome": "Inspora", "url": "https://www.inspora.design", "tipo": "Inspiração", "desc": "Referências curadas de sites, logos, apps e ícones."},
+{"nome": "60fps", "url": "https://60fps.design", "tipo": "Inspiração", "desc": "Animações de apps iOS gravadas e analisadas quadro a quadro."},
+{"nome": "Bencho", "url": "https://bencho.dev", "tipo": "Componentes", "desc": "Componentes interativos e microinterações em React, ajustáveis ao vivo, com código para copiar."},
+{"nome": "BoardUI", "url": "https://www.boardui.com", "tipo": "Componentes", "desc": "Design system em React para dashboards e produtos com agentes: 105 componentes e 19 cards de gráfico."},
+{"nome": "HorizonX", "url": "https://horizonx.so", "tipo": "UI kits e recursos", "desc": "Kits de UI no Figma, fundos animados com shader, texturas, mockups e componentes React."},
+{"nome": "Mebius Charts", "url": "https://www.mebius.design/freebies/charts", "tipo": "Gráficos e calendários", "desc": "62 gráficos animados em React e Figma, grátis para ver; só o código de 10 deles é MIT."},
+{"nome": "Transitions.dev", "url": "https://transitions.dev", "tipo": "Animação e motion", "desc": "Coleção de transições CSS prontas, com tokens de movimento (duração, escala, blur) e skills para agentes de IA."},
+{"nome": "D3 Motion", "url": "https://d3motion.pro", "tipo": "Animação e motion", "desc": "Sistema de interações com física de mola e animações determinísticas exportáveis em MP4."},
+{"nome": "Kobra", "url": "https://kobra.systems", "tipo": "Componentes", "desc": "120+ componentes React com movimento, som e teclado, para shadcn/ui sobre Base UI e Tailwind."},
+{"nome": "Libraries.dev", "url": "https://libraries.dev", "tipo": "Componentes", "desc": "Bibliotecas de efeitos de UI (bordas animadas, metal líquido, visualizador de voz) e modelos locais para React e SwiftUI."},
+{"nome": "beUI", "url": "https://beui.dev", "tipo": "Componentes", "desc": "Componentes animados grátis para React, Next.js e React Native, instalados pela CLI do shadcn."},
+{"nome": "Reverse UI", "url": "https://reverseui.com", "tipo": "Componentes", "desc": "Coleção premium de 50+ componentes animados e estilizados, prontos para integrar."},
+{"nome": "Evil Charts", "url": "https://evilcharts.com", "tipo": "Gráficos e calendários", "desc": "Gráficos React animados e open source sobre Recharts, ECharts e shadcn/ui, para copiar e colar."},
+{"nome": "Ola", "url": "https://github.com/franciscop/ola", "tipo": "Animação e motion", "desc": "Biblioteca mínima para interpolar números com suavidade, útil para contadores e valores animados."},
+{"nome": "DialKit", "url": "https://dialkit.dev", "tipo": "Ferramentas", "desc": "Controles ao vivo para ajustar movimento, layout, cor e tempo de animação direto na interface (React, Svelte, Vue, JS)."},
+{"nome": "Premotio", "url": "https://premotio.com", "tipo": "Ferramentas", "desc": "Transforma um design pronto em vídeo de motion em loop com presets, sem editor de vídeo."},
+{"nome": "Shotreel", "url": "https://shotreel.app", "tipo": "Ferramentas", "desc": "Converte imagens e clipes curtos em vídeos de vitrine em loop no navegador, com 20 modelos grátis."},
+{"nome": "DotForge", "url": "https://dotforge.vercel.app", "tipo": "Ferramentas", "desc": "Construtor de animações dithered em tempo real com 50+ efeitos e presets."},
+{"nome": "Toolcraft", "url": "https://toolcraft.sh", "tipo": "Ferramentas", "desc": "Starter kit open source e biblioteca de UI para criar apps de design próprios com IA."},
+{"nome": "Readymag", "url": "https://readymag.com", "tipo": "Ferramentas", "desc": "Ferramenta de design para sites editoriais e portfólios com animação e tipografia livres."},
+{"nome": "Ideogram", "url": "https://ideogram.ai", "tipo": "Ferramentas", "desc": "Geração e edição de imagens por IA com boa tipografia, útil para mockups e capas."},
+{"nome": "Sceneries", "url": "https://sceneries.ai", "tipo": "Inspiração", "desc": "Imagens de IA com direção de arte e o prompt exato de cada uma."},
+{"nome": "Refero", "url": "https://refero.design", "tipo": "Inspiração", "desc": "Dezenas de milhares de telas reais de web e iOS, com busca por padrão, fluxo e componente."},
+{"nome": "Vibrant Design", "url": "https://vibrant.design", "tipo": "Inspiração", "desc": "Sites, seções e UI curados em moodboards que viram notas de build para agentes de código."},
+{"nome": "Lowkey", "url": "https://lowkey.so", "tipo": "Inspiração", "desc": "Os melhores vídeos de lançamento de produto: hooks, demos e CTAs, com brief para copiar."},
+{"nome": "profiles.gallery", "url": "https://profiles.gallery", "tipo": "Inspiração", "desc": "857 perfis de startups com banners, logos, vídeos de lançamento e imagens OG bem desenhados."},
+{"nome": "DesignBookmark", "url": "https://designbookmark.com", "tipo": "Inspiração", "desc": "Busca em 2.900+ ferramentas e sites de design, com botões, menus e inputs animados em Motion."},
+{"nome": "Neat Icons", "url": "https://neaticons.com", "tipo": "Ícones", "desc": "8.676 ícones (1.446 × 6 estilos) numa grade de 24px, em Figma, SVG e React, com variantes RTL."},
+{"nome": "Backgrounds Supply", "url": "https://backgrounds.supply", "tipo": "UI kits e recursos", "desc": "Coleção de fundos, wallpapers e gradientes feitos à mão e por IA, com ferramentas de fundo animado."},
+{"nome": "Whirrls", "url": "https://whirrls.com", "tipo": "UI kits e recursos", "desc": "Ilustrações decorativas desenhadas à mão e elementos gráficos para projetos visuais."},
+{"nome": "Slidshift", "url": "https://slidshift.com", "tipo": "UI kits e recursos", "desc": "1.180 slides de apresentação em 45 categorias para Figma, PowerPoint, Keynote e IA; 135 grátis."},
+{"nome": "ASCII Magic", "url": "https://ascii-magic.com/ascii", "tipo": "UI kits e recursos", "desc": "734 animações ASCII em 24 categorias (UI, gráficos, diagramas, 3D), com embed e exportação em GIF."},
+{"nome": "GSAP", "url": "https://gsap.com/", "tipo": "Animação e motion", "desc": "Biblioteca de animação por linha do tempo, hoje gratuita com todos os plugins (ScrollTrigger, SplitText, MorphSVG, Flip)."},
+{"nome": "React Spring", "url": "https://www.react-spring.dev/", "tipo": "Animação e motion", "desc": "Animação por física de mola para React, com hooks para transições, trilhas e gestos."},
+{"nome": "AutoAnimate", "url": "https://auto-animate.formkit.com/", "tipo": "Animação e motion", "desc": "Uma linha de código anima inserção, remoção e reordenação de itens em listas, em qualquer framework."},
+{"nome": "Theatre.js", "url": "https://www.theatrejs.com/", "tipo": "Animação e motion", "desc": "Editor visual de linha do tempo para animar a web e cenas 3D com Three.js, com estudio no navegador."},
+{"nome": "Rive", "url": "https://rive.app/", "tipo": "Animação e motion", "desc": "Editor e runtime de animações interativas com máquina de estados, num arquivo leve para web, apps e jogos."},
+{"nome": "LottieFiles", "url": "https://lottiefiles.com/", "tipo": "Animação e motion", "desc": "Plataforma do formato Lottie: biblioteca de animações, editor, plugins e o formato compacto dotLottie."},
+{"nome": "Jitter", "url": "https://jitter.video/", "tipo": "Animação e motion", "desc": "Ferramenta de motion design no navegador para animar UI e exportar em vídeo, GIF ou Lottie."},
+{"nome": "Cavalry", "url": "https://cavalry.scenegroup.co/", "tipo": "Animação e motion", "desc": "Software de motion 2D procedural, parecido com o After Effects, com versão gratuita."},
+{"nome": "Spline", "url": "https://spline.design/", "tipo": "Animação e motion", "desc": "Editor 3D colaborativo no navegador com estados, eventos e exportação para web."},
+{"nome": "Three.js", "url": "https://threejs.org/", "tipo": "Animação e motion", "desc": "Biblioteca de 3D para a web sobre WebGL e WebGPU, base de boa parte das cenas 3D em sites."},
+{"nome": "Blender", "url": "https://www.blender.org/", "tipo": "Animação e motion", "desc": "Suíte 3D de código aberto para modelar, animar e renderizar; também faz motion graphics."},
+{"nome": "MDN: View Transition API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API", "tipo": "Animação e motion", "desc": "Referência da API nativa que anima a troca entre estados e páginas com elemento compartilhado."},
+{"nome": "Chrome: View transitions", "url": "https://developer.chrome.com/docs/web-platform/view-transitions", "tipo": "Animação e motion", "desc": "Guia prático de transições de página na mesma página e entre documentos."},
+{"nome": "Scroll-driven Animations", "url": "https://scroll-driven-animations.style/", "tipo": "Animação e motion", "desc": "Demos e ferramentas para animações CSS ligadas à rolagem, sem JavaScript."},
+{"nome": "Easings.net", "url": "https://easings.net/", "tipo": "Animação e motion", "desc": "Catálogo visual de curvas de easing com o cubic-bezier de cada uma."},
+{"nome": "cubic-bezier.com", "url": "https://cubic-bezier.com/", "tipo": "Animação e motion", "desc": "Editor interativo de curvas cubic-bezier para comparar e copiar."},
+{"nome": "Linear easing generator", "url": "https://linear-easing-generator.netlify.app/", "tipo": "Animação e motion", "desc": "Converte molas e curvas personalizadas em CSS linear(), a mesma técnica usada nas molas deste acervo."},
+{"nome": "Magic UI", "url": "https://magicui.design/", "tipo": "Componentes animados", "desc": "Mais de 150 componentes animados para landing pages (feixes, bordas luminosas, marquees), copiados para o projeto."},
+{"nome": "Aceternity UI", "url": "https://ui.aceternity.com/", "tipo": "Componentes animados", "desc": "Componentes animados com Tailwind e Motion: fundos, cartões 3D, efeitos de texto e de rolagem."},
+{"nome": "React Bits", "url": "https://reactbits.dev/", "tipo": "Componentes animados", "desc": "Coleção aberta de mais de 100 componentes e efeitos animados para React, em JS, TS, CSS e Tailwind."},
+{"nome": "Motion Primitives", "url": "https://motion-primitives.com/", "tipo": "Componentes animados", "desc": "Componentes de UI animados com Motion para montar interfaces no estilo shadcn."},
+{"nome": "Animate UI", "url": "https://animate-ui.com/", "tipo": "Componentes animados", "desc": "Componentes do shadcn reconstruídos com animação, distribuídos pelo CLI."},
+{"nome": "Animata", "url": "https://animata.design/", "tipo": "Componentes animados", "desc": "Animações e interações prontas para copiar, de texto, cartões, fundos e listas."},
+{"nome": "Cult UI", "url": "https://www.cult-ui.com/", "tipo": "Componentes animados", "desc": "Componentes com acabamento e movimento para produtos de IA, em cima do shadcn."},
+{"nome": "Skiper UI", "url": "https://skiper-ui.com/", "tipo": "Componentes animados", "desc": "Componentes e efeitos animados para React com foco em detalhe de interação."},
+{"nome": "Uiverse", "url": "https://uiverse.io/", "tipo": "Componentes animados", "desc": "Biblioteca comunitária de elementos em HTML e CSS (botões, loaders, checkboxes) com código aberto."},
+{"nome": "Material 3: Motion", "url": "https://m3.material.io/styles/motion/overview", "tipo": "Motion em design systems", "desc": "Sistema de movimento do Google: padrões de transição, molas expressivas, durações e easings em tokens."},
+{"nome": "Carbon: Motion", "url": "https://carbondesignsystem.com/elements/motion/overview/", "tipo": "Motion em design systems", "desc": "Movimento produtivo e expressivo, escala de duração não linear e gerador de curvas da IBM."},
+{"nome": "Fluent 2: Motion", "url": "https://fluent2.microsoft.design/motion", "tipo": "Motion em design systems", "desc": "Princípios e curvas de movimento do design system da Microsoft."},
+{"nome": "Atlassian: Motion", "url": "https://atlassian.design/foundations/motion", "tipo": "Motion em design systems", "desc": "Tokens semânticos de duração e easing, com orientação de quando usar cada um."},
+{"nome": "Apple HIG: Motion", "url": "https://developer.apple.com/design/human-interface-guidelines/motion", "tipo": "Motion em design systems", "desc": "Quando o movimento ajuda e quando atrapalha, com atenção a quem reduz o movimento."},
+{"nome": "eBay Playbook: Motion tokens", "url": "https://playbook.ebay.com/design-system/tokens/motion-tokens", "tipo": "Motion em design systems", "desc": "Tokens de duração e easing do eBay, com nomes e valores publicados."},
+{"nome": "Sprout Social Seeds: Motion", "url": "https://seeds.sproutsocial.com/visual/motion/", "tipo": "Motion em design systems", "desc": "Diretriz de movimento com exemplos de uso e valores do design system da Sprout Social."},
+{"nome": "Kendo UI: Motion", "url": "https://www.telerik.com/design-system/docs/foundation/motion", "tipo": "Motion em design systems", "desc": "Visão geral de motion da Progress Telerik: escalas de duração, curvas e padrões."},
+{"nome": "UX in Motion Manifesto", "url": "https://medium.com/ux-in-motion/creating-usability-with-motion-the-ux-in-motion-manifesto-a87a4584ddc", "tipo": "Motion em design systems", "desc": "Doze princípios de Issara Willenskomer para usar movimento a favor da usabilidade."},
+{"nome": "Animations.dev", "url": "https://animations.dev/", "tipo": "Motion em design systems", "desc": "Curso de Emil Kowalski sobre animação na web: teoria, CSS, Motion e acabamento."},
+{"nome": "Rauno: Invisible details of interaction design", "url": "https://rauno.me/craft/interaction-design", "tipo": "Motion em design systems", "desc": "Ensaio sobre os detalhes de movimento e gesto que fazem uma interface parecer certa."},
+{"nome": "Josh Comeau: Spring physics", "url": "https://www.joshwcomeau.com/animation/a-friendly-introduction-to-spring-physics/", "tipo": "Motion em design systems", "desc": "Introdução interativa à física de mola em animação, com controles para sentir rigidez e amortecimento."},
+{"nome": "Ripplix", "url": "https://ripplix.com/", "tipo": "Inspiração", "desc": "Biblioteca de animações de UI: microinterações, transições, estados de carregamento e rolagem."},
+{"nome": "Awwwards: Animation", "url": "https://www.awwwards.com/websites/animation/", "tipo": "Inspiração", "desc": "Sites premiados filtrados por animação, com transições e efeitos de rolagem."},
+{"nome": "Codrops", "url": "https://tympanus.net/codrops/", "tipo": "Inspiração", "desc": "Tutoriais e experimentos de animação web com código, incluindo a série Motion Highlights."},
+{"nome": "Muzli: Motion design", "url": "https://muz.li/inspiration/motion-design/", "tipo": "Inspiração", "desc": "Coleção de estudos de motion para produto, painéis e apps."},
+{"nome": "Landing Love", "url": "https://www.landing.love/", "tipo": "Inspiração", "desc": "Curadoria diária de landing pages com destaque para animação."},
+{"nome": "Godly", "url": "https://godly.website/", "tipo": "Inspiração", "desc": "Galeria de sites com vídeo de cada um em movimento."},
+{"nome": "Rive Community", "url": "https://rive.app/community/files", "tipo": "Inspiração", "desc": "Arquivos Rive da comunidade para abrir, estudar e remixar."},
+{"nome": "LottieFiles: Free animations", "url": "https://lottiefiles.com/free-animations", "tipo": "Inspiração", "desc": "Milhares de animações Lottie gratuitas para baixar e editar."},
+{"nome": "School of Motion: blog", "url": "https://www.schoolofmotion.com/blog", "tipo": "Inspiração", "desc": "Artigos e listas sobre motion design, incluindo sites com ótima animação."},
+{"nome": "Poly Haven", "url": "https://polyhaven.com/", "tipo": "Ilustrações e 3D", "desc": "Modelos, texturas e HDRIs em CC0, para cenas 3D realistas."},
+{"nome": "3dicons", "url": "https://3dicons.co/", "tipo": "Ilustrações e 3D", "desc": "Ícones 3D em CC0, estilo geométrico e consistente, em vários ângulos e cores."},
+{"nome": "ambientCG", "url": "https://ambientcg.com/", "tipo": "Ilustrações e 3D", "desc": "Materiais PBR, texturas e HDRIs em CC0."},
+{"nome": "Spline Community", "url": "https://community.spline.design/", "tipo": "Ilustrações e 3D", "desc": "Cenas 3D da comunidade Spline para abrir e remixar; confira a licença de cada uma."},
+{"nome": "unDraw", "url": "https://undraw.co/", "tipo": "Ilustrações e 3D", "desc": "Ilustrações planas em SVG com cor ajustável, de uso livre."},
+{"nome": "Open Peeps", "url": "https://www.openpeeps.com/", "tipo": "Ilustrações e 3D", "desc": "Biblioteca de personagens desenhados à mão, combináveis, em CC0."},
+{"nome": "Humaaans", "url": "https://www.humaaans.com/", "tipo": "Ilustrações e 3D", "desc": "Pessoas ilustradas montáveis por partes (pose, roupa, cabelo), de uso livre."},
+{"nome": "Blush", "url": "https://blush.design/", "tipo": "Ilustrações e 3D", "desc": "Ilustrações personalizáveis de vários artistas, em estilos plano, desenhado e 3D."},
+{"nome": "Storyset", "url": "https://storyset.com/", "tipo": "Ilustrações e 3D", "desc": "Ilustrações editáveis e animáveis no navegador; confira a exigência de crédito."},
+{"nome": "Kenney Assets", "url": "https://kenney.nl/assets", "tipo": "Ilustrações e 3D", "desc": "Milhares de assets 2D, 3D, UI e áudio em CC0."},
+{"nome": "Haikei", "url": "https://haikei.app/", "tipo": "UI kits e recursos", "desc": "Gerador de fundos SVG: ondas, blobs, camadas e gradientes."},
+{"nome": "fffuel", "url": "https://www.fffuel.co/", "tipo": "UI kits e recursos", "desc": "Coleção de geradores de SVG: ruído, gradientes, padrões e formas."},
+{"nome": "Hero Patterns", "url": "https://heropatterns.com/", "tipo": "UI kits e recursos", "desc": "Padrões SVG repetíveis para fundos."},
+{"nome": "Lordicon", "url": "https://lordicon.com/", "tipo": "Ícones", "desc": "Ícones animados em Lottie, com versão gratuita e editor de estilo."},
+{"nome": "useAnimations", "url": "https://useanimations.com/", "tipo": "Ícones", "desc": "Microanimações de ícones em Lottie, gratuitas."},
+{"nome": "Iconoir", "url": "https://iconoir.com/", "tipo": "Ícones", "desc": "Mais de 1.500 ícones SVG abertos, de traço uniforme."}
 ]

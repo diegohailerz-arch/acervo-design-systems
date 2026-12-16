@@ -26,7 +26,7 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 | Interações (18 microinterações com mola; cada uma tem `init` e `demo(t)`) | `src/secoes/interacoes.{css,js}` — prefixo `ix-` |
 | Vitrine estilo Apple (calendário, anéis, ajustes…) | `src/secoes/vitrine.{css,js}` — tokens `--vt-*` |
 | Gráficos (22 tipos, um `function` por tipo) | `src/secoes/graficos.{css,js}` — prefixo `gx-` |
-| Animações (30 cards) | `src/secoes/animacoes.{css,js}` — prefixo `an-` |
+| Animações (38 cards) | `src/secoes/animacoes.{css,js}` + `animacoes-mais.css` (cards 31 a 38) — prefixo `an-` |
 | Laboratório (Motion, Anime.js, Konva, Two.js, Lottie) | `src/secoes/laboratorio.{css,js}` — prefixo `lab-` |
 | Áudio (mesa de sons de interface sintetizados com Web Audio em 3 kits, princípios e referências) | `data/sons.json` (receitas) + `data/audio.json` (referências) + `src/secoes/audio.{css,js}` — prefixo `au-`; API global `acervoSom.tocar/kit/volume` |
 | Trilha sonora (12 elementos de cinema sintetizados, cues em linha do tempo, exportação WAV, referências de efeitos/música/IA/mixagem) | `data/trilha-elementos.json` + `data/trilha-cues.json` + `src/secoes/trilha.{css,js}` — prefixo `tr-`; API `acervoTrilha.tocar/render/wav`; roteiro em `docs/TRILHA.md`; `node scripts/trilha.mjs <cue> saida.wav` |

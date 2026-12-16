@@ -70,6 +70,17 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/rotas.js:62` função palOpen()
 - `src/rotas.js:63` função palClose()
 
+## src/secoes/animacoes-mais.css (67 linhas)
+
+- `src/secoes/animacoes-mais.css:2` 31 Faixa infinita
+- `src/secoes/animacoes-mais.css:9` 32 Revelação por máscara
+- `src/secoes/animacoes-mais.css:17` 33 Forma que se transforma
+- `src/secoes/animacoes-mais.css:23` 34 Onda na grade
+- `src/secoes/animacoes-mais.css:29` 35 Holofote nos cartões
+- `src/secoes/animacoes-mais.css:38` 36 Traço que se desenha
+- `src/secoes/animacoes-mais.css:46` 37 Elemento compartilhado
+- `src/secoes/animacoes-mais.css:58` 38 Lista que reordena
+
 ## src/secoes/animacoes.css (300 linhas)
 
 - `src/secoes/animacoes.css:1` Animações: elementos de UI com movimento. Usa os tokens --vt-*
@@ -104,40 +115,51 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/animacoes.css:278` 29 Aplausos
 - `src/secoes/animacoes.css:285` 30 Linha do tempo
 
-## src/secoes/animacoes.js (243 linhas)
+## src/secoes/animacoes.js (307 linhas)
 
-- `src/secoes/animacoes.js:1` Animações: 30 elementos de UI com movimento
+- `src/secoes/animacoes.js:1` Animações: 38 elementos de UI com movimento
 - `src/secoes/animacoes.js:16` constante NOTIFS
-- `src/secoes/animacoes.js:19` página #animacoes
-- `src/secoes/animacoes.js:54` comportamento #animacoes
-- `src/secoes/animacoes.js:58` Ilha
-- `src/secoes/animacoes.js:62` Notificações
-- `src/secoes/animacoes.js:69` Botão com estados
-- `src/secoes/animacoes.js:73` Curtir
-- `src/secoes/animacoes.js:76` Download
-- `src/secoes/animacoes.js:83` Skeleton
-- `src/secoes/animacoes.js:89` Odômetro
-- `src/secoes/animacoes.js:94` Tab bar
-- `src/secoes/animacoes.js:106` Accordion
-- `src/secoes/animacoes.js:109` Folha arrastável
-- `src/secoes/animacoes.js:122` Deslizar para excluir
-- `src/secoes/animacoes.js:132` Cartão 3D
-- `src/secoes/animacoes.js:138` Carrossel
-- `src/secoes/animacoes.js:142` Conversa
-- `src/secoes/animacoes.js:148` Play
-- `src/secoes/animacoes.js:151` Confete
-- `src/secoes/animacoes.js:162` Menu de contexto
-- `src/secoes/animacoes.js:168` Título
-- `src/secoes/animacoes.js:172` Texto embaralhado
-- `src/secoes/animacoes.js:179` Texto em streaming
-- `src/secoes/animacoes.js:185` Visualizador de voz
-- `src/secoes/animacoes.js:194` Menu gooey
-- `src/secoes/animacoes.js:197` Pilha de cartões
-- `src/secoes/animacoes.js:211` Menu radial
-- `src/secoes/animacoes.js:219` Estrelas
-- `src/secoes/animacoes.js:223` Aplausos
-- `src/secoes/animacoes.js:231` Linha do tempo
-- `src/secoes/animacoes.js:237` Botões Repetir
+- `src/secoes/animacoes.js:18` constante MQ
+- `src/secoes/animacoes.js:19` Formas do morph: raios de 12 pontos em volta do centro (círculo, flor, estrela, gota)
+- `src/secoes/animacoes.js:20` constante FORMAS
+- `src/secoes/animacoes.js:21` constante FORMAS_NOME
+- `src/secoes/animacoes.js:23` página #animacoes
+- `src/secoes/animacoes.js:66` comportamento #animacoes
+- `src/secoes/animacoes.js:70` Ilha
+- `src/secoes/animacoes.js:74` Notificações
+- `src/secoes/animacoes.js:81` Botão com estados
+- `src/secoes/animacoes.js:85` Curtir
+- `src/secoes/animacoes.js:88` Download
+- `src/secoes/animacoes.js:95` Skeleton
+- `src/secoes/animacoes.js:101` Odômetro
+- `src/secoes/animacoes.js:106` Tab bar
+- `src/secoes/animacoes.js:118` Accordion
+- `src/secoes/animacoes.js:121` Folha arrastável
+- `src/secoes/animacoes.js:134` Deslizar para excluir
+- `src/secoes/animacoes.js:144` Cartão 3D
+- `src/secoes/animacoes.js:150` Carrossel
+- `src/secoes/animacoes.js:154` Conversa
+- `src/secoes/animacoes.js:160` Play
+- `src/secoes/animacoes.js:163` Confete
+- `src/secoes/animacoes.js:174` Menu de contexto
+- `src/secoes/animacoes.js:180` Título
+- `src/secoes/animacoes.js:184` Texto embaralhado
+- `src/secoes/animacoes.js:191` Texto em streaming
+- `src/secoes/animacoes.js:197` Visualizador de voz
+- `src/secoes/animacoes.js:206` Menu gooey
+- `src/secoes/animacoes.js:209` Pilha de cartões
+- `src/secoes/animacoes.js:223` Menu radial
+- `src/secoes/animacoes.js:231` Estrelas
+- `src/secoes/animacoes.js:235` Aplausos
+- `src/secoes/animacoes.js:243` Linha do tempo
+- `src/secoes/animacoes.js:249` Revelação por máscara
+- `src/secoes/animacoes.js:252` Forma que se transforma
+- `src/secoes/animacoes.js:266` Onda na grade
+- `src/secoes/animacoes.js:273` Holofote nos cartões
+- `src/secoes/animacoes.js:278` Traço que se desenha
+- `src/secoes/animacoes.js:281` Elemento compartilhado
+- `src/secoes/animacoes.js:292` Lista que reordena
+- `src/secoes/animacoes.js:301` Botões Repetir
 
 ## src/secoes/audio.css (33 linhas)
 
@@ -526,7 +548,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 | Arquivo | Itens | Por categoria |
 |---|---|---|
 | sistemas.json | 139 | big 22 · saas 34 · fin 11 · cons 19 · midia 4 · gov 16 · oss 33 · Brasil 5 |
-| diretorios.json | 121 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 7 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 16 · Inspiração 11 · UI kits e recursos 5 |
+| diretorios.json | 184 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 33 · Inspiração 20 · UI kits e recursos 8 · Componentes animados 9 · Motion em design systems 12 · Ilustrações e 3D 10 |
 | componentes.json | 102 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 
