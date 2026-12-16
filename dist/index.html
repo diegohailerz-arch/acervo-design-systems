@@ -242,6 +242,86 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .vt-tip:not([hidden]){animation:t-tip var(--duration-quick) var(--ease-smooth-out)}
 @media (prefers-reduced-motion:reduce){.pal,.pal-box,.gif-modal,.gif-box,.vt-tip{animation:none!important}}
 
+/* Palco da página inicial: cursores, quadro de seleção e estados dos componentes. Prefixo pl- (e estados dos .p-*) */
+.stage .prim{animation:none}
+.stage .p-card,.stage .p-av,.stage .p-badge{animation:bob 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.stage .p-card,.stage .p-av,.stage .p-badge{animation:none}}
+
+/* Quadro de seleção (posição, tamanho e opacidade vêm das molas em palco.js) */
+.pl-sel{position:absolute;left:0;top:0;border:1.5px solid var(--accent);border-radius:4px;pointer-events:none;z-index:4;opacity:0}
+.pl-sel i{position:absolute;width:8px;height:8px;background:var(--panel);border:1.5px solid var(--accent)}
+.pl-sel i:nth-of-type(1){left:-5px;top:-5px}.pl-sel i:nth-of-type(2){right:-5px;top:-5px}
+.pl-sel i:nth-of-type(3){left:-5px;bottom:-5px}.pl-sel i:nth-of-type(4){right:-5px;bottom:-5px}
+.pl-tag{position:absolute;left:-1.5px;top:-24px;font-family:var(--mono);font-size:10.5px;line-height:1;white-space:pre;background:var(--accent);color:#fff;padding:4px 6px;border-radius:4px}
+
+/* Cursores */
+.pl-cur{position:absolute;left:0;top:0;z-index:6;pointer-events:none;display:flex;align-items:flex-start;gap:2px;will-change:transform}
+.pl-cur svg{flex:none;fill:var(--c);stroke:#fff;stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));transform-origin:3px 2px;transition:scale var(--duration-micro) var(--ease-smooth-out)}
+.pl-cur span{margin-top:14px;font-size:11.5px;font-weight:600;color:#fff;background:var(--c);padding:3px 8px;border-radius:999px 999px 999px 4px;white-space:nowrap}
+.pl-voce{--c:var(--accent)}
+.pl-ana{--c:#D946EF}
+.pl-cur::after{content:"";position:absolute;left:-9px;top:-10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--c);opacity:0}
+.pl-cur.clica svg{animation:pl-aperta var(--duration-fast) var(--mola-pop)}
+.pl-cur.clica::after{animation:pl-onda .5s var(--ease-smooth-out)}
+@keyframes pl-aperta{40%{scale:.78}}
+@keyframes pl-onda{from{opacity:.9;scale:.3}to{opacity:0;scale:1.5}}
+
+/* Switch: --k vai de 0 (desligado) a 1 (ligado), com a mola pop */
+.stage .p-tgl{background:var(--line);transition:background var(--duration-fast) var(--ease-smooth-out)}
+.stage .p-tgl.on{background:var(--accent)}
+.stage .p-tgl i{right:auto;left:4px;translate:calc(var(--k,1) * 28px) 0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+
+/* Slider: --p de 0 a 1 */
+.stage .p-sld b{width:calc(var(--p,.62) * 100%)}
+.stage .p-sld i{left:calc(var(--p,.62) * 100%);transition:scale var(--duration-quick) var(--mola-pop),box-shadow var(--duration-quick) var(--ease-smooth-out)}
+.stage .p-sld.segura i{scale:1.18;box-shadow:0 0 0 6px color-mix(in srgb,var(--fg) 14%,transparent)}
+
+/* Checkbox: o traço do visto se desenha */
+.stage .p-chk span{background:var(--line);transition:background var(--duration-fast) var(--ease-smooth-out),scale var(--duration-fast) var(--mola-pop)}
+.stage .p-chk.on span{background:var(--ok)}
+.stage .p-chk:not(.on) span{scale:.9}
+.stage .p-chk path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset var(--duration-medium) var(--ease-smooth-out)}
+.stage .p-chk.on path{stroke-dashoffset:0;transition-delay:60ms}
+
+/* Botão: dica de atalho, spinner e estado Publicado */
+.stage .p-btn{transition:background var(--duration-fast) var(--ease-smooth-out),color var(--duration-fast) var(--ease-smooth-out),padding var(--mola-settle-t) var(--mola-settle);min-width:128px}
+.stage .p-btn .pl-rot{display:inline-flex;align-items:center;gap:8px}
+.stage .p-btn.enviando .pl-rot{color:transparent}
+.stage .p-btn.enviando::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--panel) 35%,transparent);border-top-color:var(--panel);animation:pl-gira .7s linear infinite}
+.stage .p-btn.feito{background:var(--ok);color:#fff}
+.stage .p-btn.feito .pl-rot::before{content:"✓";font-weight:700;animation:pl-pop var(--mola-pop-t) var(--mola-pop)}
+@keyframes pl-gira{to{rotate:360deg}}
+@keyframes pl-pop{from{scale:0;opacity:0}}
+.stage .p-tip{left:4%;bottom:104px;opacity:0;translate:0 6px;scale:.96;transition:opacity var(--duration-quick) var(--ease-smooth-out),translate var(--duration-fast) var(--mola-settle),scale var(--duration-fast) var(--mola-settle)}
+.stage .p-tip.mostra{opacity:1;translate:0 0;scale:1}
+
+/* Card: um brilho atravessa a imagem e as linhas crescem quando algo é publicado */
+.stage .p-card .img{position:relative;overflow:hidden}
+.stage .p-card .img::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--accent) 35%,transparent) 50%,transparent 70%);translate:-100% 0}
+.stage .p-card.brilha .img::after{animation:pl-varre .9s var(--ease-smooth-out)}
+.stage .p-card.brilha .ln{animation:pl-cresce .7s var(--mola-settle) both}
+.stage .p-card.brilha .ln.s{animation-delay:.08s}
+@keyframes pl-varre{to{translate:100% 0}}
+@keyframes pl-cresce{from{transform:scaleX(.4);transform-origin:left}}
+
+/* Avatares acenam em sequência */
+.stage .p-av.acena span{animation:pl-salta .6s var(--mola-pop) both}
+.stage .p-av.acena span:nth-child(2){animation-delay:70ms}.stage .p-av.acena span:nth-child(3){animation-delay:140ms}
+@keyframes pl-salta{40%{translate:0 -9px}}
+
+/* Badge: a versão nova sobe por baixo da antiga */
+.stage .p-badge{display:inline-grid;overflow:hidden}
+.stage .p-badge .pl-ver{grid-area:1/1}
+.pl-ver.entra{animation:pl-entra var(--duration-medium) var(--mola-settle) both}
+.pl-ver.sai{animation:pl-sai var(--duration-fast) var(--ease-smooth-out) forwards}
+@keyframes pl-entra{from{translate:0 110%;opacity:0}}
+@keyframes pl-sai{to{translate:0 -110%;opacity:0}}
+
+/* Movimento reduzido: quadro parado em volta do switch, sem cursores */
+.stage.parado .pl-cur{display:none}
+.stage.parado .pl-sel{opacity:1;left:calc(24% - 6px);top:auto;bottom:114px;width:76px;height:48px}
+.stage.parado .pl-tag{display:none}
+
 /* Vitrine: componentes no estilo das interfaces da Apple. Tokens próprios, escopados em .vt */
 :root{
   --vt-bg:#F2F2F7; --vt-card:#FFFFFF; --vt-fill:rgba(120,120,128,.12); --vt-fill2:rgba(120,120,128,.2);
@@ -1318,15 +1398,18 @@ const V = {
     <h1>Didi's Design Systems<span class="px">Archive</span></h1>
     <p>${SYS.length} design systems públicos de empresas como Apple, Adobe, Atlassian, IBM e Microsoft, com diretórios, componentes e portais de desenvolvedores em um só lugar.</p>
     <a class="explore" href="#sistemas">Explorar <span class="dot">${arrow}</span></a>
-    <div class="stage" aria-hidden="true">
-      <div class="prim p-btn">Publicar</div>
-      <div class="prim p-tip">Ctrl + K</div>
-      <div class="prim p-tgl sel"><i></i><span class="h1"></span><span class="h2"></span></div>
-      <div class="prim p-card"><div class="img"></div><div class="ln"></div><div class="ln s"></div></div>
-      <div class="prim p-sld"><b></b><i></i></div>
-      <div class="prim p-chk"><span>✓</span>Tokens</div>
-      <div class="prim p-av"><span style="background:#F59E0B">AP</span><span style="background:var(--accent)">AT</span><span style="background:#EB1000">AD</span></div>
-      <div class="prim p-badge">v2.4.0</div>
+    <div class="stage" id="palco" aria-hidden="true">
+      <div class="prim p-btn" data-nome="Button"><span class="pl-rot">Publicar</span></div>
+      <div class="prim p-tip">Ctrl + Enter</div>
+      <div class="prim p-tgl on" data-nome="Switch"><i></i></div>
+      <div class="prim p-card" data-nome="Card"><div class="img"></div><div class="ln"></div><div class="ln s"></div></div>
+      <div class="prim p-sld" data-nome="Slider"><b></b><i></i></div>
+      <div class="prim p-chk on" data-nome="Checkbox"><span><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg></span>Tokens</div>
+      <div class="prim p-av" data-nome="Avatar group"><span style="background:#F59E0B">AP</span><span style="background:var(--accent)">AT</span><span style="background:#EB1000">AD</span></div>
+      <div class="prim p-badge" data-nome="Badge"><span class="pl-ver">v2.4.0</span></div>
+      <div class="pl-sel"><span class="pl-tag"></span><i></i><i></i><i></i><i></i></div>
+      <div class="pl-cur pl-ana"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Ana</span></div>
+      <div class="pl-cur pl-voce"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Você</span></div>
     </div>
   </section>
   <section class="tiles">
@@ -1534,6 +1617,108 @@ function segmentado(seg){
 
 window.Mola={PRESETS,criar,animar,t,curva,css,segmentado,
   reduzir:()=>matchMedia("(prefers-reduced-motion: reduce)").matches};
+})();
+
+/* Palco da página inicial: dois cursores (Você e Ana) usam os componentes de verdade, com molas.
+   Você: liga e desliga o switch, arrasta o slider, marca o checkbox e publica (spinner → Publicado, versão sobe).
+   Ana: passa pelo card e pelos avatares. Um quadro de seleção estilo Figma segue o componente em foco. */
+(()=>{
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+
+function palco(st){
+  const $p=s=>st.querySelector(s), M=window.Mola;
+  const el={btn:$p(".p-btn"),rot:$p(".pl-rot"),tip:$p(".p-tip"),tgl:$p(".p-tgl"),card:$p(".p-card"),sld:$p(".p-sld"),chk:$p(".p-chk"),av:$p(".p-av"),badge:$p(".p-badge"),ver:$p(".pl-ver"),
+    sel:$p(".pl-sel"),tag:$p(".pl-tag"),voce:$p(".pl-voce"),ana:$p(".pl-ana")};
+  let vivo=true, versao=[2,4,0];
+  /* Posição em relação ao palco, somando os pais posicionados (o quadradinho do checkbox está dentro do .prim) */
+  const caixa=e=>{let x=0,y=0,n=e;while(n&&n!==st){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x,y,w:e.offsetWidth,h:e.offsetHeight}};
+  const centro=(e,fx=.5,fy=.5)=>{const c=caixa(e);return[c.x+c.w*fx,c.y+c.h*fy]};
+
+  /* Molas: cursores (soft, com leve atraso humano), quadro de seleção (settle), botão do switch (pop), slider (follow) */
+  const cur=(x,y,p)=>({x:M.criar(x,p),y:M.criar(y,p)});
+  const voce=cur(...centro(el.tgl,.2,2.2),"soft"), ana=cur(st.offsetWidth*.6,st.offsetHeight*.7,"trail");
+  const s0=caixa(el.tgl), sel={x:M.criar(s0.x),y:M.criar(s0.y),w:M.criar(s0.w),h:M.criar(s0.h),a:M.criar(0,"fade")};
+  const knob=M.criar(1,"pop"), sld=M.criar(.62,"follow"), aperto=M.criar(1,"pop");
+  const molas=[voce.x,voce.y,ana.x,ana.y,sel.x,sel.y,sel.w,sel.h,sel.a,knob,sld,aperto];
+  const pinta=()=>{
+    el.voce.style.transform=`translate(${voce.x.x}px,${voce.y.x}px)`;
+    el.ana.style.transform=`translate(${ana.x.x}px,${ana.y.x}px)`;
+    el.sel.style.cssText=`transform:translate(${sel.x.x-6}px,${sel.y.x-6}px);width:${sel.w.x+12}px;height:${sel.h.x+12}px;opacity:${M.t.clamp(sel.a.x)}`;
+    el.tgl.style.setProperty("--k",knob.x.toFixed(3));
+    const p=M.t.clamp(sld.x);el.sld.style.setProperty("--p",p.toFixed(4));
+    el.btn.style.scale=aperto.x.toFixed(4);
+  };
+  /* Um laço só de requestAnimationFrame enquanto a página inicial está aberta e a aba visível */
+  let raf=0,ultimo=0;
+  const quadro=t=>{const dt=Math.min(.05,(t-ultimo)/1000||0);ultimo=t;molas.forEach(m=>m.passo(dt));pinta();raf=vivo?requestAnimationFrame(quadro):0};
+  const ligar=()=>{if(!raf&&vivo&&!document.hidden){ultimo=performance.now();raf=requestAnimationFrame(quadro)}};
+  const desligar=()=>{cancelAnimationFrame(raf);raf=0};
+  const vis=()=>document.hidden?desligar():ligar();
+  document.addEventListener("visibilitychange",vis);
+
+  /* Ações */
+  /* O quadro some no trajeto e reaparece já no componente; se ainda estiver visível, desliza até ele */
+  const focar=(e,nome)=>{const c=caixa(e),[x,y,w,h]=[sel.x,sel.y,sel.w,sel.h];
+    if(sel.a.x<.2){x.fixar(c.x-8);y.fixar(c.y-8);w.fixar(c.w+16);h.fixar(c.h+16)}
+    x.alvo=c.x;y.alvo=c.y;w.alvo=c.w;h.alvo=c.h;sel.a.alvo=1;
+    el.tag.textContent=`${nome||e.dataset.nome}  ${c.w}×${c.h}`};
+  const soltar=()=>{sel.a.alvo=0};
+  const irPara=async(c,[x,y],ms=900)=>{c.x.alvo=x;c.y.alvo=y;const t0=performance.now();
+    while(vivo&&performance.now()-t0<ms&&Math.hypot(c.x.x-x,c.y.x-y)>1.5)await espera(30)};
+  const clique=async(cEl)=>{cEl.classList.remove("clica");void cEl.offsetWidth;cEl.classList.add("clica");await espera(140)};
+  const ondas=()=>{el.av.classList.remove("acena");void el.av.offsetWidth;el.av.classList.add("acena")};
+  const subirVersao=()=>{versao[2]++;if(versao[2]>9){versao[2]=0;versao[1]++}
+    const novo=document.createElement("span");novo.className="pl-ver entra";novo.textContent=`v${versao.join(".")}`;
+    const velho=el.badge.querySelector(".pl-ver:not(.sai)");velho.classList.add("sai");el.badge.appendChild(novo);
+    setTimeout(()=>velho.remove(),600);el.ver=novo};
+
+  async function voceLaco(){
+    await espera(500);
+    while(vivo){
+      /* Switch: desliga e liga */
+      soltar();await irPara(voce,centro(el.tgl,.72,.62));focar(el.tgl);await espera(180);
+      await clique(el.voce);knob.alvo=0;el.tgl.classList.remove("on");await espera(650);
+      await clique(el.voce);knob.alvo=1;el.tgl.classList.add("on");await espera(500);
+      /* Slider: segura o botão e arrasta; o cursor segue o botão */
+      soltar();const ponto=p=>{const c=caixa(el.sld);return[c.x+c.w*p+2,c.y+c.h/2+4]};
+      await irPara(voce,ponto(sld.x));focar(el.sld);await espera(150);el.sld.classList.add("segura");
+      for(const alvo of [.24,.9,.7]){sld.alvo=alvo;const t0=performance.now();
+        while(vivo&&performance.now()-t0<620){const[x,y]=ponto(sld.x);voce.x.fixar(x);voce.y.fixar(y);await espera(16)}}
+      el.sld.classList.remove("segura");await espera(250);
+      /* Checkbox */
+      soltar();await irPara(voce,centro(el.chk.firstElementChild,.7,.7));focar(el.chk);await espera(180);
+      await clique(el.voce);el.chk.classList.remove("on");await espera(520);
+      await clique(el.voce);el.chk.classList.add("on");await espera(450);
+      /* Publicar: dica de atalho, aperto com mola, spinner, Publicado, versão sobe e os avatares acenam */
+      soltar();await irPara(voce,centro(el.btn,.62,.66));focar(el.btn);el.tip.classList.add("mostra");await espera(550);
+      aperto.alvo=.93;await clique(el.voce);aperto.alvo=1;el.tip.classList.remove("mostra");
+      el.btn.classList.add("enviando");await espera(1100);
+      el.btn.classList.remove("enviando");el.btn.classList.add("feito");el.rot.textContent="Publicado";subirVersao();ondas();
+      el.card.classList.remove("brilha");void el.card.offsetWidth;el.card.classList.add("brilha");
+      soltar();await irPara(voce,centro(el.btn,1.35,-.35),700);await espera(1500);
+      el.btn.classList.remove("feito");el.rot.textContent="Publicar";await espera(400);
+    }
+  }
+  async function anaLaco(){
+    await espera(2600);
+    while(vivo){
+      await irPara(ana,centro(el.card,.78,.42),1400);await espera(900);
+      await irPara(ana,centro(el.card,.3,.78),1100);await espera(700);
+      await irPara(ana,centro(el.av,.7,.55),1500);ondas();await espera(1600);
+      await irPara(ana,centro(el.badge,-.4,.2),1500);await espera(1800);
+    }
+  }
+  pinta();ligar();voceLaco();anaLaco();
+  /* Para tudo quando a página inicial sai de cena */
+  const fim=()=>{vivo=false;desligar();document.removeEventListener("visibilitychange",vis);removeEventListener("hashchange",fim)};
+  addEventListener("hashchange",fim);
+}
+
+/* Liga depois do comportamento que app.js já tem para a página inicial */
+const antes=AFTER.inicio;
+AFTER.inicio=()=>{antes&&antes();const st=document.querySelector("#palco");if(!st)return;
+  if(Mola.reduzir()){st.classList.add("parado");return}
+  requestAnimationFrame(()=>palco(st))};
 })();
 
 /* ---------- Vitrine: componentes no estilo Apple (dados de exemplo) ---------- */

@@ -157,15 +157,18 @@ const V = {
     <h1>Didi's Design Systems<span class="px">Archive</span></h1>
     <p>${SYS.length} design systems públicos de empresas como Apple, Adobe, Atlassian, IBM e Microsoft, com diretórios, componentes e portais de desenvolvedores em um só lugar.</p>
     <a class="explore" href="#sistemas">Explorar <span class="dot">${arrow}</span></a>
-    <div class="stage" aria-hidden="true">
-      <div class="prim p-btn">Publicar</div>
-      <div class="prim p-tip">Ctrl + K</div>
-      <div class="prim p-tgl sel"><i></i><span class="h1"></span><span class="h2"></span></div>
-      <div class="prim p-card"><div class="img"></div><div class="ln"></div><div class="ln s"></div></div>
-      <div class="prim p-sld"><b></b><i></i></div>
-      <div class="prim p-chk"><span>✓</span>Tokens</div>
-      <div class="prim p-av"><span style="background:#F59E0B">AP</span><span style="background:var(--accent)">AT</span><span style="background:#EB1000">AD</span></div>
-      <div class="prim p-badge">v2.4.0</div>
+    <div class="stage" id="palco" aria-hidden="true">
+      <div class="prim p-btn" data-nome="Button"><span class="pl-rot">Publicar</span></div>
+      <div class="prim p-tip">Ctrl + Enter</div>
+      <div class="prim p-tgl on" data-nome="Switch"><i></i></div>
+      <div class="prim p-card" data-nome="Card"><div class="img"></div><div class="ln"></div><div class="ln s"></div></div>
+      <div class="prim p-sld" data-nome="Slider"><b></b><i></i></div>
+      <div class="prim p-chk on" data-nome="Checkbox"><span><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg></span>Tokens</div>
+      <div class="prim p-av" data-nome="Avatar group"><span style="background:#F59E0B">AP</span><span style="background:var(--accent)">AT</span><span style="background:#EB1000">AD</span></div>
+      <div class="prim p-badge" data-nome="Badge"><span class="pl-ver">v2.4.0</span></div>
+      <div class="pl-sel"><span class="pl-tag"></span><i></i><i></i><i></i><i></i></div>
+      <div class="pl-cur pl-ana"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Ana</span></div>
+      <div class="pl-cur pl-voce"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Você</span></div>
     </div>
   </section>
   <section class="tiles">

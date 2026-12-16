@@ -24,7 +24,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/base.css:172` Command palette
 - `src/base.css:183` Responsive
 
-## src/app.js (300 linhas)
+## src/app.js (303 linhas)
 
 - `src/app.js:1` Dados injetados por scripts/build.mjs a partir de data/*.json
 - `src/app.js:2` constante DATA
@@ -42,19 +42,19 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:102` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
 - `src/app.js:149` Views
 - `src/app.js:153` bloco inicio()
-- `src/app.js:189` bloco sistemas()
-- `src/app.js:202` bloco diretorios()
-- `src/app.js:211` bloco componentes()
-- `src/app.js:220` bloco portais()
-- `src/app.js:228` bloco checklist()
-- `src/app.js:237` bloco sobre()
-- `src/app.js:252` Comportamento por view
-- `src/app.js:253` constante AFTER
-- `src/app.js:254` bloco inicio()
-- `src/app.js:255` bloco sistemas()
-- `src/app.js:267` bloco diretorios()
-- `src/app.js:273` bloco componentes()
-- `src/app.js:285` bloco checklist()
+- `src/app.js:192` bloco sistemas()
+- `src/app.js:205` bloco diretorios()
+- `src/app.js:214` bloco componentes()
+- `src/app.js:223` bloco portais()
+- `src/app.js:231` bloco checklist()
+- `src/app.js:240` bloco sobre()
+- `src/app.js:255` Comportamento por view
+- `src/app.js:256` constante AFTER
+- `src/app.js:257` bloco inicio()
+- `src/app.js:258` bloco sistemas()
+- `src/app.js:270` bloco diretorios()
+- `src/app.js:276` bloco componentes()
+- `src/app.js:288` bloco checklist()
 
 ## src/rotas.js (70 linhas)
 
@@ -367,6 +367,31 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/mola.js:48` função css()
 - `src/secoes/mola.js:57` função segmentado()
 - `src/secoes/mola.js:69` Para demos por tempo: posiciona a pílula entre os botões a e b, com progresso p
+
+## src/secoes/palco.css (80 linhas)
+
+- `src/secoes/palco.css:6` Quadro de seleção (posição, tamanho e opacidade vêm das molas em palco.js)
+- `src/secoes/palco.css:13` Cursores
+- `src/secoes/palco.css:25` Switch: --k vai de 0 (desligado) a 1 (ligado), com a mola pop
+- `src/secoes/palco.css:30` Slider: --p de 0 a 1
+- `src/secoes/palco.css:35` Checkbox: o traço do visto se desenha
+- `src/secoes/palco.css:42` Botão: dica de atalho, spinner e estado Publicado
+- `src/secoes/palco.css:54` Card: um brilho atravessa a imagem e as linhas crescem quando algo é publicado
+- `src/secoes/palco.css:63` Avatares acenam em sequência
+- `src/secoes/palco.css:68` Badge: a versão nova sobe por baixo da antiga
+- `src/secoes/palco.css:76` Movimento reduzido: quadro parado em volta do switch, sem cursores
+
+## src/secoes/palco.js (102 linhas)
+
+- `src/secoes/palco.js:7` função palco()
+- `src/secoes/palco.js:30` Um laço só de requestAnimationFrame enquanto a página inicial está aberta e a aba visível
+- `src/secoes/palco.js:38` Ações
+- `src/secoes/palco.js:57` Switch: desliga e liga
+- `src/secoes/palco.js:61` Slider: segura o botão e arrasta; o cursor segue o botão
+- `src/secoes/palco.js:67` Checkbox
+- `src/secoes/palco.js:91` Para tudo quando a página inicial sai de cena
+- `src/secoes/palco.js:96` Liga depois do comportamento que app.js já tem para a página inicial
+- `src/secoes/palco.js:98` comportamento #inicio
 
 ## src/secoes/trilha.css (43 linhas)
 

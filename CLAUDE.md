@@ -21,6 +21,7 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 | Cores do site, sidebar, cards de lista | `src/base.css` (tokens `--bg --fg --accent…` no topo) |
 | Casca HTML (sidebar, painel, busca) | `src/index.html` |
 | Redirecionamento do GitHub Pages para `dist/` | `index.html` (raiz; não mexer) |
+| Palco da página inicial (cursores Você e Ana usando switch, slider, checkbox e botão; quadro de seleção estilo Figma) | `src/secoes/palco.{css,js}` — prefixo `pl-`; markup em `V.inicio` (`src/app.js`); para quando sai da página ou a aba some; movimento reduzido mostra quadro parado |
 | Molas e tokens de movimento (presets follow/settle/soft/lead/trail/pop/fade, `Mola.criar/animar/segmentado`, curvas `Mola.t`) | `src/secoes/mola.{css,js}` — carrega antes de todas as seções |
 | Interações (18 microinterações com mola; cada uma tem `init` e `demo(t)`) | `src/secoes/interacoes.{css,js}` — prefixo `ix-` |
 | Vitrine estilo Apple (calendário, anéis, ajustes…) | `src/secoes/vitrine.{css,js}` — tokens `--vt-*` |
@@ -41,7 +42,7 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 - **Dados novos vão em `data/*.json`**, nunca no código. Esquema de cada arquivo no `README.md`. Categorias de sistema (`cat`): `big saas fin cons midia gov oss`; `br: true` = Brasil; `destaque: true` = página inicial.
 - **Seção nova**: crie `src/secoes/<nome>.css` e `.js`, registre em `ORDEM` (`scripts/build.mjs`) e em `ROUTES` (`src/app.js`). No JS, defina `V.<nome> = () => html` e `AFTER.<nome> = () => { ... }` dentro de um IIFE.
 - **Cores só por token** (`var(--vt-s1)` etc.), com versões clara e escura. Séries de gráfico: `--vt-s1..s4` (validadas para daltonismo); nunca crie uma quinta cor, agrupe em "Outros".
-- Cada seção usa seu prefixo de classe (`vt- gx- an- ix- lab- au- tr- lv- gif- codigo-`) para não colidir.
+- Cada seção usa seu prefixo de classe (`pl- vt- gx- an- ix- lab- au- tr- lv- gif- codigo-`) para não colidir.
 - **Movimento:** nada de `ease`/`cubic-bezier` soltos. Use `var(--mola-*)` (molas) ou os tokens `--duration-* --ease-smooth-out --scale-* --blur-* --distance-*` de `mola.css`. Animação guiada por JS usa `Mola.criar` + `Mola.animar`. Abrir é mais lento que fechar.
 - **GIF quadro a quadro:** um card que define `el.__renderAt(t)`, `el.__dur` (segundos) e `el.__fim()` é gravado frame a frame (veja `interacoes.js`).
 - Bibliotecas externas só de `cdn.jsdelivr.net`/`cdnjs`, com versão exata, carregadas sob demanda via `window.acervoLoad(url, global)`.
