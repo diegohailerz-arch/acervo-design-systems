@@ -1,5 +1,4 @@
 /* Animações: elementos de UI com movimento. Usa os tokens --vt-* */
-:root{--spring:cubic-bezier(.34,1.56,.64,1);--ease-out:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.65,0,.35,1)}
 .an-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .an-card{background:var(--vt-card);border-radius:20px;box-shadow:var(--vt-shadow);display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .an-card.wide{grid-column:span 2}
@@ -105,7 +104,7 @@
 
 /* 9 Tab bar */
 .an-tabbar{position:relative;display:flex;background:var(--vt-card);border-radius:22px;padding:6px;box-shadow:var(--vt-shadow);gap:2px}
-.an-tabbar .pill{position:absolute;top:6px;bottom:6px;border-radius:16px;background:var(--vt-blue-soft);transition:left .45s var(--spring),width .45s var(--spring)}
+.an-tabbar .pill{position:absolute;top:6px;bottom:6px;border-radius:16px;background:var(--vt-blue-soft)}
 .an-tabbar button{all:unset;cursor:pointer;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 14px;font-size:10px;font-weight:500;color:var(--vt-ink2);transition:color .2s}
 .an-tabbar button svg{width:22px;height:22px}
 .an-tabbar button.on{color:var(--vt-blue)}
@@ -127,7 +126,7 @@
 .an-phone{width:236px;height:330px;border-radius:38px;background:var(--vt-bg);border:7px solid #1c1c1e;position:relative;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
 .an-phone .notch{position:absolute;top:8px;left:50%;width:74px;height:22px;margin-left:-37px;background:#000;border-radius:12px;z-index:3}
 .an-phone .scr{position:absolute;inset:0;padding:40px 12px 12px;display:flex;flex-direction:column;gap:8px}
-.an-sheet{position:absolute;left:0;right:0;bottom:0;height:290px;background:var(--vt-card);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px -10px rgba(0,0,0,.3);transform:translateY(200px);transition:transform .5s var(--spring);touch-action:none;z-index:2;padding:8px 14px}
+.an-sheet{position:absolute;left:0;right:0;bottom:0;height:290px;background:var(--vt-card);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px -10px rgba(0,0,0,.3);transform:translateY(200px);touch-action:none;z-index:2;padding:8px 14px}
 .an-sheet.drag{transition:none}
 .an-sheet .grab{width:36px;height:5px;border-radius:3px;background:var(--vt-ink3);margin:0 auto 10px;cursor:grab}
 .an-sheet h4{margin:0 0 8px;font-size:16px}

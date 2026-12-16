@@ -63,31 +63,31 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/rotas.js:34` função palOpen()
 - `src/rotas.js:35` função palClose()
 
-## src/secoes/animacoes.css (225 linhas)
+## src/secoes/animacoes.css (224 linhas)
 
 - `src/secoes/animacoes.css:1` Animações: elementos de UI com movimento. Usa os tokens --vt-*
-- `src/secoes/animacoes.css:13` 1 Ilha dinâmica
-- `src/secoes/animacoes.css:28` 2 Notificações
-- `src/secoes/animacoes.css:38` 3 Botão com estados
-- `src/secoes/animacoes.css:48` 4 Curtir
-- `src/secoes/animacoes.css:61` 5 Indicadores de carregamento
-- `src/secoes/animacoes.css:78` 6 Anel de download
-- `src/secoes/animacoes.css:88` 7 Skeleton
-- `src/secoes/animacoes.css:100` 8 Contador rolante
-- `src/secoes/animacoes.css:106` 9 Tab bar
-- `src/secoes/animacoes.css:115` 10 Accordion
-- `src/secoes/animacoes.css:126` 11 Aparelho (sheet e lista)
-- `src/secoes/animacoes.css:140` 12 Deslizar para excluir
-- `src/secoes/animacoes.css:150` 13 Cartão 3D
-- `src/secoes/animacoes.css:158` 14 Carrossel
-- `src/secoes/animacoes.css:167` 15 Chat
-- `src/secoes/animacoes.css:177` 16 Play/pause
-- `src/secoes/animacoes.css:189` 17 Confete
-- `src/secoes/animacoes.css:194` 18 Menu de contexto
-- `src/secoes/animacoes.css:206` 19 Lista de tarefas
-- `src/secoes/animacoes.css:217` 20 Texto que aparece
+- `src/secoes/animacoes.css:12` 1 Ilha dinâmica
+- `src/secoes/animacoes.css:27` 2 Notificações
+- `src/secoes/animacoes.css:37` 3 Botão com estados
+- `src/secoes/animacoes.css:47` 4 Curtir
+- `src/secoes/animacoes.css:60` 5 Indicadores de carregamento
+- `src/secoes/animacoes.css:77` 6 Anel de download
+- `src/secoes/animacoes.css:87` 7 Skeleton
+- `src/secoes/animacoes.css:99` 8 Contador rolante
+- `src/secoes/animacoes.css:105` 9 Tab bar
+- `src/secoes/animacoes.css:114` 10 Accordion
+- `src/secoes/animacoes.css:125` 11 Aparelho (sheet e lista)
+- `src/secoes/animacoes.css:139` 12 Deslizar para excluir
+- `src/secoes/animacoes.css:149` 13 Cartão 3D
+- `src/secoes/animacoes.css:157` 14 Carrossel
+- `src/secoes/animacoes.css:166` 15 Chat
+- `src/secoes/animacoes.css:176` 16 Play/pause
+- `src/secoes/animacoes.css:188` 17 Confete
+- `src/secoes/animacoes.css:193` 18 Menu de contexto
+- `src/secoes/animacoes.css:205` 19 Lista de tarefas
+- `src/secoes/animacoes.css:216` 20 Texto que aparece
 
-## src/secoes/animacoes.js (155 linhas)
+## src/secoes/animacoes.js (167 linhas)
 
 - `src/secoes/animacoes.js:1` Animações: 20 elementos de UI com movimento
 - `src/secoes/animacoes.js:16` constante NOTIFS
@@ -101,34 +101,36 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/animacoes.js:73` Skeleton
 - `src/secoes/animacoes.js:79` Odômetro
 - `src/secoes/animacoes.js:84` Tab bar
-- `src/secoes/animacoes.js:89` Accordion
-- `src/secoes/animacoes.js:92` Folha arrastável
-- `src/secoes/animacoes.js:100` Deslizar para excluir
-- `src/secoes/animacoes.js:110` Cartão 3D
-- `src/secoes/animacoes.js:116` Carrossel
-- `src/secoes/animacoes.js:120` Conversa
-- `src/secoes/animacoes.js:126` Play
-- `src/secoes/animacoes.js:129` Confete
-- `src/secoes/animacoes.js:140` Menu de contexto
-- `src/secoes/animacoes.js:146` Título
-- `src/secoes/animacoes.js:150` Botões Repetir
+- `src/secoes/animacoes.js:96` Accordion
+- `src/secoes/animacoes.js:99` Folha arrastável
+- `src/secoes/animacoes.js:112` Deslizar para excluir
+- `src/secoes/animacoes.js:122` Cartão 3D
+- `src/secoes/animacoes.js:128` Carrossel
+- `src/secoes/animacoes.js:132` Conversa
+- `src/secoes/animacoes.js:138` Play
+- `src/secoes/animacoes.js:141` Confete
+- `src/secoes/animacoes.js:152` Menu de contexto
+- `src/secoes/animacoes.js:158` Título
+- `src/secoes/animacoes.js:162` Botões Repetir
 
 ## src/secoes/gif.css (19 linhas)
 
 - `src/secoes/gif.css:1` Gravação de GIF: botão em cada card e janela com o resultado
 
-## src/secoes/gif.js (75 linhas)
+## src/secoes/gif.js (92 linhas)
 
-- `src/secoes/gif.js:1` Gravar GIF: botão em cada card da Vitrine, Gráficos, Animações e Laboratório
-- `src/secoes/gif.js:3` constante SHOT
-- `src/secoes/gif.js:4` constante GIFENC
-- `src/secoes/gif.js:5` constante SECOES
-- `src/secoes/gif.js:6` constante DUR
-- `src/secoes/gif.js:7` constante MAXW
-- `src/secoes/gif.js:14` Recomeça as animações CSS e Web Animations do card, para o GIF pegar do início
-- `src/secoes/gif.js:15` função restart()
-- `src/secoes/gif.js:20` função modal()
-- `src/secoes/gif.js:68` função decorar()
+- `src/secoes/gif.js:4` constante SHOT
+- `src/secoes/gif.js:5` constante GIFENC
+- `src/secoes/gif.js:6` constante SECOES
+- `src/secoes/gif.js:7` constante DUR
+- `src/secoes/gif.js:8` constante QUADRO_A_QUADRO
+- `src/secoes/gif.js:9` constante FPS
+- `src/secoes/gif.js:16` Recomeça as animações CSS e Web Animations do card, para o GIF pegar do início
+- `src/secoes/gif.js:17` função restart()
+- `src/secoes/gif.js:22` função modal()
+- `src/secoes/gif.js:40` Quadro a quadro: o card desenha o estado exato do segundo t (Interações)
+- `src/secoes/gif.js:51` Ao vivo: para animações movidas por JS e bibliotecas externas
+- `src/secoes/gif.js:85` função decorar()
 
 ## src/secoes/graficos.css (52 linhas)
 
@@ -194,6 +196,63 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/graficos.js:254` página #graficos
 - `src/secoes/graficos.js:260` comportamento #graficos
 
+## src/secoes/interacoes.css (147 linhas)
+
+- `src/secoes/interacoes.css:10` 1 Botão magnético
+- `src/secoes/interacoes.css:15` 2 Segurar para confirmar
+- `src/secoes/interacoes.css:22` 3 Copiar
+- `src/secoes/interacoes.css:29` 4 Menu gosmento
+- `src/secoes/interacoes.css:37` 5 Tooltip que desliza
+- `src/secoes/interacoes.css:43` 6 Slider gelatina
+- `src/secoes/interacoes.css:50` 7 Cordinha
+- `src/secoes/interacoes.css:56` 8 Stepper com odômetro
+- `src/secoes/interacoes.css:65` 9 Menção
+- `src/secoes/interacoes.css:73` 10 OTP
+- `src/secoes/interacoes.css:86` 11 Força da senha
+- `src/secoes/interacoes.css:95` 12 Limite de caracteres
+- `src/secoes/interacoes.css:103` 13 Convidar
+- `src/secoes/interacoes.css:113` 14 Soltar arquivos
+- `src/secoes/interacoes.css:125` 15 Troca de plano
+- `src/secoes/interacoes.css:133` 16 Modo foco
+- `src/secoes/interacoes.css:140` 17 Cookie
+- `src/secoes/interacoes.css:144` 18 Dock com lupa
+
+## src/secoes/interacoes.js (297 linhas)
+
+- `src/secoes/interacoes.js:8` constante CHECK
+- `src/secoes/interacoes.js:9` constante ITENS
+- `src/secoes/interacoes.js:13` função odoHTML()
+- `src/secoes/interacoes.js:14` função odoSet()
+- `src/secoes/interacoes.js:22` 1. Botão magnético
+- `src/secoes/interacoes.js:38` 2. Segurar para confirmar
+- `src/secoes/interacoes.js:55` 3. Copiar
+- `src/secoes/interacoes.js:67` 4. Menu gosmento
+- `src/secoes/interacoes.js:68` constante GOO
+- `src/secoes/interacoes.js:82` 5. Tooltip que desliza
+- `src/secoes/interacoes.js:83` constante TT
+- `src/secoes/interacoes.js:97` 6. Slider gelatina
+- `src/secoes/interacoes.js:114` 7. Cordinha
+- `src/secoes/interacoes.js:130` 8. Stepper com odômetro
+- `src/secoes/interacoes.js:142` 9. Menção
+- `src/secoes/interacoes.js:143` constante PESSOAS
+- `src/secoes/interacoes.js:161` 10. Código OTP
+- `src/secoes/interacoes.js:175` 11. Força da senha
+- `src/secoes/interacoes.js:176` constante REGRAS
+- `src/secoes/interacoes.js:177` constante NIVEL
+- `src/secoes/interacoes.js:192` 12. Limite de caracteres
+- `src/secoes/interacoes.js:193` constante LIM
+- `src/secoes/interacoes.js:204` 13. Convidar pessoas
+- `src/secoes/interacoes.js:218` 14. Soltar arquivos
+- `src/secoes/interacoes.js:219` constante ARQ
+- `src/secoes/interacoes.js:237` 15. Troca de plano
+- `src/secoes/interacoes.js:249` 16. Modo foco
+- `src/secoes/interacoes.js:260` 17. Mordida no cookie
+- `src/secoes/interacoes.js:261` constante BITES
+- `src/secoes/interacoes.js:274` 18. Dock com lupa
+- `src/secoes/interacoes.js:275` constante DOCK
+- `src/secoes/interacoes.js:288` página #interacoes
+- `src/secoes/interacoes.js:293` comportamento #interacoes
+
 ## src/secoes/laboratorio.css (38 linhas)
 
 - `src/secoes/laboratorio.css:1` Laboratório: demos com bibliotecas externas. Reusa .an-card/.an-stage/.an-meta
@@ -222,22 +281,41 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/laboratorio.js:118` Two.js
 - `src/secoes/laboratorio.js:130` Lottie
 
-## src/secoes/vitrine.css (159 linhas)
+## src/secoes/mola.css (30 linhas)
+
+- `src/secoes/mola.css:12` Molas como curvas CSS (sobrescritas por mola.js com linear() quando suportado)
+- `src/secoes/mola.css:16` Nomes antigos usados pelas seções, agora apontando para as molas
+
+## src/secoes/mola.js (77 linhas)
+
+- `src/secoes/mola.js:8` constante PRESETS
+- `src/secoes/mola.js:10` função integrar()
+- `src/secoes/mola.js:12` função criar()
+- `src/secoes/mola.js:20` função animar()
+- `src/secoes/mola.js:28` Curvas por tempo (puras, sem estado): mesmo resultado para o mesmo p
+- `src/secoes/mola.js:38` Quadros-chave: [[t, valor], ...] com curva entre eles
+- `src/secoes/mola.js:41` Resposta ao degrau de um preset (de 0 a 1, partindo do repouso), amostrada como linear()
+- `src/secoes/mola.js:42` função curva()
+- `src/secoes/mola.js:48` função css()
+- `src/secoes/mola.js:57` função segmentado()
+- `src/secoes/mola.js:69` Para demos por tempo: posiciona a pílula entre os botões a e b, com progresso p
+
+## src/secoes/vitrine.css (164 linhas)
 
 - `src/secoes/vitrine.css:1` Vitrine: componentes no estilo das interfaces da Apple. Tokens próprios, escopados em .vt
 - `src/secoes/vitrine.css:41` Segmented control
-- `src/secoes/vitrine.css:48` Calendar
-- `src/secoes/vitrine.css:75` Charts
-- `src/secoes/vitrine.css:89` Rings
-- `src/secoes/vitrine.css:99` Storage bar
-- `src/secoes/vitrine.css:108` Settings list
-- `src/secoes/vitrine.css:121` Switch
-- `src/secoes/vitrine.css:127` Slider
-- `src/secoes/vitrine.css:133` Stepper
-- `src/secoes/vitrine.css:140` Wheel picker
-- `src/secoes/vitrine.css:149` Buttons
+- `src/secoes/vitrine.css:53` Calendar
+- `src/secoes/vitrine.css:80` Charts
+- `src/secoes/vitrine.css:94` Rings
+- `src/secoes/vitrine.css:104` Storage bar
+- `src/secoes/vitrine.css:113` Settings list
+- `src/secoes/vitrine.css:126` Switch
+- `src/secoes/vitrine.css:132` Slider
+- `src/secoes/vitrine.css:138` Stepper
+- `src/secoes/vitrine.css:145` Wheel picker
+- `src/secoes/vitrine.css:154` Buttons
 
-## src/secoes/vitrine.js (281 linhas)
+## src/secoes/vitrine.js (284 linhas)
 
 - `src/secoes/vitrine.js:1` Vitrine: componentes no estilo Apple (dados de exemplo)
 - `src/secoes/vitrine.js:3` constante MESES
@@ -276,6 +354,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/vitrine.js:264` Stepper
 - `src/secoes/vitrine.js:269` Modo escuro pelo switch
 - `src/secoes/vitrine.js:272` Roda de horário
+- `src/secoes/vitrine.js:280` Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js)
 
 ## scripts/build.mjs (45 linhas)
 
@@ -299,7 +378,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 | Arquivo | Itens | Por categoria |
 |---|---|---|
 | sistemas.json | 139 | big 22 · saas 34 · fin 11 · cons 19 · midia 4 · gov 16 · oss 33 · Brasil 5 |
-| diretorios.json | 95 | Guia 9 · Base de dados 6 · Componentes 9 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 6 · Acessibilidade 6 · Ferramentas 7 · Gráficos e calendários 19 · Animação e motion 13 · Inspiração 5 · UI kits e recursos 1 |
+| diretorios.json | 97 | Guia 9 · Base de dados 6 · Componentes 9 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 6 · Acessibilidade 6 · Ferramentas 7 · Gráficos e calendários 19 · Animação e motion 15 · Inspiração 5 · UI kits e recursos 1 |
 | componentes.json | 60 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 

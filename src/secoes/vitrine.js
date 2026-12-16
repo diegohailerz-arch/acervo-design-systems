@@ -276,5 +276,8 @@ AFTER.vitrine=()=>{
   [wh,wm].forEach(c=>{c.addEventListener("scroll",upd,{passive:true});
     c.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();c.scrollBy({top:e.key==="ArrowDown"?IH:-IH,behavior:"smooth"})}})});
   upd();
+
+  /* Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js) */
+  document.querySelectorAll(".vt .vt-seg").forEach(Mola.segmentado);
 };
 })();

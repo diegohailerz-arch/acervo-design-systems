@@ -188,5 +188,9 @@
  { "nome": "HorizonX", "url": "https://horizonx.so", "tipo": "UI kits e recursos", "desc": "Kits de UI no Figma, fundos animados com shader, texturas, mockups e componentes React."
  },
  { "nome": "Mebius Charts", "url": "https://www.mebius.design/freebies/charts", "tipo": "Gráficos e calendários", "desc": "62 gráficos animados em React e Figma, grátis para ver; só o código de 10 deles é MIT."
+ },
+ { "nome": "Transitions.dev", "url": "https://transitions.dev", "tipo": "Animação e motion", "desc": "Coleção de transições CSS prontas, com tokens de movimento (duração, escala, blur) e skills para agentes de IA."
+ },
+ { "nome": "D3 Motion", "url": "https://d3motion.pro", "tipo": "Animação e motion", "desc": "Sistema de interações com física de mola e animações determinísticas exportáveis em MP4."
  }
 ]

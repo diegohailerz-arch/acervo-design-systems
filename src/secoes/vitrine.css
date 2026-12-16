@@ -44,6 +44,11 @@
 .vt-seg button[aria-pressed="true"]{background:var(--vt-card);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
 :root[data-theme="dark"] .vt-seg button[aria-pressed="true"]{background:#636366}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vt-seg button[aria-pressed="true"]{background:#636366}}
+/* Com mola: a pílula vira um elemento que desliza (mola "soft") e os botões ficam transparentes */
+.vt-seg .thumb{position:absolute;top:2px;bottom:2px;left:0;border-radius:7px;background:var(--vt-card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);pointer-events:none}
+:root[data-theme="dark"] .vt-seg .thumb{background:#636366}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vt-seg .thumb{background:#636366}}
+.vt-seg.mola button[aria-pressed="true"]{background:transparent!important;box-shadow:none}
 
 /* Calendar */
 .vt-cal-head{display:flex;justify-content:space-between;align-items:center}

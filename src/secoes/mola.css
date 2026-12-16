@@ -1,0 +1,29 @@
+/* Movimento: tokens compartilhados por todas as seções.
+   Escala de duração, distância, escala e blur baseada nos motion tokens do transitions.dev
+   (https://transitions.dev). Molas (--mola-*) geradas por src/secoes/mola.js a partir dos
+   presets de física do d3motion; os valores abaixo são o fallback para navegadores sem linear(). */
+:root{
+  --duration-stagger:40ms; --duration-micro:80ms; --duration-quick:150ms; --duration-fast:250ms;
+  --duration-medium:350ms; --duration-slow:400ms; --duration-very-slow:500ms;
+  --ease-smooth-out:cubic-bezier(.22,1,.36,1); --ease-bounce:cubic-bezier(.34,1.36,.64,1);
+  --distance-micro:4px; --distance-small:6px; --distance-base:8px; --distance-medium:12px; --distance-large:30px;
+  --scale-large:.96; --scale-medium:.97; --scale-small:.98; --scale-tiny:.99;
+  --blur-small:2px; --blur-medium:3px; --blur-large:8px;
+  /* Molas como curvas CSS (sobrescritas por mola.js com linear() quando suportado) */
+  --mola-follow:cubic-bezier(.2,.9,.3,1); --mola-settle:cubic-bezier(.34,1.3,.64,1); --mola-soft:cubic-bezier(.22,1,.36,1);
+  --mola-pop:cubic-bezier(.34,1.8,.64,1); --mola-fade:cubic-bezier(.25,.9,.35,1);
+  --mola-settle-t:520ms; --mola-soft-t:480ms; --mola-pop-t:600ms;
+  /* Nomes antigos usados pelas seções, agora apontando para as molas */
+  --spring:var(--mola-settle); --ease-out:var(--mola-soft); --ease-io:cubic-bezier(.65,0,.35,1);
+}
+
+/* Entradas padronizadas pelos tokens (abrir carrega escala e blur; fechar é instantâneo, mais rápido que abrir) */
+@keyframes t-abrir{from{opacity:0;transform:scale(var(--scale-large));filter:blur(var(--blur-small))}}
+@keyframes t-fundo{from{opacity:0}}
+@keyframes t-tip{from{opacity:0;transform:translate(-50%,calc(-100% - 12px)) scale(var(--scale-small))}}
+.pal:not([hidden]){animation:t-fundo var(--duration-fast) var(--ease-smooth-out)}
+.pal:not([hidden]) .pal-box{animation:t-abrir var(--duration-fast) var(--ease-smooth-out)}
+.gif-modal{animation:t-fundo var(--duration-fast) var(--ease-smooth-out)}
+.gif-modal .gif-box{animation:t-abrir var(--duration-fast) var(--ease-smooth-out)}
+.vt-tip:not([hidden]){animation:t-tip var(--duration-quick) var(--ease-smooth-out)}
+@media (prefers-reduced-motion:reduce){.pal,.pal-box,.gif-modal,.gif-box,.vt-tip{animation:none!important}}

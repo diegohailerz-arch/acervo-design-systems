@@ -1,0 +1,146 @@
+/* Interações: 18 microinterações com física de mola. Reusa .an-card/.an-stage/.an-meta. Prefixo ix- */
+.ix-mola{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--vt-ink3)}
+#ix-men .an-stage{min-height:290px;align-content:start;padding-top:28px}
+.ix-demo .ix-cursor{opacity:1}
+.ix-cursor{position:absolute;left:0;top:0;width:18px;height:18px;margin:-2px 0 0 -2px;opacity:0;pointer-events:none;z-index:4;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-6.5 1.2L16 21l-3 1.3-3.5-6.6L4 20z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ix-field{width:100%;max-width:270px;background:var(--vt-card);border:1.5px solid var(--vt-sep);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;color:var(--vt-ink);box-sizing:border-box;outline:none;transition:border-color var(--duration-quick)}
+.ix-field:focus{border-color:var(--vt-blue)}
+
+/* 1 Botão magnético */
+.ix-mag-area{position:absolute;inset:0;display:grid;place-items:center}
+.ix-mag{all:unset;cursor:pointer;background:var(--vt-ink);color:var(--vt-card);font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px;will-change:transform;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.ix-mag span{display:inline-block;will-change:transform}
+
+/* 2 Segurar para confirmar */
+.ix-hold{all:unset;cursor:pointer;position:relative;overflow:hidden;width:220px;height:50px;border-radius:14px;background:color-mix(in srgb,var(--vt-red) 14%,transparent);color:var(--vt-red);font-weight:600;font-size:15px;display:grid;place-items:center;user-select:none;touch-action:none}
+.ix-hold .fill{position:absolute;inset:0;background:var(--vt-red);transform-origin:0 50%;transform:scaleX(0)}
+.ix-hold .lb,.ix-hold .ok{position:relative;grid-area:1/1;display:flex;align-items:center;gap:8px}
+.ix-hold .ok{color:#fff;opacity:0}
+.ix-hold .ok path{stroke-dasharray:1;stroke-dashoffset:1}
+
+/* 3 Copiar */
+.ix-copy{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--vt-card);box-shadow:var(--vt-shadow);border-radius:12px;padding:11px 16px;font-size:15px;font-weight:500}
+.ix-copy .sw{display:grid}.ix-copy .sw > *{grid-area:1/1;display:flex;align-items:center;justify-content:center}
+.ix-copy .tx{min-width:96px;text-align:left}
+.ix-copy .ok{color:var(--vt-green)}
+.ix-url{font-family:var(--mono);font-size:11px;color:var(--vt-ink3);margin-top:10px}
+
+/* 4 Menu gosmento */
+.ix-goo-wrap{position:relative;width:220px;height:170px}
+.ix-goo{position:absolute;inset:0}
+.ix-goo .b{position:absolute;left:50%;bottom:16px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:var(--vt-blue)}
+.ix-goo-icons{position:absolute;inset:0;pointer-events:none}
+.ix-goo-icons span{position:absolute;left:50%;bottom:16px;width:56px;height:56px;margin-left:-28px;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:600}
+.ix-goo-main{all:unset;cursor:pointer;position:absolute;left:50%;bottom:16px;width:56px;height:56px;margin-left:-28px;border-radius:50%;z-index:2}
+
+/* 5 Tooltip que desliza */
+.ix-tt-row{position:relative;display:flex;gap:10px;padding-top:44px}
+.ix-tt-row button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:13px;background:var(--vt-card);box-shadow:var(--vt-shadow);display:grid;place-items:center;font-size:19px}
+.ix-tt{position:absolute;top:0;left:0;height:30px;border-radius:9px;background:var(--vt-ink);color:var(--vt-card);font-size:12.5px;font-weight:500;pointer-events:none;overflow:hidden;opacity:0}
+.ix-tt span{position:absolute;left:0;right:0;top:0;line-height:30px;text-align:center;white-space:nowrap;opacity:0}
+
+/* 6 Slider gelatina */
+.ix-jelly{width:100%;max-width:260px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.ix-jt{position:relative;width:100%;height:8px;border-radius:4px;background:var(--vt-fill2);cursor:pointer;touch-action:none}
+.ix-jt .f{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--vt-blue)}
+.ix-jt .k{position:absolute;top:50%;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.08);will-change:transform}
+.ix-jv{font-family:var(--vt-round);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 7 Cordinha */
+.ix-cord svg{width:180px;height:220px;overflow:visible;touch-action:none}
+.ix-cord .h{cursor:grab}
+.ix-cord .bulb{transition:fill var(--duration-slow) var(--ease-smooth-out)}
+.ix-cord .glow{transition:opacity var(--duration-slow) var(--ease-smooth-out)}
+
+/* 8 Stepper com odômetro */
+.ix-step{display:flex;align-items:center;gap:14px;will-change:transform}
+.ix-step button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--vt-fill);display:grid;place-items:center;font-size:22px}
+.ix-step button:active{transform:scale(.92)}
+.ix-odo{display:flex;font-family:var(--vt-round);font-size:52px;font-weight:700;height:1.2em;line-height:1.2em;overflow:hidden;font-variant-numeric:tabular-nums;min-width:1.4em;justify-content:center}
+.ix-odo .c{display:block;height:1.2em;overflow:hidden}
+.ix-odo .c > span{display:block}
+.ix-odo .c b{display:block;height:1.2em;font-weight:inherit}
+
+/* 9 Menção */
+.ix-men{position:relative;width:100%;max-width:270px}
+.ix-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--vt-card);border-radius:12px;box-shadow:0 14px 34px -10px rgba(0,0,0,.35),0 0 0 .5px var(--vt-sep);padding:5px;opacity:0;pointer-events:none;z-index:3}
+.ix-pop.on{pointer-events:auto}
+.ix-pop .hl{position:absolute;left:5px;right:5px;top:5px;height:36px;border-radius:8px;background:var(--vt-blue-soft)}
+.ix-pop .r{position:relative;display:flex;align-items:center;gap:9px;height:36px;padding:0 8px;font-size:14px;cursor:pointer}
+.ix-pop .r i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px;font-style:normal;font-weight:700}
+
+/* 10 OTP */
+.ix-otp{display:flex;gap:7px}
+.ix-otp input{width:38px;height:48px;border-radius:11px;border:1.5px solid var(--vt-sep);background:var(--vt-card);color:var(--vt-ink);text-align:center;font:600 21px var(--vt-round);outline:none;caret-color:var(--vt-blue);transition:border-color var(--duration-quick);padding:0}
+.ix-otp input:focus{border-color:var(--vt-blue)}
+.ix-otp input.pop{animation:ix-pop var(--mola-pop-t) var(--mola-pop)}
+.ix-otp.ok input{border-color:var(--vt-green);animation:ix-wave var(--duration-very-slow) var(--ease-smooth-out) both;animation-delay:calc(var(--i) * 35ms)}
+.ix-otp.err{animation:ix-shake 400ms var(--ease-smooth-out)}
+.ix-otp.err input{border-color:var(--vt-red)}
+@keyframes ix-pop{from{transform:scale(.7)}}
+@keyframes ix-wave{40%{transform:translateY(-6px)}}
+@keyframes ix-shake{20%{transform:translateX(calc(var(--distance-base) * -1))}40%{transform:translateX(var(--distance-base))}60%{transform:translateX(calc(var(--distance-small) * -1))}80%{transform:translateX(var(--distance-small))}}
+.ix-hint{font-size:12px;color:var(--vt-ink3);margin-top:10px;text-align:center}
+
+/* 11 Força da senha */
+.ix-pw{width:100%;max-width:270px;display:flex;flex-direction:column;gap:10px}
+.ix-bars{display:flex;gap:4px}.ix-bars i{flex:1;height:5px;border-radius:3px;background:var(--vt-fill2);overflow:hidden;position:relative}
+.ix-bars i b{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0)}
+.ix-rules{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:12.5px;color:var(--vt-ink2)}
+.ix-rules div{display:flex;align-items:center;gap:6px}
+.ix-rules svg{flex:none}.ix-rules path{stroke-dasharray:1;stroke-dashoffset:1}
+.ix-lvl{font-size:12px;font-weight:600;text-align:right;min-height:1em}
+
+/* 12 Limite de caracteres */
+.ix-lim{width:100%;max-width:270px;position:relative}
+.ix-lim textarea{height:84px;resize:none;padding-right:46px}
+.ix-ring{position:absolute;right:10px;bottom:12px;width:28px;height:28px}
+.ix-ring circle{fill:none;stroke-width:3}
+.ix-ring .p{stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke var(--duration-fast)}
+.ix-ring text{font:600 9px var(--vt-font);fill:var(--vt-ink2);text-anchor:middle}
+
+/* 13 Convidar */
+.ix-inv{width:100%;max-width:280px;display:flex;flex-direction:column;gap:10px}
+.ix-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}
+.ix-chip{display:inline-flex;align-items:center;gap:6px;background:var(--vt-blue-soft);color:var(--vt-blue);border-radius:999px;padding:4px 6px 4px 10px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;max-width:220px}
+.ix-chip.in{animation:ix-chip var(--mola-pop-t) var(--mola-pop)}
+@keyframes ix-chip{from{transform:scale(.8);opacity:0}}
+.ix-chip.out{transition:max-width var(--duration-medium) var(--ease-smooth-out),padding var(--duration-medium) var(--ease-smooth-out),opacity var(--duration-quick),margin var(--duration-medium);max-width:0;padding-inline:0;opacity:0;margin-right:-6px}
+.ix-chip button{all:unset;cursor:pointer;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.ix-chip button:hover{background:color-mix(in srgb,var(--vt-blue) 18%,transparent)}
+
+/* 14 Soltar arquivos */
+.ix-drop{width:100%;max-width:270px;display:flex;flex-direction:column;gap:10px}
+.ix-zone{position:relative;height:120px;border:2px dashed var(--vt-ink3);border-radius:16px;display:grid;place-items:center;cursor:pointer;transition:border-color var(--duration-fast),background var(--duration-fast),transform var(--mola-settle-t) var(--mola-settle)}
+.ix-zone.over{border-color:var(--vt-blue);background:var(--vt-blue-soft);transform:scale(1.03)}
+.ix-zone .lbl{position:absolute;bottom:10px;font-size:12px;color:var(--vt-ink2)}
+.ix-stack{position:relative;width:60px;height:60px;margin-bottom:18px}
+.ix-stack i{position:absolute;inset:0;border-radius:8px;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);transition:transform var(--mola-settle-t) var(--mola-settle)}
+.ix-files{display:flex;flex-direction:column;gap:6px}
+.ix-file{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:12.5px;background:var(--vt-card);border-radius:10px;padding:7px 10px;box-shadow:var(--vt-shadow);animation:ix-chip var(--mola-settle-t) var(--mola-settle)}
+.ix-file .bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--vt-fill2);overflow:hidden}
+.ix-file .bar b{display:block;height:100%;background:var(--vt-blue);transform-origin:0 50%;transform:scaleX(0)}
+
+/* 15 Troca de plano */
+.ix-plan{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ix-plan .vt-seg button{min-width:78px}
+.ix-price{display:flex;align-items:baseline;gap:4px}
+.ix-price .ix-odo{font-size:46px;min-width:auto}
+.ix-price small{font-size:14px;color:var(--vt-ink2)}
+.ix-badge{font-size:12px;font-weight:600;color:var(--vt-green);background:color-mix(in srgb,var(--vt-green) 14%,transparent);padding:4px 10px;border-radius:999px;transform:scale(0)}
+
+/* 16 Modo foco */
+.ix-focus{width:100%;max-width:280px;display:flex;flex-direction:column;gap:10px}
+.ix-fcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ix-fcards button{all:unset;cursor:pointer;height:70px;border-radius:12px;background:var(--vt-card);box-shadow:var(--vt-shadow);padding:8px;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;font-weight:600;will-change:transform,opacity,filter}
+.ix-fcards button i{height:6px;border-radius:3px;background:var(--vt-fill2)}
+.ix-frow{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+
+/* 17 Cookie */
+.ix-cookie svg{width:150px;height:150px;overflow:visible;cursor:pointer}
+.ix-cookie .crumb{fill:#B9773B}
+
+/* 18 Dock com lupa */
+.ix-dock{display:flex;align-items:flex-end;gap:8px;height:100px;padding:8px 12px 10px;background:color-mix(in srgb,var(--vt-card) 70%,transparent);border-radius:20px;box-shadow:var(--vt-shadow);position:relative}
+.ix-dock i{width:36px;height:36px;border-radius:11px;transform-origin:50% 100%;will-change:transform;display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}

@@ -72,7 +72,7 @@ AFTER.animacoes=()=>{
 
   /* Skeleton */
   const sk=$("#sk"),skHTML=sk.innerHTML;const fill=()=>{sk.innerHTML=skHTML;sk.classList.add("loading");
-    later(()=>{sk.classList.remove("loading");$("#skAv").style.background="linear-gradient(135deg,#FF9500,#FF2D55)";$("#skT").outerHTML=`<b id="skT" style="font-size:15px">Ana Ribeiro</b>`;$("#skS").outerHTML=`<span id="skS" class="vt-sub">Engenharia · há 5 min</span>`;
+    later(()=>{if(!alive())return;sk.classList.remove("loading");$("#skAv").style.background="linear-gradient(135deg,#FF9500,#FF2D55)";$("#skT").outerHTML=`<b id="skT" style="font-size:15px">Ana Ribeiro</b>`;$("#skS").outerHTML=`<span id="skS" class="vt-sub">Engenharia · há 5 min</span>`;
       $("#skB").style.background="linear-gradient(135deg,var(--vt-blue-soft),var(--vt-fill))";$("#skL").outerHTML=`<span id="skL" style="font-size:13px">Termografia da Usina Araucária anexada ao chamado.</span>`},1800)};
   fill();
 
@@ -82,19 +82,31 @@ AFTER.animacoes=()=>{
   let odoV=184213;setOdo(odoV);
 
   /* Tab bar */
-  const tb=$("#tabbar"),pill=tb.querySelector(".pill");const place=b=>{pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px"};
-  later(()=>place(tb.querySelector(".on")),30);
+  /* Duas molas, uma por borda: a borda que vai na frente usa "lead" e a de trás "trail", e a pílula estica como borracha */
+  const tb=$("#tabbar"),pill=tb.querySelector(".pill");
+  const eL=Mola.criar(0,"lead"),eR=Mola.criar(0,"trail");
+  const drawPill=()=>{pill.style.left=eL.x+"px";pill.style.width=Math.max(10,eR.x-eL.x)+"px"};
+  const anPill=Mola.animar([eL,eR],drawPill);
+  const place=(b,now)=>{const l=b.offsetLeft,r=l+b.offsetWidth;
+    if(now||Mola.reduzir()){eL.fixar(l);eR.fixar(r);drawPill();return}
+    const indoDireita=l>eL.x;eL.preset(indoDireita?"trail":"lead");eR.preset(indoDireita?"lead":"trail");eL.alvo=l;eR.alvo=r;anPill.iniciar()};
+  later(()=>place(tb.querySelector(".on"),true),30);
   tb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));place(b)});
 
   /* Accordion */
   $("#acc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const it=b.parentElement;const open=!it.classList.contains("open");it.classList.toggle("open",open);b.setAttribute("aria-expanded",open)});
 
   /* Folha arrastável */
-  const sh=$("#sheet"),SNAP=[200,110,20];let shY=200,y0=0,s0=0;
-  const setY=y=>{shY=y;sh.style.transform=`translateY(${y}px)`};
-  sh.addEventListener("pointerdown",e=>{sh.setPointerCapture(e.pointerId);sh.classList.add("drag");y0=e.clientY;s0=shY});
-  sh.addEventListener("pointermove",e=>{if(!sh.classList.contains("drag"))return;let y=s0+e.clientY-y0;if(y<20)y=20-(20-y)*.3;if(y>200)y=200+(y-200)*.3;setY(y)});
-  const end=()=>{if(!sh.classList.contains("drag"))return;sh.classList.remove("drag");const moved=Math.abs(shY-s0)<4;let t=SNAP.reduce((a,b)=>Math.abs(b-shY)<Math.abs(a-shY)?b:a);if(moved)t=s0===200?110:s0===110?20:200;setY(t)};
+  /* Ao soltar, a mola "settle" leva a folha ao encaixe mais próximo, herdando a velocidade do arraste */
+  const sh=$("#sheet"),SNAP=[200,110,20];let y0=0,s0=0,lastY=0,lastT=0,vel=0;
+  const my=Mola.criar(200,"settle");const setY=y=>{sh.style.transform=`translateY(${y}px)`};
+  const anSh=Mola.animar([my],()=>setY(my.x));
+  sh.addEventListener("pointerdown",e=>{sh.setPointerCapture(e.pointerId);sh.classList.add("drag");anSh.parar();y0=e.clientY;s0=my.x;lastY=e.clientY;lastT=performance.now();vel=0});
+  sh.addEventListener("pointermove",e=>{if(!sh.classList.contains("drag"))return;let y=s0+e.clientY-y0;if(y<20)y=20-(20-y)*.3;if(y>200)y=200+(y-200)*.3;
+    const now=performance.now();if(now>lastT)vel=(e.clientY-lastY)/((now-lastT)/1000);lastY=e.clientY;lastT=now;my.fixar(y);setY(y)});
+  const end=()=>{if(!sh.classList.contains("drag"))return;sh.classList.remove("drag");const y=my.x,moved=Math.abs(y-s0)<4;
+    const proj=y+vel*.12;let t=SNAP.reduce((a,b)=>Math.abs(b-proj)<Math.abs(a-proj)?b:a);if(moved)t=s0===200?110:s0===110?20:200;
+    my.empurrar(moved?0:vel);my.alvo=t;if(Mola.reduzir()){my.fixar(t);setY(t)}else anSh.iniciar()};
   sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end);setY(200);
 
   /* Deslizar para excluir */
