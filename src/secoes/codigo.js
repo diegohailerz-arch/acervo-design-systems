@@ -4,7 +4,7 @@
 (function(){
 const REPO="https://github.com/diegohailerz-arch/acervo-design-systems/blob/main/src/secoes/";
 const RAW="https://raw.githubusercontent.com/diegohailerz-arch/acervo-design-systems/main/src/secoes/";
-const SECOES={vitrine:".vt-card",graficos:".gx-card,.gx-kpi",animacoes:".an-card",interacoes:".an-card",laboratorio:".an-card"};
+const SECOES={vitrine:".vt-card",graficos:".gx-card,.gx-kpi",animacoes:".an-card",transicoes:".an-card",interacoes:".an-card",laboratorio:".an-card"};
 const TAG="scr"+"ipt";   /* a tag montada em partes: o nome inteiro fecharia o <script> da própria página */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slugDe=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"componente";
@@ -15,7 +15,7 @@ const cacheSrc={};const fonte=n=>cacheSrc[n]||(cacheSrc[n]=fetch(RAW+n+".js").th
 const PSEUDO=/::?[a-z-]+(\([^)]*\))?/g;
 function cssDoCard(el,anc){
   const els=[...anc,el,...el.querySelectorAll("*")],classes=new Set();els.forEach(e=>e.classList&&e.classList.forEach(c=>classes.add(c)));
-  const pref=/^(vt|gx|an|ix|lab)-/;
+  const pref=/^(vt|gx|an|ts|ix|lab)-/;
   const casa=sel=>{const s=sel.replace(/^:root(\[[^\]]*\]|:not\([^)]*\))?\s*/,"").replace(/\[[^\]]*\]/g,"").replace(PSEUDO,"").trim();
     if(s){try{if(els.some(e=>e.matches(s)))return true}catch(e){}}
     /* Sem casar (ex.: classe de estado ausente agora, como .ix-hold.ok): vale se todas as classes com prefixo de seção existem no card */
@@ -53,7 +53,8 @@ function cssDoCard(el,anc){
 /* ---------- JS: recorte do código-fonte da seção ---------- */
 function recortar(src,sec,el){
   const ids=[el.id,...[...el.querySelectorAll("[id]")].map(n=>n.id),...[...el.querySelectorAll("[data-again],[data-lab-again]")].map(n=>n.dataset.again||n.dataset.labAgain)].filter(Boolean);
-  const re=ids.length?new RegExp(ids.map(i=>i.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")):null;
+  /* O id precisa aparecer inteiro e como seletor ou texto (depois de #, entre aspas ou em [atributo=id]): "dots" não pode puxar blocos que só usam ".dots" ou "dots3" */
+  const alt=ids.map(i=>i.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),re=ids.length?new RegExp("[#\"'`](?:"+alt+")(?![\\w-])|=(?:"+alt+")\\]"):null;
   const corpo=src.replace(/^[\s\S]*?\(function\(\)\{\r?\n/,"").replace(/\r?\n\}\)\(\);\s*$/,"");
   if(sec==="interacoes"){
     const id=el.id.replace(/^ix-/,""),i=corpo.indexOf(`def({id:"${id}"`);if(i<0)return null;
@@ -62,9 +63,11 @@ function recortar(src,sec,el){
       liga:`/* Montagem: liga a interação ao card */\nconst card=document.getElementById(${JSON.stringify(el.id)});\ncard.querySelectorAll(".vt-seg").forEach(Mola.segmentado);ITENS[0].init(card);`,
       nota:`Interação completa (init e demo), com os helpers do topo de ${el.dataset.fonte||"interacoes"}.js.`+" Precisa do mola.js, incluído no .html baixado."};
   }
-  const iV=corpo.indexOf(`V.${sec}=`),iA=corpo.indexOf(`AFTER.${sec}=`);if(iA<0)return null;
+  /* Arquivo "-mais" (card com data-fonte): MAIS_V e MAIS_AFTER fazem o papel de V.<seção> e AFTER.<seção> */
+  const mais=!!el.dataset.fonte,arq=el.dataset.fonte||sec;
+  const iV=corpo.indexOf(mais?"const MAIS_V=":`V.${sec}=`),iA=corpo.indexOf(mais?"const MAIS_AFTER=":`AFTER.${sec}=`);if(iA<0)return null;
   const cabecalho=corpo.slice(0,iV<0?iA:iV).trim();
-  let after=corpo.slice(iA);after=after.slice(after.indexOf("{")+1).replace(/\r?\n\};?\s*$/,"");
+  let after=corpo.slice(iA);after=after.slice(after.indexOf("{")+1);const fimA=after.search(/\r?\n\};/);after=fimA<0?after:after.slice(0,fimA);
   const blocos=after.split(/\n(?=  \/\* )/);let pre=blocos[0].trim().startsWith("/*")?"":blocos.shift();
   pre=pre.replace(/(alive=\(\)=>!!document\.getElementById\()"[^"]+"/,`$1"${el.id}"`);
   const temAgain=!!el.querySelector("[data-again],[data-lab-again]");
@@ -72,7 +75,7 @@ function recortar(src,sec,el){
   if(sec==="graficos")escolhidos.unshift(pre),pre="";
   if(!escolhidos.length)return{cabecalho:"",bloco:"",liga:"",nota:"Este card é só HTML + CSS: a animação é feita em CSS (keyframes na aba CSS). Não precisa de JS."};
   return{cabecalho,bloco:(pre?pre.trim()+"\n":"")+escolhidos.join("\n").trim(),liga:"",
-    nota:`Trecho de AFTER.${sec} escolhido pelos ids do card, mais os helpers do topo de ${sec}.js.${/Mola\./.test(cabecalho+escolhidos.join(""))?" Precisa do mola.js, incluído no .html baixado.":""}`};
+    nota:`Trecho de ${arq}.js escolhido pelos ids do card, mais os helpers do topo do arquivo.${/Mola\./.test(cabecalho+escolhidos.join(""))?" Precisa do mola.js, incluído no .html baixado.":""}`};
 }
 const SHIM=`/* $ devolve um nó solto quando o elemento não existe: o bloco original também cuida de cards vizinhos que não vieram no recorte */
 const $=(s,r=document)=>r.querySelector(s)||document.createElement("div");
