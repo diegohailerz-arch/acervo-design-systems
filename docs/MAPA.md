@@ -25,39 +25,42 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/base.css:177` Command palette
 - `src/base.css:188` Responsive
 
-## src/app.js (303 linhas)
+## src/app.js (306 linhas)
 
 - `src/app.js:1` Dados injetados por scripts/build.mjs a partir de data/*.json
 - `src/app.js:2` constante DATA
-- `src/app.js:3` constante SYS
-- `src/app.js:4` constante CATS
-- `src/app.js:6` Utilidades
-- `src/app.js:15` Tipos de data/audio.json que pertencem à página Trilha sonora; o resto fica em Áudio
-- `src/app.js:16` constante TRILHA_TIPOS
-- `src/app.js:17` constante REFS_TRILHA
-- `src/app.js:18` constante ROUTES
-- `src/app.js:24` função sysRow()
-- `src/app.js:34` função linkCard()
-- `src/app.js:36` Glifos dos componentes, desenhados em HTML com tokens
-- `src/app.js:37` função glyph()
-- `src/app.js:102` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
-- `src/app.js:149` Views
-- `src/app.js:153` bloco inicio()
-- `src/app.js:192` bloco sistemas()
-- `src/app.js:205` bloco diretorios()
-- `src/app.js:214` bloco componentes()
-- `src/app.js:223` bloco portais()
-- `src/app.js:231` bloco checklist()
-- `src/app.js:240` bloco sobre()
-- `src/app.js:255` Comportamento por view
-- `src/app.js:256` constante AFTER
-- `src/app.js:257` bloco inicio()
-- `src/app.js:258` bloco sistemas()
-- `src/app.js:270` bloco diretorios()
-- `src/app.js:276` bloco componentes()
-- `src/app.js:288` bloco checklist()
+- `src/app.js:3` Tipos de data/diretorios.json que pertencem à página Motion; o resto fica em Diretórios
+- `src/app.js:4` constante MOTION_TIPOS
+- `src/app.js:5` constante REFS_MOTION
+- `src/app.js:6` constante SYS
+- `src/app.js:7` constante CATS
+- `src/app.js:9` Utilidades
+- `src/app.js:18` Tipos de data/audio.json que pertencem à página Trilha sonora; o resto fica em Áudio
+- `src/app.js:19` constante TRILHA_TIPOS
+- `src/app.js:20` constante REFS_TRILHA
+- `src/app.js:21` constante ROUTES
+- `src/app.js:27` função sysRow()
+- `src/app.js:37` função linkCard()
+- `src/app.js:39` Glifos dos componentes, desenhados em HTML com tokens
+- `src/app.js:40` função glyph()
+- `src/app.js:105` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
+- `src/app.js:152` Views
+- `src/app.js:156` bloco inicio()
+- `src/app.js:195` bloco sistemas()
+- `src/app.js:208` bloco diretorios()
+- `src/app.js:217` bloco componentes()
+- `src/app.js:226` bloco portais()
+- `src/app.js:234` bloco checklist()
+- `src/app.js:243` bloco sobre()
+- `src/app.js:258` Comportamento por view
+- `src/app.js:259` constante AFTER
+- `src/app.js:260` bloco inicio()
+- `src/app.js:261` bloco sistemas()
+- `src/app.js:273` bloco diretorios()
+- `src/app.js:279` bloco componentes()
+- `src/app.js:291` bloco checklist()
 
-## src/rotas.js (77 linhas)
+## src/rotas.js (78 linhas)
 
 - `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
 - `src/rotas.js:3` função route()
@@ -66,9 +69,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/rotas.js:40` Tema
 - `src/rotas.js:46` Busca geral
 - `src/rotas.js:47` constante INDEX
-- `src/rotas.js:56` função palDraw()
-- `src/rotas.js:62` função palOpen()
-- `src/rotas.js:63` função palClose()
+- `src/rotas.js:57` função palDraw()
+- `src/rotas.js:63` função palOpen()
+- `src/rotas.js:64` função palClose()
 
 ## src/secoes/animacoes-mais.css (162 linhas)
 
@@ -469,6 +472,13 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/mola.js:57` função segmentado()
 - `src/secoes/mola.js:69` Para demos por tempo: posiciona a pílula entre os botões a e b, com progresso p
 
+## src/secoes/motion.js (33 linhas)
+
+- `src/secoes/motion.js:4` constante REFS
+- `src/secoes/motion.js:8` página #motion
+- `src/secoes/motion.js:17` comportamento #motion
+- `src/secoes/motion.js:18` Lista agrupada por tipo
+
 ## src/secoes/palco.css (80 linhas)
 
 - `src/secoes/palco.css:6` Quadro de seleção (posição, tamanho e opacidade vêm das molas em palco.js)
@@ -652,8 +662,8 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 
 | Arquivo | Itens | Por categoria |
 |---|---|---|
-| sistemas.json | 139 | big 22 · saas 34 · fin 11 · cons 19 · midia 4 · gov 16 · oss 33 · Brasil 5 |
-| diretorios.json | 243 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 53 · Inspiração 26 · UI kits e recursos 8 · Componentes animados 16 · Motion em design systems 22 · Ilustrações e 3D 10 · Transições 16 |
+| sistemas.json | 138 | big 22 · saas 34 · fin 11 · cons 18 · midia 4 · gov 16 · oss 33 · Brasil 5 |
+| diretorios.json | 253 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 53 · Inspiração 26 · UI kits e recursos 8 · Componentes animados 16 · Motion em design systems 22 · Ilustrações e 3D 10 · Transições 16 · Filme e direção 10 |
 | componentes.json | 102 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 

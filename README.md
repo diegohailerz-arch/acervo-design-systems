@@ -7,7 +7,7 @@ Página única que reúne design systems públicos, diretórios de referência, 
 ```
 data/
   sistemas.json      design systems (empresa, nome, categoria, links)
-  diretorios.json    guias, bases de dados, tokens, ícones, acessibilidade, ferramentas
+  diretorios.json    guias, bases de dados, tokens, ícones, acessibilidade, ferramentas; os tipos de `MOTION_TIPOS` (`src/app.js`) aparecem na página Motion, os demais em Diretórios
   componentes.json   padrões de componente com nomes alternativos; `slug` aponta para o component.gallery, ou `url` + `fonte` para outra biblioteca de referência (Kobra, beUI…)
   portais.json       portais de documentação para desenvolvedores
   checklist.json     itens do checklist, agrupados
@@ -20,6 +20,7 @@ src/secoes/          seções interativas, cada uma com .css e .js:
   graficos           22 tipos de gráfico com tooltip, animação e tabela
   animacoes          46 elementos de UI animados (molas, gestos, microinterações); os cards 39 em diante ficam em animacoes-mais.js
   transicoes         12 transições entre telas e estados (padrões do Material e do iOS com os tokens de movimento)
+  motion             página de referências de motion (animação, motion em design systems, transições, componentes animados, direção de filme), com busca e filtro por tipo
   laboratorio        demos com Motion, Anime.js, Konva, Two.js, Lottie, GSAP, Three.js, Matter.js, Zdog e Rough Notation (carregadas sob demanda)
   gif                botão Gravar GIF em todos os cards (modern-screenshot + gifenc)
   codigo             botão Código em todos os cards: HTML do card, CSS recortado das folhas da página e JS recortado da seção (lido do GitHub); baixa um .html que roda sozinho
