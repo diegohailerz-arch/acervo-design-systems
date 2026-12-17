@@ -1,4 +1,4 @@
-/* ---------- Animações: 38 elementos de UI com movimento ---------- */
+/* ---------- Animações: elementos de UI com movimento (cards 1 a 38; 39 em diante em animacoes-mais.js) ---------- */
 (function(){
 const ico={
  chev:`<svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5 6.5 6.5l-5 5"/></svg>`,
