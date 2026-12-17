@@ -145,8 +145,6 @@
  },
  { "empresa": "REI", "nome": "Cedar", "cat": "cons", "cor": "#2E2E2B", "site": "https://cedar.rei.com", "repo": "https://github.com/rei/rei-cedar", "plataformas": "Web · Vue"
  },
- { "empresa": "Sainsbury's", "nome": "Fable", "cat": "cons", "cor": "#F06C00", "site": "https://design-systems.sainsburys.co.uk", "plataformas": "Web · React"
- },
  { "empresa": "eBay", "nome": "Playbook", "cat": "cons", "cor": "#E53238", "site": "https://playbook.ebay.com", "repo": "https://github.com/eBay/skin", "plataformas": "Web · iOS · Android"
  },
  { "empresa": "SEEK", "nome": "Braid", "cat": "cons", "cor": "#0D3880", "site": "https://seek-oss.github.io/braid-design-system/", "repo": "https://github.com/seek-oss/braid-design-system", "plataformas": "Web · React"
