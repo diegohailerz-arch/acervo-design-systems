@@ -1,0 +1,17 @@
+/* Peças de filme: vocabulário de movimentos para filmes de produto. Prefixo pf- (reusa .tools .field .chips .grouph .grid .card) */
+.pf-filtros{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.pf-linha{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pf-linha>span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);min-width:76px}
+
+.pf-card{gap:8px}
+.pf-card h3{font-family:var(--mono);font-weight:500;font-size:16px}
+.pf-card p{color:var(--fg)}
+.pf-card dl{margin:2px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;font-size:13px}
+.pf-card dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.pf-card dd{margin:0;color:var(--muted)}
+.pf-pe{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pf-pe span,.pf-pe a{white-space:nowrap}
+.pf-pe a,.pf-lede a{color:var(--accent)}
+.pf-pe a:hover{text-decoration:underline}
+.pf-tons{display:flex;flex-wrap:wrap;gap:4px}
+.pf-tons span{font-family:var(--mono);font-size:11px;background:var(--panel);border:1px solid var(--line);padding:2px 7px;border-radius:5px;color:var(--muted)}

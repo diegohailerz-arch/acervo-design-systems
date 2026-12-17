@@ -2,12 +2,11 @@
 /* Os itens vêm de data/diretorios.json; entram aqui os tipos listados em MOTION_TIPOS (src/app.js). Sem CSS próprio: reusa .tools, .chips, .grouph e .grid */
 (()=>{
 const REFS = REFS_MOTION, TIPOS = MOTION_TIPOS.filter(t=>REFS.some(r=>r.tipo===t));
-const limpo = s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 let tipo="Todos", q="";
 
 V.motion = () => `<section class="sec">
     <div class="sec-h"><h2>Motion</h2></div>
-    <p class="lede">Bibliotecas de animação, diretrizes de movimento dos design systems, padrões de transição, componentes animados prontos para copiar e guias de direção de filme. Para ver movimento rodando aqui mesmo, abra <a href="#animacoes" style="color:var(--accent)">Animações</a>, <a href="#transicoes" style="color:var(--accent)">Transições</a>, <a href="#interacoes" style="color:var(--accent)">Interações</a> ou o <a href="#laboratorio" style="color:var(--accent)">Laboratório</a>.</p>
+    <p class="lede">Bibliotecas de animação, diretrizes de movimento dos design systems, padrões de transição, componentes animados prontos para copiar e guias de direção de filme. Para ver movimento rodando aqui mesmo, abra <a href="#animacoes" style="color:var(--accent)">Animações</a>, <a href="#transicoes" style="color:var(--accent)">Transições</a>, <a href="#interacoes" style="color:var(--accent)">Interações</a> ou o <a href="#laboratorio" style="color:var(--accent)">Laboratório</a>. O vocabulário de movimentos de filme está em <a href="#pecas" style="color:var(--accent)">Peças de filme</a>.</p>
     <div class="tools"><label class="field"><span style="color:var(--muted)">⌕</span><input id="moQ" placeholder="Filtrar por nome ou descrição: mola, scroll, Lottie, React…" value="${esc(q)}"></label></div>
     <div class="chips" id="moChips" style="margin-bottom:10px">${["Todos",...TIPOS].map(t=>`<button class="chip ${t===tipo?"on":""}" data-k="${esc(t)}">${esc(t)} <span style="opacity:.6">${t==="Todos"?REFS.length:REFS.filter(r=>r.tipo===t).length}</span></button>`).join("")}</div>
     <div class="count" id="moCount"></div>

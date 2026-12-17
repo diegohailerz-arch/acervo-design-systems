@@ -3,12 +3,15 @@ const DATA = /*__DATA__*/null;
 /* Tipos de data/diretorios.json que pertencem à página Motion; o resto fica em Diretórios */
 const MOTION_TIPOS = ["Animação e motion","Motion em design systems","Transições","Componentes animados","Filme e direção"];
 const REFS_MOTION = DATA.diretorios.filter(d=>MOTION_TIPOS.includes(d.tipo));
+/* Peças de filme (data/pecas.json): cada item aponta para o arquivo de origem no catálogo do Cinetic */
+const PECAS_FONTE = "https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic/kit/src/kit/library/";
 const SYS = DATA.sistemas, DIRS = DATA.diretorios.filter(d=>!MOTION_TIPOS.includes(d.tipo)), PORTALS = DATA.portais, COMPS = DATA.componentes, CHECK = DATA.checklist;
 const CATS = {all:"Todos",big:"Big tech",saas:"Produto e SaaS",fin:"Finanças",cons:"Varejo, viagem e consumo",midia:"Mídia",gov:"Governo",oss:"Open source",br:"Brasil"};
 
 /* ---------- Utilidades ---------- */
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const limpo = s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const host = u=>u.replace(/^https?:\/\//,"").replace(/\/$/,"");
 const initials = s=>s.replace(/\(.*?\)/g,"").replace(/[^A-Za-zÀ-ÿ0-9. ]/g,"").split(/[\s.]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const arrow = `<svg width="18" height="10" viewBox="0 0 18 10" fill="currentColor" aria-hidden="true"><rect x="0" y="4" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="8" y="4" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="12" y="8" width="2" height="2"/><rect x="14" y="2" width="2" height="2"/><rect x="14" y="6" width="2" height="2"/><rect x="16" y="4" width="2" height="2"/><rect x="12" y="4" width="2" height="2"/></svg>`;
@@ -20,7 +23,7 @@ const TRILHA_TIPOS = ["Efeitos de cinema","Música livre","Instrumentos e sample
 const REFS_TRILHA = DATA.audio.filter(r=>TRILHA_TIPOS.includes(r.tipo)), REFS_AUDIO = DATA.audio.filter(r=>!TRILHA_TIPOS.includes(r.tipo));
 const ROUTES = [
  ["inicio","Início"],["sistemas","Sistemas",SYS.length],["diretorios","Diretórios",DIRS.length],
- ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["transicoes","Transições"],["interacoes","Interações"],["laboratorio","Laboratório"],["motion","Motion",REFS_MOTION.length],["audio","Áudio",DATA.sons.length+REFS_AUDIO.length],["trilha","Trilha sonora",DATA.trilhaElementos.length+DATA.trilhaCues.length+REFS_TRILHA.length],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
+ ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["transicoes","Transições"],["interacoes","Interações"],["laboratorio","Laboratório"],["motion","Motion",REFS_MOTION.length],["pecas","Peças de filme",DATA.pecas.length],["audio","Áudio",DATA.sons.length+REFS_AUDIO.length],["trilha","Trilha sonora",DATA.trilhaElementos.length+DATA.trilhaCues.length+REFS_TRILHA.length],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
 ];
 $("#nav").innerHTML = ROUTES.map(([id,l,c])=>`<a href="#${id}" data-r="${id}">${l}${c?`<small>${c}</small>`:""}</a>`).join("");
 
