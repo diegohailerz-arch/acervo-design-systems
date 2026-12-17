@@ -3,10 +3,10 @@
 Gerado por `scripts/mapa.mjs` em cada build. Não edite à mão.
 Use `arquivo:linha` para abrir só o trecho que importa.
 
-## src/index.html (50 linhas)
+## src/index.html (51 linhas)
 
-- `src/index.html:8` __CSS__
-- `src/index.html:48` __JS__
+- `src/index.html:9` __CSS__
+- `src/index.html:49` __JS__
 
 ## src/base.css (214 linhas)
 
@@ -70,7 +70,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/rotas.js:62` função palOpen()
 - `src/rotas.js:63` função palClose()
 
-## src/secoes/animacoes-mais.css (67 linhas)
+## src/secoes/animacoes-mais.css (162 linhas)
 
 - `src/secoes/animacoes-mais.css:2` 31 Faixa infinita
 - `src/secoes/animacoes-mais.css:9` 32 Revelação por máscara
@@ -80,6 +80,35 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/animacoes-mais.css:38` 36 Traço que se desenha
 - `src/secoes/animacoes-mais.css:46` 37 Elemento compartilhado
 - `src/secoes/animacoes-mais.css:58` 38 Lista que reordena
+- `src/secoes/animacoes-mais.css:68` ===== Parte 3: cards 39 a 46 (animacoes-mais.js) =====
+- `src/secoes/animacoes-mais.css:69` 39 Texto com brilho
+- `src/secoes/animacoes-mais.css:77` 40 Painel de embarque
+- `src/secoes/animacoes-mais.css:84` 41 Cartão que vira
+- `src/secoes/animacoes-mais.css:95` 42 Ícone que se transforma
+- `src/secoes/animacoes-mais.css:110` 43 Barras de stories
+- `src/secoes/animacoes-mais.css:126` 44 Revelação ao rolar
+- `src/secoes/animacoes-mais.css:139` 45 Busca que expande
+- `src/secoes/animacoes-mais.css:153` 46 Aurora
+
+## src/secoes/animacoes-mais.js (81 linhas)
+
+- `src/secoes/animacoes-mais.js:5` constante FRASES
+- `src/secoes/animacoes-mais.js:6` constante FLAP
+- `src/secoes/animacoes-mais.js:7` constante STORIES
+- `src/secoes/animacoes-mais.js:8` constante BLOCOS
+- `src/secoes/animacoes-mais.js:11` constante MAIS_V
+- `src/secoes/animacoes-mais.js:22` constante MAIS_AFTER
+- `src/secoes/animacoes-mais.js:27` Texto com brilho
+- `src/secoes/animacoes-mais.js:32` Painel de embarque
+- `src/secoes/animacoes-mais.js:41` Cartão que vira
+- `src/secoes/animacoes-mais.js:44` Ícone que se transforma
+- `src/secoes/animacoes-mais.js:48` Barras de stories
+- `src/secoes/animacoes-mais.js:58` Revelação ao rolar
+- `src/secoes/animacoes-mais.js:65` Busca que expande
+- `src/secoes/animacoes-mais.js:72` Botões Repetir
+- `src/secoes/animacoes-mais.js:77` Liga os cards novos à página de Animações
+- `src/secoes/animacoes-mais.js:78` página #animacoes
+- `src/secoes/animacoes-mais.js:79` comportamento #animacoes
 
 ## src/secoes/animacoes.css (300 linhas)
 
@@ -117,7 +146,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 
 ## src/secoes/animacoes.js (307 linhas)
 
-- `src/secoes/animacoes.js:1` Animações: 38 elementos de UI com movimento
+- `src/secoes/animacoes.js:1` Animações: elementos de UI com movimento (cards 1 a 38; 39 em diante em animacoes-mais.js)
 - `src/secoes/animacoes.js:16` constante NOTIFS
 - `src/secoes/animacoes.js:18` constante MQ
 - `src/secoes/animacoes.js:19` Formas do morph: raios de 12 pontos em volta do centro (círculo, flor, estrela, gota)
@@ -185,7 +214,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 
 - (sem marcadores)
 
-## src/secoes/codigo.js (156 linhas)
+## src/secoes/codigo.js (159 linhas)
 
 - `src/secoes/codigo.js:5` constante REPO
 - `src/secoes/codigo.js:6` constante RAW
@@ -195,14 +224,14 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/codigo.js:16` função cssDoCard()
 - `src/secoes/codigo.js:53` JS: recorte do código-fonte da seção
 - `src/secoes/codigo.js:54` função recortar()
-- `src/secoes/codigo.js:77` constante SHIM
-- `src/secoes/codigo.js:80` função jsFinal()
-- `src/secoes/codigo.js:88` HTML do card com a cadeia de ancestrais (seção, grade) para o CSS alcançar
-- `src/secoes/codigo.js:89` função htmlDoCard()
-- `src/secoes/codigo.js:95` função pagina()
-- `src/secoes/codigo.js:115` Janela
-- `src/secoes/codigo.js:116` função abrir()
-- `src/secoes/codigo.js:149` função decorar()
+- `src/secoes/codigo.js:80` constante SHIM
+- `src/secoes/codigo.js:83` função jsFinal()
+- `src/secoes/codigo.js:91` HTML do card com a cadeia de ancestrais (seção, grade) para o CSS alcançar
+- `src/secoes/codigo.js:92` função htmlDoCard()
+- `src/secoes/codigo.js:98` função pagina()
+- `src/secoes/codigo.js:118` Janela
+- `src/secoes/codigo.js:119` função abrir()
+- `src/secoes/codigo.js:152` função decorar()
 
 ## src/secoes/gif.css (19 linhas)
 
@@ -383,7 +412,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/interacoes.js:289` página #interacoes
 - `src/secoes/interacoes.js:294` comportamento #interacoes
 
-## src/secoes/laboratorio.css (38 linhas)
+## src/secoes/laboratorio.css (62 linhas)
 
 - `src/secoes/laboratorio.css:1` Laboratório: demos com bibliotecas externas. Reusa .an-card/.an-stage/.an-meta
 - `src/secoes/laboratorio.css:11` Motion: bola com mola
@@ -393,23 +422,33 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/laboratorio.css:28` Konva
 - `src/secoes/laboratorio.css:31` Two.js
 - `src/secoes/laboratorio.css:35` Lottie
+- `src/secoes/laboratorio.css:39` GSAP: barras com linha do tempo
+- `src/secoes/laboratorio.css:48` Three.js
+- `src/secoes/laboratorio.css:53` Matter.js: etiquetas posicionadas pelo motor de física
+- `src/secoes/laboratorio.css:57` Zdog
+- `src/secoes/laboratorio.css:60` Rough Notation
 
-## src/secoes/laboratorio.js (142 linhas)
+## src/secoes/laboratorio.js (244 linhas)
 
-- `src/secoes/laboratorio.js:1` Laboratório: demos reais com Motion, Anime.js, Konva, Two.js e Lottie
 - `src/secoes/laboratorio.js:3` constante CDN
 - `src/secoes/laboratorio.js:4` constante LIBS
-- `src/secoes/laboratorio.js:11` Carrega um script uma vez só; compartilhado com a gravação de GIF
-- `src/secoes/laboratorio.js:22` Animação Lottie feita à mão: anel que pulsa, ponto que quica e quadrado girando
-- `src/secoes/laboratorio.js:26` constante LOTTIE
-- `src/secoes/laboratorio.js:35` constante ITENS
-- `src/secoes/laboratorio.js:37` página #laboratorio
-- `src/secoes/laboratorio.js:74` comportamento #laboratorio
-- `src/secoes/laboratorio.js:79` Motion
-- `src/secoes/laboratorio.js:92` Anime.js
-- `src/secoes/laboratorio.js:102` Konva
-- `src/secoes/laboratorio.js:118` Two.js
-- `src/secoes/laboratorio.js:130` Lottie
+- `src/secoes/laboratorio.js:16` Carrega um script uma vez só; compartilhado com a gravação de GIF
+- `src/secoes/laboratorio.js:19` Bibliotecas publicadas só como módulo (Three.js) entram por import()
+- `src/secoes/laboratorio.js:28` Animação Lottie feita à mão: anel que pulsa, ponto que quica e quadrado girando
+- `src/secoes/laboratorio.js:32` constante LOTTIE
+- `src/secoes/laboratorio.js:41` constante ITENS
+- `src/secoes/laboratorio.js:43` página #laboratorio
+- `src/secoes/laboratorio.js:105` comportamento #laboratorio
+- `src/secoes/laboratorio.js:110` Motion
+- `src/secoes/laboratorio.js:123` Anime.js
+- `src/secoes/laboratorio.js:133` Konva
+- `src/secoes/laboratorio.js:149` Two.js
+- `src/secoes/laboratorio.js:161` Lottie
+- `src/secoes/laboratorio.js:172` GSAP
+- `src/secoes/laboratorio.js:182` Three.js
+- `src/secoes/laboratorio.js:205` Matter.js
+- `src/secoes/laboratorio.js:224` Zdog
+- `src/secoes/laboratorio.js:235` Rough Notation
 
 ## src/secoes/mola.css (30 linhas)
 
@@ -454,6 +493,33 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/palco.js:91` Para tudo quando a página inicial sai de cena
 - `src/secoes/palco.js:96` Liga depois do comportamento que app.js já tem para a página inicial
 - `src/secoes/palco.js:98` comportamento #inicio
+
+## src/secoes/transicoes.css (128 linhas)
+
+- `src/secoes/transicoes.css:18` Peças das telas de exemplo
+- `src/secoes/transicoes.css:43` Lista de base, detalhe que empurra (pilha) e folha modal
+- `src/secoes/transicoes.css:93` Cortina: dois panos atravessam a tela e o conteúdo troca enquanto ela está coberta
+- `src/secoes/transicoes.css:107` Dissolver com desfoque, grade em cascata e abas
+
+## src/secoes/transicoes.js (149 linhas)
+
+- `src/secoes/transicoes.js:4` constante TILES
+- `src/secoes/transicoes.js:5` constante APPS
+- `src/secoes/transicoes.js:22` página #transicoes
+- `src/secoes/transicoes.js:39` comportamento #transicoes
+- `src/secoes/transicoes.js:60` Fade through
+- `src/secoes/transicoes.js:66` Eixo compartilhado
+- `src/secoes/transicoes.js:73` Container transform
+- `src/secoes/transicoes.js:79` Empurrar (pilha)
+- `src/secoes/transicoes.js:85` Folha modal
+- `src/secoes/transicoes.js:90` Zoom a partir do ícone
+- `src/secoes/transicoes.js:96` Revelação circular
+- `src/secoes/transicoes.js:104` Cortina
+- `src/secoes/transicoes.js:112` Dissolver com desfoque
+- `src/secoes/transicoes.js:118` Grade em cascata
+- `src/secoes/transicoes.js:127` Botão que vira diálogo
+- `src/secoes/transicoes.js:133` Abas com direção e altura
+- `src/secoes/transicoes.js:140` Botões Repetir e primeira exibição: cada card roda sozinho uma vez, quando aparece na tela
 
 ## src/secoes/trilha.css (43 linhas)
 
@@ -587,7 +653,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 | Arquivo | Itens | Por categoria |
 |---|---|---|
 | sistemas.json | 139 | big 22 · saas 34 · fin 11 · cons 19 · midia 4 · gov 16 · oss 33 · Brasil 5 |
-| diretorios.json | 184 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 33 · Inspiração 20 · UI kits e recursos 8 · Componentes animados 9 · Motion em design systems 12 · Ilustrações e 3D 10 |
+| diretorios.json | 243 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 53 · Inspiração 26 · UI kits e recursos 8 · Componentes animados 16 · Motion em design systems 22 · Ilustrações e 3D 10 · Transições 16 |
 | componentes.json | 102 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 

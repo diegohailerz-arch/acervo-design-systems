@@ -18,8 +18,9 @@ src/rotas.js         roteamento por hash, tema e busca Ctrl+K
 src/secoes/          seções interativas, cada uma com .css e .js:
   vitrine            calendário, gráficos, anéis, ajustes, seletores (estilo Apple)
   graficos           22 tipos de gráfico com tooltip, animação e tabela
-  animacoes          20 elementos de UI animados (molas, gestos, microinterações)
-  laboratorio        demos com Motion, Anime.js, Konva, Two.js e Lottie (carregadas sob demanda)
+  animacoes          46 elementos de UI animados (molas, gestos, microinterações); os cards 39 em diante ficam em animacoes-mais.js
+  transicoes         12 transições entre telas e estados (padrões do Material e do iOS com os tokens de movimento)
+  laboratorio        demos com Motion, Anime.js, Konva, Two.js, Lottie, GSAP, Three.js, Matter.js, Zdog e Rough Notation (carregadas sob demanda)
   gif                botão Gravar GIF em todos os cards (modern-screenshot + gifenc)
   codigo             botão Código em todos os cards: HTML do card, CSS recortado das folhas da página e JS recortado da seção (lido do GitHub); baixa um .html que roda sozinho
 scripts/build.mjs    valida os dados e gera dist/index.html
