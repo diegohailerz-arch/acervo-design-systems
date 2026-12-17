@@ -1,6 +1,9 @@
 /* Dados injetados por scripts/build.mjs a partir de data/*.json */
 const DATA = /*__DATA__*/null;
-const SYS = DATA.sistemas, DIRS = DATA.diretorios, PORTALS = DATA.portais, COMPS = DATA.componentes, CHECK = DATA.checklist;
+/* Tipos de data/diretorios.json que pertencem à página Motion; o resto fica em Diretórios */
+const MOTION_TIPOS = ["Animação e motion","Motion em design systems","Transições","Componentes animados","Filme e direção"];
+const REFS_MOTION = DATA.diretorios.filter(d=>MOTION_TIPOS.includes(d.tipo));
+const SYS = DATA.sistemas, DIRS = DATA.diretorios.filter(d=>!MOTION_TIPOS.includes(d.tipo)), PORTALS = DATA.portais, COMPS = DATA.componentes, CHECK = DATA.checklist;
 const CATS = {all:"Todos",big:"Big tech",saas:"Produto e SaaS",fin:"Finanças",cons:"Varejo, viagem e consumo",midia:"Mídia",gov:"Governo",oss:"Open source",br:"Brasil"};
 
 /* ---------- Utilidades ---------- */
@@ -17,7 +20,7 @@ const TRILHA_TIPOS = ["Efeitos de cinema","Música livre","Instrumentos e sample
 const REFS_TRILHA = DATA.audio.filter(r=>TRILHA_TIPOS.includes(r.tipo)), REFS_AUDIO = DATA.audio.filter(r=>!TRILHA_TIPOS.includes(r.tipo));
 const ROUTES = [
  ["inicio","Início"],["sistemas","Sistemas",SYS.length],["diretorios","Diretórios",DIRS.length],
- ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["transicoes","Transições"],["interacoes","Interações"],["laboratorio","Laboratório"],["audio","Áudio",DATA.sons.length+REFS_AUDIO.length],["trilha","Trilha sonora",DATA.trilhaElementos.length+DATA.trilhaCues.length+REFS_TRILHA.length],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
+ ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["transicoes","Transições"],["interacoes","Interações"],["laboratorio","Laboratório"],["motion","Motion",REFS_MOTION.length],["audio","Áudio",DATA.sons.length+REFS_AUDIO.length],["trilha","Trilha sonora",DATA.trilhaElementos.length+DATA.trilhaCues.length+REFS_TRILHA.length],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
 ];
 $("#nav").innerHTML = ROUTES.map(([id,l,c])=>`<a href="#${id}" data-r="${id}">${l}${c?`<small>${c}</small>`:""}</a>`).join("");
 
@@ -206,7 +209,7 @@ const V = {
   const kinds=["Todos",...new Set(DIRS.map(d=>d.tipo))];
   return `<section class="sec">
     <div class="sec-h"><h2>Diretórios</h2></div>
-    <p class="lede">Guias, bases de dados, ferramentas de tokens, ícones, acessibilidade e ferramentas para pesquisar e construir design systems.</p>
+    <p class="lede">Guias, bases de dados, ferramentas de tokens, ícones, acessibilidade e ferramentas para pesquisar e construir design systems. As referências de animação, transições e componentes animados ficam em <a href="#motion" style="color:var(--accent)">Motion</a>.</p>
     <div class="tools"><div class="chips" id="dirChips">${kinds.map(k=>`<button class="chip ${k===dirK?"on":""}" data-k="${k}">${k}</button>`).join("")}</div></div>
     <div class="grid" id="dirGrid"></div>
   </section>`;

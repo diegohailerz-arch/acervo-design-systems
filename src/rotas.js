@@ -48,6 +48,7 @@ const INDEX=[
  ...SYS.map(s=>({t:`${s.empresa} ${s.nome}`,x:s.plataformas,k:"Sistema",u:s.site})),
  ...COMPS.map(c=>({t:c.nome,x:c.aka.join(" "),k:"Componente",u:`https://component.gallery/components/${c.slug}/`})),
  ...DIRS.map(d=>({t:d.nome,x:d.tipo,k:"Diretório",u:d.url})),
+ ...REFS_MOTION.map(d=>({t:d.nome,x:`motion animação ${d.tipo}`,k:"Motion",u:d.url})),
  ...PORTALS.map(p=>({t:p.nome,x:p.grupo,k:"Portal dev",u:p.url})),
  ...DATA.audio.map(a=>({t:a.nome,x:`áudio som ${a.tipo}`,k:TRILHA_TIPOS.includes(a.tipo)?"Trilha":"Áudio",u:a.url})),
  ...DATA.videos.map(v=>({t:`${v.empresa} · ${v.titulo}`,x:"launch video lançamento",k:"Launch video",u:v.post}))
