@@ -11,6 +11,7 @@ data/
   componentes.json   padrões de componente com nomes alternativos; `slug` aponta para o component.gallery, ou `url` + `fonte` para outra biblioteca de referência (Kobra, beUI…)
   portais.json       portais de documentação para desenvolvedores
   checklist.json     itens do checklist, agrupados
+  pecas.json         peças de filme (vocabulário de movimentos traduzido do catálogo do Cinetic)
 src/index.html       casca HTML (sidebar, painel, busca)
 src/base.css         tokens de tema e estilos das páginas de lista
 src/app.js           dados, rotas (ROUTES), páginas de lista (V/AFTER)
@@ -21,6 +22,7 @@ src/secoes/          seções interativas, cada uma com .css e .js:
   animacoes          46 elementos de UI animados (molas, gestos, microinterações); os cards 39 em diante ficam em animacoes-mais.js
   transicoes         12 transições entre telas e estados (padrões do Material e do iOS com os tokens de movimento)
   motion             página de referências de motion (animação, motion em design systems, transições, componentes animados, direção de filme), com busca e filtro por tipo
+  pecas              página Peças de filme: 192 movimentos com quando usar e o que evitar, busca e filtros por categoria e função
   laboratorio        demos com Motion, Anime.js, Konva, Two.js, Lottie, GSAP, Three.js, Matter.js, Zdog e Rough Notation (carregadas sob demanda)
   gif                botão Gravar GIF em todos os cards (modern-screenshot + gifenc)
   codigo             botão Código em todos os cards: HTML do card, CSS recortado das folhas da página e JS recortado da seção (lido do GitHub); baixa um .html que roda sozinho
@@ -62,6 +64,20 @@ Elementos de cinema sintetizados e cues (trilhas montadas). Roteiro completo em 
 Exportar: botão "Baixar WAV" na página ou `node scripts/trilha.mjs <cue|elemento|arquivo.json> saida.wav` (WAV 48 kHz estéreo).
 
 Os tipos de `data/audio.json` listados em `TRILHA_TIPOS` (`src/app.js`) aparecem na página Trilha sonora; os demais, na página Áudio.
+
+### `data/pecas.json` (Peças de filme)
+
+Uma peça por linha. Tradução para português do catálogo de movimentos do [Cinetic](https://github.com/Leonxlnx/cinetic) (`skills/cinetic/kit/src/kit/library/catalog/`), licença MIT, Copyright (c) 2026 Leonxlnx.
+
+| Campo | O que é |
+|---|---|
+| `nome` | nome do componente no Cinetic (não traduzir) |
+| `cat` | Tipografia, Interface, Objetos, Viradas, Efeitos, Câmera, Fundos, Visuais ou Molduras de app |
+| `funcao` | lista: Entrada, Saída, Emenda, Ênfase, Construção, Em repouso, Loop |
+| `tom` | lista: calmo, forte, divertido, técnico, editorial |
+| `quadros` | duração típica do movimento em quadros a 30 fps |
+| `resumo`, `usar`, `evitar` | como a peça se parece, quando escolher e o cuidado (`evitar` é opcional) |
+| `arq` | caminho do arquivo de origem dentro da pasta `library` do Cinetic; a página monta o link com `PECAS_FONTE` (`src/app.js`) |
 
 ### `data/videos.json` (Launch videos)
 

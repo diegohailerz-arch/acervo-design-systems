@@ -25,42 +25,43 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/base.css:177` Command palette
 - `src/base.css:188` Responsive
 
-## src/app.js (306 linhas)
+## src/app.js (309 linhas)
 
 - `src/app.js:1` Dados injetados por scripts/build.mjs a partir de data/*.json
 - `src/app.js:2` constante DATA
 - `src/app.js:3` Tipos de data/diretorios.json que pertencem à página Motion; o resto fica em Diretórios
 - `src/app.js:4` constante MOTION_TIPOS
 - `src/app.js:5` constante REFS_MOTION
-- `src/app.js:6` constante SYS
-- `src/app.js:7` constante CATS
-- `src/app.js:9` Utilidades
-- `src/app.js:18` Tipos de data/audio.json que pertencem à página Trilha sonora; o resto fica em Áudio
-- `src/app.js:19` constante TRILHA_TIPOS
-- `src/app.js:20` constante REFS_TRILHA
-- `src/app.js:21` constante ROUTES
-- `src/app.js:27` função sysRow()
-- `src/app.js:37` função linkCard()
-- `src/app.js:39` Glifos dos componentes, desenhados em HTML com tokens
-- `src/app.js:40` função glyph()
-- `src/app.js:105` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
-- `src/app.js:152` Views
-- `src/app.js:156` bloco inicio()
-- `src/app.js:195` bloco sistemas()
-- `src/app.js:208` bloco diretorios()
-- `src/app.js:217` bloco componentes()
-- `src/app.js:226` bloco portais()
-- `src/app.js:234` bloco checklist()
-- `src/app.js:243` bloco sobre()
-- `src/app.js:258` Comportamento por view
-- `src/app.js:259` constante AFTER
-- `src/app.js:260` bloco inicio()
-- `src/app.js:261` bloco sistemas()
-- `src/app.js:273` bloco diretorios()
-- `src/app.js:279` bloco componentes()
-- `src/app.js:291` bloco checklist()
+- `src/app.js:7` constante PECAS_FONTE
+- `src/app.js:8` constante SYS
+- `src/app.js:9` constante CATS
+- `src/app.js:11` Utilidades
+- `src/app.js:21` Tipos de data/audio.json que pertencem à página Trilha sonora; o resto fica em Áudio
+- `src/app.js:22` constante TRILHA_TIPOS
+- `src/app.js:23` constante REFS_TRILHA
+- `src/app.js:24` constante ROUTES
+- `src/app.js:30` função sysRow()
+- `src/app.js:40` função linkCard()
+- `src/app.js:42` Glifos dos componentes, desenhados em HTML com tokens
+- `src/app.js:43` função glyph()
+- `src/app.js:108` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
+- `src/app.js:155` Views
+- `src/app.js:159` bloco inicio()
+- `src/app.js:198` bloco sistemas()
+- `src/app.js:211` bloco diretorios()
+- `src/app.js:220` bloco componentes()
+- `src/app.js:229` bloco portais()
+- `src/app.js:237` bloco checklist()
+- `src/app.js:246` bloco sobre()
+- `src/app.js:261` Comportamento por view
+- `src/app.js:262` constante AFTER
+- `src/app.js:263` bloco inicio()
+- `src/app.js:264` bloco sistemas()
+- `src/app.js:276` bloco diretorios()
+- `src/app.js:282` bloco componentes()
+- `src/app.js:294` bloco checklist()
 
-## src/rotas.js (78 linhas)
+## src/rotas.js (79 linhas)
 
 - `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
 - `src/rotas.js:3` função route()
@@ -69,9 +70,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/rotas.js:40` Tema
 - `src/rotas.js:46` Busca geral
 - `src/rotas.js:47` constante INDEX
-- `src/rotas.js:57` função palDraw()
-- `src/rotas.js:63` função palOpen()
-- `src/rotas.js:64` função palClose()
+- `src/rotas.js:58` função palDraw()
+- `src/rotas.js:64` função palOpen()
+- `src/rotas.js:65` função palClose()
 
 ## src/secoes/animacoes-mais.css (162 linhas)
 
@@ -472,12 +473,12 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/mola.js:57` função segmentado()
 - `src/secoes/mola.js:69` Para demos por tempo: posiciona a pílula entre os botões a e b, com progresso p
 
-## src/secoes/motion.js (33 linhas)
+## src/secoes/motion.js (32 linhas)
 
 - `src/secoes/motion.js:4` constante REFS
-- `src/secoes/motion.js:8` página #motion
-- `src/secoes/motion.js:17` comportamento #motion
-- `src/secoes/motion.js:18` Lista agrupada por tipo
+- `src/secoes/motion.js:7` página #motion
+- `src/secoes/motion.js:16` comportamento #motion
+- `src/secoes/motion.js:17` Lista agrupada por tipo
 
 ## src/secoes/palco.css (80 linhas)
 
@@ -503,6 +504,20 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/palco.js:91` Para tudo quando a página inicial sai de cena
 - `src/secoes/palco.js:96` Liga depois do comportamento que app.js já tem para a página inicial
 - `src/secoes/palco.js:98` comportamento #inicio
+
+## src/secoes/pecas.css (18 linhas)
+
+- (sem marcadores)
+
+## src/secoes/pecas.js (47 linhas)
+
+- `src/secoes/pecas.js:4` constante PECAS
+- `src/secoes/pecas.js:5` constante CATS_PF
+- `src/secoes/pecas.js:6` constante FUNCOES
+- `src/secoes/pecas.js:11` função pecaCard()
+- `src/secoes/pecas.js:18` página #pecas
+- `src/secoes/pecas.js:30` comportamento #pecas
+- `src/secoes/pecas.js:31` Lista agrupada por categoria
 
 ## src/secoes/transicoes.css (128 linhas)
 
@@ -637,9 +652,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/vitrine.js:272` Roda de horário
 - `src/secoes/vitrine.js:280` Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js)
 
-## scripts/build.mjs (62 linhas)
+## scripts/build.mjs (63 linhas)
 
-- `scripts/build.mjs:46` constante ORDEM
+- `scripts/build.mjs:47` constante ORDEM
 
 ## scripts/buscar.mjs (28 linhas)
 
@@ -650,7 +665,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `scripts/check-links.mjs:8` constante LINK_KEYS
 - `scripts/check-links.mjs:9` constante UA
 
-## scripts/mapa.mjs (52 linhas)
+## scripts/mapa.mjs (53 linhas)
 
 - `scripts/mapa.mjs:18` constante RX
 
@@ -666,5 +681,6 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 | diretorios.json | 253 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 53 · Inspiração 26 · UI kits e recursos 8 · Componentes animados 16 · Motion em design systems 22 · Ilustrações e 3D 10 · Transições 16 · Filme e direção 10 |
 | componentes.json | 102 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
+| pecas.json | 192 | Câmera 11 · Visuais 14 · Efeitos 21 · Fundos 12 · Molduras de app 7 · Objetos 26 · Viradas 23 · Tipografia 43 · Interface 35 |
 
 Para achar um item: `node scripts/buscar.mjs <termo>` (mostra arquivo:linha).
