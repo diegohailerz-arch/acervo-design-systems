@@ -43,7 +43,7 @@ const src = f => readFileSync(join(root, "src", f), "utf8");
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 mkdirSync(join(root, "dist"), { recursive: true });
 // Seções extras: cada par src/secoes/<nome>.css + <nome>.js entra na página nesta ordem
-const ORDEM = ["mola", "palco", "vitrine", "graficos", "animacoes", "animacoes-mais", "interacoes", "interacoes-mais", "laboratorio", "audio", "trilha", "videos", "gif", "codigo"];
+const ORDEM = ["mola", "palco", "vitrine", "graficos", "animacoes", "animacoes-mais", "transicoes", "interacoes", "interacoes-mais", "laboratorio", "audio", "trilha", "videos", "gif", "codigo"];
 const sec = ext => ORDEM.filter(n => existsSync(join(root, "src", "secoes", `${n}.${ext}`))).map(n => src(`secoes/${n}.${ext}`)).join("\n");
 const css = src("base.css") + "\n" + sec("css");
 const js = (src("app.js") + "\n" + sec("js") + "\n" + src("rotas.js")).replace("/*__DATA__*/null", () => json);

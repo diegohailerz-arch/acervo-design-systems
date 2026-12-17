@@ -3,8 +3,8 @@
 (function(){
 const SHOT="https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/dist/index.js";
 const GIFENC="https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js";
-const SECOES={vitrine:".vt-card",graficos:".gx-card,.gx-kpi",animacoes:".an-card",interacoes:".an-card",laboratorio:".an-card"};
-const DUR={vitrine:2500,graficos:2000,animacoes:4000,interacoes:4000,laboratorio:3500};
+const SECOES={vitrine:".vt-card",graficos:".gx-card,.gx-kpi",animacoes:".an-card",transicoes:".an-card",interacoes:".an-card",laboratorio:".an-card"};
+const DUR={vitrine:2500,graficos:2000,animacoes:4000,transicoes:4000,interacoes:4000,laboratorio:3500};
 const QUADRO_A_QUADRO=["graficos"];   /* seções cujas animações são só CSS: gravadas por tempo exato */
 const FPS=25,MAXQ=110,MAXW=560;
 
