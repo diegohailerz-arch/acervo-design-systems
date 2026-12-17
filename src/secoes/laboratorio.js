@@ -1,4 +1,4 @@
-/* ---------- Laboratório: demos reais com Motion, Anime.js, Konva, Two.js e Lottie ---------- */
+/* ---------- Laboratório: demos reais com Motion, Anime.js, Konva, Two.js, Lottie, GSAP, Three.js, Matter.js, Zdog e Rough Notation ---------- */
 (function(){
 const CDN="https://cdn.jsdelivr.net/npm/";
 const LIBS={
@@ -6,17 +6,23 @@ const LIBS={
   anime:{url:CDN+"animejs@4.5.0/dist/bundles/anime.umd.min.js",g:"anime",site:"https://animejs.com"},
   konva:{url:CDN+"konva@10.11.0/konva.min.js",g:"Konva",site:"https://konvajs.org"},
   two:{url:CDN+"two.js@0.8.24/build/two.min.js",g:"Two",site:"https://two.js.org"},
-  lottie:{url:CDN+"lottie-web@5.13.0/build/player/lottie_light.min.js",g:"lottie",site:"https://github.com/airbnb/lottie-web"}
+  lottie:{url:CDN+"lottie-web@5.13.0/build/player/lottie_light.min.js",g:"lottie",site:"https://github.com/airbnb/lottie-web"},
+  gsap:{url:CDN+"gsap@3.13.0/dist/gsap.min.js",g:"gsap",n:"GSAP",site:"https://gsap.com"},
+  three:{url:CDN+"three@0.180.0/build/three.module.min.js",esm:true,n:"Three.js",site:"https://threejs.org"},
+  matter:{url:CDN+"matter-js@0.20.0/build/matter.min.js",g:"Matter",n:"Matter.js",site:"https://brm.io/matter-js/"},
+  zdog:{url:CDN+"zdog@1.1.3/dist/zdog.dist.min.js",g:"Zdog",n:"Zdog",site:"https://zzz.dog"},
+  rough:{url:CDN+"rough-notation@0.5.1/lib/rough-notation.iife.js",g:"RoughNotation",n:"Rough Notation",site:"https://roughnotation.com"}
 };
 /* Carrega um script uma vez só; compartilhado com a gravação de GIF */
 const cache={};
 window.acervoLoad=(url,g)=>cache[url]||(cache[url]=new Promise((ok,err)=>{if(g&&window[g]&&!(window[g] instanceof Element))return ok(window[g]);const s=document.createElement("script");s.src=url;s.async=true;s.onload=()=>ok(g?window[g]:true);s.onerror=()=>{delete cache[url];err(new Error("Não foi possível carregar "+url))};document.head.appendChild(s)}));
-const lib=k=>window.acervoLoad(LIBS[k].url,LIBS[k].g);
+/* Bibliotecas publicadas só como módulo (Three.js) entram por import() */
+const lib=k=>LIBS[k].esm?(cache[k]||(cache[k]=import(LIBS[k].url).catch(e=>{delete cache[k];throw new Error("Não foi possível carregar "+LIBS[k].url)}))):window.acervoLoad(LIBS[k].url,LIBS[k].g);
 const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const card=(id,k,t,d,stage,code,again=false)=>`<div class="an-card" id="lab-${id}"><div class="an-stage">${stage}</div>
- <div class="an-meta"><div><span class="lab-lib"><a href="${LIBS[k].site}" target="_blank" rel="noopener">${LIBS[k].g==="anime"?"Anime.js":LIBS[k].g==="lottie"?"Lottie":LIBS[k].g==="Two"?"Two.js":LIBS[k].g}</a></span><h3>${t}</h3><p>${d}</p></div>${again?`<button class="an-again" data-lab-again="${id}">Repetir</button>`:""}</div>
+ <div class="an-meta"><div><span class="lab-lib"><a href="${LIBS[k].site}" target="_blank" rel="noopener">${LIBS[k].n||(LIBS[k].g==="anime"?"Anime.js":LIBS[k].g==="lottie"?"Lottie":LIBS[k].g==="Two"?"Two.js":LIBS[k].g)}</a></span><h3>${t}</h3><p>${d}</p></div>${again?`<button class="an-again" data-lab-again="${id}">Repetir</button>`:""}</div>
  <pre class="lab-code">${code}</pre></div>`;
 
 /* Animação Lottie feita à mão: anel que pulsa, ponto que quica e quadrado girando */
@@ -35,7 +41,7 @@ const LOTTIE={v:"5.7.4",fr:30,ip:0,op:60,w:200,h:200,nm:"acervo",ddd:0,assets:[]
 const ITENS=[["Tokens","#007AFF"],["Botão","#FF9500"],["Gráficos","#AF52DE"],["Acessibilidade","#34C759"],["Animações","#FF2D55"]];
 
 V.laboratorio=()=>`<section class="sec"><div class="vt">
- <div class="vt-intro"><div><h2>Laboratório</h2><p>Demos funcionando com as bibliotecas de animação mais usadas. Cada card mostra qual biblioteca usa, o trecho de código principal e o link oficial. As bibliotecas só carregam quando você abre esta página.</p></div><span class="vt-tag" id="labStatus">Carregando bibliotecas…</span></div>
+ <div class="vt-intro"><div><h2>Laboratório</h2><p>Demos funcionando com as bibliotecas de animação, 3D, física e desenho mais usadas. Cada card mostra qual biblioteca usa, o trecho de código principal e o link oficial. As bibliotecas só carregam quando você abre esta página.</p></div><span class="vt-tag" id="labStatus">Carregando bibliotecas…</span></div>
  <div class="an-grid">
  ${card("spring","motion","Arraste com mola","Arraste a bola e solte. Ela volta ao centro com física de mola.",`<span class="lab-anchor"></span><div class="lab-ball" id="ball" role="img" aria-label="Bola arrastável"></div>`,
   `<b>animate</b>(bola, { x: 0, y: 0 }, {
@@ -69,12 +75,37 @@ two.<b>bind</b>("update", (frame) => {
   container: el, renderer: "svg",
   loop: true, animationData: json
 })`)}
+ ${card("gsap","gsap","Linha do tempo com controle","As barras sobem em cascata e o total aparece. Arraste o controle para percorrer a animação quadro a quadro.",`<div class="lab-gs" id="gsBox"><div class="tt"><span class="vt-eyebrow">Geração da semana</span><b id="gsNum">58,4 MWh</b></div><div class="bs">${[52,68,44,80,72,96,60].map(h=>`<i style="height:${h}%"></i>`).join("")}</div><input type="range" class="vt-range lab-range" id="gsRange" min="0" max="1000" value="0" style="--v:0%" aria-label="Progresso da animação"></div>`,
+  `const tl = gsap.<b>timeline</b>()
+tl.<b>from</b>(barras, { scaleY: 0, stagger: 0.08, ease: "back.out(1.6)" })
+  .<b>from</b>(total, { y: 12, opacity: 0 }, "-=0.2")
+controle.oninput = () => tl.<b>progress</b>(controle.value)`,true)}
+ ${card("three","three","Painel solar em 3D","Malhas, luzes e câmera em WebGL. Arraste para girar o painel; solto, ele gira sozinho.",`<div class="lab-three" id="threeBox" role="img" aria-label="Painel solar em 3D"></div>`,
+  `const painel = new THREE.<b>Mesh</b>(
+  new THREE.<b>BoxGeometry</b>(3.3, 0.1, 2.1), material)
+renderer.<b>setAnimationLoop</b>(() => {
+  grupo.rotation.y += 0.008; renderer.render(cena, camera)
+})`)}
+ ${card("matter","matter","Etiquetas com gravidade","Corpos rígidos com gravidade, atrito e colisão. Arraste e arremesse as etiquetas.",`<div style="width:100%;display:flex;flex-direction:column;gap:10px"><div class="lab-fis" id="fisBox"></div><div class="lab-ctrls"><button class="vt-btn tinted" id="fisDe">Soltar de novo</button></div></div>`,
+  `const motor = Matter.<b>Engine</b>.create()
+Matter.<b>Composite</b>.add(motor.world, [chao, ...etiquetas])
+Matter.<b>Engine</b>.update(motor, 1000 / 60) // a cada quadro
+etiqueta.style.rotate = corpo.angle + "rad"`)}
+ ${card("zdog","zdog","Ícone pseudo-3D","Formas redondas e planas com profundidade, desenhadas em SVG. Arraste para girar.",`<svg class="lab-zdog" id="zdogSvg" width="240" height="220" role="img" aria-label="Sol com órbitas em pseudo-3D"></svg>`,
+  `const ilo = new <b>Zdog.Illustration</b>({ element: svg, dragRotate: true })
+new <b>Zdog.Ellipse</b>({ addTo: ilo, diameter: 150, stroke: 6, color })
+ilo.rotate.y += 0.008; ilo.<b>updateRenderGraph</b>()`)}
+ ${card("rough","rough","Anotações à mão","Sublinhado, marca-texto, círculo e caixa desenhados em SVG com traço irregular, um depois do outro.",`<p class="lab-rn" id="rnTxt">Um bom design system é <span data-t="underline">documentado</span>, <span data-t="highlight">acessível</span> e <span data-t="circle">vivo</span>. Sem isso, vira só uma <span data-t="box">biblioteca</span>.</p>`,
+  `const marca = RoughNotation.<b>annotate</b>(palavra, {
+  type: "highlight", color
+})
+RoughNotation.<b>annotationGroup</b>([a, marca, c]).show()`,true)}
  </div></div></section>`;
 
 AFTER.laboratorio=()=>{
   const st=$("#labStatus"),alive=()=>!!document.getElementById("lab-spring");
   const fail=(id,e)=>{const s=document.querySelector(`#lab-${id} .an-stage`);if(s)s.innerHTML=`<span class="lab-status">Não carregou: ${e.message}</span>`};
-  let ok=0;const done=()=>{if(++ok===5)st.textContent="5 bibliotecas carregadas"};
+  const total=Object.keys(LIBS).length;let ok=0;const done=()=>{if(++ok===total)st.textContent=total+" bibliotecas carregadas"};
 
   /* Motion */
   lib("motion").then(M=>{if(!alive())return;done();
@@ -137,5 +168,76 @@ AFTER.laboratorio=()=>{
     pl.addEventListener("click",()=>{if(an.isPaused){an.play();pl.textContent="Pausar"}else{an.pause();pl.textContent="Tocar"}});
     sp.addEventListener("click",()=>{speed=speed===1?.5:speed===.5?2:1;an.setSpeed(speed);sp.textContent=`Velocidade ${String(speed).replace(".",",")}×`});
   }).catch(e=>fail("lottie",e));
+
+  /* GSAP */
+  lib("gsap").then(G=>{if(!alive())return;done();
+    const box=$("#gsBox"),rg=$("#gsRange"),pinta=p=>{rg.value=Math.round(p*1000);rg.style.setProperty("--v",p*100+"%")};
+    const tl=G.timeline({onUpdate:()=>pinta(tl.progress())});
+    tl.from(box.querySelectorAll(".bs i"),{scaleY:0,transformOrigin:"50% 100%",duration:.6,stagger:.08,ease:"back.out(1.6)"}).from("#gsNum",{y:12,opacity:0,duration:.4,ease:"power3.out"},"-=0.2");
+    if(reduce())tl.progress(1);
+    rg.addEventListener("input",()=>{tl.pause();tl.progress(rg.value/1000);rg.style.setProperty("--v",rg.value/10+"%")});
+    document.querySelector("[data-lab-again=gsap]").addEventListener("click",()=>tl.restart());
+  }).catch(e=>fail("gsap",e));
+
+  /* Three.js */
+  lib("three").then(T=>{if(!alive())return;done();
+    const el=$("#threeBox"),W=()=>el.clientWidth||280,H=220;
+    const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.setSize(W(),H);el.appendChild(r.domElement);
+    const cena=new T.Scene(),cam=new T.PerspectiveCamera(36,W()/H,.1,50);cam.position.set(0,3.4,7.6);cam.lookAt(0,.9,0);
+    cena.add(new T.HemisphereLight(0xffffff,0x8899aa,1.6));const luz=new T.DirectionalLight(0xffffff,2.2);luz.position.set(3,5,2);cena.add(luz);
+    const g=new T.Group(),mat=c=>new T.MeshStandardMaterial({color:new T.Color(tok(c)),roughness:.45,metalness:.15});
+    const painel=new T.Group();painel.add(new T.Mesh(new T.BoxGeometry(3.3,.1,2.1),mat("--vt-ink")));
+    for(let i=0;i<4;i++)for(let j=0;j<3;j++){const c=new T.Mesh(new T.BoxGeometry(.72,.06,.6),mat("--vt-s1"));c.position.set(-1.17+i*.78,.05,-.66+j*.66);painel.add(c)}
+    painel.rotation.x=-.5;painel.position.y=1.35;
+    const poste=new T.Mesh(new T.CylinderGeometry(.08,.08,1.3,16),mat("--vt-ink"));poste.position.y=.66;
+    const base=new T.Mesh(new T.CylinderGeometry(1.5,1.5,.08,48),mat("--vt-s4"));
+    const astro=new T.Mesh(new T.IcosahedronGeometry(.34,1),new T.MeshBasicMaterial({color:new T.Color(tok("--vt-s2"))}));
+    g.add(painel,poste,base,astro);cena.add(g);
+    let ang=0,drag=null;
+    el.addEventListener("pointerdown",e=>{drag=e.clientX;el.setPointerCapture(e.pointerId)});
+    el.addEventListener("pointermove",e=>{if(drag===null)return;g.rotation.y+=(e.clientX-drag)*.012;drag=e.clientX});
+    const solta=()=>{drag=null};el.addEventListener("pointerup",solta);el.addEventListener("pointercancel",solta);
+    const quadro=()=>{if(!alive()){r.setAnimationLoop(null);r.dispose();return}if(drag===null)g.rotation.y+=.008;ang+=.02;astro.position.set(Math.cos(ang)*2.3,2.7+Math.sin(ang*1.3)*.25,Math.sin(ang)*2.3);r.render(cena,cam)};
+    reduce()?quadro():r.setAnimationLoop(quadro);
+    new ResizeObserver(()=>{if(!el.clientWidth)return;r.setSize(W(),H);cam.aspect=W()/H;cam.updateProjectionMatrix();if(reduce())quadro()}).observe(el);
+  }).catch(e=>fail("three",e));
+
+  /* Matter.js */
+  lib("matter").then(M=>{if(!alive())return;done();
+    const box=$("#fisBox"),W=box.clientWidth||280,H=box.clientHeight||220,motor=M.Engine.create(),mundo=motor.world;
+    const parede=(x,y,w,h)=>M.Bodies.rectangle(x,y,w,h,{isStatic:true});
+    M.Composite.add(mundo,[parede(W/2,H+25,W+200,50),parede(-25,H/2,50,H*4),parede(W+25,H/2,50,H*4)]);
+    let pecas=[];
+    const pinta=()=>pecas.forEach(({el,c,w,h})=>{el.style.transform=`translate(${(c.position.x-w/2).toFixed(1)}px,${(c.position.y-h/2).toFixed(1)}px) rotate(${c.angle.toFixed(3)}rad)`});
+    const soltar=()=>{pecas.forEach(p=>{M.Composite.remove(mundo,p.c);p.el.remove()});
+      pecas=ITENS.concat([["Motion","#5856D6"],["Ícones","#30B0C7"]]).map(([t,cor],i)=>{const el=document.createElement("span");el.textContent=t;el.style.background=cor;box.appendChild(el);
+        const w=el.offsetWidth,h=el.offsetHeight,c=M.Bodies.rectangle(50+Math.random()*(W-100),-30-i*46,w,h,{chamfer:{radius:h/2-1},restitution:.35,friction:.4,angle:(Math.random()-.5)*.8});M.Composite.add(mundo,c);return{el,c,w,h}});
+      if(reduce()){for(let i=0;i<400;i++)M.Engine.update(motor,1000/60);pinta()}};
+    soltar();
+    const mouse=M.Mouse.create(box);box.removeEventListener("wheel",mouse.mousewheel);
+    M.Composite.add(mundo,M.MouseConstraint.create(motor,{mouse,constraint:{stiffness:.2}}));
+    $("#fisDe").addEventListener("click",soltar);
+    const quadro=()=>{if(!alive())return;M.Engine.update(motor,1000/60);pinta();requestAnimationFrame(quadro)};
+    requestAnimationFrame(quadro);
+  }).catch(e=>fail("matter",e));
+
+  /* Zdog */
+  lib("zdog").then(Z=>{if(!alive())return;done();let solto=true;
+    const ilo=new Z.Illustration({element:"#zdogSvg",dragRotate:true,rotate:{x:-.5,y:.4},onDragStart:()=>{solto=false},onDragEnd:()=>{solto=true}});
+    new Z.Shape({addTo:ilo,stroke:74,color:tok("--vt-s2")});
+    new Z.Ellipse({addTo:ilo,diameter:150,stroke:6,color:tok("--vt-s1"),rotate:{x:Z.TAU/4}});
+    new Z.Ellipse({addTo:ilo,diameter:196,stroke:3,color:tok("--vt-ink3"),rotate:{x:Z.TAU/4}});
+    const orbita=new Z.Anchor({addTo:ilo});new Z.Shape({addTo:orbita,translate:{x:75},stroke:22,color:tok("--vt-s3")});new Z.Shape({addTo:orbita,translate:{x:-98},stroke:14,color:tok("--vt-s4")});
+    const quadro=()=>{if(!alive())return;if(solto)ilo.rotate.y+=.008;orbita.rotate.y-=.02;ilo.updateRenderGraph();requestAnimationFrame(quadro)};
+    reduce()?ilo.updateRenderGraph():quadro();
+  }).catch(e=>fail("zdog",e));
+
+  /* Rough Notation */
+  lib("rough").then(R=>{if(!alive())return;done();
+    const cor={underline:"--vt-s1",highlight:"--vt-blue-soft",circle:"--vt-s3",box:"--vt-s4"};
+    const marcas=[...$("#rnTxt").querySelectorAll("span")].map(s=>R.annotate(s,{type:s.dataset.t,color:tok(cor[s.dataset.t]),strokeWidth:2,padding:s.dataset.t==="circle"?6:3,animate:!reduce(),multiline:true}));
+    const grupo=R.annotationGroup(marcas),mostra=()=>{grupo.hide();setTimeout(()=>{if(alive())grupo.show()},80)};mostra();
+    document.querySelector("[data-lab-again=rough]").addEventListener("click",mostra);
+  }).catch(e=>fail("rough",e));
 };
 })();
