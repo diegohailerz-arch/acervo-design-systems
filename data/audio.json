@@ -90,5 +90,13 @@
 {"nome": "Andy Farnell: Designing Sound", "url": "https://mitpress.mit.edu/9780262014410/designing-sound/", "tipo": "Teoria de trilha", "desc": "Livro de referência sobre síntese procedural de efeitos: como construir um som a partir do fenômeno físico."},
 {"nome": "A Sound Effect: blog", "url": "https://www.asoundeffect.com/blog/", "tipo": "Teoria de trilha", "desc": "Entrevistas com sound designers de cinema e jogos sobre como os sons de cada produção foram feitos."},
 {"nome": "Designing Sound", "url": "https://designingsound.org/", "tipo": "Teoria de trilha", "desc": "Arquivo de artigos e séries temáticas sobre a prática do sound design."},
-{"nome": "Soundworks Collection", "url": "https://soundworkscollection.com/", "tipo": "Teoria de trilha", "desc": "Bastidores de som de filmes e séries contados pelas equipes."}
+{"nome": "Soundworks Collection", "url": "https://soundworkscollection.com/", "tipo": "Teoria de trilha", "desc": "Bastidores de som de filmes e séries contados pelas equipes."},
+{"nome": "Cinetic: som no filme", "url": "https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic/references/sound-design.md", "tipo": "Teoria de trilha", "desc": "Como colocar som na imagem em um launch film: paleta medida, regras fixas, silêncios desenhados, níveis e a grade de sincronia com os cortes."},
+{"nome": "Cinetic Studio: catálogo de som", "url": "https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/catalog.json", "tipo": "Música livre", "desc": "Lista de faixas e efeitos para audição, cada um com fonte, licença, texto de crédito e uma ideia de uso na imagem. São links, não arquivos."},
+{"nome": "Scott Buckley", "url": "https://www.scottbuckley.com.au/library/", "tipo": "Música livre", "desc": "Biblioteca de música orquestral e eletrônica cinematográfica liberada em CC BY 4.0, com crédito obrigatório."},
+{"nome": "Nihilore", "url": "https://www.nihilore.com/", "tipo": "Música livre", "desc": "Música eletrônica e ambiente para vídeo em CC BY 4.0. Confira os termos na página de licença antes de usar."},
+{"nome": "Loyalty Freak Music", "url": "https://loyaltyfreakmusic.com/", "tipo": "Música livre", "desc": "Catálogo de faixas dedicadas ao domínio público (CC0), sem exigência de crédito."},
+{"nome": "Free Stock Music", "url": "https://www.free-stock-music.com/", "tipo": "Música livre", "desc": "Diretório de faixas de vários artistas; cada página traz a licença (a maioria Creative Commons) e o texto de crédito pronto."},
+{"nome": "BigSoundBank", "url": "https://bigsoundbank.com/", "tipo": "Efeitos de cinema", "desc": "Banco de efeitos sonoros gravados em campo, em CC0, com busca por categoria."},
+{"nome": "OpenGameArt: áudio", "url": "https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=13", "tipo": "Efeitos de cinema", "desc": "Efeitos e sons de interface de jogos, como os pacotes do Kenney em CC0. A licença varia por item."}
 ]
