@@ -6,13 +6,19 @@ function route(){
   const view=$("#view"); const fresh=view.cloneNode(false); view.replaceWith(fresh);
   fresh.innerHTML=V[r]();
   AFTER[r]&&AFTER[r]();
-  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
+  navTopo(r);contar();fecharMenu();
+  document.querySelectorAll("#nav a, #menu a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
   window.scrollTo(0,0);
 }
 /* Contagem das seções de demonstração na sidebar: cards contados no HTML da própria view (sem montá-la na página) */
-ROUTES.forEach(([id,,c])=>{if(c||typeof V[id]!=="function")return;let n=0;
-  try{n=(V[id]().match(/class="(vt-card|gx-card|gx-kpi|an-card)[ "]/g)||[]).length}catch(e){}
-  const a=document.querySelector(`#nav a[data-r="${id}"]`);if(n&&a&&!a.querySelector("small"))a.insertAdjacentHTML("beforeend",`<small>${n}</small>`)});
+const CONTA={};ROUTES.forEach(([id,,c])=>{if(c||typeof V[id]!=="function")return;let n=0;
+  try{n=(V[id]().match(/class="(vt-card|gx-card|gx-kpi|an-card)[ "]/g)||[]).length}catch(e){}if(n)CONTA[id]=n});
+function contar(){Object.entries(CONTA).forEach(([id,n])=>document.querySelectorAll(`#nav a[data-r="${id}"], #menu a[data-r="${id}"]`).forEach(a=>{if(!a.querySelector("small"))a.insertAdjacentHTML("beforeend",`<small>${n}</small>`)}))}
+/* Menu ·····: abre embaixo da barra; fecha com Esc, clique fora ou troca de página */
+function fecharMenu(){$("#menu").hidden=true;$("#maisBtn").setAttribute("aria-expanded","false")}
+$("#maisBtn").addEventListener("click",e=>{e.stopPropagation();const abrir=$("#menu").hidden;$("#menu").hidden=!abrir;$("#maisBtn").setAttribute("aria-expanded",String(abrir));if(abrir)$("#menu a.on, #menu a").focus()});
+addEventListener("click",e=>{if(!$("#menu").hidden&&!e.target.closest("#menu"))fecharMenu()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#menu").hidden){fecharMenu();$("#maisBtn").focus()}});
 
 addEventListener("hashchange",route); route();
 
@@ -22,20 +28,6 @@ addEventListener("hashchange",route); route();
   const rel=()=>{const s=(Date.now()-d)/1000,f=new Intl.RelativeTimeFormat("pt-BR",{numeric:"auto"});
     return s<60?"agora":s<3600?f.format(-Math.round(s/60),"minute"):s<86400?f.format(-Math.round(s/3600),"hour"):s<2592000?f.format(-Math.round(s/86400),"day"):abs};
   const pinta=()=>{t.textContent=rel();t.parentElement.title=`Atualizado em ${abs}. Abrir o histórico no GitHub.`};pinta();setInterval(pinta,60000)})();
-
-/* Barra lateral: degradê nas bordas quando há mais itens e trilho fino que aparece ao rolar */
-(()=>{const s=document.querySelector(".side");if(!s)return;
-  s.style.position=getComputedStyle(s).position==="static"?"relative":"";
-  const t=document.createElement("i");t.className="side-trilho";t.setAttribute("aria-hidden","true");s.appendChild(t);let parado;
-  const medir=()=>{const sh=s.scrollHeight,ch=s.clientHeight,st=s.scrollTop,vertical=sh>ch+2&&getComputedStyle(s).flexDirection==="column";
-    s.classList.toggle("rolavel",vertical);s.classList.toggle("mais-cima",vertical&&st>2);s.classList.toggle("mais-baixo",vertical&&st+ch<sh-2);
-    if(!vertical){t.style.height="0";return}
-    const h=Math.max(36,ch*ch/sh),y=st+(st/(sh-ch))*(ch-h-16)+8;t.style.height=h+"px";t.style.transform=`translateY(${y}px)`};
-  s.addEventListener("scroll",()=>{medir();s.classList.add("rolando");clearTimeout(parado);parado=setTimeout(()=>s.classList.remove("rolando"),700)},{passive:true});
-  addEventListener("resize",medir);new ResizeObserver(medir).observe(s);medir();
-  /* Item ativo sempre visível */
-  addEventListener("hashchange",()=>{const a=s.querySelector("#nav a.on");if(a)a.scrollIntoView({block:"nearest",behavior:"smooth"})});
-})();
 
 /* ---------- Tema ---------- */
 $("#themeBtn").addEventListener("click",()=>{

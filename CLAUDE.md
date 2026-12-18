@@ -16,10 +16,10 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 |---|---|
 | Um design system, diretório, componente ou portal | `data/sistemas.json`, `data/diretorios.json`, `data/componentes.json`, `data/portais.json` |
 | Itens do checklist | `data/checklist.json` |
-| Menu lateral, rotas, páginas de lista (Sistemas, Diretórios…) | `src/app.js` (`ROUTES`, `V`, `AFTER`) |
-| Busca Ctrl+K, tema, roteamento por hash | `src/rotas.js` |
-| Cores do site, sidebar, cards de lista | `src/base.css` (tokens `--bg --fg --accent…` no topo) |
-| Casca HTML (sidebar, painel, busca) | `src/index.html` |
+| Barra superior (seções principais em `PRINCIPAIS`, menu ····· com todas em `MENU_GRUPOS`), rotas, páginas de lista (Sistemas, Diretórios…) | `src/app.js` (`ROUTES`, `navTopo`, `V`, `AFTER`); estilos da barra e do menu no topo de `src/base.css` (`.topo`, `.menu`) |
+| Busca Ctrl+K, tema, roteamento por hash, abrir e fechar o menu ····· | `src/rotas.js` |
+| Cores do site, barra superior, cards de lista | `src/base.css` (tokens `--bg --fg --accent…` no topo) |
+| Casca HTML (barra superior, menu, painel, busca) | `src/index.html` |
 | Redirecionamento do GitHub Pages para `dist/` | `index.html` (raiz; não mexer) |
 | Página inicial (título, frase e botões sobre a cena 3D, painel 3D, frase grande, trilho de seções com régua estilo Rauno, mural de 24 sistemas estilo basement, Feitos no Brasil e portais) | `src/secoes/estudio.{css,js}` — prefixo `st-`; define `V.inicio` e envolve `AFTER.inicio`; descrições dos cards em `DESC`; amarelo da coleira da Amora em `--st-amarelo` |
 | Estúdio 3D da página inicial (porão no clima da basement.studio, um objeto por seção com etiqueta numerada: estante=Sistemas, fichário=Diretórios, bancada=Componentes, vitrine, painel de gráficos, bola quicando=Animações, porta=Transições, pedestal=Interações, fliperama=Laboratório, TVs=Motion, câmera de cinema=Peças de filme, cavalete=Estilos, toca-discos=Áudio, caixa de som=Trilha, telão=Launch videos, portal=Portais dev, mural=Checklist, letreiro=Sobre) | sala, estante, escada, fliperama, porta, letreiro e TVs em `src/secoes/estudio-modelos.js` (expõe o kit `K`); móveis das seções em `estudio-moveis.js`; Diego (boné creme, camiseta preta, cargo bege, faz hang loose no hover) e Amora (filhote preta, coleira de correntinha prateada, acompanha a bola de Animações) em `estudio-gente.js`; render, varredura Humano/Máquina, etiquetas, hover, voo da câmera e clique em `estudio-3d.js`; Three.js 0.180.0 por `import()` do jsDelivr |
@@ -38,13 +38,13 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 | Estilos (299 linguagens de filme e animação por código: explicativos, motion design, pintura, traço, câmera, música e efeitos; filtro por fonte e grupo) | `data/estilos.json` + `src/secoes/estilos.{css,js}` — prefixo `es-`, reusa os cards `.pf-*` de `pecas.css`; nomes de estúdios e séries ficam como descrição genérica (pintores e artistas mantêm o nome) |
 | Áudio (mesa de sons de interface sintetizados com Web Audio em 3 kits, princípios e referências) | `data/sons.json` (receitas) + `data/audio.json` (referências) + `src/secoes/audio.{css,js}` — prefixo `au-`; API global `acervoSom.tocar/kit/volume` |
 | Trilha sonora (12 elementos de cinema sintetizados, cues em linha do tempo, exportação WAV, referências de efeitos/música/IA/mixagem) | `data/trilha-elementos.json` + `data/trilha-cues.json` + `src/secoes/trilha.{css,js}` — prefixo `tr-`; API `acervoTrilha.tocar/render/wav`; roteiro em `docs/TRILHA.md`; `node scripts/trilha.mjs <cue> saida.wav` |
-| Sons nas demonstrações (botão "Som" da barra lateral, desligado por padrão) | fim de `src/secoes/audio.js` (`COM_SOM`, ouvintes delegados de `change`/`input`/`click`) |
+| Sons nas demonstrações (botão "Som" no menu ·····, desligado por padrão) | fim de `src/secoes/audio.js` (`COM_SOM`, ouvintes delegados de `change`/`input`/`click`) |
 | Launch videos (grade com filtros Tipo/Estilo/Setor, ficha com brief, capítulos, créditos e o post do X incorporado) | `data/videos.json` + `src/secoes/videos.{css,js}` — prefixo `lv-`; base lowkey.so |
 | Botão Gravar GIF | `src/secoes/gif.{css,js}` — prefixo `gif-` |
 | Botão Código (HTML + CSS recortado + JS recortado do GitHub, baixa .html independente) | `src/secoes/codigo.{css,js}` — prefixo `codigo-`; o recorte de JS depende dos comentários `/* Nome */` nos blocos de `AFTER.<seção>` e dos ids dos cards |
-| Contagem das seções na sidebar | `src/rotas.js` (conta `vt-card`/`gx-card`/`gx-kpi`/`an-card` no HTML da view) |
+| Contagem das seções na barra e no menu | `src/rotas.js` (`CONTA`/`contar()`: conta `vt-card`/`gx-card`/`gx-kpi`/`an-card` no HTML da view) |
 | Montagem da página e validação dos dados | `scripts/build.mjs` |
-| Selo "Atualizado …" no topo do painel | `src/index.html` (`#atualizado`) + fim de `src/rotas.js`; a data vem do build e só muda quando o HTML gerado muda (hash no comentário `<!--acervo:…-->` no fim do dist) |
+| Selo "Atualizado …" na barra superior | `src/index.html` (`#atualizado`) + fim de `src/rotas.js`; a data vem do build e só muda quando o HTML gerado muda (hash no comentário `<!--acervo:…-->` no fim do dist) |
 
 ## Convenções
 

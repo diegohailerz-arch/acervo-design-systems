@@ -3,29 +3,28 @@
 Gerado por `scripts/mapa.mjs` em cada build. Não edite à mão.
 Use `arquivo:linha` para abrir só o trecho que importa.
 
-## src/index.html (51 linhas)
+## src/index.html (55 linhas)
 
 - `src/index.html:9` __CSS__
-- `src/index.html:49` __JS__
+- `src/index.html:53` __JS__
 
-## src/base.css (214 linhas)
+## src/base.css (216 linhas)
 
-- `src/base.css:27` Sidebar
-- `src/base.css:51` Main
-- `src/base.css:57` Data da última atualização (gerada no build), no topo do painel
-- `src/base.css:63` Hero
-- `src/base.css:72` Stage: UI primitives with Figma-like selection
-- `src/base.css:99` Stat tiles
-- `src/base.css:107` Section
-- `src/base.css:115` List rows
-- `src/base.css:128` Filters
-- `src/base.css:139` Grid of cards (directories / components / portals)
-- `src/base.css:152` Checklist
-- `src/base.css:170` About
-- `src/base.css:177` Command palette
-- `src/base.css:188` Responsive
+- `src/base.css:49` Menu completo: todas as seções em grupos, tema e som
+- `src/base.css:65` Larguras médias: some o status, depois os links (o menu ····· tem todos)
+- `src/base.css:69` Hero
+- `src/base.css:78` Stage: UI primitives with Figma-like selection
+- `src/base.css:105` Stat tiles
+- `src/base.css:113` Section
+- `src/base.css:121` List rows
+- `src/base.css:134` Filters
+- `src/base.css:145` Grid of cards (directories / components / portals)
+- `src/base.css:158` Checklist
+- `src/base.css:176` About
+- `src/base.css:183` Command palette
+- `src/base.css:194` Responsive
 
-## src/app.js (271 linhas)
+## src/app.js (277 linhas)
 
 - `src/app.js:1` Dados injetados por scripts/build.mjs a partir de data/*.json
 - `src/app.js:2` constante DATA
@@ -40,39 +39,44 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:22` constante TRILHA_TIPOS
 - `src/app.js:23` constante REFS_TRILHA
 - `src/app.js:24` constante ROUTES
-- `src/app.js:30` função sysRow()
-- `src/app.js:40` função linkCard()
-- `src/app.js:42` Glifos dos componentes, desenhados em HTML com tokens
-- `src/app.js:43` função glyph()
-- `src/app.js:108` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
-- `src/app.js:155` Views
-- `src/app.js:159` inicio: definida em src/secoes/estudio.js (cena 3D, trilho e mural)
-- `src/app.js:160` bloco sistemas()
-- `src/app.js:173` bloco diretorios()
-- `src/app.js:182` bloco componentes()
-- `src/app.js:191` bloco portais()
-- `src/app.js:199` bloco checklist()
-- `src/app.js:208` bloco sobre()
-- `src/app.js:223` Comportamento por view
-- `src/app.js:224` constante AFTER
-- `src/app.js:225` bloco inicio()
-- `src/app.js:226` bloco sistemas()
-- `src/app.js:238` bloco diretorios()
-- `src/app.js:244` bloco componentes()
-- `src/app.js:256` bloco checklist()
+- `src/app.js:29` constante PRINCIPAIS
+- `src/app.js:30` constante MENU_GRUPOS
+- `src/app.js:32` função navTopo()
+- `src/app.js:36` função sysRow()
+- `src/app.js:46` função linkCard()
+- `src/app.js:48` Glifos dos componentes, desenhados em HTML com tokens
+- `src/app.js:49` função glyph()
+- `src/app.js:114` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
+- `src/app.js:161` Views
+- `src/app.js:165` inicio: definida em src/secoes/estudio.js (cena 3D, trilho e mural)
+- `src/app.js:166` bloco sistemas()
+- `src/app.js:179` bloco diretorios()
+- `src/app.js:188` bloco componentes()
+- `src/app.js:197` bloco portais()
+- `src/app.js:205` bloco checklist()
+- `src/app.js:214` bloco sobre()
+- `src/app.js:229` Comportamento por view
+- `src/app.js:230` constante AFTER
+- `src/app.js:231` bloco inicio()
+- `src/app.js:232` bloco sistemas()
+- `src/app.js:244` bloco diretorios()
+- `src/app.js:250` bloco componentes()
+- `src/app.js:262` bloco checklist()
 
-## src/rotas.js (80 linhas)
+## src/rotas.js (72 linhas)
 
 - `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
 - `src/rotas.js:3` função route()
-- `src/rotas.js:26` Barra lateral: degradê nas bordas quando há mais itens e trilho fino que aparece ao rolar
-- `src/rotas.js:36` Item ativo sempre visível
-- `src/rotas.js:40` Tema
-- `src/rotas.js:46` Busca geral
-- `src/rotas.js:47` constante INDEX
-- `src/rotas.js:59` função palDraw()
-- `src/rotas.js:65` função palOpen()
-- `src/rotas.js:66` função palClose()
+- `src/rotas.js:14` constante CONTA
+- `src/rotas.js:16` função contar()
+- `src/rotas.js:17` Menu ·····: abre embaixo da barra; fecha com Esc, clique fora ou troca de página
+- `src/rotas.js:18` função fecharMenu()
+- `src/rotas.js:32` Tema
+- `src/rotas.js:38` Busca geral
+- `src/rotas.js:39` constante INDEX
+- `src/rotas.js:51` função palDraw()
+- `src/rotas.js:57` função palOpen()
+- `src/rotas.js:58` função palClose()
 
 ## src/secoes/animacoes-mais.css (162 linhas)
 

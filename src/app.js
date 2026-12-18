@@ -25,7 +25,13 @@ const ROUTES = [
  ["inicio","Início"],["sistemas","Sistemas",SYS.length],["diretorios","Diretórios",DIRS.length],
  ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["transicoes","Transições"],["interacoes","Interações"],["laboratorio","Laboratório"],["motion","Motion",REFS_MOTION.length],["pecas","Peças de filme",DATA.pecas.length],["estilos","Estilos",DATA.estilos.length],["audio","Áudio",DATA.sons.length+REFS_AUDIO.length],["trilha","Trilha sonora",DATA.trilhaElementos.length+DATA.trilhaCues.length+REFS_TRILHA.length],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
 ];
-$("#nav").innerHTML = ROUTES.map(([id,l,c])=>`<a href="#${id}" data-r="${id}">${l}${c?`<small>${c}</small>`:""}</a>`).join("");
+/* Barra superior: seções principais; a página aberta entra no fim da barra quando não é uma delas. Menu ·····: todas, em grupos */
+const PRINCIPAIS = ["inicio","sistemas","diretorios","componentes","animacoes","motion","videos"];
+const MENU_GRUPOS = [["Referências",["inicio","sistemas","diretorios","componentes","portais","checklist","sobre"]],["Movimento",["vitrine","graficos","animacoes","transicoes","interacoes","laboratorio","motion"]],["Filme e som",["pecas","estilos","audio","trilha","videos"]]];
+const linkRota = id=>{const r=ROUTES.find(x=>x[0]===id);return r?`<a href="#${id}" data-r="${id}">${r[1]}${r[2]?`<small>${r[2]}</small>`:""}</a>`:""};
+function navTopo(atual){$("#nav").innerHTML=[...PRINCIPAIS,...(PRINCIPAIS.includes(atual)?[]:[atual])].map(linkRota).join("")}
+$("#menuLista").innerHTML = MENU_GRUPOS.map(([t,ids])=>`<div><h3>${t}</h3>${ids.map(linkRota).join("")}</div>`).join("");
+navTopo(location.hash.replace("#","")||"inicio");
 
 function sysRow(s){
   const links=[["Site",s.site],["Repositório",s.repo],["Storybook",s.storybook],["Docs dev",s.docs],["Recursos",s.figma]].filter(x=>x[1]);

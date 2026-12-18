@@ -69,7 +69,7 @@ AFTER.inicio=()=>{
   trilho();
 
   /* Contagens das seções de demonstração vêm da barra lateral (rotas.js conta os cards) */
-  document.querySelectorAll(".st-card").forEach(c=>{const q=c.querySelector(".st-qtd");if(!q.textContent){const s=document.querySelector(`#nav a[data-r="${c.dataset.r}"] small`);q.textContent=s?s.textContent:""}});
+  document.querySelectorAll(".st-card").forEach(c=>{const q=c.querySelector(".st-qtd");if(!q.textContent){const s=document.querySelector(`#menu a[data-r="${c.dataset.r}"] small`);q.textContent=s?s.textContent:""}});
 
   /* 3D: janela de carregamento só na primeira visita da sessão */
   const reduzir=Mola.reduzir(),mostrar=!jaCarregou&&!reduzir;jaCarregou=true;

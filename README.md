@@ -15,7 +15,7 @@ data/
   momentos.json      momentos de launch film (nome, grupo, desc), traduzidos do motionmaxxing; aparecem no fim de Peças de filme
   estilos.json       estilos de filme e animação por código (nome, fonte, grupo, desc, url; opcionais tecnica e prompt)
   tempos.json        tempos de referência por tipo de movimento (movimento, duracao, curva, token, nota, fonte); tabela no fim de Motion
-src/index.html       casca HTML (sidebar, painel, busca)
+src/index.html       casca HTML (barra superior, menu, painel, busca)
 src/base.css         tokens de tema e estilos das páginas de lista
 src/app.js           dados, rotas (ROUTES), páginas de lista (V/AFTER)
 src/rotas.js         roteamento por hash, tema e busca Ctrl+K
