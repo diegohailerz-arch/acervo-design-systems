@@ -32,7 +32,7 @@ function iniciar(el,T){
   ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.setClearColor("#060608");
   const cv=ren.domElement;cv.className="st-tela";el.prepend(cv);
   const cam=new T.PerspectiveCamera(38,1,.1,60);
-  const rt=()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4});
+  const rt=()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:2});
   const A=rt(),B=rt();
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({vertexShader:POS_V,fragmentShader:POS_F,depthTest:false,depthWrite:false,
     uniforms:{tA:{value:A.texture},tB:{value:B.texture},res:{value:new T.Vector2(1,1)},t:{value:0},pix:{value:26},frente:{value:-.1},de:{value:1},para:{value:1},expo:{value:1.45},po:{value:.5},corFaixa:{value:new T.Color("#F5C518")}}}));
@@ -42,7 +42,7 @@ function iniciar(el,T){
 
   /* Tamanho: acompanha o painel; pixel ratio limitado para manter 60 quadros */
   let W=1,H=1;const base=new T.Vector3(),olhar=new T.Vector3();
-  const medir=()=>{W=el.clientWidth;H=el.clientHeight;const pr=Math.min(1.5,devicePixelRatio||1);ren.setPixelRatio(pr);ren.setSize(W,H,false);
+  const medir=()=>{W=el.clientWidth;H=el.clientHeight;const pr=Math.min(1.25,devicePixelRatio||1);ren.setPixelRatio(pr);ren.setSize(W,H,false);
     cv.style.width=W+"px";cv.style.height=H+"px";A.setSize(W*pr,H*pr);B.setSize(W*pr,H*pr);U.res.value.set(W*pr,H*pr);
     const asp=W/H;cam.aspect=asp;cam.fov=asp<.9?62:asp<1.3?54:50;cam.updateProjectionMatrix();
     /* Tela em pé: a câmera procura o Diego e a Amora */

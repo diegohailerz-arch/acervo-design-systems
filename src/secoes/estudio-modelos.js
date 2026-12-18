@@ -113,7 +113,6 @@ function montar(T){
   caixa(.3,.32,.01,M("#1b1b20",{r:.4,m:.4}),0,.45,.366,fl);
   [-.06,.06].forEach(x=>semAresta.add(add(new T.PlaneGeometry(.035,.05),new T.MeshBasicMaterial({color:new T.Color("#ff3b2f").multiplyScalar(1.8)}),x,.5,.373,fl)));
   const luzF=new T.PointLight("#ffc23a",3.2,3.4,2);luzF.position.set(0,1.2,.8);fl.add(luzF);
-  const luzT=new T.PointLight("#8fa0ff",1.4,2,2);luzT.position.set(0,1.4,.5);fl.add(luzT);
 
   /* Porta de vidro com a placa dos andares */
   const porta=grupo(.35,0,-4.94);

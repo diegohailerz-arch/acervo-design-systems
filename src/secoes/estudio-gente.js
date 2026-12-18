@@ -1,89 +1,132 @@
 /* ---------- Estúdio 3D: Diego e Amora (referências: fotos dele e da Amora; pose e clima dos personagens da basement.studio) ----------
-   Diego: sentado na arquibancada, curvado, fumando: a brasa acende no trago e a fumaça sobe e sai da boca. Boné creme, camiseta preta
-   com manga, calça cargo bege larga, tênis cinza. Faz "hang loose" com as duas mãos quando o mouse passa por cima e às vezes sozinho.
-   Amora: filhote preta deitada de cabeça erguida, orelhas caídas, queixo claro, olhos castanhos, correntinha prateada; acompanha com
-   a cabeça a bola de Animações (K.bola, de estudio-moveis.js). Tecidos e pelo com textura de ruído para não parecerem plástico.
+   Modelagem por superfícies contínuas: braços, pernas, tronco da Amora e rabo são tubos que afinam ao longo de uma curva suave
+   (tubo()), em vez de cápsulas emendadas. Rosto esculpido a partir de uma esfera deformada. Tecido e pelo com brilho de veludo (sheen).
+   Diego: sentado na arquibancada, curvado, fumando (brasa acende no trago, fumaça sobe e sai da boca). Boné creme, camiseta preta,
+   calça cargo bege larga, tênis cinza. Faz "hang loose" com a mão esquerda no hover e às vezes sozinho.
+   Amora: filhote preta deitada de cabeça erguida, orelhas caídas, queixo claro, olhos castanhos, correntinha prateada; segue a bola
+   de Animações (K.bola) com a cabeça; hover inclina a cabeça e levanta as orelhas; clique: corações, e a cada três cliques late.
    Cada função recebe o kit de estudio-modelos.js e devolve {atualiza(t, dt, estado)}; a Amora também devolve afagar(t). */
 (()=>{
-const lerp=(a,b,k)=>a+(b-a)*k;
+const lerp=(a,b,k)=>a+(b-a)*k,suave=x=>x*x*(3-2*x);
 /* Textura de ruído fino (trama de tecido ou pelo), compartilhada */
 let ruido=null;
 const trama=T=>{if(ruido)return ruido;const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),d=g.createImageData(128,128);
   for(let i=0;i<d.data.length;i+=4){const y=(i/4/128)|0,v=200+Math.random()*55-(y%3===0?18:0);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);
   ruido=new T.CanvasTexture(c);ruido.wrapS=ruido.wrapT=T.RepeatWrapping;ruido.repeat.set(3,3);ruido.colorSpace=T.SRGBColorSpace;return ruido};
 
+/* Tubo afunilado: superfície contínua ao longo de uma curva Catmull-Rom pelos pontos, com o raio interpolado entre `raios`
+   e tampas redondas. atualizar(pontos) refaz os vértices (para braços que se mexem). */
+function tubo(T,pai,pts,raios,mat,segL=26,segR=16){
+  const n=(segL+1)*(segR+1),pos=new Float32Array(n*3),idx=[];
+  for(let i=0;i<segL;i++)for(let j=0;j<segR;j++){const a=i*(segR+1)+j,b=a+segR+1;idx.push(a,a+1,b,b,a+1,b+1)}
+  const geo=new T.BufferGeometry();geo.setAttribute("position",new T.BufferAttribute(pos,3));geo.setIndex(idx);
+  const malha=new T.Mesh(geo,mat);malha.castShadow=malha.receiveShadow=true;pai.add(malha);
+  const tampa=()=>{const c=new T.Mesh(new T.SphereGeometry(1,18,12),mat);c.castShadow=true;pai.add(c);return c},t0=tampa(),t1=tampa();
+  const curva=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)),false,"centripetal");
+  const raio=u=>{const f=u*(raios.length-1),i=Math.min(raios.length-2,Math.floor(f));return lerp(raios[i],raios[i+1],suave(f-i))};
+  const P=new T.Vector3(),Tg=new T.Vector3(),N=new T.Vector3(),B=new T.Vector3(),ref=new T.Vector3();
+  function atualizar(novos){
+    if(novos)novos.forEach((p,i)=>curva.points[i].set(...p));
+    /* Moldura que gira pouco: normal inicial perpendicular à tangente, depois transportada ao longo da curva */
+    curva.getTangentAt(0,Tg);ref.set(0,1,0);if(Math.abs(Tg.dot(ref))>.9)ref.set(1,0,0);N.crossVectors(Tg,ref).normalize();
+    for(let i=0;i<=segL;i++){const u=i/segL;curva.getPointAt(u,P);curva.getTangentAt(u,Tg);B.crossVectors(Tg,N).normalize();N.crossVectors(B,Tg).normalize();
+      const r=raio(u);for(let j=0;j<=segR;j++){const v=j/segR*Math.PI*2,c=Math.cos(v),s=Math.sin(v),k=(i*(segR+1)+j)*3;
+        pos[k]=P.x+r*(c*N.x+s*B.x);pos[k+1]=P.y+r*(c*N.y+s*B.y);pos[k+2]=P.z+r*(c*N.z+s*B.z)}}
+    geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();geo.computeBoundingBox();
+    t0.position.copy(curva.getPointAt(0));t0.scale.setScalar(raios[0]*.98);t1.position.copy(curva.getPointAt(1));t1.scale.setScalar(raios[raios.length-1]*.98);
+  }
+  atualizar();return{malha,atualizar,partes:[malha,t0,t1]};
+}
+/* Esfera esculpida: f(v) recebe o vértice unitário e devolve a escala [x,y,z] daquele ponto */
+function esculpir(T,raio,f,seg=40){const g=new T.SphereGeometry(raio,seg,Math.round(seg*.75)),p=g.attributes.position,v=new T.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).divideScalar(raio);const[a,b,c]=f(v);p.setXYZ(i,v.x*raio*a,v.y*raio*b,v.z*raio*c)}g.computeVertexNormals();return g}
+
 function diego(K){
-  const{T,M,add,caixa,grupo,osso,esfera,alvo,semAresta}=K,tx=trama(T);
-  const tecido=(c,r=.95)=>{const m=M(c,{r});m.map=tx;return m};
-  const pele=M("#c48f6a",{r:.55}),camis=tecido("#17171a"),cargo=tecido("#bea67b"),bolso=tecido("#a99168"),tenisM=tecido("#868b92",.75),
-    sola=M("#ebe7df",{r:.6}),bone=tecido("#e8dfcb",.85),logo=M("#2b3552",{r:.6}),cabelo=M("#17110d",{r:.8}),olho=M("#0e0907",{r:.12}),
-    branco=M("#f1ede6",{r:.3}),sobr=M("#1a120d",{r:.9});
+  const{T,add,caixa,grupo,esfera,alvo,semAresta}=K,tx=trama(T);
+  const fisico=(cor,o={})=>new T.MeshPhysicalMaterial({color:cor,roughness:o.r??.85,metalness:0,sheen:o.sh??0,sheenRoughness:.6,sheenColor:new T.Color(o.shc||"#888"),clearcoat:o.cc??0,clearcoatRoughness:.6,map:o.map||null});
+  const pele=fisico("#c8946e",{r:.5,sh:.35,shc:"#ffd2b0",cc:.15}),camis=fisico("#151518",{r:.95,sh:1,shc:"#4a4a55",map:tx}),
+    cargo=fisico("#bfa77b",{r:.95,sh:.8,shc:"#e9dcc0",map:tx}),costura=fisico("#a58e66",{r:.95,sh:.6,map:tx}),tenisM=fisico("#8a8f97",{r:.7,sh:.4,map:tx}),
+    sola=fisico("#efebe3",{r:.55}),bone=fisico("#eae2cf",{r:.9,sh:.9,shc:"#ffffff",map:tx}),logo=fisico("#2b3552",{r:.6}),cabelo=fisico("#16100c",{r:.75,sh:.5}),
+    escuro=fisico("#120c08",{r:.2,cc:1}),branco=fisico("#f3efe8",{r:.35}),sobr=fisico("#1a120d",{r:.9}),boca=fisico("#8a4a3c",{r:.6});
   const g=alvo(grupo(-3.92,.9,1.25),"Diego","Oi! Quem faz o acervo","#sobre");g.rotation.y=Math.PI/2-.35;
   const corpo=grupo(0,0,0,g);
-  /* Quadril, coxas para a frente e abertas, canelas descendo até o degrau de baixo */
-  osso([-.12,.09,-.02],[.12,.09,-.02],.13,cargo,corpo);
-  [-1,1].forEach(s=>{osso([s*.11,.09,0],[s*.17,.13,.42],.095,cargo,corpo);osso([s*.17,.13,.44],[s*.2,-.36,.5],.088,cargo,corpo);
-    const b=caixa(.04,.12,.13,bolso,s*.245,.12,.24,corpo);b.rotation.y=s*.12;
-    const tn=grupo(s*.21,-.42,.57,corpo);caixa(.11,.075,.27,tenisM,0,0,0,tn);caixa(.12,.03,.28,sola,0,-.045,0,tn);caixa(.085,.035,.09,sola,0,.025,.07,tn)});
-  /* Tronco em torno (peito largo, cintura fina), curvado para a frente */
-  const tronco=grupo(0,.12,-.02,corpo);tronco.rotation.x=.42;
-  const perfil=[[.001,0],[.14,0],[.15,.08],[.165,.22],[.19,.36],[.2,.44],[.17,.5],[.09,.54],[.001,.55]].map(([x,y])=>new T.Vector2(x,y));
-  const torso=add(new T.LatheGeometry(perfil,24),camis,0,0,0,tronco);torso.scale.set(1.12,1,.72);
-  /* Cabeça: rosto, queixo, nariz, orelhas, sobrancelhas, olhos, sorriso; cabelo curto; boné com aba e logo */
-  const pesc=grupo(0,.53,.02,tronco);osso([0,0,0],[0,.08,.01],.048,pele,pesc);
-  const cab=grupo(0,.1,.02,pesc);cab.rotation.x=.25;
-  esfera(.098,pele,0,.06,0,cab,[.9,1.08,.97]);esfera(.07,pele,0,.0,.03,cab,[.95,.8,.95]);
-  const nariz=add(new T.ConeGeometry(.017,.045,10),pele,0,.05,.098,cab);nariz.rotation.x=Math.PI/2-.3;
-  [-1,1].forEach(s=>{esfera(.024,pele,s*.09,.055,-.005,cab,[.45,1,.8]);esfera(.009,olho,s*.033,.075,.085,cab);esfera(.003,branco,s*.033+.003,.078,.093,cab);
-    const sb=caixa(.03,.006,.008,sobr,s*.034,.098,.084,cab);sb.rotation.z=-s*.12});
-  const sorriso=add(new T.TorusGeometry(.024,.005,6,14,Math.PI),branco,0,.012,.085,cab);sorriso.rotation.z=Math.PI;
-  add(new T.SphereGeometry(.102,20,12,0,Math.PI*2,Math.PI*.34,Math.PI*.3),cabelo,0,.06,-.01,cab);
-  const copa=add(new T.SphereGeometry(.106,24,12,0,Math.PI*2,0,Math.PI*.5),bone,0,.09,0,cab);copa.scale.set(1,.85,1.06);
-  const aba=add(new T.CylinderGeometry(.1,.1,.01,24,1,false,-Math.PI/2,Math.PI),bone,0,.094,.058,cab);aba.scale.set(.95,1,1.2);aba.rotation.x=.16;
-  caixa(.046,.024,.005,logo,0,.13,.1,cab).rotation.x=-.45;
-  /* Braços: ombro (manga curta), cotovelo e mão. Direito (s=-1, do lado da câmera) segura o cigarro; esquerdo apoia no joelho
-     e faz "hang loose" no hover */
-  const bracos=[-1,1].map(s=>{const omb=grupo(s*.2,.46,.0,tronco);
-    add(new T.CylinderGeometry(.062,.058,.13,14),camis,0,-.055,0,omb);
-    osso([0,-.1,0],[0,-.27,0],.043,pele,omb);
-    const cot=grupo(0,-.27,0,omb);osso([0,0,0],[0,-.22,0],.038,pele,cot);
-    const mao=grupo(0,-.25,0,cot);caixa(.07,.08,.03,pele,0,0,0,mao);caixa(.06,.05,.028,pele,0,-.055,.006,mao);
-    osso([-s*.035,.01,0],[-s*.08,-.015,.005],.011,pele,mao);osso([s*.025,-.03,0],[s*.04,-.105,0],.01,pele,mao);
-    omb.rotation.order="ZXY";cot.rotation.order="ZXY";return{s,omb,cot,mao}});
+  /* Quadril e pernas: tubos contínuos do quadril ao tornozelo, largos como calça cargo, com bolsos laterais */
+  tubo(T,corpo,[[-.15,.1,-.03],[0,.11,-.05],[.15,.1,-.03]],[.12,.15,.12],cargo,10,20);
+  [-1,1].forEach(s=>{
+    tubo(T,corpo,[[s*.11,.11,-.01],[s*.14,.13,.22],[s*.17,.14,.43],[s*.19,-.08,.49],[s*.21,-.36,.52]],[.118,.108,.094,.092,.088],cargo,30,18);
+    const b=caixa(.05,.13,.14,costura,s*.25,.12,.24,corpo);b.rotation.set(0,s*.14,-s*.08);
+    /* Tênis: corpo arredondado (tubo achatado), biqueira e sola clara */
+    const tn=grupo(s*.215,-.43,.56,corpo);const pe=grupo(0,0,0,tn);pe.scale.set(1,.62,1);
+    tubo(T,pe,[[0,0,-.08],[0,.01,.04],[0,0,.17]],[.052,.056,.046],tenisM,12,16);
+    caixa(.115,.028,.29,sola,0,-.035,.04,tn);caixa(.07,.02,.05,sola,0,.012,-.075,tn)});
+  /* Tronco: torno com peito mais largo que a cintura, gola e barra da camiseta, curvado para a frente */
+  const tronco=grupo(0,.12,-.02,corpo);
+  const perfil=[[.001,0],[.15,0],[.16,.02],[.155,.1],[.165,.22],[.19,.35],[.2,.43],[.18,.5],[.11,.545],[.06,.56],[.001,.56]].map(([x,y])=>new T.Vector2(x,y));
+  const torso=add(new T.LatheGeometry(perfil,36),camis,0,0,0,tronco);torso.scale.set(1.13,1,.74);
+  const gola=add(new T.TorusGeometry(.05,.009,8,24),camis,0,.55,.005,tronco);gola.rotation.x=Math.PI/2-.2;
+  /* Pescoço e cabeça esculpida: maxilar mais estreito, queixo, nuca cheia, rosto levemente achatado na frente */
+  const pesc=grupo(0,.53,.02,tronco);tubo(T,pesc,[[0,-.02,0],[0,.05,.005],[0,.1,.012]],[.05,.047,.046],pele,8,14);
+  const cab=grupo(0,.11,.02,pesc);
+  add(esculpir(T,.1,v=>{const mand=v.y<0?1-.24*Math.pow(-v.y,1.3):1,queixo=v.y<-.55&&v.z>0?1.08:1;return[.9*mand,1.13,(v.z>0?.98:1.06)*queixo]}),pele,0,.06,0,cab);
+  const nariz=esfera(.018,pele,0,.052,.098,cab,[.75,1.15,1.25]);esfera(.012,pele,0,.038,.104,cab,[1.4,.8,1]);
+  [-1,1].forEach(s=>{
+    const or=add(new T.TorusGeometry(.017,.008,8,16,Math.PI*1.3),pele,s*.092,.058,-.004,cab);or.rotation.set(0,s*Math.PI/2,-.6);
+    esfera(.0115,branco,s*.034,.074,.087,cab,[1.25,.8,.6]);esfera(.0072,escuro,s*.034,.074,.094,cab);
+    const sb=add(new T.CapsuleGeometry(.004,.022,4,8),sobr,s*.035,.094,.09,cab);sb.rotation.z=Math.PI/2-s*.12});
+  const sorriso=add(new T.TorusGeometry(.021,.0045,6,16,Math.PI),boca,0,.012,.094,cab);sorriso.rotation.set(-.25,0,Math.PI);
+  add(new T.SphereGeometry(.104,24,14,0,Math.PI*2,Math.PI*.36,Math.PI*.3),cabelo,0,.07,-.012,cab);
+  /* Boné: copa em gomos, botão no topo, aba curva com o logo */
+  const copa=add(new T.SphereGeometry(.108,32,16,0,Math.PI*2,0,Math.PI*.5),bone,0,.1,0,cab);copa.scale.set(1,.88,1.07);
+  esfera(.009,bone,0,.196,0,cab);
+  const aba=add(new T.SphereGeometry(.15,32,6,-Math.PI/2,Math.PI,Math.PI*.47,Math.PI*.06),bone,0,.112,.01,cab);aba.scale.set(.75,1,1.35);aba.rotation.x=.1;aba.material=bone;
+  caixa(.046,.024,.004,logo,0,.15,.106,cab).rotation.x=-.5;
+  /* Braços: o esqueleto (ombro, cotovelo, mão) são grupos invisíveis; a pele e a manga são tubos refeitos a cada quadro */
+  const v=new T.Vector3(),w=new T.Vector3();
+  const bracos=[-1,1].map(s=>{const omb=grupo(s*.205,.47,0,tronco),cot=grupo(0,-.27,0,omb),mao=grupo(0,-.245,0,cot);
+    omb.rotation.order="ZXY";cot.rotation.order="ZXY";
+    const braco=tubo(T,tronco,[[0,0,0],[0,-.1,0],[0,-.2,0],[0,-.3,0],[0,-.4,0]],[.052,.047,.041,.037,.033],pele,22,14);
+    const manga=tubo(T,tronco,[[0,.02,0],[0,-.06,0],[0,-.13,0]],[.068,.067,.064],camis,8,16);
+    braco.partes.concat(manga.partes).forEach(p=>semAresta.add(p));
+    /* Mão: palma arredondada, dedos dobrados, polegar e mindinho que se abrem no hang loose */
+    esfera(.036,pele,0,-.03,0,mao,[1,1.25,.55]);
+    const dedos=grupo(0,-.07,.012,mao);[-.018,-.006,.006].forEach(x=>esfera(.011,pele,s*x,0,0,dedos,[1,1.6,1]));
+    const pol=grupo(-s*.03,-.02,.008,mao);tubo(T,pol,[[0,0,0],[-s*.02,-.022,.01],[-s*.035,-.04,.012]],[.011,.01,.009],pele,6,10);
+    const min=grupo(s*.026,-.06,0,mao);tubo(T,min,[[0,0,0],[s*.004,-.03,.004],[s*.006,-.055,.006]],[.009,.0085,.008],pele,6,10);
+    return{s,omb,cot,mao,braco,manga,min}});
+  const local=o=>tronco.worldToLocal(o.getWorldPosition(v)).toArray();
+  const refazBraco=b=>{tronco.updateMatrixWorld(true);const S=local(b.omb),E=local(b.cot),W=local(b.mao),m=(a,c,k)=>a.map((x,i)=>lerp(x,c[i],k));
+    b.braco.atualizar([S,m(S,E,.5),E,m(E,W,.5),W]);b.manga.atualizar([S,m(S,E,.25),m(S,E,.45)])};
   /* Cigarro entre os dedos da mão direita: papel, filtro e brasa que acende no trago */
-  const mD=bracos[0].mao,cig=grupo(.0,-.06,.03,mD);cig.rotation.set(.3,0,1.35);
-  K.add(new T.CylinderGeometry(.0055,.0055,.06,8),M("#f3f0ea",{r:.7}),0,.03,0,cig);
-  K.add(new T.CylinderGeometry(.0058,.0058,.02,8),M("#c98a4b",{r:.7}),0,-.01,0,cig);
-  const brasaM=new T.MeshBasicMaterial({color:new T.Color("#ff6a1a")});const brasa=K.add(new T.SphereGeometry(.0065,10,8),brasaM,0,.062,0,cig);semAresta.add(brasa);
-  const luzB=new T.PointLight("#ff7a2a",.25,.6,2);brasa.add(luzB);
-  /* Fumaça: sprites macios que sobem da brasa (fio fino) e saem da boca depois do trago (baforada) */
+  const cig=grupo(0,-.065,.03,bracos[0].mao);cig.rotation.set(.3,0,1.35);
+  add(new T.CylinderGeometry(.0055,.0055,.06,8),fisico("#f3f0ea",{r:.7}),0,.03,0,cig);
+  add(new T.CylinderGeometry(.0058,.0058,.02,8),fisico("#c98a4b",{r:.7}),0,-.01,0,cig);
+  const brasaM=new T.MeshBasicMaterial({color:new T.Color("#ff6a1a")}),brasa=add(new T.SphereGeometry(.0065,10,8),brasaM,0,.062,0,cig);semAresta.add(brasa);
+  const luzB={intensity:0};
+  /* Fumaça: sprites macios na camada 2 (fora do modo Máquina) que sobem da brasa e saem da boca depois do trago */
   const fc=document.createElement("canvas");fc.width=fc.height=64;{const c=fc.getContext("2d"),gr=c.createRadialGradient(32,32,0,32,32,32);
     gr.addColorStop(0,"rgba(255,255,255,.9)");gr.addColorStop(.45,"rgba(255,255,255,.35)");gr.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=gr;c.fillRect(0,0,64,64)}
   const ft=new T.CanvasTexture(fc);
-  const fumaca=Array.from({length:70},()=>{const m=new T.SpriteMaterial({map:ft,color:"#cfd3da",transparent:true,depthWrite:false,opacity:0});const sp=new T.Sprite(m);sp.visible=false;sp.layers.set(2);K.cena.add(sp);
+  const fumaca=Array.from({length:70},()=>{const m=new T.SpriteMaterial({map:ft,color:"#cfd3da",transparent:true,depthWrite:false,opacity:0}),sp=new T.Sprite(m);sp.visible=false;sp.layers.set(2);K.cena.add(sp);
     return{sp,v:new T.Vector3(),vida:0,t0:0,ini:.02,fim:.2,op:.3}});
-  let prox=0;const pw=new T.Vector3(),boca=new T.Vector3();
-  const soltar=(p,v,vida,ini,fim,op,t)=>{const q=fumaca[prox++%fumaca.length];q.sp.position.copy(p);q.v.copy(v);q.vida=vida;q.t0=t;q.ini=ini;q.fim=fim;q.op=op;q.sp.visible=true};
+  let prox=0;const pw=new T.Vector3(),bocaW=new T.Vector3();
+  const soltar=(p,vel,vida,ini,fim,op,t)=>{const q=fumaca[prox++%fumaca.length];q.sp.position.copy(p);q.v.copy(vel);q.vida=vida;q.t0=t;q.ini=ini;q.fim=fim;q.op=op;q.sp.visible=true};
   let k=0,ultFio=0,trago=-9,baforou=true;
   return{atualiza(t,dt,st){
-    tronco.scale.y=1+Math.sin(t*1.9)*.008;
+    tronco.scale.y=1+Math.sin(t*1.9)*.007;
     const sozinho=t%16>12.5&&t%16<14.6,alvoK=st.foco==="Diego"||sozinho?1:0;k+=(alvoK-k)*Math.min(1,dt*6);
-    /* Trago a cada 7 s: a mão vai até a boca por 1,3 s, a brasa acende; meio segundo depois sai a baforada */
     if(t-trago>7){trago=t;baforou=false}
-    const pt=Math.min(1,(t-trago)/1.3),ida=pt<1?Math.sin(pt*Math.PI):0;
-    const[d,e]=bracos;
-    d.omb.rotation.x=lerp(-.62,-1.05,ida);d.omb.rotation.z=d.s*lerp(.22,.05,ida);
-    d.cot.rotation.x=lerp(-2.05,-2.55,ida);d.cot.rotation.z=d.s*lerp(-.25,-.55,ida);
-    e.omb.rotation.x=lerp(-.55,-.42,k);e.omb.rotation.z=e.s*lerp(.18,1.15,k);
-    e.cot.rotation.x=lerp(-1.25,0,k);e.cot.rotation.z=e.s*lerp(-.75,1.65+Math.sin(t*9)*.12*k,k);
-    tronco.rotation.x=lerp(.38,.18,k);
-    cab.rotation.x=lerp(.18+Math.sin(t*.5)*.03,-.12,Math.max(k,ida*.6));cab.rotation.y=lerp(Math.sin(t*.3)*.08,-.45,k);
+    const pt=Math.min(1,(t-trago)/1.3),ida=pt<1?Math.sin(pt*Math.PI):0,[d,e]=bracos;
+    d.omb.rotation.x=lerp(-.62,-1.05,ida);d.omb.rotation.z=d.s*lerp(.22,.05,ida);d.cot.rotation.x=lerp(-2.05,-2.55,ida);d.cot.rotation.z=d.s*lerp(-.25,-.55,ida);
+    e.omb.rotation.x=lerp(-.55,-.42,k);e.omb.rotation.z=e.s*lerp(.2,1.15,k);e.cot.rotation.x=lerp(-1.2,0,k);e.cot.rotation.z=e.s*lerp(-.7,1.65+Math.sin(t*9)*.12*k,k);
+    e.mao.rotation.y=lerp(0,-e.s*1.2,k);e.min.rotation.z=lerp(.9*e.s,0,k);
+    tronco.rotation.x=lerp(.4,.18,k);
+    cab.rotation.x=lerp(.16+Math.sin(t*.5)*.03,-.12,Math.max(k,ida*.6));cab.rotation.y=lerp(Math.sin(t*.3)*.08,-.45,k);
+    bracos.forEach(refazBraco);
     const forte=ida>.5?1:0;brasaM.color.setRGB(1,.35+.25*forte+.08*Math.sin(t*13),.08);luzB.intensity=.25+.9*forte;
-    /* Fio de fumaça da brasa e baforada da boca */
     brasa.getWorldPosition(pw);
     if(t-ultFio>.09){ultFio=t;soltar(pw,new T.Vector3((Math.random()-.5)*.02,.16+Math.random()*.05,(Math.random()-.5)*.02),2.6,.015,.16,.28,t)}
-    if(!baforou&&t-trago>1.8){baforou=true;cab.localToWorld(boca.set(0,.01,.11));const fr=new T.Vector3(0,0,1).applyQuaternion(cab.getWorldQuaternion(new T.Quaternion()));
-      for(let i=0;i<14;i++)soltar(boca,fr.clone().multiplyScalar(.25+Math.random()*.2).add(new T.Vector3((Math.random()-.5)*.08,.05+Math.random()*.06,(Math.random()-.5)*.08)),2.2+Math.random(),.04,.38,.32,t+i*.04)}
+    if(!baforou&&t-trago>1.8){baforou=true;cab.localToWorld(bocaW.set(0,.012,.11));const fr=new T.Vector3(0,0,1).applyQuaternion(cab.getWorldQuaternion(new T.Quaternion()));
+      for(let i=0;i<14;i++)soltar(bocaW,fr.clone().multiplyScalar(.25+Math.random()*.2).add(new T.Vector3((Math.random()-.5)*.08,.05+Math.random()*.06,(Math.random()-.5)*.08)),2.2+Math.random(),.04,.38,.32,t+i*.04)}
     fumaca.forEach(q=>{if(!q.sp.visible)return;const a=(t-q.t0)/q.vida;if(a<0)return;if(a>=1){q.sp.visible=false;return}
       q.sp.position.addScaledVector(q.v,dt);q.v.multiplyScalar(1-dt*.6);q.v.x+=Math.sin(t*1.3+q.t0)*dt*.02;
       const sc=q.ini+(q.fim-q.ini)*Math.sqrt(a);q.sp.scale.set(sc,sc,1);q.sp.material.opacity=q.op*Math.min(1,a*6)*(1-a)});
@@ -91,37 +134,39 @@ function diego(K){
 }
 
 function amora(K){
-  const{T,M,add,grupo,osso,esfera,alvo}=K,tx=trama(T);
-  const pelo=M("#151517",{r:.5});pelo.map=tx;
-  const focinho=M("#0a0a0b",{r:.15}),creme=M("#cbb89c",{r:.85}),olho=M("#3a2212",{r:.05}),brilho=new T.MeshBasicMaterial({color:"#ffffff"}),
+  const{T,add,grupo,esfera,alvo}=K,tx=trama(T);
+  const pelo=new T.MeshPhysicalMaterial({color:"#141416",roughness:.6,sheen:.45,sheenRoughness:.5,sheenColor:new T.Color("#3c3c40"),map:tx});
+  const focinho=new T.MeshPhysicalMaterial({color:"#0a0a0b",roughness:.25,clearcoat:.8}),creme=new T.MeshPhysicalMaterial({color:"#8e7d66",roughness:.85,sheen:.6,sheenColor:new T.Color("#fff1dc")}),
+    olho=new T.MeshPhysicalMaterial({color:"#3a2212",roughness:.05,clearcoat:1}),brilho=new T.MeshBasicMaterial({color:"#ffffff"}),
     corrente=new T.MeshStandardMaterial({color:"#c9cdd3",metalness:.95,roughness:.28}),placa=new T.MeshStandardMaterial({color:"#cfd3d8",metalness:.9,roughness:.25});
-  const g=alvo(grupo(-1.75,0,1.95),"Amora","Clique para brincar",null);const BASE_Y=Math.PI/2-.55;g.rotation.y=BASE_Y;
-  /* Corpo em pose de esfinge: peito fundo, cintura mais fina, quadril com as patas de trás dobradas de lado */
+  const g=alvo(grupo(-1.75,0,1.95),"Amora","Clique para brincar",null);g.rotation.y=Math.PI/2-.55;
+  /* Corpo deitado em esfinge: um tubo contínuo da cauda ao peito (quadril largo, cintura fina, peito fundo) */
   const corpo=grupo(0,0,0,g);
-  osso([0,.2,.06],[0,.21,.24],.15,pelo,corpo);
-  osso([0,.17,-.3],[0,.18,.05],.12,pelo,corpo);
-  esfera(.14,pelo,0,.16,-.36,corpo,[1,.9,1]);
-  const pernas=[];
-  [-1,1].forEach(s=>{esfera(.11,pelo,s*.11,.12,-.33,corpo,[.55,.95,1.25]);
-    const pt=grupo(s*.14,.04,-.26,corpo);osso([0,0,0],[0,-.005,.21],.035,pelo,pt);esfera(.04,pelo,0,-.008,.23,pt,[1,.6,1.3]);pernas.push(pt);
-    const pf=grupo(s*.075,.13,.22,corpo);osso([0,0,0],[0,-.085,.28],.04,pelo,pf);esfera(.044,pelo,0,-.094,.31,pf,[1,.6,1.3]);pernas.push(pf)});
-  /* Pescoço erguido e cabeça em alerta */
+  tubo(T,corpo,[[0,.15,-.45],[0,.18,-.32],[0,.17,-.08],[0,.2,.12],[0,.27,.27]],[.09,.14,.115,.15,.11],pelo,32,22);
+  [-1,1].forEach(s=>{
+    /* Pata de trás dobrada de lado: coxa cheia e a pata deitada no chão */
+    esfera(.1,pelo,s*.105,.13,-.3,corpo,[.6,.95,1.25]);
+    tubo(T,corpo,[[s*.14,.07,-.32],[s*.15,.045,-.2],[s*.14,.035,-.04]],[.045,.036,.034],pelo,12,14);
+    esfera(.038,pelo,s*.14,.032,-.02,corpo,[1.05,.62,1.35]);
+    /* Pata da frente esticada para a frente */
+    tubo(T,corpo,[[s*.08,.17,.18],[s*.085,.08,.27],[s*.082,.045,.42],[s*.08,.038,.55]],[.052,.042,.036,.034],pelo,18,14);
+    esfera(.042,pelo,s*.08,.034,.58,corpo,[1.05,.6,1.35])});
+  /* Pescoço erguido, correntinha prateada com plaquinha */
   const pesc=grupo(0,.24,.24,g);
-  osso([0,0,0],[0,.16,.1],.075,pelo,pesc);
-  for(let i=0;i<22;i++){const a=i/22*Math.PI*2,elo=add(new T.TorusGeometry(.01,.0032,6,10),corrente,Math.cos(a)*.078,.07+Math.sin(a)*.078*.45,.05+Math.sin(a)*.078*.9,pesc);elo.rotation.set(1.1,a,i%2?Math.PI/2:0)}
-  esfera(.022,placa,0,.0,.13,pesc,[1,1.15,.3]);
+  tubo(T,pesc,[[0,0,0],[0,.09,.05],[0,.17,.1]],[.09,.08,.072],pelo,12,18);
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2,elo=add(new T.TorusGeometry(.0095,.003,6,10),corrente,Math.cos(a)*.083,.075+Math.sin(a)*.083*.45,.045+Math.sin(a)*.083*.9,pesc);elo.rotation.set(1.1,a,i%2?Math.PI/2:0)}
+  esfera(.022,placa,0,.0,.135,pesc,[1,1.15,.3]);
+  /* Cabeça esculpida (crânio mais largo atrás), focinho afunilado, nariz úmido, queixo claro, olhos com brilho, orelhas caídas */
   const cab=grupo(0,.2,.12,pesc);
-  esfera(.1,pelo,0,0,0,cab,[.92,.86,1.02]);
-  osso([0,-.02,.06],[0,-.04,.17],.048,pelo,cab);esfera(.026,focinho,0,-.03,.215,cab,[1.15,.85,1]);
-  esfera(.038,creme,0,-.075,.1,cab,[1,.5,1.4]);
-  [-1,1].forEach(s=>{esfera(.017,olho,s*.045,.025,.082,cab);esfera(.005,brilho,s*.045+.006,.032,.096,cab)});
-  const orelhas=[-1,1].map(s=>{const o=grupo(s*.075,.06,-.01,cab);esfera(.065,pelo,s*.02,-.065,0,o,[.3,1,.7]);o.rotation.z=s*.25;return o});
+  add(esculpir(T,.1,v=>[.92*(v.y<0?1-.12*-v.y:1),.86,v.z<0?1.06:1]),pelo,0,0,0,cab);
+  tubo(T,cab,[[0,.005,.04],[0,-.015,.11],[0,-.03,.17]],[.068,.055,.043],pelo,12,18);
+  esfera(.027,focinho,0,-.026,.218,cab,[1.2,.85,1]);
+  esfera(.03,creme,0,-.078,.095,cab,[1,.45,1.3]);
+  [-1,1].forEach(s=>{esfera(.018,olho,s*.046,.026,.082,cab);esfera(.0055,brilho,s*.046+.006,.033,.097,cab)});
+  const orelhas=[-1,1].map(s=>{const o=grupo(s*.075,.065,-.01,cab);const m=esfera(.07,pelo,s*.018,-.07,0,o,[.26,1,.72]);m.rotation.z=s*.1;o.rotation.z=s*.25;return o});
   /* Rabo deitado no chão, curvado para o lado */
-  const rabo=grupo(0,.12,-.48,g);const r1=grupo(0,0,0,rabo);osso([0,0,0],[.04,-.07,-.17],.026,pelo,r1);const r2=grupo(.04,-.07,-.17,r1);osso([0,0,0],[.12,-.03,-.12],.02,pelo,r2);
-  /* Comportamento de cachorro, tudo com molas (nada de acrobacia):
-     - parada: respira, pisca as orelhas de vez em quando e acompanha a bola com a cabeça
-     - hover: inclina a cabeça de lado ("hã?"), levanta as orelhas e abana o rabo
-     - clique: levanta a cabeça feliz com um pulinho do peito e corações; a cada três cliques, late */
+  const rabo=grupo(0,.13,-.46,g);tubo(T,rabo,[[0,0,0],[.02,-.06,-.12],[.09,-.09,-.22],[.18,-.1,-.26]],[.032,.026,.02,.014],pelo,16,12);
+  /* Comportamento de cachorro, tudo com molas: parada segue a bola; hover inclina a cabeça e levanta as orelhas; clique, corações e latido a cada três */
   const mola=(x,p)=>Mola.criar(x,p),yaw=mola(0,"soft"),pitch=mola(0,"soft"),tilt=mola(0,"pop"),orel=mola(0,"pop"),abana=mola(0,"soft"),peito=mola(0,"pop");
   let cliques=0,tC=-9,latindo=-9;const vb=new T.Vector3();
   return{afagar:t=>{cliques++;tC=t;peito.empurrar(1.6);if(cliques%3===0){latindo=t;return"latir"}return"carinho"},atualiza(t,dt,st){
