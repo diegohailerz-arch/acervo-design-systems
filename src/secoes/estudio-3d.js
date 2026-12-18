@@ -69,8 +69,8 @@ function iniciar(el,T){
   /* Número de cada seção na mesma ordem do trilho e da barra lateral */
   const NUM={};ROUTES.filter(([id])=>!["inicio","sobre"].includes(id)).forEach(([id],i)=>NUM["#"+id]=String(i+1).padStart(2,"0"));
   const caixaPinos=document.createElement("div");caixaPinos.className="st-pinos";el.appendChild(caixaPinos);
-  const pinos=alvos.map(g=>{const b=document.createElement("button");b.type="button";b.className="st-pino";const n=NUM[g.userData.rota];
-    b.innerHTML=`<i>${n||(g.userData.nome==="Amora"?"♥":"✦")}</i><span>${g.userData.nome}</span>`;b.setAttribute("aria-label",g.userData.rota?`Abrir ${g.userData.nome}`:g.userData.desc);
+  const pinos=alvos.filter(g=>NUM[g.userData.rota]).map(g=>{const b=document.createElement("button");b.type="button";b.className="st-pino";const n=NUM[g.userData.rota];
+    b.innerHTML=`<i></i><span>${n} ${g.userData.nome}</span>`;b.setAttribute("aria-label",g.userData.rota?`Abrir ${g.userData.nome}`:g.userData.desc);
     b.addEventListener("pointerenter",()=>{fixo=g;px.fixar(px.x);py.fixar(py.x)});b.addEventListener("pointerleave",()=>{fixo=null});b.addEventListener("focus",()=>{fixo=g});b.addEventListener("blur",()=>{fixo=null});
     b.addEventListener("click",e=>{e.stopPropagation();acionar(g)});caixaPinos.appendChild(b);return{g,b}});
   const v3=new T.Vector3();

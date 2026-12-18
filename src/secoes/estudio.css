@@ -15,16 +15,16 @@
 .st-status i{width:7px;height:7px;border-radius:50%;background:var(--st-amarelo);box-shadow:0 0 0 3px rgba(245,197,24,.22);animation:st-pulsa 2s ease-in-out infinite}
 @keyframes st-pulsa{50%{box-shadow:0 0 0 6px rgba(245,197,24,0)}}
 .st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-modo,.st-palco.indo .st-status,.st-palco.indo .st-dica,.st-palco.indo .st-sel{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
-/* Etiquetas fixas: número e nome de cada seção em cima do objeto */
+/* Marcadores: um ponto amarelo discreto por seção; o nome aparece no quadro de seleção ao passar o mouse */
 .st-pinos{position:absolute;inset:0;z-index:4;pointer-events:none}
-.st-pino{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:6px;translate:-50% -100%;
-  padding:3px 8px 3px 3px;border-radius:999px;background:rgba(10,10,12,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(var(--blur-medium));
-  font:500 11px var(--mono);color:#ececec;white-space:nowrap;will-change:transform;transition:background var(--duration-quick) var(--ease-smooth-out),color var(--duration-quick) var(--ease-smooth-out)}
-.st-pino i{font-style:normal;min-width:20px;height:18px;padding:0 4px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:var(--st-amarelo);font-size:10px}
-.st-pino:hover,.st-pino.on,.st-pino:focus-visible{background:var(--st-amarelo);color:var(--st-amarelo-tinta);border-color:var(--st-amarelo);outline:none}
-.st-pino:hover i,.st-pino.on i,.st-pino:focus-visible i{background:rgba(0,0,0,.12);color:var(--st-amarelo-tinta)}
+.st-pino{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:26px;height:26px;translate:-50% -50%;pointer-events:auto;cursor:pointer;display:grid;place-items:center;will-change:transform}
+.st-pino i{width:7px;height:7px;border-radius:50%;background:var(--st-amarelo);box-shadow:0 0 0 3px rgba(245,197,24,.18);opacity:.75;
+  transition:width var(--duration-fast) var(--mola-pop),height var(--duration-fast) var(--mola-pop),opacity var(--duration-quick) var(--ease-smooth-out)}
+.st-pino span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.st-pino:hover i,.st-pino.on i,.st-pino:focus-visible i{width:11px;height:11px;opacity:1;box-shadow:0 0 0 4px rgba(245,197,24,.3)}
+.st-pino:focus-visible{outline:2px solid var(--st-amarelo);outline-offset:1px;border-radius:50%}
 .st-pino[hidden]{display:none}
-.st-palco.aponta .st-pino:not(.on){opacity:.55}
+.st-palco.aponta .st-pino:not(.on) i{opacity:.3}
 .st-pilula{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--soft);
   font:600 13px var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--fg);transition:background var(--duration-quick) var(--ease-smooth-out),scale var(--duration-fast) var(--mola-pop)}
 .st-pilula:hover{background:var(--line)}
@@ -106,7 +106,7 @@
 .st-logo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 @media (max-width:860px){
-  .st-hud{padding:16px 16px 60px;flex-direction:column;gap:12px}.st-titulo p{font-size:13.5px}.st-pino span{display:none}.st-pino{padding:3px}.st-status{display:none}
+  .st-hud{padding:16px 16px 60px;flex-direction:column;gap:12px}.st-titulo p{font-size:13.5px}.st-status{display:none}
   .st-palco{height:clamp(380px,62vh,560px)}
   .st-dica{display:none}
   .st-card{height:300px;padding:22px}

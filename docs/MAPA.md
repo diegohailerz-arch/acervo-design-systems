@@ -344,7 +344,6 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 
 ## src/secoes/estudio.css (117 linhas)
 
-- `src/secoes/estudio.css:18` Etiquetas fixas: número e nome de cada seção em cima do objeto
 - `src/secoes/estudio.css:37` Painel 3D: sempre à noite, nos dois temas
 - `src/secoes/estudio.css:59` Tese estilo basement: frase enorme e parágrafo curto
 - `src/secoes/estudio.css:64` Trilho estilo Rauno: régua de traços e cards grandes na horizontal
