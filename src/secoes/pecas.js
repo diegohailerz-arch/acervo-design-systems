@@ -4,6 +4,7 @@
 const PECAS = DATA.pecas;
 const CATS_PF = ["Tipografia","Interface","Objetos","Viradas","Efeitos","Câmera","Fundos","Visuais","Molduras de app"].filter(c=>PECAS.some(p=>p.cat===c));
 const FUNCOES = ["Entrada","Saída","Emenda","Ênfase","Construção","Em repouso","Loop"].filter(f=>PECAS.some(p=>p.funcao.includes(f)));
+const MOMENTOS_GRUPOS = ["Gancho","Prova","Virada","Chamada final"].filter(g=>DATA.momentos.some(x=>x.grupo===g));
 let cat="Todas", fun="Todas", q="";
 const seg = n=>(n/30).toLocaleString("pt-BR",{maximumFractionDigits:1});
 const chips = (id,itens,atual,conta)=>`<div class="chips" id="${id}">${itens.map(t=>`<button class="chip ${t===atual?"on":""}" data-k="${esc(t)}">${esc(t)} <span style="opacity:.6">${conta(t)}</span></button>`).join("")}</div>`;
@@ -25,6 +26,9 @@ V.pecas = () => `<section class="sec">
     </div>
     <div class="count" id="pfCount"></div>
     <div id="pfLista"></div>
+    <h3 class="grouph" id="momentos">Momentos de launch film <small>${DATA.momentos.length}</small></h3>
+    <p class="lede pf-lede">Momentos estudados em filmes de lançamento feitos por motion designers, com o motivo de cada um funcionar, separados pelo papel no filme: gancho, prova, virada e chamada final. Do catálogo do ${ext("https://github.com/Tejashmakwana/motionmaxxing","motionmaxxing")} de Tejas Makwana (Apache-2.0), traduzido e adaptado; o próprio autor marca esse catálogo como não verificado.</p>
+    ${MOMENTOS_GRUPOS.map(g=>{const ms=DATA.momentos.filter(x=>x.grupo===g);return `<h3 class="grouph pf-sub">${esc(g)} <small>${ms.length}</small></h3><div class="grid">${ms.map(x=>`<div class="card"><span class="kind">${esc(g)}</span><h3>${esc(x.nome)}</h3><p>${esc(x.desc)}</p></div>`).join("")}</div>`}).join("")}
   </section>`;
 
 AFTER.pecas = () => {

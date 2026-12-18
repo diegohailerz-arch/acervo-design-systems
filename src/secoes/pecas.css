@@ -15,3 +15,5 @@
 .pf-pe a:hover{text-decoration:underline}
 .pf-tons{display:flex;flex-wrap:wrap;gap:4px}
 .pf-tons span{font-family:var(--mono);font-size:11px;background:var(--panel);border:1px solid var(--line);padding:2px 7px;border-radius:5px;color:var(--muted)}
+.pf-sub{font-size:16px;color:var(--muted)}
+#momentos{margin-top:48px;font-size:24px}

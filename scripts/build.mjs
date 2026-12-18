@@ -14,6 +14,8 @@ const data = {
   checklist: read("checklist.json"),
   videos: read("videos.json"),
   pecas: read("pecas.json"),
+  tempos: read("tempos.json"),
+  momentos: read("momentos.json"),
   audio: read("audio.json"),
   sons: read("sons.json"),
   trilhaElementos: read("trilha-elementos.json"),
@@ -21,7 +23,7 @@ const data = {
 };
 
 // Validação mínima: campos obrigatórios e URLs absolutas
-const req = { sistemas: ["empresa", "nome", "cat", "cor", "site", "plataformas"], diretorios: ["nome", "url", "tipo", "desc"], componentes: ["nome", "aka", "desc", "glifo"], portais: ["nome", "url", "grupo", "desc"], checklist: ["titulo", "itens"], pecas: ["nome", "cat", "funcao", "tom", "quadros", "resumo", "usar", "arq"], audio: ["nome", "url", "tipo", "desc"], sons: ["id", "nome", "uso", "notas"], trilhaElementos: ["id", "nome", "uso", "sala", "camadas"], trilhaCues: ["id", "nome", "dur", "desc", "eventos"], videos: ["id", "titulo", "empresa", "data", "dur", "formato", "mux", "post", "views", "curtidas", "cats", "creditos", "caps", "brief"] };
+const req = { sistemas: ["empresa", "nome", "cat", "cor", "site", "plataformas"], diretorios: ["nome", "url", "tipo", "desc"], componentes: ["nome", "aka", "desc", "glifo"], portais: ["nome", "url", "grupo", "desc"], checklist: ["titulo", "itens"], pecas: ["nome", "cat", "funcao", "tom", "quadros", "resumo", "usar", "arq"], tempos: ["movimento", "duracao", "curva", "token", "nota", "fonte"], momentos: ["nome", "grupo", "desc"], audio: ["nome", "url", "tipo", "desc"], sons: ["id", "nome", "uso", "notas"], trilhaElementos: ["id", "nome", "uso", "sala", "camadas"], trilhaCues: ["id", "nome", "dur", "desc", "eventos"], videos: ["id", "titulo", "empresa", "data", "dur", "formato", "mux", "post", "views", "curtidas", "cats", "creditos", "caps", "brief"] };
 const cats = new Set(["big", "saas", "fin", "cons", "midia", "gov", "oss"]);
 const errors = [];
 for (const [k, rows] of Object.entries(data)) rows.forEach((r, i) => {
