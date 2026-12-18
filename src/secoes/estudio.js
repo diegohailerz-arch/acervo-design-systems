@@ -19,12 +19,15 @@ V.inicio=()=>{
   const secs=ROUTES.filter(([id])=>DESC[id]),pop=[...SYS.filter(s=>s.destaque),...SYS.filter(s=>!s.destaque&&["big","saas"].includes(s.cat))].slice(0,24);
   return `
   <section class="st-inicio">
-    <header class="st-topo">
-      <h1 class="st-marca">Didi's Design Systems <span>Archive</span></h1>
-      <p class="st-frase">Um arquivo vivo de design systems, componentes, motion e som, montado para quem desenha produto.</p>
-      <div class="st-acoes"><button class="st-pilula" id="stBuscar" type="button">Buscar <kbd>Ctrl K</kbd></button><a class="st-pilula forte" href="#sistemas">Explorar <span>${SYS.length}</span></a></div>
-    </header>
-    <div class="st-palco" id="estudio" role="img" aria-label="Estúdio 3D do acervo: Diego sentado na arquibancada com o laptop, a cachorra Amora deitada com a coleira amarela, a estante de design systems, o fliperama, a parede de TVs e o letreiro ARCHIVE">
+    <div class="st-palco" id="estudio">
+      <div class="st-hud">
+        <div class="st-titulo">
+          <h1>Didi's Design Systems <span>Archive</span></h1>
+          <p>Um estúdio com ${secs.length} seções de design systems, componentes, motion e som. Cada objeto abre uma.</p>
+        </div>
+        <div class="st-acoes"><button class="st-pilula" id="stBuscar" type="button">Buscar <kbd>Ctrl K</kbd></button><a class="st-pilula forte" href="#sistemas">Explorar <span>${SYS.length}</span></a></div>
+      </div>
+      <p class="st-status"><i></i>Diego no estúdio · Amora de viseira</p>
       <div class="st-sel" hidden><span class="st-tag"></span><i></i><i></i><i></i><i></i></div>
       <div class="st-falha" hidden><span>ARCHIVE</span><p>Não deu para carregar o estúdio 3D agora. O resto da página funciona normalmente.</p></div>
       <div class="st-modo" role="group" aria-label="Como ver o estúdio"><button type="button" data-m="humano" aria-pressed="true">Humano</button><button type="button" data-m="maquina" aria-pressed="false">Máquina</button></div>
@@ -91,6 +94,9 @@ AFTER.inicio=()=>{
 /* Trilho estilo Rauno: cards na horizontal, régua de traços em cima marca o card da vez; clique num traço leva até ele */
 function trilho(){
   const box=$("#stCards"),traços=[...document.querySelectorAll(".st-regua button")],cards=[...box.children];
+  /* Os cards também abrem a seção com a passagem em pixels */
+  cards.forEach(c=>c.addEventListener("click",e=>{if(!window.acervoPassagem||e.ctrlKey||e.metaKey)return;e.preventDefault();
+    acervoPassagem.ir("#"+c.dataset.r,c.querySelector("h3").textContent,c.querySelector(".st-num").textContent)}));
   const marca=()=>{const meio=box.scrollLeft+box.clientWidth*.35;let i=cards.findIndex(c=>c.offsetLeft+c.offsetWidth>meio);if(i<0)i=cards.length-1;
     traços.forEach((t,j)=>{t.classList.toggle("on",j===i);t.setAttribute("aria-selected",String(j===i))})};
   box.addEventListener("scroll",marca,{passive:true});marca();

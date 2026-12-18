@@ -62,7 +62,7 @@ function montar(T){
   for(let i=1;i<passos;i+=3){const x=x0+(i+.5)*(x1-x0)/passos;caixa(.025,.95,.025,mat.aco,x,(i+1)*alt/passos+.47,-3.74)}
 
   /* Estante de madeira com LED quente, até o teto, cheia de livros nas cores dos design systems */
-  const est=alvo(grupo(-6.75,0,0),"Estante",`${typeof SYS!=="undefined"?SYS.length:138} design systems`,"#sistemas");
+  const est=alvo(grupo(-6.75,0,0),"Sistemas",`Estante: um livro por design system`,"#sistemas");
   const cols=9,lin=8,z0=-4.7,larg=.82,y0=1.5,altL=.72;
   caixa(.06,lin*altL+.1,cols*larg,mat.fundoEst,-.2,y0+lin*altL/2,z0+cols*larg/2,est);
   for(let c=0;c<=cols;c++)caixa(.45,lin*altL+.04,.04,mat.madeira,0,y0+lin*altL/2,z0+c*larg,est);
@@ -85,7 +85,7 @@ function montar(T){
   [[4.3,0,.225],[3.3,.45,.675],[2.3,.9,1.125]].forEach(([w,,y],i)=>caixa(w,.45,3.9,mat.degrau,-6.95+w/2,y,1.6));
 
   /* Fliperama embaixo da escada */
-  const fl=alvo(grupo(-2.55,0,-4.35),"Fliperama","Laboratório: bibliotecas ao vivo","#laboratorio");
+  const fl=alvo(grupo(-2.55,0,-4.35),"Laboratório","Fliperama: bibliotecas ao vivo","#laboratorio");
   caixa(.72,1.8,.7,mat.plastico,0,.9,0,fl);
   const scrF=tela(128,104,(g,t)=>{g.fillStyle="#05050a";g.fillRect(0,0,128,104);
     for(let i=0;i<26;i++){const y=(i*37+t*30*(1+i%3))%104;g.fillStyle=i%4?"#3b3b55":"#9aa6ff";g.fillRect((i*53)%128,y,1,1+i%2)}
@@ -101,7 +101,7 @@ function montar(T){
   [-.37,.37].forEach(x=>{const f=caixa(.02,1.7,.02,new T.MeshBasicMaterial({color:new T.Color("#F5C518").multiplyScalar(1.6)}),x,.9,.34,fl);semAresta.add(f)});
 
   /* Porta de vidro com a placa dos andares */
-  const porta=alvo(grupo(.9,0,-4.94),"Placa dos andares","Componentes e padrões","#componentes");
+  const porta=alvo(grupo(.9,0,-4.94),"Transições","A porta: trocas de tela e de estado","#transicoes");
   caixa(1.9,2.95,.08,mat.aco,0,1.475,0,porta);caixa(1.7,2.75,.04,mat.vidro,0,1.45,.05,porta);
   const placa=tela(256,256,(g)=>{g.clearRect(0,0,256,256);g.fillStyle="#f1f1f1";g.font="600 44px Geist, sans-serif";g.fillText("2",30,70);g.fillText("1",30,170);
     g.font="13px 'Geist Mono', monospace";g.fillStyle="#cfcfcf";["Motion","Peças de filme","Estilos","Trilha sonora"].forEach((s,i)=>g.fillText(s,84,40+i*16));
@@ -116,11 +116,11 @@ function montar(T){
     g.font="64px Silkscreen, monospace";g.textAlign="center";g.textBaseline="middle";g.shadowColor="rgba(255,255,255,.9)";g.shadowBlur=18*liga;
     g.fillStyle=`rgba(255,255,255,${.95*liga})`;g.fillText("ARCHIVE",256,66);g.shadowBlur=0});
   const nm=new T.MeshBasicMaterial({map:neon.tx,transparent:true});nm.color.setScalar(2.2);
-  const ne=alvo(grupo(4.7,2.25,-4.9),"Letreiro","Sobre o acervo","#sobre");const np=add(new T.PlaneGeometry(2.8,.7),nm,0,0,0,ne);semAresta.add(np);
+  const ne=alvo(grupo(4.7,2.25,-4.9),"Sobre","Letreiro: o que é o acervo","#sobre");const np=add(new T.PlaneGeometry(2.8,.7),nm,0,0,0,ne);semAresta.add(np);
   const luzNeon=new T.PointLight("#dfe6ff",3.5,7,2);luzNeon.position.set(4.7,2.2,-4.2);cena.add(luzNeon);
 
   /* Parede de TVs passando os atos do campo de pixels */
-  const tvs=alvo(grupo(4.6,0,-4.05),"Parede de TVs","Motion: referências de animação","#motion");
+  const tvs=alvo(grupo(4.6,0,-4.05),"Motion","Parede de TVs: referências de animação","#motion");
   const ATOS=window.acervoAtos||[];
   [[-1.3,0,.86,.68,0],[-.38,0,.8,.62,1],[.5,0,.96,.74,2],[1.45,0,.78,.6,3],[-.9,.68,.74,.58,4],[.05,.62,.86,.66,0],[1.05,.74,.7,.54,2]].forEach(([x,y,w,h,a],i)=>{
     const b=grupo(x,y,0,tvs);b.rotation.y=(i%3-1)*.12;caixa(w,h,.55,mat.plastico,0,h/2,0,b);
@@ -129,48 +129,10 @@ function montar(T){
     const s=add(new T.PlaneGeometry(w*.8,h*.76),matTela(tl,1.35),0,h/2,.28,b);semAresta.add(s)});
   const luzTV=new T.PointLight("#8fa4ff",5,6,2);luzTV.position.set(4.6,1.1,-3);cena.add(luzTV);
 
-  /* Diego sentado na arquibancada com o laptop (de frente para +x) */
-  const diego=alvo(grupo(-3.92,.9,1.25),"Diego","Sobre o acervo","#sobre");diego.rotation.y=Math.PI/2-.35;
-  const corpo=grupo(0,0,0,diego);
-  osso([-.11,.1,0],[.11,.1,0],.13,mat.calca,corpo);
-  [-.1,.1].forEach(x=>{osso([x,.1,.02],[x,.12,.44],.085,mat.calca,corpo);osso([x,.12,.46],[x,-.36,.5],.07,mat.calca,corpo);
-    caixa(.11,.08,.27,mat.tenis,x,-.41,.56,corpo)});
-  const tronco=grupo(0,.16,0,corpo);
-  const torso=osso([0,.08,-.02],[0,.5,.06],.18,mat.camiseta,tronco);torso.scale.set(1.12,1,.8);
-  const cab=grupo(0,.66,.1,tronco);cab.rotation.x=.38;
-  osso([0,-.06,0],[0,.04,0],.055,mat.pele,cab);
-  esfera(.115,mat.pele,0,.14,.02,cab,[.92,1.05,1]);
-  const cabelo=add(new T.SphereGeometry(.122,20,12,0,Math.PI*2,0,Math.PI*.55),mat.cabelo,0,.15,0,cab);cabelo.scale.set(.95,1.05,1.05);cabelo.rotation.x=-.25;
-  [-.04,.04].forEach(x=>esfera(.012,mat.olho,x,.15,.12,cab));
-  const maos=[];
-  [-1,1].forEach(s=>{osso([s*.2,.46,.02],[s*.2,.2,.2],.058,mat.camiseta,tronco);osso([s*.2,.2,.2],[s*.11,.12,.42],.045,mat.pele,tronco);
-    maos.push(esfera(.042,mat.pele,s*.1,.11,.44,tronco,[1,.7,1.2]))});
-  const lap=grupo(0,.26,.38,corpo);caixa(.36,.022,.25,mat.aco,0,0,0,lap);
-  const tamp=grupo(0,.01,-.12,lap);tamp.rotation.x=-.32;caixa(.36,.24,.012,mat.aco,0,.12,0,tamp);
-  const scrL=tela(128,88,(g,t)=>{g.fillStyle="#0f1016";g.fillRect(0,0,128,88);g.fillStyle="#7C98FF";g.fillRect(10,10,40,6);
-    const k=(Math.sin(t*1.3)+1)/2;g.fillStyle=k>.5?"#7C98FF":"#333847";g.beginPath();g.roundRect(12,28,26,14,7);g.fill();g.fillStyle="#fff";g.beginPath();g.arc(19+k*12,35,5,0,7);g.fill();
-    g.fillStyle="#333847";g.fillRect(50,34,64,3);g.fillStyle="#E8E8EC";g.fillRect(50,34,64*(.3+.6*(Math.sin(t*.9)+1)/2),3);
-    for(let i=0;i<3;i++){g.fillStyle="#262a36";g.fillRect(12+i*38,54,32,24)}g.fillStyle="#F5C518";g.fillRect(12+(Math.floor(t)%3)*38,54,32,24)});
-  const sl=add(new T.PlaneGeometry(.33,.21),matTela(scrL,1.4),0,.12,.008,tamp);semAresta.add(sl);
-  const luzLap=new T.PointLight("#9fb2ff",.9,1.4,2);luzLap.position.set(0,.3,.28);diego.add(luzLap);
-
-  /* Amora: cachorra preta de pelo curto, deitada, com a coleira amarela (de frente para +z antes de girar) */
-  const amora=alvo(grupo(-1.75,0,1.95),"Amora","Clique para fazer carinho",null);amora.rotation.y=Math.PI/2-.55;
-  const barriga=grupo(0,0,0,amora);
-  const bod=osso([0,.17,-.36],[0,.2,.18],.165,mat.pelo,barriga);bod.scale.set(1.05,.92,1);
-  esfera(.15,mat.pelo,0,.25,.24,barriga,[1,1.05,1]);
-  [-1,1].forEach(s=>{esfera(.11,mat.pelo,s*.13,.14,-.3,barriga,[.7,1,1.25]);osso([s*.13,.06,-.22],[s*.12,.035,.02],.04,mat.pelo,barriga);
-    osso([s*.085,.1,.28],[s*.085,.045,.62],.043,mat.pelo,barriga);esfera(.048,mat.pelo,s*.085,.04,.65,barriga,[1,.65,1.25])});
-  const pesc=grupo(0,.34,.36,amora);
-  osso([0,-.06,-.04],[0,.06,.04],.085,mat.pelo,pesc);
-  const col=add(new T.TorusGeometry(.088,.022,10,28),mat.coleira,0,-.02,0,pesc);col.rotation.x=Math.PI/2-.5;
-  esfera(.024,new T.MeshStandardMaterial({color:"#d9b54a",metalness:.8,roughness:.3}),0,-.1,.08,pesc,[1,1,.35]);
-  const cabA=grupo(0,.1,.06,pesc);
-  esfera(.115,mat.pelo,0,.04,0,cabA,[.95,.9,1.05]);
-  osso([0,.0,.08],[0,-.02,.2],.055,mat.pelo,cabA);esfera(.03,mat.focinho,0,-.01,.255,cabA);
-  [-.045,.045].forEach(x=>esfera(.016,mat.olho,x,.07,.1,cabA));
-  const orelhas=[-1,1].map(s=>{const o=grupo(s*.075,.12,-.02,cabA);const e=add(new T.ConeGeometry(.045,.12,12),mat.pelo,0,-.03,0,o);e.scale.set(1,1,.45);o.rotation.z=s*2.55;o.rotation.x=-.15;return o});
-  const rabo=grupo(0,.17,-.5,amora);const r1=grupo(0,0,0,rabo);osso([0,0,0],[0,-.08,-.2],.03,mat.pelo,r1);const r2=grupo(0,-.08,-.2,r1);osso([0,0,0],[.04,-.06,-.18],.024,mat.pelo,r2);
+  /* Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js) */
+  const K={T,cena,M,mat,add,caixa,grupo,osso,esfera,tela,matTela,alvo,semAresta};
+  const gente=window.acervoEstudioGente,pDiego=gente.diego(K),pAmora=gente.amora(K);
+  const moveis=(window.acervoEstudioMoveis||[]).map(f=>f(K)).filter(Boolean);
 
   /* Luz: hemisfério baixo, LED quente da estante, janela fria com sombra, manchas de sol no chão */
   cena.add(new T.HemisphereLight("#667","#120c08",.7));
@@ -194,21 +156,13 @@ function montar(T){
   {const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(linhasExtras,3));const ls=new T.LineSegments(g,mat.linha);ls.layers.set(1);cena.add(ls)}
 
   /* Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira */
-  let carinho=-9,olharAmora=0;
   function anima(t,dt,st){
-    const resp=Math.sin(t*1.9);tronco.scale.y=1+resp*.008;tronco.position.y=.16+resp*.002;
-    cab.rotation.x=.38+Math.sin(t*.5)*.03-(st.mx!=null?.12:0);cab.rotation.y=st.mx!=null?st.mx*.35:Math.sin(t*.3)*.06;
-    maos.forEach((m,i)=>m.position.y=.11+Math.max(0,Math.sin(t*14+i*2.1))*.012*(Math.sin(t*.7)>-.3?1:0));
-    const rb=Math.sin(t*2.2)*.012;barriga.scale.y=1+rb;
-    const anim=t-carinho<2.5;const alvoOlhar=anim?.5:(st.perto?(st.mx||0)*.6:Math.sin(t*.23)*.25);olharAmora+=(alvoOlhar-olharAmora)*Math.min(1,dt*3);
-    pesc.rotation.y=olharAmora;pesc.rotation.x=anim?-.25:Math.sin(t*.4)*.05;
-    rabo.rotation.y=Math.sin(t*(anim?16:3))*(anim?.75:.18);r1.rotation.x=anim?-.4:0;
-    orelhas.forEach((o,i)=>o.rotation.x=-.2+(Math.sin(t*.9+i)>0.97?.35:0)+(anim?-.3:0));
+    pDiego.atualiza(t,dt,st);pAmora.atualiza(t,dt,st);moveis.forEach(m=>m(t,dt,st));
     for(let i=0;i<nP;i++){pp[i*3+1]+=dt*.04*(1+i%3);pp[i*3]+=Math.sin(t*.3+i)*dt*.02;if(pp[i*3+1]>5)pp[i*3+1]=0}pg.attributes.position.needsUpdate=true;
     if(st.quadro%2===0)telas.forEach(tl=>{if(tl.estatica)return;tl.desenha(tl.g,t);tl.tx.needsUpdate=true});
     luzTV.intensity=4.2+Math.sin(t*7.3)*.5+Math.sin(t*17.1)*.3;
   }
-  return{cena,alvos,anima,afagar:t=>{carinho=t}};
+  return{cena,alvos,anima,afagar:pAmora.afagar};
 }
 
 /* Um ato do campo de pixels desenhado numa tela de TV pequena (fósforo claro sobre preto, com linhas de varredura) */

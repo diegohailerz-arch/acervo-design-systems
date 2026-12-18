@@ -44,9 +44,9 @@ function iniciar(el,T){
   let W=1,H=1;const base=new T.Vector3(),olhar=new T.Vector3();
   const medir=()=>{W=el.clientWidth;H=el.clientHeight;const pr=Math.min(1.5,devicePixelRatio||1);ren.setPixelRatio(pr);ren.setSize(W,H,false);
     cv.style.width=W+"px";cv.style.height=H+"px";A.setSize(W*pr,H*pr);B.setSize(W*pr,H*pr);U.res.value.set(W*pr,H*pr);
-    const asp=W/H;cam.aspect=asp;cam.fov=asp<.9?62:asp<1.3?50:44;cam.updateProjectionMatrix();
+    const asp=W/H;cam.aspect=asp;cam.fov=asp<.9?64:asp<1.3?52:46;cam.updateProjectionMatrix();
     /* Tela em pé: a câmera procura o Diego e a Amora */
-    if(asp<.9){base.set(.2,2.3,7.4);olhar.set(-2.7,1.2,-.2)}else{base.set(3.6,2.35,8.4);olhar.set(.1,1.65,-1.6)}};
+    if(asp<.9){base.set(.4,2.6,8.2);olhar.set(-2.2,1.5,-.6)}else{base.set(4.1,3.05,9.9);olhar.set(.4,2.15,-1.6)}};
   const ro=new ResizeObserver(medir);ro.observe(el);medir();
 
   /* Câmera: entra de longe e encosta; o ponteiro dá paralaxe com mola */
@@ -57,40 +57,58 @@ function iniciar(el,T){
   function modo(m){if(m===modoAtual&&tTroca<0)return;de=modoAtual==="maquina"?1:0;para=m==="maquina"?1:0;modoAtual=m;tTroca=t}
   modoAtual="humano";de=1;para=0;tTroca=1.3;
 
-  /* Hover e clique */
+  /* Hover, etiquetas e clique */
   const ray=new T.Raycaster(),ptr=new T.Vector2(),sel=el.querySelector(".st-sel"),tag=el.querySelector(".st-tag");
-  let foco=null,mouse=null,dentro=false;const caixas=new Map();
+  let foco=null,fixo=null,mouse=null,indo=null;const caixas=new Map();
   const sx=Mola.criar(0,"settle"),sy=Mola.criar(0,"settle"),sw=Mola.criar(0,"settle"),sh=Mola.criar(0,"settle");
   const achar=o=>{while(o&&!alvos.includes(o))o=o.parent;return o};
-  const projetar=g=>{let b=caixas.get(g);if(!b||g.userData.nome==="Amora"||g.userData.nome==="Diego"){b=new T.Box3().setFromObject(g);caixas.set(g,b)}
-    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const v=new T.Vector3();
+  const caixa=g=>{let b=caixas.get(g);if(!b||g.userData.rota===null||g.userData.nome==="Diego"){b=new T.Box3().setFromObject(g);caixas.set(g,b)}return b};
+  const projetar=g=>{const b=caixa(g);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const v=new T.Vector3();
     for(let i=0;i<8;i++){v.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).project(cam);const X=(v.x+1)/2*W,Y=(1-v.y)/2*H;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
     return[Math.max(6,x0),Math.max(28,y0),Math.min(W-6,x1),Math.min(H-6,y1)]};
-  const mv=e=>{const r=el.getBoundingClientRect();mouse={x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)};dentro=true};
-  const sai=()=>{mouse=null;dentro=false};
-  /* O clique procura o objeto no ponto clicado (não depende do último hover) */
-  const clique=e=>{if(e.target.closest("button,a"))return;mv(e);ptr.set(mouse.x,mouse.y);ray.setFromCamera(ptr,cam);
-    const hit=ray.intersectObjects(alvos,true)[0],g=hit?achar(hit.object):null;if(!g)return;
+  /* Número de cada seção na mesma ordem do trilho e da barra lateral */
+  const NUM={};ROUTES.filter(([id])=>!["inicio","sobre"].includes(id)).forEach(([id],i)=>NUM["#"+id]=String(i+1).padStart(2,"0"));
+  const caixaPinos=document.createElement("div");caixaPinos.className="st-pinos";el.appendChild(caixaPinos);
+  const pinos=alvos.map(g=>{const b=document.createElement("button");b.type="button";b.className="st-pino";const n=NUM[g.userData.rota];
+    b.innerHTML=`<i>${n||(g.userData.nome==="Amora"?"♥":"✦")}</i><span>${g.userData.nome}</span>`;b.setAttribute("aria-label",g.userData.rota?`Abrir ${g.userData.nome}`:g.userData.desc);
+    b.addEventListener("pointerenter",()=>{fixo=g;px.fixar(px.x);py.fixar(py.x)});b.addEventListener("pointerleave",()=>{fixo=null});b.addEventListener("focus",()=>{fixo=g});b.addEventListener("blur",()=>{fixo=null});
+    b.addEventListener("click",e=>{e.stopPropagation();acionar(g)});caixaPinos.appendChild(b);return{g,b}});
+  const v3=new T.Vector3();
+  const posPinos=()=>pinos.forEach(({g,b})=>{if(g===fixo){b.classList.add("on");return}const bx=caixa(g);v3.set((bx.min.x+bx.max.x)/2,bx.max.y+.08,(bx.min.z+bx.max.z)/2).project(cam);
+    const X=(v3.x+1)/2*W,Y=(1-v3.y)/2*H,ok=v3.z<1&&X>14&&X<W-14&&Y>70&&Y<H-60;b.style.transform=`translate(${X}px,${Y}px)`;b.hidden=!ok;b.classList.toggle("on",foco===g)});
+  /* Clique: voo da câmera até o objeto e passagem em pixels para a seção */
+  function acionar(g){if(indo)return;
     if(g.userData.nome==="Amora"){Mo.afagar(t);try{window.acervoSom&&acervoSom.tocar("sucesso")}catch(err){}return}
-    if(g.userData.rota)location.hash=g.userData.rota};
+    const rota=g.userData.rota;if(!rota)return;
+    if(Mola.reduzir()||!window.acervoPassagem){location.hash=rota;return}
+    const b=caixa(g),c=b.getCenter(new T.Vector3()),tam=b.getSize(new T.Vector3()).length(),dir=cam.position.clone().sub(c).normalize();
+    indo={t0:t,de:cam.position.clone(),para:c.clone().add(dir.multiplyScalar(Math.max(1.3,tam*1.05))),olhar0:olharAtual.clone(),c};
+    el.classList.add("indo");setTimeout(()=>acervoPassagem.ir(rota,g.userData.nome,NUM[rota]||""),480)}
+  const mv=e=>{const r=el.getBoundingClientRect();mouse={x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)}};
+  const sai=()=>{mouse=null};
+  const clique=e=>{if(e.target.closest("button,a"))return;mv(e);ptr.set(mouse.x,mouse.y);ray.setFromCamera(ptr,cam);
+    const hit=ray.intersectObjects(alvos,true)[0],g=hit?achar(hit.object):null;if(g)acionar(g)};
   el.addEventListener("pointermove",mv);el.addEventListener("pointerleave",sai);el.addEventListener("click",clique);
+  const olharAtual=new T.Vector3();
 
   /* Laço */
   let t=0,ultimo=performance.now(),raf=0,vivo=true,naTela=true,q=0;
   function quadro(agora){
     const dt=Math.max(0,Math.min(.05,(agora-ultimo)/1000));ultimo=agora;t+=dt;q++;
     [px,py,dolly,pixel,sx,sy,sw,sh].forEach(m=>m.passo(dt));
-    px.alvo=mouse?mouse.x:0;py.alvo=mouse?mouse.y:0;
-    cam.position.set(base.x+px.x*.55+dolly.x*2.2,base.y+py.x*.3+dolly.x*1.1,base.z+dolly.x*3.4);cam.lookAt(olhar.x+px.x*.25,olhar.y+py.x*.12,olhar.z);
-    /* Hover a cada 2 quadros */
-    if(q%2===0){let novo=null;if(mouse){ptr.set(mouse.x,mouse.y);ray.setFromCamera(ptr,cam);const hit=ray.intersectObjects(alvos,true)[0];novo=hit?achar(hit.object):null}
+    if(!fixo){px.alvo=mouse&&!indo?mouse.x:0;py.alvo=mouse&&!indo?mouse.y:0}
+    if(indo){const p=Mola.t.clamp((t-indo.t0)/.85),e=Mola.t.io(p);cam.position.lerpVectors(indo.de,indo.para,e);olharAtual.lerpVectors(indo.olhar0,indo.c,Math.min(1,e*1.4));pixel.alvo=p>.5?18:1}
+    else{cam.position.set(base.x+px.x*.55+dolly.x*2.2,base.y+py.x*.3+dolly.x*1.1,base.z+dolly.x*3.4);olharAtual.set(olhar.x+px.x*.25,olhar.y+py.x*.12,olhar.z)}
+    cam.lookAt(olharAtual);
+    /* Hover a cada 2 quadros; a etiqueta sob o ponteiro tem prioridade */
+    if(q%2===0&&!indo){let novo=fixo;if(!novo&&mouse){ptr.set(mouse.x,mouse.y);ray.setFromCamera(ptr,cam);const hit=ray.intersectObjects(alvos,true)[0];novo=hit?achar(hit.object):null}
       if(novo!==foco){foco=novo;el.classList.toggle("aponta",!!foco);
         if(foco){const[x0,y0,x1,y1]=projetar(foco);if(sel.hidden){sx.fixar(x0);sy.fixar(y0);sw.fixar(x1-x0);sh.fixar(y1-y0)}sel.hidden=false;
-          tag.innerHTML=`<b>${foco.userData.nome}</b> ${foco.userData.desc}`}else sel.hidden=true}}
+          tag.innerHTML=`<b>${NUM[foco.userData.rota]?NUM[foco.userData.rota]+" ":""}${foco.userData.nome}</b> ${foco.userData.desc}`}else sel.hidden=true}}
     if(foco){const[x0,y0,x1,y1]=projetar(foco);sx.alvo=x0;sy.alvo=y0;sw.alvo=x1-x0;sh.alvo=y1-y0;
       sel.style.transform=`translate(${sx.x}px,${sy.x}px)`;sel.style.width=Math.max(10,sw.x)+"px";sel.style.height=Math.max(10,sh.x)+"px"}
-    const pAmora=alvos.find(a=>a.userData.nome==="Amora");
-    Mo.anima(t,dt,{mx:mouse?mouse.x:null,perto:foco===pAmora,quadro:q});
+    posPinos();
+    Mo.anima(t,dt,{mx:mouse?mouse.x:null,foco:foco?foco.userData.nome:null,quadro:q});
     /* Varredura entre os modos */
     const pt=Mola.t.clamp((t-tTroca)/1.5),varrendo=pt>0&&pt<1;
     U.frente.value=pt<=0?-.1:Mola.t.io(pt)*1.2-.08;U.de.value=de;U.para.value=para;U.t.value=t;U.pix.value=pixel.x;
