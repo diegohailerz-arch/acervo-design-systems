@@ -87,7 +87,7 @@ function montar(T){
   [[4.3,0,.225],[3.3,.45,.675],[2.3,.9,1.125]].forEach(([w,,y],i)=>caixa(w,.45,3.9,mat.degrau,-6.95+w/2,y,1.6));
 
   /* Fliperama embaixo da escada */
-  const fl=alvo(grupo(-2.55,0,-4.35),"Laboratório","Fliperama: bibliotecas ao vivo","#laboratorio");
+  const fl=grupo(-2.55,0,-4.35);
   caixa(.72,1.8,.7,mat.plastico,0,.9,0,fl);
   const scrF=tela(128,104,(g,t)=>{g.fillStyle="#05050a";g.fillRect(0,0,128,104);
     for(let i=0;i<26;i++){const y=(i*37+t*30*(1+i%3))%104;g.fillStyle=i%4?"#3b3b55":"#9aa6ff";g.fillRect((i*53)%128,y,1,1+i%2)}
@@ -103,7 +103,7 @@ function montar(T){
   [-.37,.37].forEach(x=>{const f=caixa(.02,1.7,.02,new T.MeshBasicMaterial({color:new T.Color("#F5C518").multiplyScalar(1.6)}),x,.9,.34,fl);semAresta.add(f)});
 
   /* Porta de vidro com a placa dos andares */
-  const porta=alvo(grupo(.9,0,-4.94),"Transições","A porta: trocas de tela e de estado","#transicoes");
+  const porta=grupo(.9,0,-4.94);
   caixa(1.9,2.95,.08,mat.aco,0,1.475,0,porta);caixa(1.7,2.75,.04,mat.vidro,0,1.45,.05,porta);
   const placa=tela(256,256,(g)=>{g.clearRect(0,0,256,256);g.fillStyle="#f1f1f1";g.font="600 44px Geist, sans-serif";g.fillText("2",30,70);g.fillText("1",30,170);
     g.font="13px 'Geist Mono', monospace";g.fillStyle="#cfcfcf";["Motion","Peças de filme","Estilos","Trilha sonora"].forEach((s,i)=>g.fillText(s,84,40+i*16));
@@ -118,7 +118,7 @@ function montar(T){
     g.font="64px Silkscreen, monospace";g.textAlign="center";g.textBaseline="middle";g.shadowColor="rgba(255,255,255,.9)";g.shadowBlur=18*liga;
     g.fillStyle=`rgba(255,255,255,${.95*liga})`;g.fillText("ARCHIVE",256,66);g.shadowBlur=0});
   const nm=new T.MeshBasicMaterial({map:neon.tx,transparent:true});nm.color.setScalar(2.2);
-  const ne=alvo(grupo(4.7,2.25,-4.9),"Sobre","Letreiro: o que é o acervo","#sobre");const np=add(new T.PlaneGeometry(2.8,.7),nm,0,0,0,ne);semAresta.add(np);
+  const ne=grupo(4.7,2.25,-4.9);const np=add(new T.PlaneGeometry(2.8,.7),nm,0,0,0,ne);semAresta.add(np);
   const luzNeon=new T.PointLight("#dfe6ff",3.5,7,2);luzNeon.position.set(4.7,2.2,-4.2);cena.add(luzNeon);
 
   /* Parede de TVs passando os atos do campo de pixels */

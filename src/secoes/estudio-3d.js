@@ -82,7 +82,7 @@ function iniciar(el,T){
     b.addEventListener("pointerenter",()=>{fixo=g;px.fixar(px.x);py.fixar(py.x)});b.addEventListener("pointerleave",()=>{fixo=null});b.addEventListener("focus",()=>{fixo=g});b.addEventListener("blur",()=>{fixo=null});
     b.addEventListener("click",e=>{e.stopPropagation();acionar(g)});caixaPinos.appendChild(b);return{g,b}});
   const v3=new T.Vector3();
-  const posPinos=()=>pinos.forEach(({g,b})=>{if(g===fixo){b.classList.add("on");return}const bx=caixa(g);v3.set((bx.min.x+bx.max.x)/2,bx.max.y+.08,(bx.min.z+bx.max.z)/2).project(cam);
+  const posPinos=()=>pinos.forEach(({g,b})=>{if(g===fixo){b.classList.add("on");return}const bx=caixa(g);v3.set((bx.min.x+bx.max.x)/2,bx.max.y-bx.min.y>2.5?(bx.min.y+bx.max.y)/2:bx.max.y+.08,(bx.min.z+bx.max.z)/2).project(cam);
     const X=(v3.x+1)/2*W,Y=(1-v3.y)/2*H,ok=v3.z<1&&X>14&&X<W-14&&Y>70&&Y<H-60;b.style.transform=`translate(${X}px,${Y}px)`;b.hidden=!ok;b.classList.toggle("on",foco===g)});
   /* Clique: voo da câmera até o objeto e passagem em pixels para a seção */
   function acionar(g){if(indo)return;

@@ -331,42 +331,30 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-modelos.js:161` função anima()
 - `src/secoes/estudio-modelos.js:171` função desenharAto()
 
-## src/secoes/estudio-moveis.js (118 linhas)
+## src/secoes/estudio-moveis.js (45 linhas)
 
 - `src/secoes/estudio-moveis.js:7` constante AMARELO
 - `src/secoes/estudio-moveis.js:11` Diretórios: fichário de biblioteca com gavetinhas e puxadores de latão
 - `src/secoes/estudio-moveis.js:17` Componentes: bancada com peças de interface em 3D (botão, switch, slider, checkbox, card)
-- `src/secoes/estudio-moveis.js:27` Vitrine: caixa de vidro com anéis de atividade girando
-- `src/secoes/estudio-moveis.js:35` Gráficos: painel na parede do mezanino com barras que sobem e descem
-- `src/secoes/estudio-moveis.js:42` Animações: bola que quica com achatamento e esticamento (os princípios da animação)
-- `src/secoes/estudio-moveis.js:49` Interações: pedestal com botão grande e chave que se aperta sozinha
-- `src/secoes/estudio-moveis.js:56` Peças de filme: câmera de cinema no tripé, com dois rolos, apontada para o Diego
-- `src/secoes/estudio-moveis.js:65` Estilos: cavalete com uma tela pintada pelos atos de pixel
-- `src/secoes/estudio-moveis.js:76` Áudio: toca-discos num móvel baixo, com o disco girando e o braço sobre ele
-- `src/secoes/estudio-moveis.js:84` Trilha sonora: caixa de som de palco com os alto-falantes pulsando, como na foto
-- `src/secoes/estudio-moveis.js:91` Checklist: mural de cortiça com fichas e vistos na parede do fundo
-- `src/secoes/estudio-moveis.js:99` Portais dev: anel de luz no topo da escada com um redemoinho de pontos
-- `src/secoes/estudio-moveis.js:107` Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play
+- `src/secoes/estudio-moveis.js:27` Animações: bola que quica com achatamento e esticamento (os princípios da animação)
+- `src/secoes/estudio-moveis.js:34` Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play
 
-## src/secoes/estudio.css (117 linhas)
+## src/secoes/estudio.css (86 linhas)
 
-- `src/secoes/estudio.css:36` Painel 3D: sempre à noite, nos dois temas
-- `src/secoes/estudio.css:59` Tese estilo basement: frase enorme e parágrafo curto
-- `src/secoes/estudio.css:64` Trilho estilo Rauno: régua de traços e cards grandes na horizontal
+- `src/secoes/estudio.css:6` Painel 3D: sempre à noite, nos dois temas
+- `src/secoes/estudio.css:11` Título sobre a cena, com um degradê escuro para a leitura
+- `src/secoes/estudio.css:17` Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção
+- `src/secoes/estudio.css:37` Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende
 
-## src/secoes/estudio.js (109 linhas)
+## src/secoes/estudio.js (81 linhas)
 
 - `src/secoes/estudio.js:6` constante THREE_URL
-- `src/secoes/estudio.js:7` constante DESC
-- `src/secoes/estudio.js:15` constante FORMAS
+- `src/secoes/estudio.js:8` constante CARTOES
 - `src/secoes/estudio.js:17` página #inicio
-- `src/secoes/estudio.js:18` Mural: os destaques primeiro, completando 24 com big tech e produto
-- `src/secoes/estudio.js:65` comportamento #inicio
-- `src/secoes/estudio.js:71` Contagens das seções de demonstração vêm da barra lateral (rotas.js conta os cards)
-- `src/secoes/estudio.js:74` 3D: janela de carregamento só na primeira visita da sessão
-- `src/secoes/estudio.js:95` função trilho()
-- `src/secoes/estudio.js:97` Os cards também abrem a seção com a passagem em pixels
-- `src/secoes/estudio.js:104` Roda do mouse na vertical vira rolagem horizontal enquanto houver card para os lados
+- `src/secoes/estudio.js:38` comportamento #inicio
+- `src/secoes/estudio.js:43` 3D: janela de carregamento só na primeira visita da sessão
+- `src/secoes/estudio.js:64` função trilho()
+- `src/secoes/estudio.js:76` Roda do mouse na vertical vira rolagem horizontal enquanto houver cartão para os lados
 
 ## src/secoes/gif.css (19 linhas)
 

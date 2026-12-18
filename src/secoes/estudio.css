@@ -1,116 +1,85 @@
-/* Página inicial: estúdio 3D, trilho de seções e mural (estudio.js). Prefixo st-
-   Amarelo da coleira da Amora como cor de destaque da página inicial */
-:root{--st-amarelo:#F5C518;--st-amarelo-tinta:#141414;--st-noite:#060608}
+/* Página inicial: estúdio 3D e faixa de cartões das seções principais (estudio.js). Prefixo st-
+   Amarelo como destaque da cena (pontos, ARCHIVE, modo ativo); os cartões seguem o papel claro do rauno.me nos dois temas */
+:root{--st-amarelo:#F5C518;--st-amarelo-tinta:#141414;--st-noite:#060608;--st-papel:#FBFBF9;--st-tinta:#141414;--st-tinta-2:#6B6B6B}
+.st-inicio{display:flex;flex-direction:column}
 
-/* Título, ações e status ficam sobre a cena, como na basement; um degradê escuro no topo garante a leitura */
-.st-inicio{display:flex;flex-direction:column;gap:14px}
-.st-hud{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:24px 26px 70px;
-  background:linear-gradient(to bottom,rgba(6,6,8,.92),rgba(6,6,8,.55) 55%,transparent);pointer-events:none;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
-.st-hud a,.st-hud button{pointer-events:auto}
-.st-titulo{display:flex;flex-direction:column;gap:10px;min-width:0}
-.st-titulo h1{margin:0;color:#f4f4f2;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.2vw,60px);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
-.st-titulo h1 span{display:block;font-family:var(--pixel);font-weight:400;letter-spacing:.01em;font-size:.82em;color:var(--st-amarelo);margin-top:.1em}
-.st-titulo p{margin:0;max-width:44ch;color:rgba(244,244,242,.72);font-size:15px;text-wrap:pretty}
-.st-status{position:absolute;left:20px;bottom:22px;z-index:5;margin:0;display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);color:rgba(255,255,255,.7)}
-.st-status i{width:7px;height:7px;border-radius:50%;background:var(--st-amarelo);box-shadow:0 0 0 3px rgba(245,197,24,.22);animation:st-pulsa 2s ease-in-out infinite}
-@keyframes st-pulsa{50%{box-shadow:0 0 0 6px rgba(245,197,24,0)}}
-.st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-modo,.st-palco.indo .st-status,.st-palco.indo .st-dica,.st-palco.indo .st-sel,.st-palco.indo .st-tag{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
-/* Marcadores: um ponto amarelo discreto por seção; o nome aparece na seleção ao passar o mouse */
+/* Painel 3D: sempre à noite, nos dois temas */
+.st-palco{position:relative;height:clamp(440px,calc(100vh - 92px),820px);border-radius:16px;overflow:hidden;background:var(--st-noite);cursor:crosshair;isolation:isolate}
+.st-palco.aponta{cursor:pointer}
+.st-tela{position:absolute;inset:0;display:block}
+
+/* Título sobre a cena, com um degradê escuro para a leitura */
+.st-hud{position:absolute;left:0;right:0;top:0;z-index:5;padding:28px 30px 90px;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(6,6,8,.85),rgba(6,6,8,.4) 60%,transparent);transition:opacity var(--duration-fast) var(--ease-smooth-out)}
+.st-titulo{margin:0;color:#f4f4f2;font-family:var(--display);font-weight:700;font-size:clamp(34px,4.6vw,66px);line-height:.92;letter-spacing:-.045em}
+.st-titulo span{display:block;font-family:var(--pixel);font-weight:400;letter-spacing:.01em;font-size:.8em;color:var(--st-amarelo);margin-top:.1em}
+
+/* Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção */
 .st-pinos{position:absolute;inset:0;z-index:4;pointer-events:none}
-.st-pino{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:26px;height:26px;translate:-50% -50%;pointer-events:auto;cursor:pointer;display:grid;place-items:center;will-change:transform}
-.st-pino i{width:7px;height:7px;border-radius:50%;background:var(--st-amarelo);box-shadow:0 0 0 3px rgba(245,197,24,.18);opacity:.75;
+.st-pino{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:28px;height:28px;translate:-50% -50%;pointer-events:auto;cursor:pointer;display:grid;place-items:center;will-change:transform}
+.st-pino i{width:8px;height:8px;border-radius:50%;background:var(--st-amarelo);box-shadow:0 0 0 3px rgba(245,197,24,.2);opacity:.85;
   transition:width var(--duration-fast) var(--mola-pop),height var(--duration-fast) var(--mola-pop),opacity var(--duration-quick) var(--ease-smooth-out)}
 .st-pino span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.st-pino:hover i,.st-pino.on i,.st-pino:focus-visible i{width:11px;height:11px;opacity:1;box-shadow:0 0 0 4px rgba(245,197,24,.3)}
+.st-pino:hover i,.st-pino.on i,.st-pino:focus-visible i{width:12px;height:12px;opacity:1;box-shadow:0 0 0 5px rgba(245,197,24,.28)}
 .st-pino:focus-visible{outline:2px solid var(--st-amarelo);outline-offset:1px;border-radius:50%}
 .st-pino[hidden]{display:none}
 .st-palco.aponta .st-pino:not(.on) i{opacity:.3}
-.st-pilula{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--soft);
-  font:600 13px var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--fg);transition:background var(--duration-quick) var(--ease-smooth-out),scale var(--duration-fast) var(--mola-pop)}
-.st-pilula:hover{background:var(--line)}
-.st-pilula:active{scale:var(--scale-medium)}
-.st-pilula:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.st-pilula kbd{font:500 11px var(--mono);color:var(--muted);text-transform:none}
-.st-pilula.forte{background:var(--fg);color:var(--panel)}
-.st-pilula.forte span{font-family:var(--mono);font-weight:500;color:var(--st-amarelo)}
-/* Painel 3D: sempre à noite, nos dois temas */
-.st-palco{position:relative;height:clamp(420px,72vh,760px);border-radius:16px;overflow:hidden;background:var(--st-noite);cursor:crosshair;isolation:isolate}
-.st-palco.aponta{cursor:pointer}
-.st-tela{position:absolute;inset:0;display:block}
+
 /* Seleção estilo basement: polígono hachurado que segue a perspectiva do objeto e rótulo [Abrir …] no centro */
 .st-sel{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible;opacity:0;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
 .st-sel line{stroke:rgba(255,255,255,.42);stroke-width:1}
 .st-sel polygon{fill:url(#stHachura);stroke:rgba(255,255,255,.75);stroke-width:1;stroke-linejoin:round}
-.st-tag{position:absolute;left:0;top:0;z-index:4;translate:-50% -50%;pointer-events:none;white-space:nowrap;font:600 14px var(--display);letter-spacing:-.01em;color:#fff;
+.st-tag{position:absolute;left:0;top:0;z-index:4;translate:-50% -50%;pointer-events:none;white-space:nowrap;font:600 15px var(--display);letter-spacing:-.01em;color:#fff;
   text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);opacity:0;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
 .st-sel.vis,.st-tag.vis{opacity:1}
-.st-modo{position:absolute;left:50%;bottom:18px;translate:-50% 0;z-index:4;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,12,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(var(--blur-large))}
-.st-modo button{all:unset;cursor:pointer;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.75);padding:7px 12px;border-radius:999px;transition:color var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
-.st-modo button[aria-pressed="true"]{color:var(--st-amarelo-tinta);background:var(--st-amarelo)}
-.st-modo button:focus-visible{outline:2px solid var(--st-amarelo);outline-offset:2px}
-.st-dica{position:absolute;right:16px;bottom:22px;z-index:4;margin:0;font:11px var(--mono);color:rgba(255,255,255,.55)}
+.st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-modo,.st-palco.indo .st-sel,.st-palco.indo .st-tag{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
+
+/* Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende */
+.st-modo{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:5;display:flex;align-items:center;padding:3px;border-radius:999px;
+  background:rgba(8,8,10,.78);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(var(--blur-large))}
+.st-modo button{all:unset;cursor:pointer;font:600 14px var(--display);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:8px 16px;border-radius:999px;
+  transition:color var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
+.st-modo button:hover{color:#fff}
+.st-modo button[aria-pressed="true"]{color:var(--st-amarelo);background:rgba(255,255,255,.07)}
+.st-modo button:focus-visible{outline:2px solid var(--st-amarelo);outline-offset:1px}
+
 .st-falha{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:#f2f2f2;padding:24px}
 .st-falha span{font-family:var(--pixel);font-size:clamp(40px,8vw,88px)}
 .st-falha p{margin:0;color:rgba(255,255,255,.65);max-width:40ch}
-.st-palco.falhou .st-modo,.st-palco.falhou .st-dica{display:none}
-.st-mais{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 10px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.st-mais span:not(:nth-child(3)){font-size:18px;font-weight:300}
+.st-palco.falhou .st-modo{display:none}
 
-/* Tese estilo basement: frase enorme e parágrafo curto */
-.st-tese{padding:56px 10px 24px;display:flex;flex-direction:column;gap:18px}
-.st-tese h2{margin:0;font-family:var(--display);font-size:clamp(40px,7vw,96px);line-height:.92;letter-spacing:-.05em;font-weight:700;max-width:14ch;text-wrap:balance}
-.st-tese p{margin:0;max-width:56ch;font-size:clamp(16px,1.5vw,19px);color:var(--muted);text-wrap:pretty}
-
-/* Trilho estilo Rauno: régua de traços e cards grandes na horizontal */
-.st-trilho{display:flex;flex-direction:column;gap:14px;padding:18px 0 8px}
-.st-regua{display:flex;justify-content:center;gap:6px;align-items:center}
-.st-regua button{all:unset;cursor:pointer;width:1.5px;height:16px;background:var(--muted);opacity:.55;transition:width var(--mola-settle-t) var(--mola-settle),opacity var(--duration-quick) var(--ease-smooth-out)}
-.st-regua button:hover{opacity:1}
-.st-regua button.on{width:28px;height:14px;background:transparent;border:1px solid var(--fg);opacity:1}
-.st-regua button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.st-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 10px 18px;scrollbar-width:none;cursor:crosshair;overscroll-behavior-x:contain}
+/* Faixa estilo rauno.me: régua com indicador, cartões grandes de papel claro, texto em linhas recuadas e uma forma por cartão */
+.st-faixa{display:flex;flex-direction:column;gap:22px;padding:64px 0 40px}
+.st-regua{position:relative;align-self:center;display:flex;gap:7px;align-items:center;height:22px;padding:0 2px;cursor:ew-resize;touch-action:none}
+.st-regua i{width:1px;height:14px;background:var(--muted);opacity:.6}
+.st-regua b{position:absolute;left:calc(var(--p,0) * (100% - 30px));top:3px;width:30px;height:16px;border:1px solid var(--fg);border-radius:2px;background:var(--panel)}
+.st-regua:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.st-cards{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:10px;padding:0 10px 10px;scrollbar-width:none;cursor:crosshair;overscroll-behavior-x:contain}
 .st-cards::-webkit-scrollbar{display:none}
-.st-card{flex:none;width:min(560px,82%);height:340px;scroll-snap-align:start;position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:8px;
-  transition:border-color var(--duration-quick) var(--ease-smooth-out)}
-.st-card:hover{border-color:var(--fg)}
-.st-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.st-card h3{margin:auto 0 0;position:relative;font-family:var(--display);font-size:clamp(34px,4.4vw,56px);font-weight:500;letter-spacing:-.04em;line-height:.95}
-.st-card p{margin:0;position:relative;max-width:28ch;color:var(--muted);font-size:15px}
-.st-num,.st-qtd{position:relative;font:500 12px var(--mono);color:var(--muted)}
-.st-qtd{position:absolute;right:28px;top:28px;font-size:13px;color:var(--fg)}
-.st-forma{position:absolute;right:-40px;bottom:-40px;width:260px;height:260px;background:var(--st-amarelo);transition:translate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out)),rotate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out))}
-.st-card:hover .st-forma{translate:-18px -18px;rotate:-8deg}
-.st-forma.circulo{border-radius:50%}
-.st-forma.quadrado{width:200px;height:200px;right:-20px;bottom:-30px}
-.st-forma.meia{border-radius:260px 260px 0 0;height:130px;bottom:0}
-.st-forma.anel{background:transparent;border:44px solid var(--st-amarelo);border-radius:50%}
-.st-forma.barras{background:repeating-linear-gradient(90deg,var(--st-amarelo) 0 22px,transparent 22px 40px)}
-.st-forma.losango{width:200px;height:200px;rotate:45deg;right:-60px;bottom:-60px}
-.st-card:hover .st-forma.losango{rotate:37deg}
-
-/* Mural estilo basement: grade de marcas com bordas finas; o quadro de seleção aparece no hover */
-.st-mural{display:flex;flex-direction:column;gap:18px;padding:40px 10px 20px}
-.st-mural-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.st-mural-h h2{margin:0;font-family:var(--display);font-size:clamp(26px,3.2vw,38px);letter-spacing:-.035em;font-weight:600;color:var(--muted)}
-.st-mural-h a{font:500 13px var(--mono);color:var(--fg)}
-.st-mural-h a:hover{text-decoration:underline}
-.st-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.st-logo{position:relative;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;border:1px solid var(--line);padding:12px;
-  transition:background var(--duration-quick) var(--ease-smooth-out),border-color var(--duration-quick) var(--ease-smooth-out)}
-.st-logo b{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
-.st-logo small{font:11px var(--mono);color:var(--muted)}
-.st-logo i{position:absolute;width:7px;height:7px;background:var(--panel);border:1.5px solid var(--c);opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
-.st-logo i:nth-of-type(1){left:-4px;top:-4px}.st-logo i:nth-of-type(2){right:-4px;top:-4px}.st-logo i:nth-of-type(3){left:-4px;bottom:-4px}.st-logo i:nth-of-type(4){right:-4px;bottom:-4px}
-.st-logo:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
-.st-logo:hover i{opacity:1}
-.st-logo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.st-item{flex:none;width:min(980px,84%);display:flex;flex-direction:column;gap:10px;scroll-snap-align:start}
+.st-rotulo{align-self:flex-end;font-size:15px;color:var(--muted)}
+.st-card{position:relative;overflow:hidden;aspect-ratio:16/10;max-height:600px;background:var(--st-papel);color:var(--st-tinta);border:1px solid var(--line);
+  padding:clamp(28px,5vw,64px);display:flex;align-items:center}
+.st-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.st-texto{position:relative;margin:0;display:flex;flex-direction:column;font-family:var(--display);font-weight:500;font-size:clamp(28px,4.4vw,64px);line-height:1.08;letter-spacing:-.035em}
+.st-texto span{white-space:nowrap}
+.st-texto .rec{padding-left:1.1em}
+.st-forma{position:absolute;background:var(--st-amarelo);transition:translate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out)),rotate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out)),scale var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out))}
+.st-forma.circulo{width:62%;aspect-ratio:1;border-radius:50%;right:-6%;top:50%;translate:0 -50%}
+.st-forma.quadrado{width:40%;aspect-ratio:1;right:8%;top:50%;translate:0 -50%;rotate:8deg}
+.st-forma.meia{width:66%;aspect-ratio:2/1;border-radius:999px 999px 0 0;right:-4%;bottom:0}
+.st-forma.anel{width:52%;aspect-ratio:1;border-radius:50%;background:transparent;border:clamp(28px,4vw,60px) solid var(--st-amarelo);right:2%;top:50%;translate:0 -50%}
+.st-forma.barras{width:48%;top:0;bottom:0;right:4%;background:repeating-linear-gradient(90deg,var(--st-amarelo) 0 14%,transparent 14% 25%)}
+.st-forma.losango{width:40%;aspect-ratio:1;right:10%;top:50%;translate:0 -50%;rotate:45deg}
+.st-card:hover .st-forma{scale:1.06}
+.st-card:hover .st-forma.quadrado{rotate:-4deg}
+.st-card:hover .st-forma.losango{rotate:30deg}
 
 @media (max-width:860px){
-  .st-hud{padding:16px 16px 60px;flex-direction:column;gap:12px}.st-titulo p{font-size:13.5px}.st-status{display:none}
-  .st-palco{height:clamp(380px,62vh,560px)}
-  .st-dica{display:none}
-  .st-card{height:300px;padding:22px}
-  .st-qtd{right:22px;top:22px}
+  .st-hud{padding:18px 18px 70px}
+  .st-palco{height:clamp(420px,70vh,600px)}
+  .st-item{width:88%}
+  .st-card{aspect-ratio:4/5;align-items:flex-end}
+  .st-texto{font-size:clamp(26px,7.4vw,40px)}
 }
-@media (max-width:520px){.st-pilula kbd{display:none}.st-mais span:nth-child(2),.st-mais span:nth-child(4){display:none}}
-@media (prefers-reduced-motion:reduce){.st-forma,.st-regua button{transition:none}}
+@media (prefers-reduced-motion:reduce){.st-forma,.st-pino i{transition:none}}

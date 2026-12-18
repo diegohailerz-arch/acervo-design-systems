@@ -1,62 +1,35 @@
-/* ---------- Página inicial: estúdio 3D, trilho de seções e mural de sistemas ----------
-   Referências: Lusion (topo com frase e painel 3D arredondado), basement.studio (cena 3D do estúdio com pessoa e cachorro,
-   botão Humano/Máquina, mural de marcas em grade), Rauno Freiberg (cards horizontais com régua e formas geométricas).
-   O 3D vem de estudio-modelos.js + estudio-3d.js; a janela de carregamento, de carregando.js. Prefixo st- */
+/* ---------- Página inicial: estúdio 3D e cartões das seções principais ----------
+   Referências: basement.studio (cena 3D do estúdio com pessoa e cachorro, seleção hachurada, botão Humano/Máquina) e
+   rauno.me (faixa de cartões grandes na horizontal, texto em linhas recuadas, uma forma geométrica por cartão, régua com indicador).
+   O 3D vem de estudio-modelos.js + estudio-moveis.js + estudio-gente.js + estudio-3d.js; a janela de carregamento, de carregando.js. Prefixo st- */
 (()=>{
 const THREE_URL="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js";
-const DESC={sistemas:"Design systems públicos com site, repositório e Storybook.",diretorios:"Guias, tokens, ícones, acessibilidade e ferramentas.",
-  componentes:"Padrões de componente com os nomes que cada sistema usa.",vitrine:"Calendário, anéis, ajustes e seletores no estilo Apple.",
-  graficos:"Tipos de gráfico com tooltip, animação e tabela.",animacoes:"Elementos de interface animados com molas e gestos.",
-  transicoes:"Trocas de tela e de estado com os tokens de movimento.",interacoes:"Microinterações com mola, cada uma com demonstração.",
-  laboratorio:"Motion, Anime.js, Three.js, Lottie e outras bibliotecas ao vivo.",motion:"Referências de animação, transições e direção de filme.",
-  pecas:"Vocabulário de movimentos para filmes de produto.",estilos:"Linguagens visuais para filmes e animações por código.",
-  audio:"Sons de interface sintetizados e referências.",trilha:"Elementos de cinema, cues e exportação em WAV.",
-  videos:"Vídeos de lançamento com capítulos e créditos.",portais:"Portais de documentação para desenvolvedores.",checklist:"O que um design system precisa ter, item por item."};
-const FORMAS=["circulo","quadrado","meia","anel","barras","losango"];
+/* Seções principais (as mesmas da barra superior), cada uma com a frase do cartão em linhas e a forma */
+const CARTOES=()=>[
+  ["sistemas","circulo",[`${SYS.length} design systems`,"públicos, da Apple","à IBM e à Microsoft,","com site, código","e Storybook."]],
+  ["diretorios","quadrado",[`${DIRS.length} guias, bases`,"de tokens, ícones","e ferramentas para","quem desenha","sistemas."]],
+  ["componentes","meia",[`${COMPS.length} padrões de`,"componente com","os nomes que cada","sistema usa."]],
+  ["animacoes","anel",["Elementos de","interface animados","com molas, gestos","e microinterações."]],
+  ["motion","barras",[`${REFS_MOTION.length} referências`,"de animação,","transições e","direção de filme."]],
+  ["videos","losango",[`${DATA.videos.length} vídeos de`,"lançamento com","capítulos, créditos","e o post original."]]];
+const nomeRota=id=>(ROUTES.find(r=>r[0]===id)||[,id])[1];
 
 V.inicio=()=>{
-  /* Mural: os destaques primeiro, completando 24 com big tech e produto */
-  const secs=ROUTES.filter(([id])=>DESC[id]),pop=[...SYS.filter(s=>s.destaque),...SYS.filter(s=>!s.destaque&&["big","saas"].includes(s.cat))].slice(0,24);
+  const cs=CARTOES();
   return `
   <section class="st-inicio">
     <div class="st-palco" id="estudio">
-      <div class="st-hud">
-        <div class="st-titulo">
-          <h1>Didi's Design Systems <span>Archive</span></h1>
-          <p>Um estúdio com ${secs.length} seções de design systems, componentes, motion e som. Cada objeto abre uma.</p>
-        </div>
-        <div class="st-acoes"><button class="st-pilula" id="stBuscar" type="button">Buscar <kbd>Ctrl K</kbd></button><a class="st-pilula forte" href="#sistemas">Explorar <span>${SYS.length}</span></a></div>
-      </div>
-      <p class="st-status"><i></i>Diego no estúdio · Amora de olho na bola</p>
+      <div class="st-hud"><h1 class="st-titulo">Didi's Design Systems <span>Archive</span></h1></div>
       <svg class="st-sel" aria-hidden="true"><defs><pattern id="stHachura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs><polygon points=""/></svg><span class="st-tag" aria-hidden="true"></span>
       <div class="st-falha" hidden><span>ARCHIVE</span><p>Não deu para carregar o estúdio 3D agora. O resto da página funciona normalmente.</p></div>
       <div class="st-modo" role="group" aria-label="Como ver o estúdio"><button type="button" data-m="humano" aria-pressed="true">Humano</button><button type="button" data-m="maquina" aria-pressed="false">Máquina</button></div>
-      <p class="st-dica">Passe o mouse nos objetos · clique para abrir</p>
     </div>
-    <div class="st-mais" aria-hidden="true"><span>+</span><span>+</span><span>Role para explorar</span><span>+</span><span>+</span></div>
   </section>
-  <section class="st-tese">
-    <h2>Referências que dá para abrir, tocar e recriar.</h2>
-    <p>${SYS.length} design systems públicos de empresas como Apple, Adobe, Atlassian, IBM e Microsoft, com diretórios, componentes, portais de desenvolvedores e um laboratório de movimento e som.</p>
-  </section>
-  <section class="st-trilho" aria-label="Seções do acervo">
-    <div class="st-regua" role="tablist" aria-label="Ir para a seção">${secs.map(([id,l],i)=>`<button type="button" role="tab" data-i="${i}" aria-label="${esc(l)}"></button>`).join("")}</div>
-    <div class="st-cards" id="stCards">${secs.map(([id,l,c],i)=>`<a class="st-card" href="#${id}" data-r="${id}">
-      <span class="st-forma ${FORMAS[i%FORMAS.length]}" aria-hidden="true"></span>
-      <span class="st-num">${String(i+1).padStart(2,"0")}</span>
-      <h3>${esc(l)}</h3><p>${DESC[id]}</p><b class="st-qtd">${c||""}</b></a>`).join("")}</div>
-  </section>
-  <section class="st-mural">
-    <div class="st-mural-h"><h2>Sistemas em destaque</h2><a href="#sistemas">Ver os ${SYS.length}</a></div>
-    <div class="st-grade">${pop.map(s=>`<a class="st-logo" href="${s.site}" target="_blank" rel="noopener" style="--c:${s.cor}"><b>${esc(s.empresa)}</b><small>${esc(s.nome)}</small><i></i><i></i><i></i><i></i></a>`).join("")}</div>
-  </section>
-  <section class="sec">
-    <div class="sec-h"><h2>Feitos no Brasil</h2><a href="#sistemas" data-cat="br">Ver todos</a></div>
-    <div class="list">${SYS.filter(s=>s.br).map(sysRow).join("")}</div>
-  </section>
-  <section class="sec">
-    <div class="sec-h"><h2>Portais de desenvolvedores</h2><a href="#portais">Ver todos</a></div>
-    <div class="grid">${["Apple Developer","Atlassian Developer","Adobe Developer","Claude Developer Platform"].map(n=>PORTALS.find(p=>p.nome===n)).filter(Boolean).map(p=>linkCard(p,p.grupo)).join("")}</div>
+  <section class="st-faixa" aria-label="Seções principais">
+    <div class="st-regua" id="stRegua" role="scrollbar" aria-orientation="horizontal" aria-controls="stCards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" aria-label="Posição na faixa de seções">${"<i></i>".repeat(18)}<b></b></div>
+    <div class="st-cards" id="stCards">${cs.map(([id,forma,linhas])=>`<div class="st-item"><span class="st-rotulo">${esc(nomeRota(id))}</span>
+      <a class="st-card" href="#${id}" data-r="${id}" aria-label="${esc(nomeRota(id))}: ${esc(linhas.join(" "))}"><span class="st-forma ${forma}" aria-hidden="true"></span>
+        <p class="st-texto" aria-hidden="true">${linhas.map((l,i)=>`<span${i%2?` class="rec"`:""}>${esc(l)}</span>`).join("")}</p></a></div>`).join("")}</div>
   </section>`;
 };
 
@@ -65,11 +38,7 @@ const antes=AFTER.inicio;
 AFTER.inicio=()=>{
   antes&&antes();
   const el=$("#estudio");if(!el)return;
-  $("#stBuscar").addEventListener("click",()=>$("#openPal").click());
   trilho();
-
-  /* Contagens das seções de demonstração vêm da barra lateral (rotas.js conta os cards) */
-  document.querySelectorAll(".st-card").forEach(c=>{const q=c.querySelector(".st-qtd");if(!q.textContent){const s=document.querySelector(`#menu a[data-r="${c.dataset.r}"] small`);q.textContent=s?s.textContent:""}});
 
   /* 3D: janela de carregamento só na primeira visita da sessão */
   const reduzir=Mola.reduzir(),mostrar=!jaCarregou&&!reduzir;jaCarregou=true;
@@ -91,17 +60,20 @@ AFTER.inicio=()=>{
   addEventListener("hashchange",fim);
 };
 
-/* Trilho estilo Rauno: cards na horizontal, régua de traços em cima marca o card da vez; clique num traço leva até ele */
+/* Faixa estilo Rauno: cartões na horizontal; na régua, o retângulo desliza conforme a rolagem; clicar ou arrastar na régua leva até lá */
 function trilho(){
-  const box=$("#stCards"),traços=[...document.querySelectorAll(".st-regua button")],cards=[...box.children];
-  /* Os cards também abrem a seção com a passagem em pixels */
-  cards.forEach(c=>c.addEventListener("click",e=>{if(!window.acervoPassagem||e.ctrlKey||e.metaKey)return;e.preventDefault();
-    acervoPassagem.ir("#"+c.dataset.r,c.querySelector("h3").textContent,c.querySelector(".st-num").textContent)}));
-  const marca=()=>{const meio=box.scrollLeft+box.clientWidth*.35;let i=cards.findIndex(c=>c.offsetLeft+c.offsetWidth>meio);if(i<0)i=cards.length-1;
-    traços.forEach((t,j)=>{t.classList.toggle("on",j===i);t.setAttribute("aria-selected",String(j===i))})};
-  box.addEventListener("scroll",marca,{passive:true});marca();
-  traços.forEach((t,i)=>t.addEventListener("click",()=>box.scrollTo({left:cards[i].offsetLeft-box.offsetLeft,behavior:Mola.reduzir()?"auto":"smooth"})));
-  /* Roda do mouse na vertical vira rolagem horizontal enquanto houver card para os lados */
+  const box=$("#stCards"),regua=$("#stRegua"),ind=regua.querySelector("b"),cards=[...box.querySelectorAll(".st-card")];
+  cards.forEach(c=>c.addEventListener("click",e=>{if(!window.acervoPassagem||e.ctrlKey||e.metaKey)return;e.preventDefault();acervoPassagem.ir("#"+c.dataset.r,nomeRota(c.dataset.r),"")}));
+  const marca=()=>{const max=box.scrollWidth-box.clientWidth,p=max>0?box.scrollLeft/max:0;ind.style.setProperty("--p",p.toFixed(4));regua.setAttribute("aria-valuenow",Math.round(p*100))};
+  box.addEventListener("scroll",marca,{passive:true});addEventListener("resize",marca);marca();
+  const ir=(p,suave)=>box.scrollTo({left:Math.max(0,Math.min(1,p))*(box.scrollWidth-box.clientWidth),behavior:suave&&!Mola.reduzir()?"smooth":"auto"});
+  const pos=e=>{const r=regua.getBoundingClientRect();return(e.clientX-r.left)/r.width};
+  let arrasta=false;
+  regua.addEventListener("pointerdown",e=>{arrasta=true;regua.setPointerCapture(e.pointerId);box.style.scrollSnapType="none";ir(pos(e),true)});
+  regua.addEventListener("pointermove",e=>{if(arrasta)ir(pos(e),false)});
+  regua.addEventListener("pointerup",()=>{arrasta=false;box.style.scrollSnapType=""});
+  regua.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();box.scrollBy({left:d*cards[0].offsetWidth,behavior:Mola.reduzir()?"auto":"smooth"})});
+  /* Roda do mouse na vertical vira rolagem horizontal enquanto houver cartão para os lados */
   box.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const max=box.scrollWidth-box.clientWidth;
     if((e.deltaY>0&&box.scrollLeft<max-2)||(e.deltaY<0&&box.scrollLeft>2)){e.preventDefault();box.scrollLeft+=e.deltaY}},{passive:false});
 }
