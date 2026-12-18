@@ -1,0 +1,101 @@
+/* Página inicial: estúdio 3D, trilho de seções e mural (estudio.js). Prefixo st-
+   Amarelo da coleira da Amora como cor de destaque da página inicial */
+:root{--st-amarelo:#F5C518;--st-amarelo-tinta:#141414;--st-noite:#060608}
+
+/* Topo estilo Lusion: marca à esquerda, frase no meio, ações à direita */
+.st-inicio{display:flex;flex-direction:column;gap:14px}
+.st-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:24px;align-items:start;padding:8px 10px 6px}
+.st-marca{margin:0;font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.st-marca span{display:block;font-family:var(--pixel);font-weight:400;font-size:26px;letter-spacing:.02em;margin-top:2px}
+.st-frase{margin:0;font-family:var(--display);font-size:clamp(20px,2.3vw,30px);line-height:1.15;letter-spacing:-.025em;font-weight:500;text-wrap:balance;max-width:24ch}
+.st-acoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.st-pilula{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--soft);
+  font:600 13px var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--fg);transition:background var(--duration-quick) var(--ease-smooth-out),scale var(--duration-fast) var(--mola-pop)}
+.st-pilula:hover{background:var(--line)}
+.st-pilula:active{scale:var(--scale-medium)}
+.st-pilula:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.st-pilula kbd{font:500 11px var(--mono);color:var(--muted);text-transform:none}
+.st-pilula.forte{background:var(--fg);color:var(--panel)}
+.st-pilula.forte span{font-family:var(--mono);font-weight:500;color:var(--st-amarelo)}
+
+/* Painel 3D: sempre à noite, nos dois temas */
+.st-palco{position:relative;height:clamp(420px,72vh,760px);border-radius:16px;overflow:hidden;background:var(--st-noite);cursor:crosshair;isolation:isolate}
+.st-palco.aponta{cursor:pointer}
+.st-tela{position:absolute;inset:0;display:block}
+.st-sel{position:absolute;left:0;top:0;z-index:3;border:1.5px solid var(--st-amarelo);border-radius:3px;pointer-events:none;will-change:transform}
+.st-sel i{position:absolute;width:8px;height:8px;background:var(--st-noite);border:1.5px solid var(--st-amarelo)}
+.st-sel i:nth-of-type(1){left:-5px;top:-5px}.st-sel i:nth-of-type(2){right:-5px;top:-5px}
+.st-sel i:nth-of-type(3){left:-5px;bottom:-5px}.st-sel i:nth-of-type(4){right:-5px;bottom:-5px}
+.st-tag{position:absolute;left:-1.5px;bottom:calc(100% + 6px);white-space:nowrap;font:500 11px var(--mono);background:var(--st-amarelo);color:var(--st-amarelo-tinta);padding:4px 7px;border-radius:4px}
+.st-tag b{font-weight:600;margin-right:6px}
+.st-modo{position:absolute;left:50%;bottom:18px;translate:-50% 0;z-index:4;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,12,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(var(--blur-large))}
+.st-modo button{all:unset;cursor:pointer;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.75);padding:7px 12px;border-radius:999px;transition:color var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
+.st-modo button[aria-pressed="true"]{color:var(--st-amarelo-tinta);background:var(--st-amarelo)}
+.st-modo button:focus-visible{outline:2px solid var(--st-amarelo);outline-offset:2px}
+.st-dica{position:absolute;right:16px;bottom:22px;z-index:4;margin:0;font:11px var(--mono);color:rgba(255,255,255,.55)}
+.st-falha{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:#f2f2f2;padding:24px}
+.st-falha span{font-family:var(--pixel);font-size:clamp(40px,8vw,88px)}
+.st-falha p{margin:0;color:rgba(255,255,255,.65);max-width:40ch}
+.st-palco.falhou .st-modo,.st-palco.falhou .st-dica{display:none}
+.st-mais{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 10px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.st-mais span:not(:nth-child(3)){font-size:18px;font-weight:300}
+
+/* Tese estilo basement: frase enorme e parágrafo curto */
+.st-tese{padding:56px 10px 24px;display:flex;flex-direction:column;gap:18px}
+.st-tese h2{margin:0;font-family:var(--display);font-size:clamp(40px,7vw,96px);line-height:.92;letter-spacing:-.05em;font-weight:700;max-width:14ch;text-wrap:balance}
+.st-tese p{margin:0;max-width:56ch;font-size:clamp(16px,1.5vw,19px);color:var(--muted);text-wrap:pretty}
+
+/* Trilho estilo Rauno: régua de traços e cards grandes na horizontal */
+.st-trilho{display:flex;flex-direction:column;gap:14px;padding:18px 0 8px}
+.st-regua{display:flex;justify-content:center;gap:6px;align-items:center}
+.st-regua button{all:unset;cursor:pointer;width:1.5px;height:16px;background:var(--muted);opacity:.55;transition:width var(--mola-settle-t) var(--mola-settle),opacity var(--duration-quick) var(--ease-smooth-out)}
+.st-regua button:hover{opacity:1}
+.st-regua button.on{width:28px;height:14px;background:transparent;border:1px solid var(--fg);opacity:1}
+.st-regua button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.st-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 10px 18px;scrollbar-width:none;cursor:crosshair;overscroll-behavior-x:contain}
+.st-cards::-webkit-scrollbar{display:none}
+.st-card{flex:none;width:min(560px,82%);height:340px;scroll-snap-align:start;position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:8px;
+  transition:border-color var(--duration-quick) var(--ease-smooth-out)}
+.st-card:hover{border-color:var(--fg)}
+.st-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.st-card h3{margin:auto 0 0;position:relative;font-family:var(--display);font-size:clamp(34px,4.4vw,56px);font-weight:500;letter-spacing:-.04em;line-height:.95}
+.st-card p{margin:0;position:relative;max-width:28ch;color:var(--muted);font-size:15px}
+.st-num,.st-qtd{position:relative;font:500 12px var(--mono);color:var(--muted)}
+.st-qtd{position:absolute;right:28px;top:28px;font-size:13px;color:var(--fg)}
+.st-forma{position:absolute;right:-40px;bottom:-40px;width:260px;height:260px;background:var(--st-amarelo);transition:translate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out)),rotate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out))}
+.st-card:hover .st-forma{translate:-18px -18px;rotate:-8deg}
+.st-forma.circulo{border-radius:50%}
+.st-forma.quadrado{width:200px;height:200px;right:-20px;bottom:-30px}
+.st-forma.meia{border-radius:260px 260px 0 0;height:130px;bottom:0}
+.st-forma.anel{background:transparent;border:44px solid var(--st-amarelo);border-radius:50%}
+.st-forma.barras{background:repeating-linear-gradient(90deg,var(--st-amarelo) 0 22px,transparent 22px 40px)}
+.st-forma.losango{width:200px;height:200px;rotate:45deg;right:-60px;bottom:-60px}
+.st-card:hover .st-forma.losango{rotate:37deg}
+
+/* Mural estilo basement: grade de marcas com bordas finas; o quadro de seleção aparece no hover */
+.st-mural{display:flex;flex-direction:column;gap:18px;padding:40px 10px 20px}
+.st-mural-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.st-mural-h h2{margin:0;font-family:var(--display);font-size:clamp(26px,3.2vw,38px);letter-spacing:-.035em;font-weight:600;color:var(--muted)}
+.st-mural-h a{font:500 13px var(--mono);color:var(--fg)}
+.st-mural-h a:hover{text-decoration:underline}
+.st-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.st-logo{position:relative;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;border:1px solid var(--line);padding:12px;
+  transition:background var(--duration-quick) var(--ease-smooth-out),border-color var(--duration-quick) var(--ease-smooth-out)}
+.st-logo b{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.st-logo small{font:11px var(--mono);color:var(--muted)}
+.st-logo i{position:absolute;width:7px;height:7px;background:var(--panel);border:1.5px solid var(--c);opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
+.st-logo i:nth-of-type(1){left:-4px;top:-4px}.st-logo i:nth-of-type(2){right:-4px;top:-4px}.st-logo i:nth-of-type(3){left:-4px;bottom:-4px}.st-logo i:nth-of-type(4){right:-4px;bottom:-4px}
+.st-logo:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.st-logo:hover i{opacity:1}
+.st-logo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:860px){
+  .st-topo{grid-template-columns:minmax(0,1fr) auto;gap:14px}
+  .st-frase{grid-column:1/-1;grid-row:2;font-size:20px}
+  .st-palco{height:clamp(380px,62vh,560px)}
+  .st-dica{display:none}
+  .st-card{height:300px;padding:22px}
+  .st-qtd{right:22px;top:22px}
+}
+@media (max-width:520px){.st-pilula kbd{display:none}.st-mais span:nth-child(2),.st-mais span:nth-child(4){display:none}}
+@media (prefers-reduced-motion:reduce){.st-forma,.st-regua button{transition:none}}

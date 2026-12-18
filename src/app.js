@@ -156,45 +156,7 @@ function glyph(k){
 let sysCat="all", sysQ="", compQ="", dirK="Todos", portalQ="";
 
 const V = {
- inicio(){
-  const pop = SYS.filter(s=>s.destaque);
-  return `
-  <section class="hero">
-    <h1><span class="cp-w" style="--i:0">Didi's</span> <span class="cp-w" style="--i:1">Design</span> <span class="cp-w" style="--i:2">Systems</span><span class="px">Archive</span></h1>
-    <p>${SYS.length} design systems públicos de empresas como Apple, Adobe, Atlassian, IBM e Microsoft, com diretórios, componentes e portais de desenvolvedores em um só lugar.</p>
-    <a class="explore" href="#sistemas">Explorar <span class="dot">${arrow}</span></a>
-    <div class="stage" id="palco" aria-hidden="true">
-      <div class="prim p-btn" data-nome="Button"><span class="pl-rot">Publicar</span></div>
-      <div class="prim p-tip">Ctrl + Enter</div>
-      <div class="prim p-tgl on" data-nome="Switch"><i></i></div>
-      <div class="prim p-card" data-nome="Card"><div class="img"></div><div class="ln"></div><div class="ln s"></div></div>
-      <div class="prim p-sld" data-nome="Slider"><b></b><i></i></div>
-      <div class="prim p-chk on" data-nome="Checkbox"><span><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg></span>Tokens</div>
-      <div class="prim p-av" data-nome="Avatar group"><span style="background:#F59E0B">AP</span><span style="background:var(--accent)">AT</span><span style="background:#EB1000">AD</span></div>
-      <div class="prim p-badge" data-nome="Badge"><span class="pl-ver">v2.4.0</span></div>
-      <div class="pl-sel"><span class="pl-tag"></span><i></i><i></i><i></i><i></i></div>
-      <div class="pl-cur pl-lais"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Lais</span></div>
-      <div class="pl-cur pl-diego"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2l13 7.2-5.8 1.4L7.6 17z"/></svg><span>Diego</span></div>
-    </div>
-  </section>
-  <section class="tiles">
-    <a class="tile" href="#sistemas"><span class="ico"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor"><circle cx="28" cy="28" r="27"/><g fill="currentColor" stroke="none"><rect x="26.5" y="16" width="3" height="3"/><rect x="21" y="21" width="2.5" height="2.5"/><rect x="32.5" y="21" width="2.5" height="2.5"/><rect x="16" y="26.5" width="3" height="3"/><rect x="26.5" y="26.5" width="3" height="3"/><rect x="37" y="26.5" width="3" height="3"/><rect x="21" y="32.5" width="2.5" height="2.5"/><rect x="32.5" y="32.5" width="2.5" height="2.5"/><rect x="26.5" y="37" width="3" height="3"/></g></svg></span><span class="row">Design systems <span>${SYS.length}</span></span></a>
-    <a class="tile" href="#diretorios"><span class="ico"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor"><rect x="5" y="9" width="46" height="38"/><g fill="var(--panel)"><rect x="2" y="6" width="6" height="6"/><rect x="48" y="6" width="6" height="6"/><rect x="2" y="44" width="6" height="6"/><rect x="48" y="44" width="6" height="6"/></g><text x="28" y="34" text-anchor="middle" font-family="Silkscreen,monospace" font-size="15" fill="currentColor" stroke="none">Aa</text></svg></span><span class="row">Diretórios <span>${DIRS.length}</span></span></a>
-    <a class="tile" href="#componentes"><span class="ico"><svg width="64" height="56" viewBox="0 0 64 56" fill="none" stroke="currentColor"><rect x="1" y="14" width="62" height="28" rx="9"/><g fill="currentColor" stroke="none"><rect x="21" y="27" width="2.5" height="2.5"/><rect x="28" y="27" width="2.5" height="2.5"/><rect x="35" y="27" width="2.5" height="2.5"/><rect x="42" y="27" width="2.5" height="2.5"/></g></svg></span><span class="row">Componentes <span>${COMPS.length}</span></span></a>
-  </section>
-  <section class="sec">
-    <div class="sec-h"><h2>Sistemas em destaque</h2><a href="#sistemas">Ver todos</a></div>
-    <div class="list">${pop.map(sysRow).join("")}</div>
-  </section>
-  <section class="sec">
-    <div class="sec-h"><h2>Feitos no Brasil</h2><a href="#sistemas" data-cat="br">Ver todos</a></div>
-    <div class="list">${SYS.filter(s=>s.br).map(sysRow).join("")}</div>
-  </section>
-  <section class="sec">
-    <div class="sec-h"><h2>Portais de desenvolvedores</h2><a href="#portais">Ver todos</a></div>
-    <div class="grid">${["Apple Developer","Atlassian Developer","Adobe Developer","Claude Developer Platform"].map(n=>PORTALS.find(p=>p.nome===n)).filter(Boolean).map(p=>linkCard(p,p.grupo)).join("")}</div>
-  </section>`;
- },
+ /* inicio: definida em src/secoes/estudio.js (cena 3D, trilho e mural) */
  sistemas(){
   const counts=Object.fromEntries(Object.keys(CATS).map(k=>[k,k==="all"?SYS.length:k==="br"?SYS.filter(s=>s.br).length:SYS.filter(s=>s.cat===k).length]));
   return `<section class="sec">

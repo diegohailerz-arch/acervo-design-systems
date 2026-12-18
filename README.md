@@ -20,9 +20,9 @@ src/base.css         tokens de tema e estilos das páginas de lista
 src/app.js           dados, rotas (ROUTES), páginas de lista (V/AFTER)
 src/rotas.js         roteamento por hash, tema e busca Ctrl+K
 src/secoes/          seções interativas, cada uma com .css e .js:
-  campo              campo de pixels atrás do hero da página inicial (ARCHIVE em pixels, rastros, ondas e confete)
-  campo-atos         5 atos do campo, homenagens a Lucas Pope, John Whitney, Bridget Riley, Vera Molnar e Ryoji Ikeda
-  palco              cursores Diego e Lais usando os componentes do hero
+  estudio            página inicial: topo, trilho de seções e mural (estudio.js) e o estúdio 3D (estudio-modelos.js, estudio-3d.js)
+  carregando         janela de carregamento estilo instalador antigo
+  campo-atos         5 atos de pixel (Lucas Pope, John Whitney, Bridget Riley, Vera Molnar, Ryoji Ikeda) usados nas TVs do estúdio
   vitrine            calendário, gráficos, anéis, ajustes, seletores (estilo Apple)
   graficos           22 tipos de gráfico com tooltip, animação e tabela
   animacoes          46 elementos de UI animados (molas, gestos, microinterações); os cards 39 em diante ficam em animacoes-mais.js

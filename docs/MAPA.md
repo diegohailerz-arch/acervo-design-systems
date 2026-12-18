@@ -25,7 +25,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/base.css:177` Command palette
 - `src/base.css:188` Responsive
 
-## src/app.js (309 linhas)
+## src/app.js (271 linhas)
 
 - `src/app.js:1` Dados injetados por scripts/build.mjs a partir de data/*.json
 - `src/app.js:2` constante DATA
@@ -46,20 +46,20 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:43` função glyph()
 - `src/app.js:108` padrões vindos de Kobra, beUI, Reverse UI, Libraries.dev e Evil Charts
 - `src/app.js:155` Views
-- `src/app.js:159` bloco inicio()
-- `src/app.js:198` bloco sistemas()
-- `src/app.js:211` bloco diretorios()
-- `src/app.js:220` bloco componentes()
-- `src/app.js:229` bloco portais()
-- `src/app.js:237` bloco checklist()
-- `src/app.js:246` bloco sobre()
-- `src/app.js:261` Comportamento por view
-- `src/app.js:262` constante AFTER
-- `src/app.js:263` bloco inicio()
-- `src/app.js:264` bloco sistemas()
-- `src/app.js:276` bloco diretorios()
-- `src/app.js:282` bloco componentes()
-- `src/app.js:294` bloco checklist()
+- `src/app.js:159` inicio: definida em src/secoes/estudio.js (cena 3D, trilho e mural)
+- `src/app.js:160` bloco sistemas()
+- `src/app.js:173` bloco diretorios()
+- `src/app.js:182` bloco componentes()
+- `src/app.js:191` bloco portais()
+- `src/app.js:199` bloco checklist()
+- `src/app.js:208` bloco sobre()
+- `src/app.js:223` Comportamento por view
+- `src/app.js:224` constante AFTER
+- `src/app.js:225` bloco inicio()
+- `src/app.js:226` bloco sistemas()
+- `src/app.js:238` bloco diretorios()
+- `src/app.js:244` bloco componentes()
+- `src/app.js:256` bloco checklist()
 
 ## src/rotas.js (80 linhas)
 
@@ -221,36 +221,15 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/campo-atos.js:24` Grade própria de 8 px dentro da caixa de cada toro, mais fina que a do campo
 - `src/secoes/campo-atos.js:41` Os pontos ficam fora da grade (livres) e deixam um rastro curto dos últimos quadros
 
-## src/secoes/campo.css (30 linhas)
+## src/secoes/carregando.css (27 linhas)
 
-- `src/secoes/campo.css:1` Campo de pixels atrás do hero (campo.js) e entrada do título. Prefixo cp
+- `src/secoes/carregando.css:1` Janela de carregamento estilo instalador antigo (carregando.js). Prefixo ld
 
-## src/secoes/campo.js (186 linhas)
+## src/secoes/carregando.js (34 linhas)
 
-- `src/secoes/campo.js:14` função campo()
-- `src/secoes/campo.js:21` Etiqueta de museu: número, nome e referência do ato, setas e barra de progresso
-- `src/secoes/campo.js:33` Tamanho do canvas e da grade; refaz os alvos do ARCHIVE
-- `src/secoes/campo.js:34` função medir()
-- `src/secoes/campo.js:41` função mascarar()
-- `src/secoes/campo.js:48` função trocar()
-- `src/secoes/campo.js:50` ARCHIVE: desenha o texto fora da tela com a mesma fonte e amostra os pixels acesos
-- `src/secoes/campo.js:51` função alvos()
-- `src/secoes/campo.js:67` Primeira vez: cada pixel sai de um ponto da grade e chega da esquerda para a direita
-- `src/secoes/campo.js:73` Ondas e confete
-- `src/secoes/campo.js:75` função onda()
-- `src/secoes/campo.js:76` função publicar()
-- `src/secoes/campo.js:84` Rastros: cada pintor acende os pontos perto do caminho que fez desde o último quadro
-- `src/secoes/campo.js:85` função pintar()
-- `src/secoes/campo.js:102` função mover()
-- `src/secoes/campo.js:116` Desenho em lotes: um caminho por cor e por nível de opacidade
-- `src/secoes/campo.js:119` função desenhar()
-- `src/secoes/campo.js:137` Fundo: pontos que respiram e cintilam, mais acesos perto do chão do palco
-- `src/secoes/campo.js:141` Pontos livres do ato (fora da grade), com a mesma máscara de leitura
-- `src/secoes/campo.js:153` Um laço só, enquanto a página inicial está aberta, a aba visível e o hero na tela
-- `src/secoes/campo.js:167` Clique num espaço vazio: onda e próximo ato
-- `src/secoes/campo.js:173` Movimento reduzido: um quadro parado do ato (as setas ainda trocam)
-- `src/secoes/campo.js:178` Para tudo quando a página inicial sai de cena
-- `src/secoes/campo.js:184` comportamento #inicio
+- `src/secoes/carregando.js:6` função abrir()
+- `src/secoes/carregando.js:29` função progresso()
+- `src/secoes/carregando.js:30` função fechar()
 
 ## src/secoes/codigo.css (14 linhas)
 
@@ -288,6 +267,70 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estilos.js:23` página #estilos
 - `src/secoes/estilos.js:35` comportamento #estilos
 - `src/secoes/estilos.js:36` Grupos dependem da fonte escolhida
+
+## src/secoes/estudio-3d.js (120 linhas)
+
+- `src/secoes/estudio-3d.js:7` constante POS_V
+- `src/secoes/estudio-3d.js:8` constante POS_F
+- `src/secoes/estudio-3d.js:24` Faixa da varredura: blocos acesos na fronteira entre os dois mundos
+- `src/secoes/estudio-3d.js:29` função iniciar()
+- `src/secoes/estudio-3d.js:43` Tamanho: acompanha o painel; pixel ratio limitado para manter 60 quadros
+- `src/secoes/estudio-3d.js:48` Tela em pé: a câmera procura o Diego e a Amora
+- `src/secoes/estudio-3d.js:52` Câmera: entra de longe e encosta; o ponteiro dá paralaxe com mola
+- `src/secoes/estudio-3d.js:55` Estado das transições entre Humano e Máquina
+- `src/secoes/estudio-3d.js:57` função modo()
+- `src/secoes/estudio-3d.js:60` Hover e clique
+- `src/secoes/estudio-3d.js:71` O clique procura o objeto no ponto clicado (não depende do último hover)
+- `src/secoes/estudio-3d.js:78` Laço
+- `src/secoes/estudio-3d.js:80` função quadro()
+- `src/secoes/estudio-3d.js:85` Hover a cada 2 quadros
+- `src/secoes/estudio-3d.js:94` Varredura entre os modos
+- `src/secoes/estudio-3d.js:110` Movimento reduzido: um quadro parado já no modo Humano
+- `src/secoes/estudio-3d.js:113` função parar()
+
+## src/secoes/estudio-modelos.js (227 linhas)
+
+- `src/secoes/estudio-modelos.js:7` constante COR_TELA
+- `src/secoes/estudio-modelos.js:9` função montar()
+- `src/secoes/estudio-modelos.js:22` Osso: cápsula de a até b (pontos [x,y,z] no espaço do pai)
+- `src/secoes/estudio-modelos.js:27` Tela de canvas: textura que se redesenha no laço
+- `src/secoes/estudio-modelos.js:33` Sala: chão, paredes, teto com treliça
+- `src/secoes/estudio-modelos.js:48` Luz de preenchimento na escada e na parede do fundo
+- `src/secoes/estudio-modelos.js:51` Mezanino com guarda-corpo
+- `src/secoes/estudio-modelos.js:56` Escada de aço sem espelho, encostada na parede do fundo
+- `src/secoes/estudio-modelos.js:79` Arestas dos livros feitas à mão (o InstancedMesh não tem EdgesGeometry)
+- `src/secoes/estudio-modelos.js:84` Arquibancada de carpete na frente da estante
+- `src/secoes/estudio-modelos.js:87` Fliperama embaixo da escada
+- `src/secoes/estudio-modelos.js:103` Porta de vidro com a placa dos andares
+- `src/secoes/estudio-modelos.js:114` Letreiro ARCHIVE em neon embaixo do mezanino
+- `src/secoes/estudio-modelos.js:122` Parede de TVs passando os atos do campo de pixels
+- `src/secoes/estudio-modelos.js:132` Diego sentado na arquibancada com o laptop (de frente para +x)
+- `src/secoes/estudio-modelos.js:184` Poeira flutuando no feixe de luz
+- `src/secoes/estudio-modelos.js:189` Arestas para o modo Máquina
+- `src/secoes/estudio-modelos.js:192` Paredes e chão no modo Máquina: só o contorno da sala
+- `src/secoes/estudio-modelos.js:196` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
+- `src/secoes/estudio-modelos.js:198` função anima()
+- `src/secoes/estudio-modelos.js:215` função desenharAto()
+
+## src/secoes/estudio.css (102 linhas)
+
+- `src/secoes/estudio.css:5` Topo estilo Lusion: marca à esquerda, frase no meio, ações à direita
+- `src/secoes/estudio.css:21` Painel 3D: sempre à noite, nos dois temas
+- `src/secoes/estudio.css:43` Tese estilo basement: frase enorme e parágrafo curto
+- `src/secoes/estudio.css:48` Trilho estilo Rauno: régua de traços e cards grandes na horizontal
+
+## src/secoes/estudio.js (103 linhas)
+
+- `src/secoes/estudio.js:6` constante THREE_URL
+- `src/secoes/estudio.js:7` constante DESC
+- `src/secoes/estudio.js:15` constante FORMAS
+- `src/secoes/estudio.js:17` página #inicio
+- `src/secoes/estudio.js:18` Mural: os destaques primeiro, completando 24 com big tech e produto
+- `src/secoes/estudio.js:62` comportamento #inicio
+- `src/secoes/estudio.js:68` Contagens das seções de demonstração vêm da barra lateral (rotas.js conta os cards)
+- `src/secoes/estudio.js:71` 3D: janela de carregamento só na primeira visita da sessão
+- `src/secoes/estudio.js:92` função trilho()
+- `src/secoes/estudio.js:98` Roda do mouse na vertical vira rolagem horizontal enquanto houver card para os lados
 
 ## src/secoes/gif.css (19 linhas)
 
@@ -536,32 +579,6 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/motion.js:20` comportamento #motion
 - `src/secoes/motion.js:21` Lista agrupada por tipo
 - `src/secoes/motion.js:34` Tabela de tempos, filtrada por origem (interface ou filme)
-
-## src/secoes/palco.css (80 linhas)
-
-- `src/secoes/palco.css:6` Quadro de seleção (posição, tamanho e opacidade vêm das molas em palco.js)
-- `src/secoes/palco.css:13` Cursores
-- `src/secoes/palco.css:25` Switch: --k vai de 0 (desligado) a 1 (ligado), com a mola pop
-- `src/secoes/palco.css:30` Slider: --p de 0 a 1
-- `src/secoes/palco.css:35` Checkbox: o traço do visto se desenha
-- `src/secoes/palco.css:42` Botão: dica de atalho, spinner e estado Publicado
-- `src/secoes/palco.css:54` Card: um brilho atravessa a imagem e as linhas crescem quando algo é publicado
-- `src/secoes/palco.css:63` Avatares acenam em sequência
-- `src/secoes/palco.css:68` Badge: a versão nova sobe por baixo da antiga
-- `src/secoes/palco.css:76` Movimento reduzido: quadro parado em volta do switch, sem cursores
-
-## src/secoes/palco.js (105 linhas)
-
-- `src/secoes/palco.js:7` função palco()
-- `src/secoes/palco.js:30` Um laço só de requestAnimationFrame enquanto a página inicial está aberta e a aba visível
-- `src/secoes/palco.js:38` Ações
-- `src/secoes/palco.js:47` Cada clique abre uma onda no campo de pixels (campo.js) com a cor de quem clicou
-- `src/secoes/palco.js:59` Switch: desliga e liga
-- `src/secoes/palco.js:63` Slider: segura o botão e arrasta; o cursor segue o botão
-- `src/secoes/palco.js:69` Checkbox
-- `src/secoes/palco.js:94` Para tudo quando a página inicial sai de cena
-- `src/secoes/palco.js:99` Liga depois do comportamento que app.js já tem para a página inicial
-- `src/secoes/palco.js:101` comportamento #inicio
 
 ## src/secoes/pecas.css (20 linhas)
 
