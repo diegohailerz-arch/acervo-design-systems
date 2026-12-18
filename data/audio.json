@@ -98,5 +98,7 @@
 {"nome": "Loyalty Freak Music", "url": "https://loyaltyfreakmusic.com/", "tipo": "Música livre", "desc": "Catálogo de faixas dedicadas ao domínio público (CC0), sem exigência de crédito."},
 {"nome": "Free Stock Music", "url": "https://www.free-stock-music.com/", "tipo": "Música livre", "desc": "Diretório de faixas de vários artistas; cada página traz a licença (a maioria Creative Commons) e o texto de crédito pronto."},
 {"nome": "BigSoundBank", "url": "https://bigsoundbank.com/", "tipo": "Efeitos de cinema", "desc": "Banco de efeitos sonoros gravados em campo, em CC0, com busca por categoria."},
-{"nome": "OpenGameArt: áudio", "url": "https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=13", "tipo": "Efeitos de cinema", "desc": "Efeitos e sons de interface de jogos, como os pacotes do Kenney em CC0. A licença varia por item."}
+{"nome": "OpenGameArt: áudio", "url": "https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=13", "tipo": "Efeitos de cinema", "desc": "Efeitos e sons de interface de jogos, como os pacotes do Kenney em CC0. A licença varia por item."},
+{"nome": "librosa", "url": "https://librosa.org/", "tipo": "Compor por código", "desc": "Biblioteca Python de análise de música: detecta tempo, batidas e ataques para sincronizar cortes e animações com a trilha."},
+{"nome": "WhisperX", "url": "https://github.com/m-bain/whisperX", "tipo": "Mixagem e entrega", "desc": "Transcrição de fala com marcação de tempo por palavra e separação de vozes, útil para legendas e para animar texto no ritmo da narração."}
 ]
