@@ -23,7 +23,7 @@ const TRILHA_TIPOS = ["Efeitos de cinema","Música livre","Instrumentos e sample
 const REFS_TRILHA = DATA.audio.filter(r=>TRILHA_TIPOS.includes(r.tipo)), REFS_AUDIO = DATA.audio.filter(r=>!TRILHA_TIPOS.includes(r.tipo));
 const ROUTES = [
  ["inicio","Início"],["sistemas","Sistemas",SYS.length],["diretorios","Diretórios",DIRS.length],
- ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["transicoes","Transições"],["interacoes","Interações"],["laboratorio","Laboratório"],["motion","Motion",REFS_MOTION.length],["pecas","Peças de filme",DATA.pecas.length],["audio","Áudio",DATA.sons.length+REFS_AUDIO.length],["trilha","Trilha sonora",DATA.trilhaElementos.length+DATA.trilhaCues.length+REFS_TRILHA.length],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
+ ["componentes","Componentes",COMPS.length],["vitrine","Vitrine"],["graficos","Gráficos"],["animacoes","Animações"],["transicoes","Transições"],["interacoes","Interações"],["laboratorio","Laboratório"],["motion","Motion",REFS_MOTION.length],["pecas","Peças de filme",DATA.pecas.length],["estilos","Estilos",DATA.estilos.length],["audio","Áudio",DATA.sons.length+REFS_AUDIO.length],["trilha","Trilha sonora",DATA.trilhaElementos.length+DATA.trilhaCues.length+REFS_TRILHA.length],["videos","Launch videos",DATA.videos.length],["portais","Portais dev",PORTALS.length],["checklist","Checklist"],["sobre","Sobre"]
 ];
 $("#nav").innerHTML = ROUTES.map(([id,l,c])=>`<a href="#${id}" data-r="${id}">${l}${c?`<small>${c}</small>`:""}</a>`).join("");
 

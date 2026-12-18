@@ -35,7 +35,7 @@ for (const f of files) {
 // Dados: contagem por categoria e onde fica cada item
 const D = n => JSON.parse(readFileSync(join(root, "data", n), "utf8"));
 const count = (arr, k) => Object.entries(arr.reduce((a, x) => (a[x[k]] = (a[x[k]] || 0) + 1, a), {})).map(([c, n]) => `${c} ${n}`).join(" · ");
-const sis = D("sistemas.json"), dir = D("diretorios.json"), comp = D("componentes.json"), por = D("portais.json"), pec = D("pecas.json");
+const sis = D("sistemas.json"), dir = D("diretorios.json"), comp = D("componentes.json"), por = D("portais.json"), pec = D("pecas.json"), est = D("estilos.json");
 out += `\n## Dados (data/*.json)\n
 | Arquivo | Itens | Por categoria |
 |---|---|---|
@@ -44,6 +44,7 @@ out += `\n## Dados (data/*.json)\n
 | componentes.json | ${comp.length} | — |
 | portais.json | ${por.length} | ${count(por, "grupo")} |
 | pecas.json | ${pec.length} | ${count(pec, "cat")} |
+| estilos.json | ${est.length} | ${count(est, "fonte")} |
 
 Para achar um item: \`node scripts/buscar.mjs <termo>\` (mostra arquivo:linha).
 `;
