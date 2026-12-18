@@ -61,7 +61,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:282` bloco componentes()
 - `src/app.js:294` bloco checklist()
 
-## src/rotas.js (79 linhas)
+## src/rotas.js (80 linhas)
 
 - `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
 - `src/rotas.js:3` função route()
@@ -70,9 +70,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/rotas.js:40` Tema
 - `src/rotas.js:46` Busca geral
 - `src/rotas.js:47` constante INDEX
-- `src/rotas.js:58` função palDraw()
-- `src/rotas.js:64` função palOpen()
-- `src/rotas.js:65` função palClose()
+- `src/rotas.js:59` função palDraw()
+- `src/rotas.js:65` função palOpen()
+- `src/rotas.js:66` função palClose()
 
 ## src/secoes/animacoes-mais.css (162 linhas)
 
@@ -236,6 +236,20 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/codigo.js:118` Janela
 - `src/secoes/codigo.js:119` função abrir()
 - `src/secoes/codigo.js:152` função decorar()
+
+## src/secoes/estilos.css (4 linhas)
+
+- `src/secoes/estilos.css:1` Estilos: reusa os cards de Peças de filme (.pf-*). Prefixo es
+
+## src/secoes/estilos.js (55 linhas)
+
+- `src/secoes/estilos.js:1` Estilos: linguagens visuais e sonoras para filmes feitos por código
+- `src/secoes/estilos.js:4` constante ESTILOS
+- `src/secoes/estilos.js:5` constante FONTES
+- `src/secoes/estilos.js:16` função estiloCard()
+- `src/secoes/estilos.js:23` página #estilos
+- `src/secoes/estilos.js:35` comportamento #estilos
+- `src/secoes/estilos.js:36` Grupos dependem da fonte escolhida
 
 ## src/secoes/gif.css (19 linhas)
 
@@ -658,9 +672,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/vitrine.js:272` Roda de horário
 - `src/secoes/vitrine.js:280` Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js)
 
-## scripts/build.mjs (65 linhas)
+## scripts/build.mjs (66 linhas)
 
-- `scripts/build.mjs:49` constante ORDEM
+- `scripts/build.mjs:50` constante ORDEM
 
 ## scripts/buscar.mjs (28 linhas)
 
@@ -671,7 +685,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `scripts/check-links.mjs:8` constante LINK_KEYS
 - `scripts/check-links.mjs:9` constante UA
 
-## scripts/mapa.mjs (53 linhas)
+## scripts/mapa.mjs (54 linhas)
 
 - `scripts/mapa.mjs:18` constante RX
 
@@ -688,5 +702,6 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 | componentes.json | 102 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 | pecas.json | 192 | Câmera 11 · Visuais 14 · Efeitos 21 · Fundos 12 · Molduras de app 7 · Objetos 26 · Viradas 23 · Tipografia 43 · Interface 35 |
+| estilos.json | 299 | Explainer Video 132 · MG Styles 15 15 · Huashu Art Motion 62 · Anidoodle 90 |
 
 Para achar um item: `node scripts/buscar.mjs <termo>` (mostra arquivo:linha).

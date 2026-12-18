@@ -13,6 +13,7 @@ data/
   checklist.json     itens do checklist, agrupados
   pecas.json         peças de filme (vocabulário de movimentos traduzido do catálogo do Cinetic)
   momentos.json      momentos de launch film (nome, grupo, desc), traduzidos do motionmaxxing; aparecem no fim de Peças de filme
+  estilos.json       estilos de filme e animação por código (nome, fonte, grupo, desc, url; opcionais tecnica e prompt)
   tempos.json        tempos de referência por tipo de movimento (movimento, duracao, curva, token, nota, fonte); tabela no fim de Motion
 src/index.html       casca HTML (sidebar, painel, busca)
 src/base.css         tokens de tema e estilos das páginas de lista
@@ -85,6 +86,7 @@ Uma peça por linha. Tradução para português do catálogo de movimentos do [C
 
 - `data/tempos.json` (linhas `fonte: "LottieFiles"`) e o grupo "Revisão de movimento" de `data/checklist.json`: baseados no [motion-design-skill](https://github.com/LottieFiles/motion-design-skill) da LottieFiles, licença MIT.
 - `data/momentos.json`, `data/tempos.json` (linhas `fonte: "motionmaxxing"`) e o grupo "Filme sem cara de IA" de `data/checklist.json`: traduzidos e adaptados do [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing), Made by Tejas Makwana, licenciado sob a Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). O texto foi modificado (tradução e resumo). Nenhum componente de terceiros do repositório (GSAP, fontes) foi copiado.
+- `data/estilos.json`: descrições traduzidas e resumidas de [Explainer Video](https://github.com/doorlessai/explainer-video) (MIT), [MG Styles 15](https://github.com/Vincentwei1021/mg-styles-15) (MIT), [Huashu Art Motion](https://github.com/alchaincyf/huashu-art-motion) (MIT) e [Anidoodle](https://github.com/alexgreensh/anidoodle) (Copyright 2026 Alex Greenshpun, Apache License 2.0; texto modificado). Nenhuma imagem, vídeo, som ou código desses repositórios foi copiado; os nomes de estúdios e séries foram trocados por descrições do estilo.
 
 ### `data/videos.json` (Launch videos)
 
