@@ -27,7 +27,7 @@ V.inicio=()=>{
         </div>
         <div class="st-acoes"><button class="st-pilula" id="stBuscar" type="button">Buscar <kbd>Ctrl K</kbd></button><a class="st-pilula forte" href="#sistemas">Explorar <span>${SYS.length}</span></a></div>
       </div>
-      <p class="st-status"><i></i>Diego no estúdio · Amora de viseira</p>
+      <p class="st-status"><i></i>Diego no estúdio · Amora de olho na bola</p>
       <div class="st-sel" hidden><span class="st-tag"></span><i></i><i></i><i></i><i></i></div>
       <div class="st-falha" hidden><span>ARCHIVE</span><p>Não deu para carregar o estúdio 3D agora. O resto da página funciona normalmente.</p></div>
       <div class="st-modo" role="group" aria-label="Como ver o estúdio"><button type="button" data-m="humano" aria-pressed="true">Humano</button><button type="button" data-m="maquina" aria-pressed="false">Máquina</button></div>

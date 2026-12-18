@@ -1,7 +1,8 @@
 /* ---------- Estúdio 3D: Diego e Amora, a partir das fotos de referência ----------
    Diego: boné creme com aba, camiseta preta, calça cargo bege larga com bolsos, tênis cinza com sola clara, sorriso; sentado na
    arquibancada digitando no laptop; faz "hang loose" com as duas mãos quando o mouse passa por cima e de vez em quando sozinho.
-   Amora: filhote preta de pelo curto, orelhas caídas, queixo claro, olhos castanhos, viseira xadrez roxa e creme, coleira amarela.
+   Amora: filhote preta de pelo curto, orelhas caídas, queixo claro, olhos castanhos, coleira de correntinha prateada com plaquinha;
+   quando ninguém mexe com ela, acompanha com a cabeça a bola de Animações (K.bola, criada em estudio-moveis.js).
    Cada função recebe o kit de estudio-modelos.js e devolve {atualiza(t, dt, estado)}; a Amora também devolve afagar(t). */
 (()=>{
 const lerp=(a,b,k)=>a+(b-a)*k;
@@ -59,11 +60,7 @@ function diego(K){
 function amora(K){
   const{T,M,add,grupo,osso,esfera,alvo}=K;
   const pelo=M("#121214",{r:.55}),focinho=M("#0a0a0b",{r:.18}),creme=M("#d9ccb7",{r:.8}),olho=M("#3d2413",{r:.05}),brilho=new T.MeshBasicMaterial({color:"#ffffff"}),
-    coleira=M("#F5C518",{r:.45,e:"#5a4300",ei:.4}),placa=new T.MeshStandardMaterial({color:"#cfd3d8",metalness:.9,roughness:.25});
-  /* Viseira xadrez roxa e creme (textura de canvas) */
-  const xc=document.createElement("canvas");xc.width=xc.height=64;{const c=xc.getContext("2d");for(let y=0;y<8;y++)for(let x=0;x<8;x++){c.fillStyle=(x+y)%2?"#9a5cc6":"#ece3cf";c.fillRect(x*8,y*8,8,8)}}
-  const xt=new T.CanvasTexture(xc);xt.colorSpace=T.SRGBColorSpace;xt.wrapS=xt.wrapT=T.RepeatWrapping;xt.repeat.set(3,1);
-  const viseiraM=new T.MeshStandardMaterial({map:xt,roughness:.85,side:T.DoubleSide});
+    corrente=new T.MeshStandardMaterial({color:"#c9cdd3",metalness:.95,roughness:.28}),placa=new T.MeshStandardMaterial({color:"#cfd3d8",metalness:.9,roughness:.25});
   const g=alvo(grupo(-1.75,0,1.95),"Amora","Clique para fazer carinho",null);g.rotation.y=Math.PI/2-.55;
   const corpo=grupo(0,0,0,g);
   const bod=osso([0,.15,-.3],[0,.18,.12],.15,pelo,corpo);bod.scale.set(1.05,.92,1);
@@ -72,8 +69,8 @@ function amora(K){
     osso([s*.08,.09,.25],[s*.08,.042,.56],.042,pelo,corpo);esfera(.047,pelo,s*.08,.038,.59,corpo,[1,.65,1.25])});
   const pesc=grupo(0,.32,.3,g);
   osso([0,-.06,-.04],[0,.06,.04],.085,pelo,pesc);
-  const col=add(new T.TorusGeometry(.088,.022,10,28),coleira,0,-.02,0,pesc);col.rotation.x=Math.PI/2-.5;
-  esfera(.022,placa,0,-.1,.08,pesc,[1,1,.35]);
+  for(let i=0;i<22;i++){const a=i/22*Math.PI*2,elo=add(new T.TorusGeometry(.011,.0035,6,10),corrente,Math.cos(a)*.09,-.02+Math.sin(a)*.09*Math.sin(.5),Math.sin(a)*.09*Math.cos(.5),pesc);elo.rotation.set(Math.PI/2-.5,a,i%2?Math.PI/2:0)}
+  esfera(.024,placa,0,-.11,.085,pesc,[1,1.15,.3]);
   /* Cabeça de filhote: maior em relação ao corpo */
   const cab=grupo(0,.11,.06,pesc);
   esfera(.128,pelo,0,.04,0,cab,[.96,.92,1.04]);
@@ -81,14 +78,14 @@ function amora(K){
   esfera(.045,creme,0,-.085,.15,cab,[1,.55,1.25]);
   [-1,1].forEach(s=>{esfera(.021,olho,s*.052,.06,.106,cab);esfera(.006,brilho,s*.052+.007,.068,.124,cab)});
   const orelhas=[-1,1].map(s=>{const o=grupo(s*.1,.1,-.01,cab);esfera(.075,pelo,s*.02,-.075,0,o,[.32,1,.72]);o.rotation.z=s*.22;return o});
-  const band=add(new T.CylinderGeometry(.13,.132,.045,32,1,true),viseiraM,0,.1,-.005,cab);band.rotation.x=-.22;
-  const aba=add(new T.CylinderGeometry(.2,.2,.012,32,1,false,-Math.PI/2,Math.PI),viseiraM,0,.118,.05,cab);aba.rotation.x=.12;aba.scale.set(.85,1,1);
   const rabo=grupo(0,.15,-.45,g);const r1=grupo(0,0,0,rabo);osso([0,0,0],[0,-.07,-.18],.028,pelo,r1);const r2=grupo(0,-.07,-.18,r1);osso([0,0,0],[.04,-.05,-.16],.022,pelo,r2);
-  let carinho=-9,olhar=0;
+  let carinho=-9,olhar=0,incl=0;const vb=new T.Vector3();
   return{afagar:t=>{carinho=t},atualiza(t,dt,st){
     corpo.scale.y=1+Math.sin(t*2.4)*.012;
-    const anim=t-carinho<2.5,alvoO=anim?.5:(st.foco==="Amora"?(st.mx||0)*.6:Math.sin(t*.23)*.25);olhar+=(alvoO-olhar)*Math.min(1,dt*3);
-    pesc.rotation.y=olhar;pesc.rotation.x=anim?-.25:Math.sin(t*.4)*.05;cab.rotation.z=anim?Math.sin(t*6)*.12:Math.sin(t*.35)*.06;
+    const anim=t-carinho<2.5;let alvoO=Math.sin(t*.23)*.25,alvoI=Math.sin(t*.4)*.05;
+    if(K.bola&&!anim&&st.foco!=="Amora"){K.bola.getWorldPosition(vb);g.worldToLocal(vb);vb.sub(pesc.position);alvoO=Math.max(-.9,Math.min(.9,Math.atan2(vb.x,vb.z)));alvoI=-Math.atan2(vb.y,Math.hypot(vb.x,vb.z))*.8}
+    if(anim)alvoO=.5;else if(st.foco==="Amora")alvoO=(st.mx||0)*.6;
+    olhar+=(alvoO-olhar)*Math.min(1,dt*4);incl+=((anim?-.25:alvoI)-incl)*Math.min(1,dt*6);pesc.rotation.y=olhar;pesc.rotation.x=incl;cab.rotation.z=anim?Math.sin(t*6)*.12:Math.sin(t*.35)*.06;
     rabo.rotation.y=Math.sin(t*(anim?16:3))*(anim?.75:.2);r1.rotation.x=anim?-.4:0;
     orelhas.forEach((o,i)=>{const s=i?1:-1;o.rotation.z=s*(.22+(anim?.25+Math.sin(t*16)*.1:0)+(Math.sin(t*.9+i)>.97?.2:0))});
   }};

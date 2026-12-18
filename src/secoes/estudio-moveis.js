@@ -41,17 +41,17 @@ K=>{const{T,M,caixa,grupo,alvo}=K;const g=alvo(grupo(5.6,4.85,-4.92),"Gráficos"
 
 /* Animações: bola que quica com achatamento e esticamento (os princípios da animação) */
 K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(1.25,0,1.75),"Animações","Bola quicando: molas e princípios","#animacoes");
-  const bola=esfera(.24,M(LARANJA,{r:.35}),0,.24,0,g);const sombra=add(new T.CircleGeometry(.26,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);
+  const bola=esfera(.24,M(LARANJA,{r:.35}),0,.24,0,g);K.bola=bola;const sombra=add(new T.CircleGeometry(.26,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);
   [[.0,AZUL],[.6,ROSA]].forEach(([d],i)=>{});
   return(t)=>{const p=(t*1.15)%1,h=4*p*(1-p),y=.24+h*1.3,ch=p<.06||p>.94;bola.position.y=ch?.2:y;bola.scale.set(ch?1.25:1-h*.12,ch?.72:1+h*.18,ch?1.25:1-h*.12);
     const s=.55+.45*(1-h);sombra.scale.setScalar(s);sombra.material.opacity=.15+.35*(1-h)}},
 
 /* Interações: pedestal com botão grande e chave que se aperta sozinha */
 K=>{const{T,M,caixa,add,grupo,alvo,mat}=K;const g=alvo(grupo(3.75,0,1.95),"Interações","Pedestal: microinterações com mola","#interacoes");g.rotation.y=-.5;
-  caixa(.55,1.05,.55,mat.plastico,0,.525,0,g);caixa(.6,.05,.6,M("#2a2b31"),0,1.07,0,g);
-  const bt=add(new T.CylinderGeometry(.13,.13,.08,28),M(ROSA,{r:.35,e:ROSA,ei:.25}),-.1,1.13,.05,g);
-  const ch=caixa(.07,.16,.07,M("#f1f1f1",{r:.4}),.17,1.15,-.08,g);
-  return(t)=>{const p=t%2.4;bt.position.y=1.13-(p<.18?.035:0);ch.rotation.x=Math.floor(t/2.4)%2?.5:-.5}},
+  caixa(.38,.95,.38,M("#24252b",{r:.45,m:.3}),0,.475,0,g);caixa(.46,.05,.46,M("#3a3c44",{r:.4,m:.4}),0,.975,0,g);
+  const bt=add(new T.CylinderGeometry(.11,.11,.08,28),M(ROSA,{r:.35,e:ROSA,ei:.25}),-.06,1.04,.04,g);
+  const ch=caixa(.06,.14,.06,M("#f1f1f1",{r:.4}),.12,1.06,-.08,g);
+  return(t)=>{const p=t%2.4;bt.position.y=1.04-(p<.18?.035:0);ch.rotation.x=Math.floor(t/2.4)%2?.5:-.5}},
 
 /* Peças de filme: câmera de cinema no tripé, com dois rolos, apontada para o Diego */
 K=>{const{T,M,caixa,add,grupo,osso,alvo,mat}=K;const g=alvo(grupo(-.95,0,.55),"Peças de filme","Câmera: vocabulário de filme","#pecas");g.rotation.y=2.3;
@@ -83,9 +83,9 @@ K=>{const{T,M,caixa,add,grupo,alvo,mat}=K;const g=alvo(grupo(5.35,0,-.95),"Áudi
 
 /* Trilha sonora: caixa de som de palco com os alto-falantes pulsando, como na foto */
 K=>{const{T,M,caixa,add,grupo,alvo}=K;const g=alvo(grupo(6.35,0,1.0),"Trilha sonora","Caixa de som: cues e efeitos de cinema","#trilha");g.rotation.y=-.75;
-  caixa(.7,1.15,.55,M("#141416",{r:.6}),0,.575,0,g);caixa(.62,.18,.02,M("#2a2c33",{r:.5}),0,1.0,.28,g);
-  const cones=[[.62,.22],[.25,.12]].map(([y,r])=>{const c=add(new T.CylinderGeometry(r,r*.6,.08,28),M("#26272c",{r:.5}),0,y,.27,g);c.rotation.x=Math.PI/2;return c});
-  [[-.2,"#4FC98A"],[-.12,AMARELO],[-.04,"#ff5a5a"]].forEach(([x,c])=>K.semAresta.add(add(new T.SphereGeometry(.012,8,6),brilho(T,c,2),x,1.0,.3,g)));
+  caixa(.56,.95,.46,M("#202126",{r:.5,m:.2}),0,.475,0,g);caixa(.5,.14,.02,M("#34363e",{r:.5}),0,.83,.235,g);
+  const cones=[[.5,.18],[.2,.1]].map(([y,r])=>{const c=add(new T.CylinderGeometry(r,r*.6,.08,28),M("#2e3036",{r:.5}),0,y,.22,g);c.rotation.x=Math.PI/2;return c});
+  [[-.17,"#4FC98A"],[-.1,AMARELO],[-.03,"#ff5a5a"]].forEach(([x,c])=>K.semAresta.add(add(new T.SphereGeometry(.011,8,6),brilho(T,c,2),x,.83,.25,g)));
   return(t)=>{const b=Math.max(0,Math.sin(t*Math.PI*2*2));cones.forEach((c,i)=>c.scale.set(1,1+b*.6*(i?.5:1),1))}},
 
 /* Checklist: mural de cortiça com fichas e vistos na parede do fundo */

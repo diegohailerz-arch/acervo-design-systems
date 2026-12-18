@@ -46,6 +46,8 @@ function montar(T){
     const luz=add(new T.CircleGeometry(.15,20),new T.MeshBasicMaterial({color:new T.Color("#fff1dc").multiplyScalar(3)}),x,5.58,z);luz.rotation.x=Math.PI/2;semAresta.add(luz);
     const pl=new T.SpotLight("#ffe2bd",38,12,.75,.7,1.6);pl.position.set(x,5.55,z);pl.target.position.set(x,0,z-.6);cena.add(pl,pl.target)});
   /* Luz de preenchimento na escada e na parede do fundo */
+  /* Contorno frio vindo da frente e da direita: separa os móveis escuros do fundo */
+  const contorno=new T.DirectionalLight("#b9c6ff",.55);contorno.position.set(7,4,6);cena.add(contorno);
   const fundo=new T.PointLight("#9aa3c0",9,10,2);fundo.position.set(.6,2.6,-2.2);cena.add(fundo);
 
   /* Mezanino com guarda-corpo */

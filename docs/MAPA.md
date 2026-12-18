@@ -290,18 +290,17 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-3d.js:128` Movimento reduzido: um quadro parado já no modo Humano
 - `src/secoes/estudio-3d.js:131` função parar()
 
-## src/secoes/estudio-gente.js (98 linhas)
+## src/secoes/estudio-gente.js (95 linhas)
 
-- `src/secoes/estudio-gente.js:9` função diego()
-- `src/secoes/estudio-gente.js:15` Quadril e pernas abertas, como na foto, com bolsos cargo
-- `src/secoes/estudio-gente.js:22` Cabeça: rosto, cabelo curto na nuca, boné creme com aba e logo, olhos e sorriso
-- `src/secoes/estudio-gente.js:33` Braços em grupos (ombro e cotovelo) para misturar duas poses: digitando e "hang loose"
-- `src/secoes/estudio-gente.js:40` Laptop no colo, com a tela tocando um palco de componentes
-- `src/secoes/estudio-gente.js:59` função amora()
-- `src/secoes/estudio-gente.js:63` Viseira xadrez roxa e creme (textura de canvas)
-- `src/secoes/estudio-gente.js:77` Cabeça de filhote: maior em relação ao corpo
+- `src/secoes/estudio-gente.js:10` função diego()
+- `src/secoes/estudio-gente.js:16` Quadril e pernas abertas, como na foto, com bolsos cargo
+- `src/secoes/estudio-gente.js:23` Cabeça: rosto, cabelo curto na nuca, boné creme com aba e logo, olhos e sorriso
+- `src/secoes/estudio-gente.js:34` Braços em grupos (ombro e cotovelo) para misturar duas poses: digitando e "hang loose"
+- `src/secoes/estudio-gente.js:41` Laptop no colo, com a tela tocando um palco de componentes
+- `src/secoes/estudio-gente.js:60` função amora()
+- `src/secoes/estudio-gente.js:74` Cabeça de filhote: maior em relação ao corpo
 
-## src/secoes/estudio-modelos.js (181 linhas)
+## src/secoes/estudio-modelos.js (183 linhas)
 
 - `src/secoes/estudio-modelos.js:7` constante COR_TELA
 - `src/secoes/estudio-modelos.js:9` função montar()
@@ -309,21 +308,22 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-modelos.js:27` Tela de canvas: textura que se redesenha no laço
 - `src/secoes/estudio-modelos.js:33` Sala: chão, paredes, teto com treliça
 - `src/secoes/estudio-modelos.js:48` Luz de preenchimento na escada e na parede do fundo
-- `src/secoes/estudio-modelos.js:51` Mezanino com guarda-corpo
-- `src/secoes/estudio-modelos.js:56` Escada de aço sem espelho, encostada na parede do fundo
-- `src/secoes/estudio-modelos.js:79` Arestas dos livros feitas à mão (o InstancedMesh não tem EdgesGeometry)
-- `src/secoes/estudio-modelos.js:84` Arquibancada de carpete na frente da estante
-- `src/secoes/estudio-modelos.js:87` Fliperama embaixo da escada
-- `src/secoes/estudio-modelos.js:103` Porta de vidro com a placa dos andares
-- `src/secoes/estudio-modelos.js:114` Letreiro ARCHIVE em neon embaixo do mezanino
-- `src/secoes/estudio-modelos.js:122` Parede de TVs passando os atos do campo de pixels
-- `src/secoes/estudio-modelos.js:132` Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js)
-- `src/secoes/estudio-modelos.js:146` Poeira flutuando no feixe de luz
-- `src/secoes/estudio-modelos.js:151` Arestas para o modo Máquina
-- `src/secoes/estudio-modelos.js:154` Paredes e chão no modo Máquina: só o contorno da sala
-- `src/secoes/estudio-modelos.js:158` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
-- `src/secoes/estudio-modelos.js:159` função anima()
-- `src/secoes/estudio-modelos.js:169` função desenharAto()
+- `src/secoes/estudio-modelos.js:49` Contorno frio vindo da frente e da direita: separa os móveis escuros do fundo
+- `src/secoes/estudio-modelos.js:53` Mezanino com guarda-corpo
+- `src/secoes/estudio-modelos.js:58` Escada de aço sem espelho, encostada na parede do fundo
+- `src/secoes/estudio-modelos.js:81` Arestas dos livros feitas à mão (o InstancedMesh não tem EdgesGeometry)
+- `src/secoes/estudio-modelos.js:86` Arquibancada de carpete na frente da estante
+- `src/secoes/estudio-modelos.js:89` Fliperama embaixo da escada
+- `src/secoes/estudio-modelos.js:105` Porta de vidro com a placa dos andares
+- `src/secoes/estudio-modelos.js:116` Letreiro ARCHIVE em neon embaixo do mezanino
+- `src/secoes/estudio-modelos.js:124` Parede de TVs passando os atos do campo de pixels
+- `src/secoes/estudio-modelos.js:134` Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js)
+- `src/secoes/estudio-modelos.js:148` Poeira flutuando no feixe de luz
+- `src/secoes/estudio-modelos.js:153` Arestas para o modo Máquina
+- `src/secoes/estudio-modelos.js:156` Paredes e chão no modo Máquina: só o contorno da sala
+- `src/secoes/estudio-modelos.js:160` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
+- `src/secoes/estudio-modelos.js:161` função anima()
+- `src/secoes/estudio-modelos.js:171` função desenharAto()
 
 ## src/secoes/estudio-moveis.js (118 linhas)
 

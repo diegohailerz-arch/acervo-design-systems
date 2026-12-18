@@ -35,7 +35,7 @@ function iniciar(el,T){
   const rt=()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4});
   const A=rt(),B=rt();
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({vertexShader:POS_V,fragmentShader:POS_F,depthTest:false,depthWrite:false,
-    uniforms:{tA:{value:A.texture},tB:{value:B.texture},res:{value:new T.Vector2(1,1)},t:{value:0},pix:{value:26},frente:{value:-.1},de:{value:1},para:{value:1},expo:{value:1.45},po:{value:.8},corFaixa:{value:new T.Color("#F5C518")}}}));
+    uniforms:{tA:{value:A.texture},tB:{value:B.texture},res:{value:new T.Vector2(1,1)},t:{value:0},pix:{value:26},frente:{value:-.1},de:{value:1},para:{value:1},expo:{value:1.45},po:{value:.5},corFaixa:{value:new T.Color("#F5C518")}}}));
   const cenaPos=new T.Scene();cenaPos.add(quad);const camPos=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const oclusor=new T.MeshBasicMaterial({color:"#000000",polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
   const U=quad.material.uniforms;

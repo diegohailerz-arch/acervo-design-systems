@@ -1757,7 +1757,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
   </aside>
   <main class="main">
     <div class="panel">
-      <a class="atualizado" id="atualizado" href="https://github.com/diegohailerz-arch/acervo-design-systems/commits/main" target="_blank" rel="noopener" title="Histórico de alterações no GitHub"><i aria-hidden="true"></i>Atualizado <time datetime="2026-12-18T19:32:24.110Z">2026-12-18T19:32:24.110Z</time></a>
+      <a class="atualizado" id="atualizado" href="https://github.com/diegohailerz-arch/acervo-design-systems/commits/main" target="_blank" rel="noopener" title="Histórico de alterações no GitHub"><i aria-hidden="true"></i>Atualizado <time datetime="2026-12-18T19:36:41.137Z">2026-12-18T19:36:41.137Z</time></a>
       <button class="searchbtn" id="openPal" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="6" height="2"/><rect x="3" y="4" width="2" height="2"/><rect x="11" y="4" width="2" height="2"/><rect x="2" y="6" width="2" height="4"/><rect x="12" y="6" width="2" height="4"/><rect x="3" y="10" width="2" height="2"/><rect x="11" y="10" width="2" height="2"/><rect x="5" y="12" width="6" height="2"/><rect x="13" y="13" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/></svg>
       </button>
@@ -2278,7 +2278,8 @@ window.acervoPassagem={ir};
 /* ---------- Estúdio 3D: Diego e Amora, a partir das fotos de referência ----------
    Diego: boné creme com aba, camiseta preta, calça cargo bege larga com bolsos, tênis cinza com sola clara, sorriso; sentado na
    arquibancada digitando no laptop; faz "hang loose" com as duas mãos quando o mouse passa por cima e de vez em quando sozinho.
-   Amora: filhote preta de pelo curto, orelhas caídas, queixo claro, olhos castanhos, viseira xadrez roxa e creme, coleira amarela.
+   Amora: filhote preta de pelo curto, orelhas caídas, queixo claro, olhos castanhos, coleira de correntinha prateada com plaquinha;
+   quando ninguém mexe com ela, acompanha com a cabeça a bola de Animações (K.bola, criada em estudio-moveis.js).
    Cada função recebe o kit de estudio-modelos.js e devolve {atualiza(t, dt, estado)}; a Amora também devolve afagar(t). */
 (()=>{
 const lerp=(a,b,k)=>a+(b-a)*k;
@@ -2336,11 +2337,7 @@ function diego(K){
 function amora(K){
   const{T,M,add,grupo,osso,esfera,alvo}=K;
   const pelo=M("#121214",{r:.55}),focinho=M("#0a0a0b",{r:.18}),creme=M("#d9ccb7",{r:.8}),olho=M("#3d2413",{r:.05}),brilho=new T.MeshBasicMaterial({color:"#ffffff"}),
-    coleira=M("#F5C518",{r:.45,e:"#5a4300",ei:.4}),placa=new T.MeshStandardMaterial({color:"#cfd3d8",metalness:.9,roughness:.25});
-  /* Viseira xadrez roxa e creme (textura de canvas) */
-  const xc=document.createElement("canvas");xc.width=xc.height=64;{const c=xc.getContext("2d");for(let y=0;y<8;y++)for(let x=0;x<8;x++){c.fillStyle=(x+y)%2?"#9a5cc6":"#ece3cf";c.fillRect(x*8,y*8,8,8)}}
-  const xt=new T.CanvasTexture(xc);xt.colorSpace=T.SRGBColorSpace;xt.wrapS=xt.wrapT=T.RepeatWrapping;xt.repeat.set(3,1);
-  const viseiraM=new T.MeshStandardMaterial({map:xt,roughness:.85,side:T.DoubleSide});
+    corrente=new T.MeshStandardMaterial({color:"#c9cdd3",metalness:.95,roughness:.28}),placa=new T.MeshStandardMaterial({color:"#cfd3d8",metalness:.9,roughness:.25});
   const g=alvo(grupo(-1.75,0,1.95),"Amora","Clique para fazer carinho",null);g.rotation.y=Math.PI/2-.55;
   const corpo=grupo(0,0,0,g);
   const bod=osso([0,.15,-.3],[0,.18,.12],.15,pelo,corpo);bod.scale.set(1.05,.92,1);
@@ -2349,8 +2346,8 @@ function amora(K){
     osso([s*.08,.09,.25],[s*.08,.042,.56],.042,pelo,corpo);esfera(.047,pelo,s*.08,.038,.59,corpo,[1,.65,1.25])});
   const pesc=grupo(0,.32,.3,g);
   osso([0,-.06,-.04],[0,.06,.04],.085,pelo,pesc);
-  const col=add(new T.TorusGeometry(.088,.022,10,28),coleira,0,-.02,0,pesc);col.rotation.x=Math.PI/2-.5;
-  esfera(.022,placa,0,-.1,.08,pesc,[1,1,.35]);
+  for(let i=0;i<22;i++){const a=i/22*Math.PI*2,elo=add(new T.TorusGeometry(.011,.0035,6,10),corrente,Math.cos(a)*.09,-.02+Math.sin(a)*.09*Math.sin(.5),Math.sin(a)*.09*Math.cos(.5),pesc);elo.rotation.set(Math.PI/2-.5,a,i%2?Math.PI/2:0)}
+  esfera(.024,placa,0,-.11,.085,pesc,[1,1.15,.3]);
   /* Cabeça de filhote: maior em relação ao corpo */
   const cab=grupo(0,.11,.06,pesc);
   esfera(.128,pelo,0,.04,0,cab,[.96,.92,1.04]);
@@ -2358,14 +2355,14 @@ function amora(K){
   esfera(.045,creme,0,-.085,.15,cab,[1,.55,1.25]);
   [-1,1].forEach(s=>{esfera(.021,olho,s*.052,.06,.106,cab);esfera(.006,brilho,s*.052+.007,.068,.124,cab)});
   const orelhas=[-1,1].map(s=>{const o=grupo(s*.1,.1,-.01,cab);esfera(.075,pelo,s*.02,-.075,0,o,[.32,1,.72]);o.rotation.z=s*.22;return o});
-  const band=add(new T.CylinderGeometry(.13,.132,.045,32,1,true),viseiraM,0,.1,-.005,cab);band.rotation.x=-.22;
-  const aba=add(new T.CylinderGeometry(.2,.2,.012,32,1,false,-Math.PI/2,Math.PI),viseiraM,0,.118,.05,cab);aba.rotation.x=.12;aba.scale.set(.85,1,1);
   const rabo=grupo(0,.15,-.45,g);const r1=grupo(0,0,0,rabo);osso([0,0,0],[0,-.07,-.18],.028,pelo,r1);const r2=grupo(0,-.07,-.18,r1);osso([0,0,0],[.04,-.05,-.16],.022,pelo,r2);
-  let carinho=-9,olhar=0;
+  let carinho=-9,olhar=0,incl=0;const vb=new T.Vector3();
   return{afagar:t=>{carinho=t},atualiza(t,dt,st){
     corpo.scale.y=1+Math.sin(t*2.4)*.012;
-    const anim=t-carinho<2.5,alvoO=anim?.5:(st.foco==="Amora"?(st.mx||0)*.6:Math.sin(t*.23)*.25);olhar+=(alvoO-olhar)*Math.min(1,dt*3);
-    pesc.rotation.y=olhar;pesc.rotation.x=anim?-.25:Math.sin(t*.4)*.05;cab.rotation.z=anim?Math.sin(t*6)*.12:Math.sin(t*.35)*.06;
+    const anim=t-carinho<2.5;let alvoO=Math.sin(t*.23)*.25,alvoI=Math.sin(t*.4)*.05;
+    if(K.bola&&!anim&&st.foco!=="Amora"){K.bola.getWorldPosition(vb);g.worldToLocal(vb);vb.sub(pesc.position);alvoO=Math.max(-.9,Math.min(.9,Math.atan2(vb.x,vb.z)));alvoI=-Math.atan2(vb.y,Math.hypot(vb.x,vb.z))*.8}
+    if(anim)alvoO=.5;else if(st.foco==="Amora")alvoO=(st.mx||0)*.6;
+    olhar+=(alvoO-olhar)*Math.min(1,dt*4);incl+=((anim?-.25:alvoI)-incl)*Math.min(1,dt*6);pesc.rotation.y=olhar;pesc.rotation.x=incl;cab.rotation.z=anim?Math.sin(t*6)*.12:Math.sin(t*.35)*.06;
     rabo.rotation.y=Math.sin(t*(anim?16:3))*(anim?.75:.2);r1.rotation.x=anim?-.4:0;
     orelhas.forEach((o,i)=>{const s=i?1:-1;o.rotation.z=s*(.22+(anim?.25+Math.sin(t*16)*.1:0)+(Math.sin(t*.9+i)>.97?.2:0))});
   }};
@@ -2416,17 +2413,17 @@ K=>{const{T,M,caixa,grupo,alvo}=K;const g=alvo(grupo(5.6,4.85,-4.92),"Gráficos"
 
 /* Animações: bola que quica com achatamento e esticamento (os princípios da animação) */
 K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(1.25,0,1.75),"Animações","Bola quicando: molas e princípios","#animacoes");
-  const bola=esfera(.24,M(LARANJA,{r:.35}),0,.24,0,g);const sombra=add(new T.CircleGeometry(.26,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);
+  const bola=esfera(.24,M(LARANJA,{r:.35}),0,.24,0,g);K.bola=bola;const sombra=add(new T.CircleGeometry(.26,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);
   [[.0,AZUL],[.6,ROSA]].forEach(([d],i)=>{});
   return(t)=>{const p=(t*1.15)%1,h=4*p*(1-p),y=.24+h*1.3,ch=p<.06||p>.94;bola.position.y=ch?.2:y;bola.scale.set(ch?1.25:1-h*.12,ch?.72:1+h*.18,ch?1.25:1-h*.12);
     const s=.55+.45*(1-h);sombra.scale.setScalar(s);sombra.material.opacity=.15+.35*(1-h)}},
 
 /* Interações: pedestal com botão grande e chave que se aperta sozinha */
 K=>{const{T,M,caixa,add,grupo,alvo,mat}=K;const g=alvo(grupo(3.75,0,1.95),"Interações","Pedestal: microinterações com mola","#interacoes");g.rotation.y=-.5;
-  caixa(.55,1.05,.55,mat.plastico,0,.525,0,g);caixa(.6,.05,.6,M("#2a2b31"),0,1.07,0,g);
-  const bt=add(new T.CylinderGeometry(.13,.13,.08,28),M(ROSA,{r:.35,e:ROSA,ei:.25}),-.1,1.13,.05,g);
-  const ch=caixa(.07,.16,.07,M("#f1f1f1",{r:.4}),.17,1.15,-.08,g);
-  return(t)=>{const p=t%2.4;bt.position.y=1.13-(p<.18?.035:0);ch.rotation.x=Math.floor(t/2.4)%2?.5:-.5}},
+  caixa(.38,.95,.38,M("#24252b",{r:.45,m:.3}),0,.475,0,g);caixa(.46,.05,.46,M("#3a3c44",{r:.4,m:.4}),0,.975,0,g);
+  const bt=add(new T.CylinderGeometry(.11,.11,.08,28),M(ROSA,{r:.35,e:ROSA,ei:.25}),-.06,1.04,.04,g);
+  const ch=caixa(.06,.14,.06,M("#f1f1f1",{r:.4}),.12,1.06,-.08,g);
+  return(t)=>{const p=t%2.4;bt.position.y=1.04-(p<.18?.035:0);ch.rotation.x=Math.floor(t/2.4)%2?.5:-.5}},
 
 /* Peças de filme: câmera de cinema no tripé, com dois rolos, apontada para o Diego */
 K=>{const{T,M,caixa,add,grupo,osso,alvo,mat}=K;const g=alvo(grupo(-.95,0,.55),"Peças de filme","Câmera: vocabulário de filme","#pecas");g.rotation.y=2.3;
@@ -2458,9 +2455,9 @@ K=>{const{T,M,caixa,add,grupo,alvo,mat}=K;const g=alvo(grupo(5.35,0,-.95),"Áudi
 
 /* Trilha sonora: caixa de som de palco com os alto-falantes pulsando, como na foto */
 K=>{const{T,M,caixa,add,grupo,alvo}=K;const g=alvo(grupo(6.35,0,1.0),"Trilha sonora","Caixa de som: cues e efeitos de cinema","#trilha");g.rotation.y=-.75;
-  caixa(.7,1.15,.55,M("#141416",{r:.6}),0,.575,0,g);caixa(.62,.18,.02,M("#2a2c33",{r:.5}),0,1.0,.28,g);
-  const cones=[[.62,.22],[.25,.12]].map(([y,r])=>{const c=add(new T.CylinderGeometry(r,r*.6,.08,28),M("#26272c",{r:.5}),0,y,.27,g);c.rotation.x=Math.PI/2;return c});
-  [[-.2,"#4FC98A"],[-.12,AMARELO],[-.04,"#ff5a5a"]].forEach(([x,c])=>K.semAresta.add(add(new T.SphereGeometry(.012,8,6),brilho(T,c,2),x,1.0,.3,g)));
+  caixa(.56,.95,.46,M("#202126",{r:.5,m:.2}),0,.475,0,g);caixa(.5,.14,.02,M("#34363e",{r:.5}),0,.83,.235,g);
+  const cones=[[.5,.18],[.2,.1]].map(([y,r])=>{const c=add(new T.CylinderGeometry(r,r*.6,.08,28),M("#2e3036",{r:.5}),0,y,.22,g);c.rotation.x=Math.PI/2;return c});
+  [[-.17,"#4FC98A"],[-.1,AMARELO],[-.03,"#ff5a5a"]].forEach(([x,c])=>K.semAresta.add(add(new T.SphereGeometry(.011,8,6),brilho(T,c,2),x,.83,.25,g)));
   return(t)=>{const b=Math.max(0,Math.sin(t*Math.PI*2*2));cones.forEach((c,i)=>c.scale.set(1,1+b*.6*(i?.5:1),1))}},
 
 /* Checklist: mural de cortiça com fichas e vistos na parede do fundo */
@@ -2539,6 +2536,8 @@ function montar(T){
     const luz=add(new T.CircleGeometry(.15,20),new T.MeshBasicMaterial({color:new T.Color("#fff1dc").multiplyScalar(3)}),x,5.58,z);luz.rotation.x=Math.PI/2;semAresta.add(luz);
     const pl=new T.SpotLight("#ffe2bd",38,12,.75,.7,1.6);pl.position.set(x,5.55,z);pl.target.position.set(x,0,z-.6);cena.add(pl,pl.target)});
   /* Luz de preenchimento na escada e na parede do fundo */
+  /* Contorno frio vindo da frente e da direita: separa os móveis escuros do fundo */
+  const contorno=new T.DirectionalLight("#b9c6ff",.55);contorno.position.set(7,4,6);cena.add(contorno);
   const fundo=new T.PointLight("#9aa3c0",9,10,2);fundo.position.set(.6,2.6,-2.2);cena.add(fundo);
 
   /* Mezanino com guarda-corpo */
@@ -2709,7 +2708,7 @@ function iniciar(el,T){
   const rt=()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4});
   const A=rt(),B=rt();
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({vertexShader:POS_V,fragmentShader:POS_F,depthTest:false,depthWrite:false,
-    uniforms:{tA:{value:A.texture},tB:{value:B.texture},res:{value:new T.Vector2(1,1)},t:{value:0},pix:{value:26},frente:{value:-.1},de:{value:1},para:{value:1},expo:{value:1.45},po:{value:.8},corFaixa:{value:new T.Color("#F5C518")}}}));
+    uniforms:{tA:{value:A.texture},tB:{value:B.texture},res:{value:new T.Vector2(1,1)},t:{value:0},pix:{value:26},frente:{value:-.1},de:{value:1},para:{value:1},expo:{value:1.45},po:{value:.5},corFaixa:{value:new T.Color("#F5C518")}}}));
   const cenaPos=new T.Scene();cenaPos.add(quad);const camPos=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const oclusor=new T.MeshBasicMaterial({color:"#000000",polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
   const U=quad.material.uniforms;
@@ -2839,7 +2838,7 @@ V.inicio=()=>{
         </div>
         <div class="st-acoes"><button class="st-pilula" id="stBuscar" type="button">Buscar <kbd>Ctrl K</kbd></button><a class="st-pilula forte" href="#sistemas">Explorar <span>${SYS.length}</span></a></div>
       </div>
-      <p class="st-status"><i></i>Diego no estúdio · Amora de viseira</p>
+      <p class="st-status"><i></i>Diego no estúdio · Amora de olho na bola</p>
       <div class="st-sel" hidden><span class="st-tag"></span><i></i><i></i><i></i><i></i></div>
       <div class="st-falha" hidden><span>ARCHIVE</span><p>Não deu para carregar o estúdio 3D agora. O resto da página funciona normalmente.</p></div>
       <div class="st-modo" role="group" aria-label="Como ver o estúdio"><button type="button" data-m="humano" aria-pressed="true">Humano</button><button type="button" data-m="maquina" aria-pressed="false">Máquina</button></div>
@@ -5641,4 +5640,4 @@ addEventListener("keydown",e=>{
 
 </script>
 
-<!--acervo:c06c10a78f2f5027 2026-12-18T19:32:24.110Z-->
+<!--acervo:6f7d6faf29d71acc 2026-12-18T19:36:41.137Z-->
