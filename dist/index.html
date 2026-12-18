@@ -290,7 +290,6 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .app:has(.st-inicio){padding-left:0;padding-right:0}
 .main:has(.st-inicio){padding-block:0}
 .panel:has(.st-inicio){padding:0;border-radius:0;background:var(--bg)}
-.st-faixa{padding-left:10px;padding-right:10px}
 
 /* Painel 3D: sempre à noite, nos dois temas */
 .st-palco{position:relative;height:max(460px,calc(100vh - 52px));border-radius:0;overflow:hidden;background:var(--st-noite);cursor:crosshair;isolation:isolate}
@@ -343,39 +342,42 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .st-falha p{margin:0;color:rgba(255,255,255,.65);max-width:40ch}
 .st-palco.falhou .st-modo{display:none}
 
-/* Faixa estilo rauno.me: régua com indicador, cartões grandes de papel claro, texto em linhas recuadas e uma forma por cartão */
-.st-faixa{display:flex;flex-direction:column;gap:22px;padding:64px 0 40px}
+/* Faixa estilo rauno.me: régua com indicador e cartões grandes na horizontal. O texto usa mistura por diferença:
+   claro sobre o cartão e escuro onde passa pela forma amarela, nos dois temas */
+.st-faixa{display:flex;flex-direction:column;gap:26px;padding:72px 10px 56px}
 .st-regua{position:relative;align-self:center;display:flex;gap:7px;align-items:center;height:22px;padding:0 2px;cursor:ew-resize;touch-action:none}
 .st-regua i{width:1px;height:14px;background:var(--muted);opacity:.6}
 .st-regua b{position:absolute;left:calc(var(--p,0) * (100% - 30px));top:3px;width:30px;height:16px;border:1px solid var(--fg);border-radius:2px;background:var(--panel)}
 .st-regua:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-.st-cards{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:10px;padding:0 10px 10px;scrollbar-width:none;cursor:crosshair;overscroll-behavior-x:contain}
+.st-cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:0 0 8px;scrollbar-width:none;cursor:crosshair;overscroll-behavior-x:contain}
 .st-cards::-webkit-scrollbar{display:none}
-.st-item{flex:none;width:min(980px,84%);display:flex;flex-direction:column;gap:10px;scroll-snap-align:start}
-.st-rotulo{align-self:flex-end;font-size:15px;color:var(--muted)}
-.st-card{position:relative;overflow:hidden;aspect-ratio:16/10;max-height:600px;background:var(--st-papel);color:var(--st-tinta);border:1px solid var(--line);
-  padding:clamp(28px,5vw,64px);display:flex;align-items:center}
+.st-card{flex:none;width:min(720px,62vw);height:min(460px,40vw);min-height:340px;scroll-snap-align:start;position:relative;overflow:hidden;isolation:isolate;border-radius:14px;
+  background:var(--soft);color:#fff;padding:32px 36px;display:flex;flex-direction:column;justify-content:space-between}
 .st-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.st-texto{position:relative;margin:0;display:flex;flex-direction:column;font-family:var(--display);font-weight:500;font-size:clamp(28px,4.4vw,64px);line-height:1.08;letter-spacing:-.035em}
+.st-rotulo,.st-texto,.st-abrir{position:relative;mix-blend-mode:difference}
+.st-rotulo{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.st-texto{margin:0;display:flex;flex-direction:column;font-family:var(--display);font-weight:500;font-size:clamp(26px,2.9vw,44px);line-height:1.08;letter-spacing:-.035em}
 .st-texto span{white-space:nowrap}
 .st-texto .rec{padding-left:1.1em}
+.st-abrir{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
 .st-forma{position:absolute;background:var(--st-amarelo);transition:translate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out)),rotate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out)),scale var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out))}
-.st-forma.circulo{width:62%;aspect-ratio:1;border-radius:50%;right:-6%;top:50%;translate:0 -50%}
-.st-forma.quadrado{width:40%;aspect-ratio:1;right:8%;top:50%;translate:0 -50%;rotate:8deg}
-.st-forma.meia{width:66%;aspect-ratio:2/1;border-radius:999px 999px 0 0;right:-4%;bottom:0}
-.st-forma.anel{width:52%;aspect-ratio:1;border-radius:50%;background:transparent;border:clamp(28px,4vw,60px) solid var(--st-amarelo);right:2%;top:50%;translate:0 -50%}
-.st-forma.barras{width:48%;top:0;bottom:0;right:4%;background:repeating-linear-gradient(90deg,var(--st-amarelo) 0 14%,transparent 14% 25%)}
-.st-forma.losango{width:40%;aspect-ratio:1;right:10%;top:50%;translate:0 -50%;rotate:45deg}
+.st-forma.circulo{width:58%;aspect-ratio:1;border-radius:50%;right:-10%;top:50%;translate:0 -50%}
+.st-forma.quadrado{width:36%;aspect-ratio:1;right:9%;top:50%;translate:0 -50%;rotate:8deg}
+.st-forma.meia{width:62%;aspect-ratio:2/1;border-radius:999px 999px 0 0;right:-6%;bottom:0}
+.st-forma.anel{width:46%;aspect-ratio:1;border-radius:50%;background:transparent;border:clamp(24px,3.2vw,48px) solid var(--st-amarelo);right:4%;top:50%;translate:0 -50%}
+.st-forma.barras{width:42%;top:0;bottom:0;right:5%;background:repeating-linear-gradient(90deg,var(--st-amarelo) 0 14%,transparent 14% 25%)}
+.st-forma.losango{width:34%;aspect-ratio:1;right:12%;top:50%;translate:0 -50%;rotate:45deg}
 .st-card:hover .st-forma{scale:1.06}
 .st-card:hover .st-forma.quadrado{rotate:-4deg}
 .st-card:hover .st-forma.losango{rotate:30deg}
+.st-card:hover .st-abrir svg{translate:4px 0}
+.st-abrir svg{transition:translate var(--duration-fast) var(--mola-pop)}
 
 @media (max-width:860px){
   .st-hud{padding:18px 18px 70px}
   .st-palco{height:clamp(420px,70vh,600px)}
-  .st-item{width:88%}
-  .st-card{aspect-ratio:4/5;align-items:flex-end}
-  .st-texto{font-size:clamp(26px,7.4vw,40px)}
+  .st-card{width:84vw;height:auto;aspect-ratio:4/5;padding:24px}
+  .st-texto{font-size:clamp(24px,7vw,36px)}
 }
 @media (prefers-reduced-motion:reduce){.st-forma,.st-pino i{transition:none}}
 
@@ -1732,7 +1734,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
     </a>
     <nav class="nav" id="nav" aria-label="Seções principais"></nav>
     <div class="topo-dir">
-      <a class="atualizado" id="atualizado" href="https://github.com/diegohailerz-arch/acervo-design-systems/commits/main" target="_blank" rel="noopener" title="Histórico de alterações no GitHub"><i aria-hidden="true"></i>Atualizado <time datetime="2026-12-18T20:59:26.082Z">2026-12-18T20:59:26.082Z</time></a>
+      <a class="atualizado" id="atualizado" href="https://github.com/diegohailerz-arch/acervo-design-systems/commits/main" target="_blank" rel="noopener" title="Histórico de alterações no GitHub"><i aria-hidden="true"></i>Atualizado <time datetime="2026-12-18T21:04:11.432Z">2026-12-18T21:04:11.432Z</time></a>
       <button class="topo-mais" id="maisBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Todas as seções"><span aria-hidden="true">·····</span></button>
       <button class="topo-busca" id="openPal" type="button" title="Buscar (Ctrl+K)">Buscar</button>
     </div>
@@ -2505,7 +2507,7 @@ function montar(T){
     for(let k=0;k<8;k++){const v=caixa(.05,.05,2.3,mat.aco,-7+k*2+1,6.95,-3+i*2.1);v.rotation.x=(k%2?1:-1)*.22}}
   [[-1.2,1.5],[2.4,.5],[5.2,1.8]].forEach(([x,z])=>{caixa(.02,1.6,.02,mat.aco,x,6.6,z);const c=add(new T.CylinderGeometry(.16,.2,.22,20),mat.aco,x,5.7,z);
     const luz=add(new T.CircleGeometry(.15,20),new T.MeshBasicMaterial({color:new T.Color("#fff1dc").multiplyScalar(3)}),x,5.58,z);luz.rotation.x=Math.PI/2;semAresta.add(luz);
-    const pl=new T.SpotLight("#ffe2bd",38,12,.75,.7,1.6);pl.position.set(x,5.55,z);pl.target.position.set(x,0,z-.6);cena.add(pl,pl.target)});
+    const pl=new T.SpotLight("#ffe2bd",38,12,.75,.7,1.6);pl.position.set(x,5.55,z);if(x<3){pl.castShadow=true;pl.shadow.mapSize.set(512,512);pl.shadow.bias=-.0005;pl.shadow.radius=3}pl.target.position.set(x,0,z-.6);cena.add(pl,pl.target)});
   /* Luz de preenchimento na escada e na parede do fundo */
   /* Contorno frio vindo da frente e da direita: separa os móveis escuros do fundo */
   const contorno=new T.DirectionalLight("#b9c6ff",.55);contorno.position.set(7,4,6);cena.add(contorno);
@@ -2547,21 +2549,34 @@ function montar(T){
   /* Arquibancada de carpete na frente da estante */
   [[4.3,0,.225],[3.3,.45,.675],[2.3,.9,1.125]].forEach(([w,,y],i)=>caixa(w,.45,3.9,mat.degrau,-6.95+w/2,y,1.6));
 
-  /* Fliperama embaixo da escada */
-  const fl=grupo(-2.55,0,-4.35);
-  caixa(.72,1.8,.7,mat.plastico,0,.9,0,fl);
-  const scrF=tela(128,104,(g,t)=>{g.fillStyle="#05050a";g.fillRect(0,0,128,104);
-    for(let i=0;i<26;i++){const y=(i*37+t*30*(1+i%3))%104;g.fillStyle=i%4?"#3b3b55":"#9aa6ff";g.fillRect((i*53)%128,y,1,1+i%2)}
-    g.fillStyle="#F5C518";g.font="12px Silkscreen, monospace";g.textAlign="center";g.fillText("ARCHIVE",64,40);
-    if(Math.floor(t*1.6)%2===0){g.fillStyle="#ffffff";g.font="8px Silkscreen, monospace";g.fillText("APERTE START",64,68)}
-    const ax=((t*28)%160)-16;g.fillStyle="#F5C518";[[0,0],[2,0],[0,1],[1,1],[2,1],[3,1],[0,2],[3,2]].forEach(([a,b])=>g.fillRect(ax+a*2,86+b*2,2,2))});
-  const sc=add(new T.PlaneGeometry(.56,.45),matTela(scrF,1.6),0,1.3,.33,fl);sc.rotation.x=-.18;semAresta.add(sc);
-  const pc=caixa(.72,.08,.32,mat.plastico,0,1.0,.42,fl);pc.rotation.x=.35;
-  add(new T.CylinderGeometry(.012,.012,.1,8),mat.aco,-.15,1.08,.45,fl);esfera(.03,new T.MeshStandardMaterial({color:"#d33"}),-.15,1.14,.45,fl);
-  [[.05,"#F5C518"],[.15,"#7C98FF"],[.25,"#D946EF"]].forEach(([x,c])=>add(new T.CylinderGeometry(.025,.025,.03,14),new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.5}),x,1.06,.47,fl));
-  const marq=tela(128,32,(g,t)=>{g.fillStyle="#1a0f00";g.fillRect(0,0,128,32);g.fillStyle=`rgba(245,197,24,${.85+.15*Math.sin(t*9)})`;g.font="14px Silkscreen, monospace";g.textAlign="center";g.fillText("DIDI'S",64,22)});
-  const mq=add(new T.PlaneGeometry(.66,.17),matTela(marq,2),0,1.7,.352,fl);semAresta.add(mq);
-  [-.37,.37].forEach(x=>{const f=caixa(.02,1.7,.02,new T.MeshBasicMaterial({color:new T.Color("#F5C518").multiplyScalar(1.6)}),x,.9,.34,fl);semAresta.add(f)});
+  /* Fliperama na frente da escada, virado para a câmera: gabinete com o perfil clássico (base, painel de controle, tela inclinada,
+     letreiro), contorno de neon amarelo nas duas laterais, tela com jogo e luz própria no chão */
+  const fl=grupo(-2.35,0,-2.55);fl.rotation.y=.6;fl.scale.setScalar(1.15);
+  const PERFIL=[[-.35,0],[.36,0],[.36,.9],[.47,.98],[.45,1.04],[.2,1.1],[.14,1.62],[.25,1.66],[.25,1.92],[-.35,1.92]];
+  {const sh=new T.Shape();PERFIL.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));sh.closePath();
+    const geo=new T.ExtrudeGeometry(sh,{depth:.72,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2});geo.translate(0,0,-.36);
+    const gab=add(geo,M("#111114",{r:.35,m:.25}),0,0,0,fl);gab.rotation.y=-Math.PI/2;
+    const neon=new T.MeshBasicMaterial({color:new T.Color("#F5C518").multiplyScalar(2)});
+    [-.372,.372].forEach(x=>{const cam=new T.CurvePath();for(let i=0;i<PERFIL.length;i++){const p=PERFIL[i],q=PERFIL[(i+1)%PERFIL.length];cam.add(new T.LineCurve3(new T.Vector3(x,p[1],p[0]),new T.Vector3(x,q[1],q[0])))}
+      semAresta.add(add(new T.TubeGeometry(cam,160,.007,6,true),neon,0,0,0,fl))})}
+  const scrF=tela(160,128,(g,t)=>{g.fillStyle="#05050a";g.fillRect(0,0,160,128);
+    for(let i=0;i<34;i++){const y=(i*37+t*30*(1+i%3))%128;g.fillStyle=i%4?"#3b3b55":"#9aa6ff";g.fillRect((i*53)%160,y,1,1+i%2)}
+    g.fillStyle="#F5C518";g.font="16px Silkscreen, monospace";g.textAlign="center";g.fillText("ARCHIVE",80,46);
+    if(Math.floor(t*1.6)%2===0){g.fillStyle="#ffffff";g.font="8px Silkscreen, monospace";g.fillText("APERTE START",80,78)}
+    const ax=((t*34)%200)-20;g.fillStyle="#F5C518";[[0,0],[2,0],[0,1],[1,1],[2,1],[3,1],[0,2],[3,2]].forEach(([p,q])=>g.fillRect(ax+p*3,104+q*3,3,3));
+    g.globalAlpha=.16;g.fillStyle="#000";for(let y=0;y<128;y+=2)g.fillRect(0,y,160,1);g.globalAlpha=1});
+  const sc=add(new T.PlaneGeometry(.56,.44),matTela(scrF,1.7),0,1.36,.183,fl);sc.rotation.x=-.115;semAresta.add(sc);
+  const marq=tela(160,48,(g,t)=>{g.fillStyle="#140b00";g.fillRect(0,0,160,48);g.fillStyle=`rgba(245,197,24,${.86+.14*Math.sin(t*9)})`;g.font="22px Silkscreen, monospace";g.textAlign="center";g.fillText("DIDI'S",80,32)});
+  semAresta.add(add(new T.PlaneGeometry(.66,.22),matTela(marq,2.2),0,1.79,.258,fl));
+  /* Painel: manche e três botões */
+  const pnl=grupo(0,1.07,.33,fl);pnl.rotation.x=.22;
+  add(new T.CylinderGeometry(.012,.012,.1,8),mat.aco,-.16,.05,0,pnl);esfera(.032,new T.MeshStandardMaterial({color:"#e0332e",roughness:.3}),-.16,.11,0,pnl);
+  [[.02,"#F5C518"],[.12,"#7C98FF"],[.22,"#D946EF"]].forEach(([x,c])=>add(new T.CylinderGeometry(.026,.026,.025,16),new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.6}),x,.012,0,pnl));
+  /* Porta das fichas */
+  caixa(.3,.32,.01,M("#1b1b20",{r:.4,m:.4}),0,.45,.366,fl);
+  [-.06,.06].forEach(x=>semAresta.add(add(new T.PlaneGeometry(.035,.05),new T.MeshBasicMaterial({color:new T.Color("#ff3b2f").multiplyScalar(1.8)}),x,.5,.373,fl)));
+  const luzF=new T.PointLight("#ffc23a",3.2,3.4,2);luzF.position.set(0,1.2,.8);fl.add(luzF);
+  const luzT=new T.PointLight("#8fa0ff",1.4,2,2);luzT.position.set(0,1.4,.5);fl.add(luzT);
 
   /* Porta de vidro com a placa dos andares */
   const porta=grupo(.35,0,-4.94);
@@ -2824,9 +2839,8 @@ V.inicio=()=>{
   </section>
   <section class="st-faixa" aria-label="Seções principais">
     <div class="st-regua" id="stRegua" role="scrollbar" aria-orientation="horizontal" aria-controls="stCards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" aria-label="Posição na faixa de seções">${"<i></i>".repeat(18)}<b></b></div>
-    <div class="st-cards" id="stCards">${cs.map(([id,forma,linhas])=>`<div class="st-item"><span class="st-rotulo">${esc(nomeRota(id))}</span>
-      <a class="st-card" href="#${id}" data-r="${id}" aria-label="${esc(nomeRota(id))}: ${esc(linhas.join(" "))}"><span class="st-forma ${forma}" aria-hidden="true"></span>
-        <p class="st-texto" aria-hidden="true">${linhas.map((l,i)=>`<span${i%2?` class="rec"`:""}>${esc(l)}</span>`).join("")}</p></a></div>`).join("")}</div>
+    <div class="st-cards" id="stCards">${cs.map(([id,forma,linhas])=>`<a class="st-card" href="#${id}" data-r="${id}" aria-label="${esc(nomeRota(id))}: ${esc(linhas.join(" "))}"><span class="st-forma ${forma}" aria-hidden="true"></span>
+        <span class="st-rotulo" aria-hidden="true">${esc(nomeRota(id))}</span><p class="st-texto" aria-hidden="true">${linhas.map((l,i)=>`<span${i%2?` class="rec"`:""}>${esc(l)}</span>`).join("")}</p><span class="st-abrir" aria-hidden="true">Abrir ${arrow}</span></a>`).join("")}</div>
   </section>`;
 };
 
@@ -5590,4 +5604,4 @@ addEventListener("keydown",e=>{
 
 </script>
 
-<!--acervo:650e50606cba60f0 2026-12-18T20:59:26.082Z-->
+<!--acervo:5689c18d1fcfedde 2026-12-18T21:04:11.432Z-->

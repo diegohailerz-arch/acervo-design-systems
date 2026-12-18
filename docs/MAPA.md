@@ -311,7 +311,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-gente.js:128` Rolar: deita de lado e vira de barriga para cima, patas balançando, e volta
 - `src/secoes/estudio-gente.js:134` Cabeça: acompanha a bola; no hover, olha para o ponteiro; latindo, dá trancos para cima
 
-## src/secoes/estudio-modelos.js (182 linhas)
+## src/secoes/estudio-modelos.js (195 linhas)
 
 - `src/secoes/estudio-modelos.js:7` constante COR_TELA
 - `src/secoes/estudio-modelos.js:9` função montar()
@@ -324,17 +324,18 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-modelos.js:58` Escada de aço sem espelho, encostada na parede do fundo
 - `src/secoes/estudio-modelos.js:81` Arestas dos livros feitas à mão (o InstancedMesh não tem EdgesGeometry)
 - `src/secoes/estudio-modelos.js:86` Arquibancada de carpete na frente da estante
-- `src/secoes/estudio-modelos.js:89` Fliperama embaixo da escada
-- `src/secoes/estudio-modelos.js:105` Porta de vidro com a placa dos andares
-- `src/secoes/estudio-modelos.js:116` Letreiro ARCHIVE em neon embaixo do mezanino
-- `src/secoes/estudio-modelos.js:124` Parede de TVs passando os atos do campo de pixels
-- `src/secoes/estudio-modelos.js:134` Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js)
-- `src/secoes/estudio-modelos.js:147` Poeira flutuando no feixe de luz
-- `src/secoes/estudio-modelos.js:152` Arestas para o modo Máquina
-- `src/secoes/estudio-modelos.js:155` Paredes e chão no modo Máquina: só o contorno da sala
-- `src/secoes/estudio-modelos.js:159` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
-- `src/secoes/estudio-modelos.js:160` função anima()
-- `src/secoes/estudio-modelos.js:170` função desenharAto()
+- `src/secoes/estudio-modelos.js:108` Painel: manche e três botões
+- `src/secoes/estudio-modelos.js:112` Porta das fichas
+- `src/secoes/estudio-modelos.js:118` Porta de vidro com a placa dos andares
+- `src/secoes/estudio-modelos.js:129` Letreiro ARCHIVE em neon embaixo do mezanino
+- `src/secoes/estudio-modelos.js:137` Parede de TVs passando os atos do campo de pixels
+- `src/secoes/estudio-modelos.js:147` Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js)
+- `src/secoes/estudio-modelos.js:160` Poeira flutuando no feixe de luz
+- `src/secoes/estudio-modelos.js:165` Arestas para o modo Máquina
+- `src/secoes/estudio-modelos.js:168` Paredes e chão no modo Máquina: só o contorno da sala
+- `src/secoes/estudio-modelos.js:172` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
+- `src/secoes/estudio-modelos.js:173` função anima()
+- `src/secoes/estudio-modelos.js:183` função desenharAto()
 
 ## src/secoes/estudio-moveis.js (45 linhas)
 
@@ -344,23 +345,23 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-moveis.js:27` Animações: bola que quica com achatamento e esticamento (os princípios da animação)
 - `src/secoes/estudio-moveis.js:34` Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play
 
-## src/secoes/estudio.css (97 linhas)
+## src/secoes/estudio.css (99 linhas)
 
-- `src/secoes/estudio.css:11` Painel 3D: sempre à noite, nos dois temas
-- `src/secoes/estudio.css:16` Título sobre a cena, com um degradê escuro para a leitura
-- `src/secoes/estudio.css:22` Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção
-- `src/secoes/estudio.css:42` Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende
-- `src/secoes/estudio.css:51` Truques da Amora: corações em pixel e "AU!" sobem e somem
+- `src/secoes/estudio.css:10` Painel 3D: sempre à noite, nos dois temas
+- `src/secoes/estudio.css:15` Título sobre a cena, com um degradê escuro para a leitura
+- `src/secoes/estudio.css:21` Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção
+- `src/secoes/estudio.css:41` Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende
+- `src/secoes/estudio.css:50` Truques da Amora: corações em pixel e "AU!" sobem e somem
 
-## src/secoes/estudio.js (81 linhas)
+## src/secoes/estudio.js (80 linhas)
 
 - `src/secoes/estudio.js:6` constante THREE_URL
 - `src/secoes/estudio.js:8` constante CARTOES
 - `src/secoes/estudio.js:17` página #inicio
-- `src/secoes/estudio.js:38` comportamento #inicio
-- `src/secoes/estudio.js:43` 3D: janela de carregamento só na primeira visita da sessão
-- `src/secoes/estudio.js:64` função trilho()
-- `src/secoes/estudio.js:76` Roda do mouse na vertical vira rolagem horizontal enquanto houver cartão para os lados
+- `src/secoes/estudio.js:37` comportamento #inicio
+- `src/secoes/estudio.js:42` 3D: janela de carregamento só na primeira visita da sessão
+- `src/secoes/estudio.js:63` função trilho()
+- `src/secoes/estudio.js:75` Roda do mouse na vertical vira rolagem horizontal enquanto houver cartão para os lados
 
 ## src/secoes/gif.css (19 linhas)
 

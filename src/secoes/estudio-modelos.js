@@ -44,7 +44,7 @@ function montar(T){
     for(let k=0;k<8;k++){const v=caixa(.05,.05,2.3,mat.aco,-7+k*2+1,6.95,-3+i*2.1);v.rotation.x=(k%2?1:-1)*.22}}
   [[-1.2,1.5],[2.4,.5],[5.2,1.8]].forEach(([x,z])=>{caixa(.02,1.6,.02,mat.aco,x,6.6,z);const c=add(new T.CylinderGeometry(.16,.2,.22,20),mat.aco,x,5.7,z);
     const luz=add(new T.CircleGeometry(.15,20),new T.MeshBasicMaterial({color:new T.Color("#fff1dc").multiplyScalar(3)}),x,5.58,z);luz.rotation.x=Math.PI/2;semAresta.add(luz);
-    const pl=new T.SpotLight("#ffe2bd",38,12,.75,.7,1.6);pl.position.set(x,5.55,z);pl.target.position.set(x,0,z-.6);cena.add(pl,pl.target)});
+    const pl=new T.SpotLight("#ffe2bd",38,12,.75,.7,1.6);pl.position.set(x,5.55,z);if(x<3){pl.castShadow=true;pl.shadow.mapSize.set(512,512);pl.shadow.bias=-.0005;pl.shadow.radius=3}pl.target.position.set(x,0,z-.6);cena.add(pl,pl.target)});
   /* Luz de preenchimento na escada e na parede do fundo */
   /* Contorno frio vindo da frente e da direita: separa os móveis escuros do fundo */
   const contorno=new T.DirectionalLight("#b9c6ff",.55);contorno.position.set(7,4,6);cena.add(contorno);
@@ -86,21 +86,34 @@ function montar(T){
   /* Arquibancada de carpete na frente da estante */
   [[4.3,0,.225],[3.3,.45,.675],[2.3,.9,1.125]].forEach(([w,,y],i)=>caixa(w,.45,3.9,mat.degrau,-6.95+w/2,y,1.6));
 
-  /* Fliperama embaixo da escada */
-  const fl=grupo(-2.55,0,-4.35);
-  caixa(.72,1.8,.7,mat.plastico,0,.9,0,fl);
-  const scrF=tela(128,104,(g,t)=>{g.fillStyle="#05050a";g.fillRect(0,0,128,104);
-    for(let i=0;i<26;i++){const y=(i*37+t*30*(1+i%3))%104;g.fillStyle=i%4?"#3b3b55":"#9aa6ff";g.fillRect((i*53)%128,y,1,1+i%2)}
-    g.fillStyle="#F5C518";g.font="12px Silkscreen, monospace";g.textAlign="center";g.fillText("ARCHIVE",64,40);
-    if(Math.floor(t*1.6)%2===0){g.fillStyle="#ffffff";g.font="8px Silkscreen, monospace";g.fillText("APERTE START",64,68)}
-    const ax=((t*28)%160)-16;g.fillStyle="#F5C518";[[0,0],[2,0],[0,1],[1,1],[2,1],[3,1],[0,2],[3,2]].forEach(([a,b])=>g.fillRect(ax+a*2,86+b*2,2,2))});
-  const sc=add(new T.PlaneGeometry(.56,.45),matTela(scrF,1.6),0,1.3,.33,fl);sc.rotation.x=-.18;semAresta.add(sc);
-  const pc=caixa(.72,.08,.32,mat.plastico,0,1.0,.42,fl);pc.rotation.x=.35;
-  add(new T.CylinderGeometry(.012,.012,.1,8),mat.aco,-.15,1.08,.45,fl);esfera(.03,new T.MeshStandardMaterial({color:"#d33"}),-.15,1.14,.45,fl);
-  [[.05,"#F5C518"],[.15,"#7C98FF"],[.25,"#D946EF"]].forEach(([x,c])=>add(new T.CylinderGeometry(.025,.025,.03,14),new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.5}),x,1.06,.47,fl));
-  const marq=tela(128,32,(g,t)=>{g.fillStyle="#1a0f00";g.fillRect(0,0,128,32);g.fillStyle=`rgba(245,197,24,${.85+.15*Math.sin(t*9)})`;g.font="14px Silkscreen, monospace";g.textAlign="center";g.fillText("DIDI'S",64,22)});
-  const mq=add(new T.PlaneGeometry(.66,.17),matTela(marq,2),0,1.7,.352,fl);semAresta.add(mq);
-  [-.37,.37].forEach(x=>{const f=caixa(.02,1.7,.02,new T.MeshBasicMaterial({color:new T.Color("#F5C518").multiplyScalar(1.6)}),x,.9,.34,fl);semAresta.add(f)});
+  /* Fliperama na frente da escada, virado para a câmera: gabinete com o perfil clássico (base, painel de controle, tela inclinada,
+     letreiro), contorno de neon amarelo nas duas laterais, tela com jogo e luz própria no chão */
+  const fl=grupo(-2.35,0,-2.55);fl.rotation.y=.6;fl.scale.setScalar(1.15);
+  const PERFIL=[[-.35,0],[.36,0],[.36,.9],[.47,.98],[.45,1.04],[.2,1.1],[.14,1.62],[.25,1.66],[.25,1.92],[-.35,1.92]];
+  {const sh=new T.Shape();PERFIL.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));sh.closePath();
+    const geo=new T.ExtrudeGeometry(sh,{depth:.72,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2});geo.translate(0,0,-.36);
+    const gab=add(geo,M("#111114",{r:.35,m:.25}),0,0,0,fl);gab.rotation.y=-Math.PI/2;
+    const neon=new T.MeshBasicMaterial({color:new T.Color("#F5C518").multiplyScalar(2)});
+    [-.372,.372].forEach(x=>{const cam=new T.CurvePath();for(let i=0;i<PERFIL.length;i++){const p=PERFIL[i],q=PERFIL[(i+1)%PERFIL.length];cam.add(new T.LineCurve3(new T.Vector3(x,p[1],p[0]),new T.Vector3(x,q[1],q[0])))}
+      semAresta.add(add(new T.TubeGeometry(cam,160,.007,6,true),neon,0,0,0,fl))})}
+  const scrF=tela(160,128,(g,t)=>{g.fillStyle="#05050a";g.fillRect(0,0,160,128);
+    for(let i=0;i<34;i++){const y=(i*37+t*30*(1+i%3))%128;g.fillStyle=i%4?"#3b3b55":"#9aa6ff";g.fillRect((i*53)%160,y,1,1+i%2)}
+    g.fillStyle="#F5C518";g.font="16px Silkscreen, monospace";g.textAlign="center";g.fillText("ARCHIVE",80,46);
+    if(Math.floor(t*1.6)%2===0){g.fillStyle="#ffffff";g.font="8px Silkscreen, monospace";g.fillText("APERTE START",80,78)}
+    const ax=((t*34)%200)-20;g.fillStyle="#F5C518";[[0,0],[2,0],[0,1],[1,1],[2,1],[3,1],[0,2],[3,2]].forEach(([p,q])=>g.fillRect(ax+p*3,104+q*3,3,3));
+    g.globalAlpha=.16;g.fillStyle="#000";for(let y=0;y<128;y+=2)g.fillRect(0,y,160,1);g.globalAlpha=1});
+  const sc=add(new T.PlaneGeometry(.56,.44),matTela(scrF,1.7),0,1.36,.183,fl);sc.rotation.x=-.115;semAresta.add(sc);
+  const marq=tela(160,48,(g,t)=>{g.fillStyle="#140b00";g.fillRect(0,0,160,48);g.fillStyle=`rgba(245,197,24,${.86+.14*Math.sin(t*9)})`;g.font="22px Silkscreen, monospace";g.textAlign="center";g.fillText("DIDI'S",80,32)});
+  semAresta.add(add(new T.PlaneGeometry(.66,.22),matTela(marq,2.2),0,1.79,.258,fl));
+  /* Painel: manche e três botões */
+  const pnl=grupo(0,1.07,.33,fl);pnl.rotation.x=.22;
+  add(new T.CylinderGeometry(.012,.012,.1,8),mat.aco,-.16,.05,0,pnl);esfera(.032,new T.MeshStandardMaterial({color:"#e0332e",roughness:.3}),-.16,.11,0,pnl);
+  [[.02,"#F5C518"],[.12,"#7C98FF"],[.22,"#D946EF"]].forEach(([x,c])=>add(new T.CylinderGeometry(.026,.026,.025,16),new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.6}),x,.012,0,pnl));
+  /* Porta das fichas */
+  caixa(.3,.32,.01,M("#1b1b20",{r:.4,m:.4}),0,.45,.366,fl);
+  [-.06,.06].forEach(x=>semAresta.add(add(new T.PlaneGeometry(.035,.05),new T.MeshBasicMaterial({color:new T.Color("#ff3b2f").multiplyScalar(1.8)}),x,.5,.373,fl)));
+  const luzF=new T.PointLight("#ffc23a",3.2,3.4,2);luzF.position.set(0,1.2,.8);fl.add(luzF);
+  const luzT=new T.PointLight("#8fa0ff",1.4,2,2);luzT.position.set(0,1.4,.5);fl.add(luzT);
 
   /* Porta de vidro com a placa dos andares */
   const porta=grupo(.35,0,-4.94);

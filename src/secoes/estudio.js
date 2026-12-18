@@ -27,9 +27,8 @@ V.inicio=()=>{
   </section>
   <section class="st-faixa" aria-label="Seções principais">
     <div class="st-regua" id="stRegua" role="scrollbar" aria-orientation="horizontal" aria-controls="stCards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" aria-label="Posição na faixa de seções">${"<i></i>".repeat(18)}<b></b></div>
-    <div class="st-cards" id="stCards">${cs.map(([id,forma,linhas])=>`<div class="st-item"><span class="st-rotulo">${esc(nomeRota(id))}</span>
-      <a class="st-card" href="#${id}" data-r="${id}" aria-label="${esc(nomeRota(id))}: ${esc(linhas.join(" "))}"><span class="st-forma ${forma}" aria-hidden="true"></span>
-        <p class="st-texto" aria-hidden="true">${linhas.map((l,i)=>`<span${i%2?` class="rec"`:""}>${esc(l)}</span>`).join("")}</p></a></div>`).join("")}</div>
+    <div class="st-cards" id="stCards">${cs.map(([id,forma,linhas])=>`<a class="st-card" href="#${id}" data-r="${id}" aria-label="${esc(nomeRota(id))}: ${esc(linhas.join(" "))}"><span class="st-forma ${forma}" aria-hidden="true"></span>
+        <span class="st-rotulo" aria-hidden="true">${esc(nomeRota(id))}</span><p class="st-texto" aria-hidden="true">${linhas.map((l,i)=>`<span${i%2?` class="rec"`:""}>${esc(l)}</span>`).join("")}</p><span class="st-abrir" aria-hidden="true">Abrir ${arrow}</span></a>`).join("")}</div>
   </section>`;
 };
 
