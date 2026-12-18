@@ -473,12 +473,17 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/mola.js:57` função segmentado()
 - `src/secoes/mola.js:69` Para demos por tempo: posiciona a pílula entre os botões a e b, com progresso p
 
-## src/secoes/motion.js (32 linhas)
+## src/secoes/motion.css (13 linhas)
+
+- `src/secoes/motion.css:1` Motion: tabela de tempos de referência (data/tempos.json). Prefixo mo
+
+## src/secoes/motion.js (41 linhas)
 
 - `src/secoes/motion.js:4` constante REFS
 - `src/secoes/motion.js:7` página #motion
-- `src/secoes/motion.js:16` comportamento #motion
-- `src/secoes/motion.js:17` Lista agrupada por tipo
+- `src/secoes/motion.js:20` comportamento #motion
+- `src/secoes/motion.js:21` Lista agrupada por tipo
+- `src/secoes/motion.js:34` Tabela de tempos, filtrada por origem (interface ou filme)
 
 ## src/secoes/palco.css (80 linhas)
 
@@ -505,19 +510,20 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/palco.js:96` Liga depois do comportamento que app.js já tem para a página inicial
 - `src/secoes/palco.js:98` comportamento #inicio
 
-## src/secoes/pecas.css (18 linhas)
+## src/secoes/pecas.css (20 linhas)
 
 - (sem marcadores)
 
-## src/secoes/pecas.js (47 linhas)
+## src/secoes/pecas.js (51 linhas)
 
 - `src/secoes/pecas.js:4` constante PECAS
 - `src/secoes/pecas.js:5` constante CATS_PF
 - `src/secoes/pecas.js:6` constante FUNCOES
-- `src/secoes/pecas.js:11` função pecaCard()
-- `src/secoes/pecas.js:18` página #pecas
-- `src/secoes/pecas.js:30` comportamento #pecas
-- `src/secoes/pecas.js:31` Lista agrupada por categoria
+- `src/secoes/pecas.js:7` constante MOMENTOS_GRUPOS
+- `src/secoes/pecas.js:12` função pecaCard()
+- `src/secoes/pecas.js:19` página #pecas
+- `src/secoes/pecas.js:34` comportamento #pecas
+- `src/secoes/pecas.js:35` Lista agrupada por categoria
 
 ## src/secoes/transicoes.css (128 linhas)
 
@@ -652,9 +658,9 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/vitrine.js:272` Roda de horário
 - `src/secoes/vitrine.js:280` Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js)
 
-## scripts/build.mjs (63 linhas)
+## scripts/build.mjs (65 linhas)
 
-- `scripts/build.mjs:47` constante ORDEM
+- `scripts/build.mjs:49` constante ORDEM
 
 ## scripts/buscar.mjs (28 linhas)
 
@@ -678,7 +684,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 | Arquivo | Itens | Por categoria |
 |---|---|---|
 | sistemas.json | 138 | big 22 · saas 34 · fin 11 · cons 18 · midia 4 · gov 16 · oss 33 · Brasil 5 |
-| diretorios.json | 253 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 53 · Inspiração 26 · UI kits e recursos 8 · Componentes animados 16 · Motion em design systems 22 · Ilustrações e 3D 10 · Transições 16 · Filme e direção 10 |
+| diretorios.json | 265 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 57 · Inspiração 26 · UI kits e recursos 8 · Componentes animados 16 · Motion em design systems 22 · Ilustrações e 3D 10 · Transições 16 · Filme e direção 18 |
 | componentes.json | 102 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 | pecas.json | 192 | Câmera 11 · Visuais 14 · Efeitos 21 · Fundos 12 · Molduras de app 7 · Objetos 26 · Viradas 23 · Tipografia 43 · Interface 35 |

@@ -12,6 +12,8 @@ data/
   portais.json       portais de documentação para desenvolvedores
   checklist.json     itens do checklist, agrupados
   pecas.json         peças de filme (vocabulário de movimentos traduzido do catálogo do Cinetic)
+  momentos.json      momentos de launch film (nome, grupo, desc), traduzidos do motionmaxxing; aparecem no fim de Peças de filme
+  tempos.json        tempos de referência por tipo de movimento (movimento, duracao, curva, token, nota, fonte); tabela no fim de Motion
 src/index.html       casca HTML (sidebar, painel, busca)
 src/base.css         tokens de tema e estilos das páginas de lista
 src/app.js           dados, rotas (ROUTES), páginas de lista (V/AFTER)
@@ -78,6 +80,11 @@ Uma peça por linha. Tradução para português do catálogo de movimentos do [C
 | `quadros` | duração típica do movimento em quadros a 30 fps |
 | `resumo`, `usar`, `evitar` | como a peça se parece, quando escolher e o cuidado (`evitar` é opcional) |
 | `arq` | caminho do arquivo de origem dentro da pasta `library` do Cinetic; a página monta o link com `PECAS_FONTE` (`src/app.js`) |
+
+### Créditos de conteúdo traduzido
+
+- `data/tempos.json` (linhas `fonte: "LottieFiles"`) e o grupo "Revisão de movimento" de `data/checklist.json`: baseados no [motion-design-skill](https://github.com/LottieFiles/motion-design-skill) da LottieFiles, licença MIT.
+- `data/momentos.json`, `data/tempos.json` (linhas `fonte: "motionmaxxing"`) e o grupo "Filme sem cara de IA" de `data/checklist.json`: traduzidos e adaptados do [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing), Made by Tejas Makwana, licenciado sob a Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). O texto foi modificado (tradução e resumo). Nenhum componente de terceiros do repositório (GSAP, fontes) foi copiado.
 
 ### `data/videos.json` (Launch videos)
 
