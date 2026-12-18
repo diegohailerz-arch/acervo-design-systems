@@ -256,6 +256,21 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 /* Com o campo vivo, o ARCHIVE é desenhado pelos pixels; o texto continua no HTML para leitores de tela e seleção */
 .hero.cp-vivo h1 .px{color:transparent}
 
+/* Etiqueta de museu do ato atual (canto do hero): número, obra de referência, setas e barra de progresso */
+.cp-ato{position:absolute;left:14px;top:14px;z-index:5;display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);padding:5px 6px;border-radius:9px;
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(var(--blur-large));border:1px solid var(--line);overflow:hidden;
+  animation:cp-surge var(--duration-very-slow) var(--ease-smooth-out) .9s both}
+.cp-num{color:var(--accent);font-variant-numeric:tabular-nums}
+.cp-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cp-txt b{color:var(--fg);font-weight:500}
+.cp-txt.troca{animation:cp-sobe var(--mola-settle-t,600ms) var(--mola-settle,var(--ease-smooth-out)) both}
+.cp-seta{all:unset;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;border-radius:6px;color:var(--fg);font-size:15px;line-height:1;transition:background var(--duration-quick) var(--ease-smooth-out)}
+.cp-seta:hover{background:var(--soft)}
+.cp-seta:focus-visible{outline:2px solid var(--accent)}
+.cp-barra{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0));opacity:.7}
+
+@media (max-width:860px){.hero{padding-top:70px}.cp-ato{left:10px;top:10px;max-width:calc(100% - 20px)}}
+
 /* Entrada: as palavras sobem com a mola settle, uma depois da outra; texto de apoio e palco chegam em seguida */
 .cp-w{display:inline-block;animation:cp-sobe var(--mola-settle-t,600ms) var(--mola-settle,var(--ease-smooth-out)) both;animation-delay:calc(var(--i) * 90ms + 80ms)}
 .hero>p{animation:cp-sobe var(--mola-settle-t,600ms) var(--mola-settle,var(--ease-smooth-out)) .42s both}
@@ -1705,7 +1720,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
   </aside>
   <main class="main">
     <div class="panel">
-      <a class="atualizado" id="atualizado" href="https://github.com/diegohailerz-arch/acervo-design-systems/commits/main" target="_blank" rel="noopener" title="Histórico de alterações no GitHub"><i aria-hidden="true"></i>Atualizado <time datetime="2026-12-18T17:00:05.798Z">2026-12-18T17:00:05.798Z</time></a>
+      <a class="atualizado" id="atualizado" href="https://github.com/diegohailerz-arch/acervo-design-systems/commits/main" target="_blank" rel="noopener" title="Histórico de alterações no GitHub"><i aria-hidden="true"></i>Atualizado <time datetime="2026-12-18T17:16:50.150Z">2026-12-18T17:16:50.150Z</time></a>
       <button class="searchbtn" id="openPal" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="6" height="2"/><rect x="3" y="4" width="2" height="2"/><rect x="11" y="4" width="2" height="2"/><rect x="2" y="6" width="2" height="4"/><rect x="12" y="6" width="2" height="4"/><rect x="3" y="10" width="2" height="2"/><rect x="11" y="10" width="2" height="2"/><rect x="5" y="12" width="6" height="2"/><rect x="13" y="13" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/></svg>
       </button>
@@ -2109,14 +2124,101 @@ window.Mola={PRESETS,criar,animar,t,curva,css,segmentado,
   reduzir:()=>matchMedia("(prefers-reduced-motion: reduce)").matches};
 })();
 
+/* ---------- Atos do campo de pixels (fundo do hero) ----------
+   Cada ato pinta a grade com uma homenagem a uma obra de referência. campo.js chama, para cada ato:
+   - quadro(e, dt): uma vez por quadro (pré-cálculo, buffers próprios)
+   - cel(e, x, y, c, r, o): para cada ponto da grade; escreve em o.i (0 a 1), o.c (cor), o.dx/o.dy (deslocamento em px)
+   - livres(e, poe): opcional, desenha quadradinhos fora da grade com poe(cor, opacidade, x, y, tamanho)
+   e = {t, tl (tempo dentro do ato), W, H, G, cols, rows, ox, oy, mouse}. Cores: 0 texto, 1 Diego (accent), 2 Lais, 3 ok, 4 âmbar */
+(()=>{
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const hash=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
+const sat=x=>x<0?0:x>1?1:x;
+
+/* 1. Toro em 1 bit com pontilhado ordenado de Bayer, como as telas do Obra Dinn; a luz segue o ponteiro */
+const toro={nome:"Toro pontilhado",ref:"Lucas Pope, Return of the Obra Dinn (2018)",
+  quadro(e){
+    /* Dois toros nas laterais, girando em sentidos opostos; em tela estreita, um só no meio */
+    const estreita=e.W<760,esc=estreita?e.W*.3:Math.min(e.W*.125,e.H*.27);
+    this.ts=(estreita?[[e.W/2,e.H*.55,1]]:[[e.W*.135,e.H*.46,1],[e.W*.865,e.H*.46,-1]]).map(([cx,cy,sg])=>{
+      const a=sg*e.t*.5,b=.55+Math.sin(e.t*.27)*.55*sg,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+      const m=[ca,0,sa, sb*sa,cb,-sb*ca, -cb*sa,sb,cb*ca],rot=(x,y,z)=>[m[0]*x+m[1]*y+m[2]*z,m[3]*x+m[4]*y+m[5]*z,m[6]*x+m[7]*y+m[8]*z];
+      let lx,ly;if(e.mouse){lx=(e.mouse.x-cx)/esc;ly=-(e.mouse.y-cy)/esc}else{lx=Math.cos(e.t*.5)*1.3*sg;ly=.9}
+      const n=Math.hypot(lx,ly,-1.3);return{cx,cy,esc,rot,L:rot(lx/n,ly/n,-1.3/n),D:rot(0,0,1)}});
+  },
+  cel(e,x,y,c,r,o){o.i=0},
+  /* Grade própria de 8 px dentro da caixa de cada toro, mais fina que a do campo */
+  livres(e,poe){const P=8,o={};
+    for(const T of this.ts){const R=T.esc*1.48;
+      for(let y=Math.floor((T.cy-R)/P)*P;y<=T.cy+R;y+=P)for(let x=Math.floor((T.cx-R)/P)*P;x<=T.cx+R;x+=P){
+        const c=x/P|0,r=y/P|0;if(this.um(T,x,y,c,r,o))poe(o.c,o.i>.5?1:.35,x,y,o.i>.5?6:1.6)}}},
+  um(T,x,y,c,r,o){
+    const u=(x-T.cx)/T.esc,v=-(y-T.cy)/T.esc;if(u*u+v*v>2.2)return false;
+    const[px0,py0,pz0]=T.rot(u,v,-3),[dx,dy,dz]=T.D;let s=1.4;
+    for(let k=0;k<44;k++){const px=px0+dx*s,py=py0+dy*s,pz=pz0+dz*s,q=Math.sqrt(px*px+pz*pz)-1,d=Math.sqrt(q*q+py*py)-.42;
+      if(d<.004){const kk=Math.sqrt(px*px+pz*pz)||1,nx=px-px/kk,nz=pz-pz/kk,nl=Math.sqrt(nx*nx+py*py+nz*nz)||1;
+        const dif=Math.max(0,(nx*T.L[0]+py*T.L[1]+nz*T.L[2])/nl),I=.16+.84*dif**.8;
+        const on=I>(BAYER[(c&3)+(r&3)*4]+.5)/16;o.i=on?1:.12;o.c=I>.8?0:1;return true}
+      s+=d;if(s>4.6)return false}
+    return false}};
+
+/* 2. Movimento diferencial de John Whitney: o ponto i gira i vezes mais rápido; a simetria passa de 7 para 5 pontas */
+const harmonia={nome:"Harmonia",ref:"John Whitney, Permutations (1968)",
+  /* Os pontos ficam fora da grade (livres) e deixam um rastro curto dos últimos quadros */
+  quadro(e){
+    const N=72,estreita=e.W<760,R=estreita?e.W*.42:Math.min(e.W*.15,e.H*.34),fase=2*Math.PI*(1/7+(1/5-1/7)*Math.min(1,e.tl/9)),giro=e.t*.12;
+    const cs=estreita?[[e.W/2,e.H*.56,1]]:[[e.W*.16,e.H*.44,1],[e.W*.84,e.H*.44,-1]],pts=[];
+    for(const[cx,cy,sg]of cs)for(let i=0;i<N;i++){
+      const ang=sg*((i+1)*fase*Math.min(1,.35+e.tl/3)+giro),rad=R*(i+1)/N;
+      pts.push(cx+Math.cos(ang)*rad,cy+Math.sin(ang)*rad,i<N/3?1:i<2*N/3?2:4)}
+    this.h=this.h||[];if(this.h.length&&this.h[0].length!==pts.length)this.h.length=0;
+    this.h.unshift(pts);if(this.h.length>16)this.h.pop();
+  },
+  cel(e,x,y,c,r,o){o.i=0},
+  livres(e,poe){const K=this.h?this.h.length:0;
+    for(let k=K-1;k>=0;k--){const p=this.h[k],a=(1-k/16)**1.6,s=k?3.2:5;
+      for(let j=0;j<p.length;j+=3)poe(p[j+2],a,Math.round(p[j]),Math.round(p[j+1]),s)}}};
+
+/* 3. Ondas de Bridget Riley: listras que se curvam viram pontos maiores e menores (meio-tom); o ponteiro aumenta a curva */
+const corrente={nome:"Corrente",ref:"Bridget Riley, Current (1964)",
+  cel(e,x,y,c,r,o){
+    let amp=22+14*Math.sin(e.t*.6);if(e.mouse){const d=Math.hypot(x-e.mouse.x,y-e.mouse.y);amp+=40*Math.max(0,1-d/260)}
+    const yy=y+amp*Math.sin(x*.016+e.t*1.05+y*.003),s=.5+.5*Math.sin(yy*.2);
+    o.i=s*s*.78;o.c=0}};
+
+/* 4. Quadrados concêntricos de Vera Molnar com desordem que respira; um quadrado em cor, o "1% de desordem" */
+const desordem={nome:"Desordem",ref:"Vera Molnar, (Dés)Ordres (1974)",
+  cel(e,x,y,c,r,o){
+    const T=7,tc=Math.floor(c/T),tr=Math.floor(r/T),lc=c%T-3,lr=r%T-3,k=Math.max(Math.abs(lc),Math.abs(lr));
+    o.i=0;if(k<1||hash(tc*7+k,tr)<.16)return;
+    let D=.2+.8*(.5+.5*Math.sin(e.t*.7+tc*.6+tr*.9));
+    if(e.mouse){const d=Math.hypot(x-e.mouse.x,y-e.mouse.y);D+=1.6*Math.max(0,1-d/220)}
+    const h1=hash(tc*13+k,tr),h2=hash(tc,tr*17+k);
+    o.dx=Math.sin(e.t*.9+h1*6.28)*e.G*.55*D;o.dy=Math.cos(e.t*.8+h2*6.28)*e.G*.55*D;
+    o.i=.42+.1*k;o.c=hash(tc,tr)<.06?1:0}};
+
+/* 5. Código de barras de Ryoji Ikeda: colunas binárias que rolam em velocidades diferentes e uma linha que varre */
+const dados={nome:"Dados",ref:"Ryoji Ikeda, test pattern (2008)",
+  cel(e,x,y,c,r,o){
+    o.i=0;if(hash(c,4)<.22)return;
+    const sp=hash(c,2)>.35?(hash(c,1)-.5)*28:0,L=1+Math.floor(hash(c,3)*5),idx=Math.floor((r+e.t*sp)/L);
+    const varre=Math.abs(r-(e.tl*7%e.rows))<.6;
+    if(varre){o.i=1;o.c=1;return}
+    o.i=hash(c*31+idx,7)>.5?.86:0;o.c=0}};
+
+window.acervoAtos=[toro,harmonia,corrente,desordem,dados];
+})();
+
 /* ---------- Campo de pixels da página inicial (atrás do hero) ----------
-   - Uma grade de quadradinhos em meio-tom, mais acesa perto do chão do palco, respirando devagar.
+   - Uma grade de quadradinhos em meio-tom que se revezam em atos (campo-atos.js), cada um uma homenagem a uma obra;
+     a etiqueta no canto do hero diz o ato e a referência, com setas; clicar num espaço vazio passa para o próximo.
+   - Perto do texto a arte se apaga para manter a leitura (máscara calculada a partir dos retângulos do título e do texto).
    - ARCHIVE se monta com pixels que saem da grade (mola soft) e foge do ponteiro de quem visita.
    - Diego e Lais pintam rastros de luz com as cores deles; o ponteiro de quem visita pinta com a cor do texto.
    - Cada clique abre uma onda; Publicar abre uma onda grande, solta confete de pixels e faz o ARCHIVE pular.
    API: window.acervoCampo.onda(elemento|{x,y}, força, cor), .publicar(elemento). Cores: 0 texto, 1 Diego, 2 Lais, 3 ok, 4 âmbar */
 (()=>{
-const G=18, NIV=8;
+const G=14, NIV=8, DUR=9, TRANS=1.2;
 let api=null;
 window.acervoCampo={onda:(...a)=>api&&api.onda(...a),publicar:(...a)=>api&&api.publicar(...a)};
 
@@ -2125,6 +2227,14 @@ function campo(hero){
   const ctx=cv.getContext("2d"), px=hero.querySelector("h1 .px"), [K,C]=Mola.PRESETS.soft;
   let W=0,H=0,dpr=1,cols=0,rows=0,ox=0,oy=0,trilha=new Float32Array(0),dono=new Uint8Array(0);
   let parts=[], palavra=null, cores=[], vivo=true, raf=0, ultimo=0, t=0, quadros=0, naTela=true, mouse=null;
+  const ATOS=window.acervoAtos||[], o={i:0,c:0,dx:0,dy:0};
+  let mascara=new Float32Array(0), ato=0, antigo=-1, tAto=0, tTroca=-9;
+  /* Etiqueta de museu: número, nome e referência do ato, setas e barra de progresso */
+  const etq=document.createElement("div");etq.className="cp-ato";
+  etq.innerHTML=`<button class="cp-seta" data-d="-1" aria-label="Ato anterior">‹</button><span class="cp-num"></span><span class="cp-txt"></span><button class="cp-seta" data-d="1" aria-label="Próximo ato">›</button><i class="cp-barra"></i>`;
+  if(ATOS.length)hero.append(etq);
+  const rotular=()=>{const a=ATOS[ato];etq.querySelector(".cp-num").textContent=`${String(ato+1).padStart(2,"0")}/${String(ATOS.length).padStart(2,"0")}`;
+    const tx=etq.querySelector(".cp-txt");tx.innerHTML=`<b>${a.nome}</b> · ${a.ref}`;tx.classList.remove("troca");void tx.offsetWidth;tx.classList.add("troca")};
   const ondas=[], confete=[], pintores=[{el:hero.querySelector(".pl-diego svg"),c:1,a:null},{el:hero.querySelector(".pl-lais svg"),c:2,a:null},{c:0,a:null}];
 
   const lerCores=()=>{const cs=getComputedStyle(hero),l=hero.querySelector(".pl-lais"),v=n=>cs.getPropertyValue(n).trim();
@@ -2136,8 +2246,17 @@ function campo(hero){
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+"px";cv.style.height=H+"px";
     cols=Math.floor(W/G)+1;rows=Math.floor(H/G)+1;ox=(W-(cols-1)*G)/2;oy=(H-(rows-1)*G)/2;
-    trilha=new Float32Array(cols*rows);dono=new Uint8Array(cols*rows);alvos();
+    trilha=new Float32Array(cols*rows);dono=new Uint8Array(cols*rows);mascarar();alvos();
   }
+  /* Máscara de leitura: 1 longe do texto, cai até .14 em cima do título, do ARCHIVE, do texto e do Explorar */
+  function mascarar(){
+    const rs=[...hero.querySelectorAll("h1 .cp-w,h1 .px,.hero>p,.hero>.explore")].map(rel);
+    mascara=new Float32Array(cols*rows);
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=ox+c*G,y=oy+r*G;let d=1e9;
+      for(const b of rs){const dx=Math.max(b.x-x,0,x-b.x-b.w),dy=Math.max(b.y-y,0,y-b.y-b.h);d=Math.min(d,Math.hypot(dx,dy))}
+      const m=Mola.t.clamp((d-4)/46);mascara[r*cols+c]=.14+.86*m*m}
+  }
+  function trocar(n){if(!ATOS.length)return;antigo=Mola.reduzir()?-1:ato;ato=(n+ATOS.length)%ATOS.length;tTroca=t;tAto=t;rotular();if(!raf)desenhar()}
 
   /* ARCHIVE: desenha o texto fora da tela com a mesma fonte e amostra os pixels acesos */
   function alvos(){
@@ -2210,16 +2329,29 @@ function campo(hero){
   const poe=(c,a,x,y,s)=>{if(a<.02)return;lotes[c*NIV+Math.min(NIV-1,Math.floor(a*NIV))].push(x-s/2,y-s/2,s)};
   function desenhar(){
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);lotes.forEach(l=>l.length=0);
+    /* Ato atual e, durante a troca, o anterior: uma frente diagonal varre da esquerda para a direita com faíscas */
+    const env={t,tl:t-tAto,W,H,G,cols,rows,ox,oy,mouse},novo=ATOS[ato],velho=antigo>=0?ATOS[antigo]:null;
+    const pt=Mola.t.clamp((t-tTroca)/TRANS),frente=Mola.t.io(pt)*(W+H*.4+240)-120,trocando=velho&&pt<1;
+    if(novo)novo.quadro&&novo.quadro(env,dtUlt);
+    if(trocando&&velho.quadro)velho.quadro({...env,tl:t-tTroca+DUR},dtUlt);
     for(let r=0;r<rows;r++){const y=oy+r*G,chao=Mola.t.clamp((y/H-.42)/.5),f=.22+.78*chao*chao;
-      for(let c=0;c<cols;c++){const x=ox+c*G,i=r*cols+c;
-        const amb=.5+.5*Math.sin(x*.011+y*.006+t*.5)*Math.sin(y*.013-t*.35);
+      for(let c=0;c<cols;c++){const x=ox+c*G,i=r*cols+c,u=x+y*.4;
+        o.i=0;o.c=0;o.dx=0;o.dy=0;
+        const usa=trocando&&u>frente?velho:novo;if(usa)usa.cel(env,x,y,c,r,o);
+        let arte=o.i*mascara[i]*.92;const corA=o.c,dx=o.dx,dy=o.dy;
         let I=trilha[i],cor=dono[i],lente=0;
-        for(const o of ondas){const age=t-o.t0,d=Math.hypot(x-o.x,y-o.y)-age*o.vel,w=o.forca*.55*Math.exp(-(d*d)/(26*26))*(1-age/o.vida)**2;if(w>.02){if(w>I)cor=o.c;I+=w}}
+        if(trocando){const b=Math.abs(u-frente);if(b<34&&((i*2654435761)>>>0)%3===0){const w=(1-b/34)*.9;if(w>I){I=w;cor=1}}}
+        for(const q of ondas){const age=t-q.t0,d=Math.hypot(x-q.x,y-q.y)-age*q.vel,w=q.forca*.55*Math.exp(-(d*d)/(26*26))*(1-age/q.vida)**2;if(w>.02){if(w>I)cor=q.c;I+=w}}
         if(mouse){const d=Math.hypot(x-mouse.x,y-mouse.y);if(d<120)lente=(1-d/120)**2}
-        /* Cintilar: cada ponto tem sua fase; poucos acendem ao mesmo tempo */
+        if(I>.05&&I>=arte){poe(cor,Math.min(1,.25+I*.85),x,y,1.4+Math.min(1,I)*G*.5+lente*2);continue}
+        if(arte>.03){poe(corA,Math.min(1,.2+arte*.8),x+dx,y+dy,1.2+arte*G*.6+lente*2);continue}
+        /* Fundo: pontos que respiram e cintilam, mais acesos perto do chão do palco */
+        const amb=.5+.5*Math.sin(x*.011+y*.006+t*.5)*Math.sin(y*.013-t*.35);
         const brilho=Math.max(0,Math.sin(t*.8+(i*2654435761%1000)))**60*.45*f;
-        const s=1.4+Math.min(1,I*.9+lente*.5+brilho)*3.4+amb*chao*.8;
-        if(I>.05)poe(cor,Math.min(1,.2+I*.9),x,y,s);else poe(0,(.09+.12*amb)*f+lente*.35+brilho,x,y,s)}}
+        poe(0,(.07+.1*amb)*f+lente*.35+brilho,x,y,1.3+(lente*.5+brilho)*3.4+amb*chao*.6)}}
+    /* Pontos livres do ato (fora da grade), com a mesma máscara de leitura */
+    if(novo&&novo.livres)novo.livres(env,(c,a,x,y,s)=>{const cc=Math.round((x-ox)/G),rr=Math.round((y-oy)/G);
+      if(cc<0||rr<0||cc>=cols||rr>=rows)return;const u=x+y*.4;if(trocando&&u>frente)return;poe(c,a*mascara[rr*cols+cc],x,y,s)});
     for(const p of parts){const a=t<p.d?.15:Math.min(1,.15+.85*(1-Math.min(1,Math.hypot(p.x-p.tx,p.y-p.ty)/p.d0))**.6);
       poe(0,a,p.x,p.y,palavra.s);if(p.b>.04)poe(p.c,p.b,p.x,p.y,palavra.s)}
     for(const q of confete)poe(q.c,1-((t-q.t0)/q.vida)**2,Math.round(q.x),Math.round(q.y),q.s);
@@ -2230,7 +2362,11 @@ function campo(hero){
   }
 
   /* Um laço só, enquanto a página inicial está aberta, a aba visível e o hero na tela */
-  const quadro=now=>{const dt=Math.max(0,Math.min(.05,(now-ultimo)/1000||0));ultimo=now;t+=dt;
+  let dtUlt=0;
+  const barra=etq.querySelector(".cp-barra");
+  const quadro=now=>{const dt=Math.max(0,Math.min(.05,(now-ultimo)/1000||0));ultimo=now;t+=dt;dtUlt=dt;
+    if(ATOS.length&&t-tAto>DUR)trocar(ato+1);
+    barra.style.setProperty("--p",Mola.t.clamp((t-tAto)/DUR).toFixed(3));
     if(quadros++%30===0)lerCores();pintar(dt);mover(dt);desenhar();raf=requestAnimationFrame(quadro)};
   const ligar=()=>{if(!raf&&vivo&&naTela&&!document.hidden){ultimo=performance.now();raf=requestAnimationFrame(quadro)}};
   const desligar=()=>{cancelAnimationFrame(raf);raf=0};
@@ -2239,10 +2375,14 @@ function campo(hero){
   const ro=new ResizeObserver(()=>{medir();if(!raf)desenhar()});
   const mv=e=>{const h=hero.getBoundingClientRect();mouse={x:e.clientX-h.left,y:e.clientY-h.top}};
   const sai=()=>{mouse=null};
-  const toque=e=>{if(e.target.closest("a,button,.stage"))return;mv(e);onda(mouse,1.1,1)};
+  /* Clique num espaço vazio: onda e próximo ato */
+  const toque=e=>{if(e.target.closest("a,button,.stage,.cp-ato"))return;mv(e);onda(mouse,1.4,1);trocar(ato+1)};
+  etq.addEventListener("click",e=>{const b=e.target.closest(".cp-seta");if(b)trocar(ato+ +b.dataset.d)});
 
-  lerCores();medir();
-  if(Mola.reduzir()){desenhar();return}
+  lerCores();medir();if(ATOS.length)rotular();
+  setTimeout(()=>{if(vivo)mascarar()},1400);
+  /* Movimento reduzido: um quadro parado do ato (as setas ainda trocam) */
+  if(Mola.reduzir()){t=2;tAto=0;desenhar();return}
   document.fonts.ready.then(()=>{if(vivo&&!parts.length)alvos()});
   hero.addEventListener("pointermove",mv);hero.addEventListener("pointerleave",sai);hero.addEventListener("pointerdown",toque);
   document.addEventListener("visibilitychange",vis);io.observe(hero);ro.observe(hero);ligar();
@@ -5082,4 +5222,4 @@ addEventListener("keydown",e=>{
 
 </script>
 
-<!--acervo:dc008b6b0e95bda4 2026-12-18T17:00:05.798Z-->
+<!--acervo:f6b4c1ad32a68515 2026-12-18T17:16:50.150Z-->

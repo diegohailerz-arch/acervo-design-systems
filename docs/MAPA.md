@@ -214,30 +214,43 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/audio.js:78` página #audio
 - `src/secoes/audio.js:106` comportamento #audio
 
-## src/secoes/campo.css (15 linhas)
+## src/secoes/campo-atos.js (85 linhas)
+
+- `src/secoes/campo-atos.js:8` constante BAYER
+- `src/secoes/campo-atos.js:15` Dois toros nas laterais, girando em sentidos opostos; em tela estreita, um só no meio
+- `src/secoes/campo-atos.js:24` Grade própria de 8 px dentro da caixa de cada toro, mais fina que a do campo
+- `src/secoes/campo-atos.js:41` Os pontos ficam fora da grade (livres) e deixam um rastro curto dos últimos quadros
+
+## src/secoes/campo.css (30 linhas)
 
 - `src/secoes/campo.css:1` Campo de pixels atrás do hero (campo.js) e entrada do título. Prefixo cp
 
-## src/secoes/campo.js (146 linhas)
+## src/secoes/campo.js (186 linhas)
 
-- `src/secoes/campo.js:12` função campo()
-- `src/secoes/campo.js:23` Tamanho do canvas e da grade; refaz os alvos do ARCHIVE
-- `src/secoes/campo.js:24` função medir()
-- `src/secoes/campo.js:31` ARCHIVE: desenha o texto fora da tela com a mesma fonte e amostra os pixels acesos
-- `src/secoes/campo.js:32` função alvos()
-- `src/secoes/campo.js:48` Primeira vez: cada pixel sai de um ponto da grade e chega da esquerda para a direita
-- `src/secoes/campo.js:54` Ondas e confete
-- `src/secoes/campo.js:56` função onda()
-- `src/secoes/campo.js:57` função publicar()
-- `src/secoes/campo.js:65` Rastros: cada pintor acende os pontos perto do caminho que fez desde o último quadro
-- `src/secoes/campo.js:66` função pintar()
-- `src/secoes/campo.js:83` função mover()
-- `src/secoes/campo.js:97` Desenho em lotes: um caminho por cor e por nível de opacidade
-- `src/secoes/campo.js:100` função desenhar()
-- `src/secoes/campo.js:108` Cintilar: cada ponto tem sua fase; poucos acendem ao mesmo tempo
-- `src/secoes/campo.js:121` Um laço só, enquanto a página inicial está aberta, a aba visível e o hero na tela
-- `src/secoes/campo.js:138` Para tudo quando a página inicial sai de cena
-- `src/secoes/campo.js:144` comportamento #inicio
+- `src/secoes/campo.js:14` função campo()
+- `src/secoes/campo.js:21` Etiqueta de museu: número, nome e referência do ato, setas e barra de progresso
+- `src/secoes/campo.js:33` Tamanho do canvas e da grade; refaz os alvos do ARCHIVE
+- `src/secoes/campo.js:34` função medir()
+- `src/secoes/campo.js:41` função mascarar()
+- `src/secoes/campo.js:48` função trocar()
+- `src/secoes/campo.js:50` ARCHIVE: desenha o texto fora da tela com a mesma fonte e amostra os pixels acesos
+- `src/secoes/campo.js:51` função alvos()
+- `src/secoes/campo.js:67` Primeira vez: cada pixel sai de um ponto da grade e chega da esquerda para a direita
+- `src/secoes/campo.js:73` Ondas e confete
+- `src/secoes/campo.js:75` função onda()
+- `src/secoes/campo.js:76` função publicar()
+- `src/secoes/campo.js:84` Rastros: cada pintor acende os pontos perto do caminho que fez desde o último quadro
+- `src/secoes/campo.js:85` função pintar()
+- `src/secoes/campo.js:102` função mover()
+- `src/secoes/campo.js:116` Desenho em lotes: um caminho por cor e por nível de opacidade
+- `src/secoes/campo.js:119` função desenhar()
+- `src/secoes/campo.js:137` Fundo: pontos que respiram e cintilam, mais acesos perto do chão do palco
+- `src/secoes/campo.js:141` Pontos livres do ato (fora da grade), com a mesma máscara de leitura
+- `src/secoes/campo.js:153` Um laço só, enquanto a página inicial está aberta, a aba visível e o hero na tela
+- `src/secoes/campo.js:167` Clique num espaço vazio: onda e próximo ato
+- `src/secoes/campo.js:173` Movimento reduzido: um quadro parado do ato (as setas ainda trocam)
+- `src/secoes/campo.js:178` Para tudo quando a página inicial sai de cena
+- `src/secoes/campo.js:184` comportamento #inicio
 
 ## src/secoes/codigo.css (14 linhas)
 

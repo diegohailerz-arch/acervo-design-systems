@@ -1,11 +1,13 @@
 /* ---------- Campo de pixels da página inicial (atrás do hero) ----------
-   - Uma grade de quadradinhos em meio-tom, mais acesa perto do chão do palco, respirando devagar.
+   - Uma grade de quadradinhos em meio-tom que se revezam em atos (campo-atos.js), cada um uma homenagem a uma obra;
+     a etiqueta no canto do hero diz o ato e a referência, com setas; clicar num espaço vazio passa para o próximo.
+   - Perto do texto a arte se apaga para manter a leitura (máscara calculada a partir dos retângulos do título e do texto).
    - ARCHIVE se monta com pixels que saem da grade (mola soft) e foge do ponteiro de quem visita.
    - Diego e Lais pintam rastros de luz com as cores deles; o ponteiro de quem visita pinta com a cor do texto.
    - Cada clique abre uma onda; Publicar abre uma onda grande, solta confete de pixels e faz o ARCHIVE pular.
    API: window.acervoCampo.onda(elemento|{x,y}, força, cor), .publicar(elemento). Cores: 0 texto, 1 Diego, 2 Lais, 3 ok, 4 âmbar */
 (()=>{
-const G=18, NIV=8;
+const G=14, NIV=8, DUR=9, TRANS=1.2;
 let api=null;
 window.acervoCampo={onda:(...a)=>api&&api.onda(...a),publicar:(...a)=>api&&api.publicar(...a)};
 
@@ -14,6 +16,14 @@ function campo(hero){
   const ctx=cv.getContext("2d"), px=hero.querySelector("h1 .px"), [K,C]=Mola.PRESETS.soft;
   let W=0,H=0,dpr=1,cols=0,rows=0,ox=0,oy=0,trilha=new Float32Array(0),dono=new Uint8Array(0);
   let parts=[], palavra=null, cores=[], vivo=true, raf=0, ultimo=0, t=0, quadros=0, naTela=true, mouse=null;
+  const ATOS=window.acervoAtos||[], o={i:0,c:0,dx:0,dy:0};
+  let mascara=new Float32Array(0), ato=0, antigo=-1, tAto=0, tTroca=-9;
+  /* Etiqueta de museu: número, nome e referência do ato, setas e barra de progresso */
+  const etq=document.createElement("div");etq.className="cp-ato";
+  etq.innerHTML=`<button class="cp-seta" data-d="-1" aria-label="Ato anterior">‹</button><span class="cp-num"></span><span class="cp-txt"></span><button class="cp-seta" data-d="1" aria-label="Próximo ato">›</button><i class="cp-barra"></i>`;
+  if(ATOS.length)hero.append(etq);
+  const rotular=()=>{const a=ATOS[ato];etq.querySelector(".cp-num").textContent=`${String(ato+1).padStart(2,"0")}/${String(ATOS.length).padStart(2,"0")}`;
+    const tx=etq.querySelector(".cp-txt");tx.innerHTML=`<b>${a.nome}</b> · ${a.ref}`;tx.classList.remove("troca");void tx.offsetWidth;tx.classList.add("troca")};
   const ondas=[], confete=[], pintores=[{el:hero.querySelector(".pl-diego svg"),c:1,a:null},{el:hero.querySelector(".pl-lais svg"),c:2,a:null},{c:0,a:null}];
 
   const lerCores=()=>{const cs=getComputedStyle(hero),l=hero.querySelector(".pl-lais"),v=n=>cs.getPropertyValue(n).trim();
@@ -25,8 +35,17 @@ function campo(hero){
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+"px";cv.style.height=H+"px";
     cols=Math.floor(W/G)+1;rows=Math.floor(H/G)+1;ox=(W-(cols-1)*G)/2;oy=(H-(rows-1)*G)/2;
-    trilha=new Float32Array(cols*rows);dono=new Uint8Array(cols*rows);alvos();
+    trilha=new Float32Array(cols*rows);dono=new Uint8Array(cols*rows);mascarar();alvos();
   }
+  /* Máscara de leitura: 1 longe do texto, cai até .14 em cima do título, do ARCHIVE, do texto e do Explorar */
+  function mascarar(){
+    const rs=[...hero.querySelectorAll("h1 .cp-w,h1 .px,.hero>p,.hero>.explore")].map(rel);
+    mascara=new Float32Array(cols*rows);
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=ox+c*G,y=oy+r*G;let d=1e9;
+      for(const b of rs){const dx=Math.max(b.x-x,0,x-b.x-b.w),dy=Math.max(b.y-y,0,y-b.y-b.h);d=Math.min(d,Math.hypot(dx,dy))}
+      const m=Mola.t.clamp((d-4)/46);mascara[r*cols+c]=.14+.86*m*m}
+  }
+  function trocar(n){if(!ATOS.length)return;antigo=Mola.reduzir()?-1:ato;ato=(n+ATOS.length)%ATOS.length;tTroca=t;tAto=t;rotular();if(!raf)desenhar()}
 
   /* ARCHIVE: desenha o texto fora da tela com a mesma fonte e amostra os pixels acesos */
   function alvos(){
@@ -99,16 +118,29 @@ function campo(hero){
   const poe=(c,a,x,y,s)=>{if(a<.02)return;lotes[c*NIV+Math.min(NIV-1,Math.floor(a*NIV))].push(x-s/2,y-s/2,s)};
   function desenhar(){
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);lotes.forEach(l=>l.length=0);
+    /* Ato atual e, durante a troca, o anterior: uma frente diagonal varre da esquerda para a direita com faíscas */
+    const env={t,tl:t-tAto,W,H,G,cols,rows,ox,oy,mouse},novo=ATOS[ato],velho=antigo>=0?ATOS[antigo]:null;
+    const pt=Mola.t.clamp((t-tTroca)/TRANS),frente=Mola.t.io(pt)*(W+H*.4+240)-120,trocando=velho&&pt<1;
+    if(novo)novo.quadro&&novo.quadro(env,dtUlt);
+    if(trocando&&velho.quadro)velho.quadro({...env,tl:t-tTroca+DUR},dtUlt);
     for(let r=0;r<rows;r++){const y=oy+r*G,chao=Mola.t.clamp((y/H-.42)/.5),f=.22+.78*chao*chao;
-      for(let c=0;c<cols;c++){const x=ox+c*G,i=r*cols+c;
-        const amb=.5+.5*Math.sin(x*.011+y*.006+t*.5)*Math.sin(y*.013-t*.35);
+      for(let c=0;c<cols;c++){const x=ox+c*G,i=r*cols+c,u=x+y*.4;
+        o.i=0;o.c=0;o.dx=0;o.dy=0;
+        const usa=trocando&&u>frente?velho:novo;if(usa)usa.cel(env,x,y,c,r,o);
+        let arte=o.i*mascara[i]*.92;const corA=o.c,dx=o.dx,dy=o.dy;
         let I=trilha[i],cor=dono[i],lente=0;
-        for(const o of ondas){const age=t-o.t0,d=Math.hypot(x-o.x,y-o.y)-age*o.vel,w=o.forca*.55*Math.exp(-(d*d)/(26*26))*(1-age/o.vida)**2;if(w>.02){if(w>I)cor=o.c;I+=w}}
+        if(trocando){const b=Math.abs(u-frente);if(b<34&&((i*2654435761)>>>0)%3===0){const w=(1-b/34)*.9;if(w>I){I=w;cor=1}}}
+        for(const q of ondas){const age=t-q.t0,d=Math.hypot(x-q.x,y-q.y)-age*q.vel,w=q.forca*.55*Math.exp(-(d*d)/(26*26))*(1-age/q.vida)**2;if(w>.02){if(w>I)cor=q.c;I+=w}}
         if(mouse){const d=Math.hypot(x-mouse.x,y-mouse.y);if(d<120)lente=(1-d/120)**2}
-        /* Cintilar: cada ponto tem sua fase; poucos acendem ao mesmo tempo */
+        if(I>.05&&I>=arte){poe(cor,Math.min(1,.25+I*.85),x,y,1.4+Math.min(1,I)*G*.5+lente*2);continue}
+        if(arte>.03){poe(corA,Math.min(1,.2+arte*.8),x+dx,y+dy,1.2+arte*G*.6+lente*2);continue}
+        /* Fundo: pontos que respiram e cintilam, mais acesos perto do chão do palco */
+        const amb=.5+.5*Math.sin(x*.011+y*.006+t*.5)*Math.sin(y*.013-t*.35);
         const brilho=Math.max(0,Math.sin(t*.8+(i*2654435761%1000)))**60*.45*f;
-        const s=1.4+Math.min(1,I*.9+lente*.5+brilho)*3.4+amb*chao*.8;
-        if(I>.05)poe(cor,Math.min(1,.2+I*.9),x,y,s);else poe(0,(.09+.12*amb)*f+lente*.35+brilho,x,y,s)}}
+        poe(0,(.07+.1*amb)*f+lente*.35+brilho,x,y,1.3+(lente*.5+brilho)*3.4+amb*chao*.6)}}
+    /* Pontos livres do ato (fora da grade), com a mesma máscara de leitura */
+    if(novo&&novo.livres)novo.livres(env,(c,a,x,y,s)=>{const cc=Math.round((x-ox)/G),rr=Math.round((y-oy)/G);
+      if(cc<0||rr<0||cc>=cols||rr>=rows)return;const u=x+y*.4;if(trocando&&u>frente)return;poe(c,a*mascara[rr*cols+cc],x,y,s)});
     for(const p of parts){const a=t<p.d?.15:Math.min(1,.15+.85*(1-Math.min(1,Math.hypot(p.x-p.tx,p.y-p.ty)/p.d0))**.6);
       poe(0,a,p.x,p.y,palavra.s);if(p.b>.04)poe(p.c,p.b,p.x,p.y,palavra.s)}
     for(const q of confete)poe(q.c,1-((t-q.t0)/q.vida)**2,Math.round(q.x),Math.round(q.y),q.s);
@@ -119,7 +151,11 @@ function campo(hero){
   }
 
   /* Um laço só, enquanto a página inicial está aberta, a aba visível e o hero na tela */
-  const quadro=now=>{const dt=Math.max(0,Math.min(.05,(now-ultimo)/1000||0));ultimo=now;t+=dt;
+  let dtUlt=0;
+  const barra=etq.querySelector(".cp-barra");
+  const quadro=now=>{const dt=Math.max(0,Math.min(.05,(now-ultimo)/1000||0));ultimo=now;t+=dt;dtUlt=dt;
+    if(ATOS.length&&t-tAto>DUR)trocar(ato+1);
+    barra.style.setProperty("--p",Mola.t.clamp((t-tAto)/DUR).toFixed(3));
     if(quadros++%30===0)lerCores();pintar(dt);mover(dt);desenhar();raf=requestAnimationFrame(quadro)};
   const ligar=()=>{if(!raf&&vivo&&naTela&&!document.hidden){ultimo=performance.now();raf=requestAnimationFrame(quadro)}};
   const desligar=()=>{cancelAnimationFrame(raf);raf=0};
@@ -128,10 +164,14 @@ function campo(hero){
   const ro=new ResizeObserver(()=>{medir();if(!raf)desenhar()});
   const mv=e=>{const h=hero.getBoundingClientRect();mouse={x:e.clientX-h.left,y:e.clientY-h.top}};
   const sai=()=>{mouse=null};
-  const toque=e=>{if(e.target.closest("a,button,.stage"))return;mv(e);onda(mouse,1.1,1)};
+  /* Clique num espaço vazio: onda e próximo ato */
+  const toque=e=>{if(e.target.closest("a,button,.stage,.cp-ato"))return;mv(e);onda(mouse,1.4,1);trocar(ato+1)};
+  etq.addEventListener("click",e=>{const b=e.target.closest(".cp-seta");if(b)trocar(ato+ +b.dataset.d)});
 
-  lerCores();medir();
-  if(Mola.reduzir()){desenhar();return}
+  lerCores();medir();if(ATOS.length)rotular();
+  setTimeout(()=>{if(vivo)mascarar()},1400);
+  /* Movimento reduzido: um quadro parado do ato (as setas ainda trocam) */
+  if(Mola.reduzir()){t=2;tAto=0;desenhar();return}
   document.fonts.ready.then(()=>{if(vivo&&!parts.length)alvos()});
   hero.addEventListener("pointermove",mv);hero.addEventListener("pointerleave",sai);hero.addEventListener("pointerdown",toque);
   document.addEventListener("visibilitychange",vis);io.observe(hero);ro.observe(hero);ligar();
