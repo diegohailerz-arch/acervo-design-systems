@@ -118,28 +118,27 @@ function amora(K){
   const orelhas=[-1,1].map(s=>{const o=grupo(s*.075,.06,-.01,cab);esfera(.065,pelo,s*.02,-.065,0,o,[.3,1,.7]);o.rotation.z=s*.25;return o});
   /* Rabo deitado no chão, curvado para o lado */
   const rabo=grupo(0,.12,-.48,g);const r1=grupo(0,0,0,rabo);osso([0,0,0],[.04,-.07,-.17],.026,pelo,r1);const r2=grupo(.04,-.07,-.17,r1);osso([0,0,0],[.12,-.03,-.12],.02,pelo,r2);
-  /* Truques, um por clique, em ciclo: rolar de barriga para cima, pular girando, latir */
-  const TRUQUES=["rolar","pular","latir"],DUR={rolar:2.8,pular:1.3,latir:1.3};
-  let truque=null,tT=-9,nT=0,olhar=0,incl=0;const vb=new T.Vector3();
-  const io=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-  return{afagar:t=>{if(truque&&t-tT<DUR[truque])return null;truque=TRUQUES[nT++%TRUQUES.length];tT=t;return truque},atualiza(t,dt,st){
-    const p=truque?(t-tT)/DUR[truque]:1,ativo=truque&&p<1;
+  /* Comportamento de cachorro, tudo com molas (nada de acrobacia):
+     - parada: respira, pisca as orelhas de vez em quando e acompanha a bola com a cabeça
+     - hover: inclina a cabeça de lado ("hã?"), levanta as orelhas e abana o rabo
+     - clique: levanta a cabeça feliz com um pulinho do peito e corações; a cada três cliques, late */
+  const mola=(x,p)=>Mola.criar(x,p),yaw=mola(0,"soft"),pitch=mola(0,"soft"),tilt=mola(0,"pop"),orel=mola(0,"pop"),abana=mola(0,"soft"),peito=mola(0,"pop");
+  let cliques=0,tC=-9,latindo=-9;const vb=new T.Vector3();
+  return{afagar:t=>{cliques++;tC=t;peito.empurrar(1.6);if(cliques%3===0){latindo=t;return"latir"}return"carinho"},atualiza(t,dt,st){
+    [yaw,pitch,tilt,orel,abana,peito].forEach(m=>m.passo(dt));
     corpo.scale.y=1+Math.sin(t*2.4)*.012;
-    /* Rolar: deita de lado e vira de barriga para cima, patas balançando, e volta */
-    let ang=0,alt=0,giro=0;
-    if(ativo&&truque==="rolar"){const ida=Math.min(1,p/.22),volta=Math.max(0,(p-.78)/.22);ang=Math.PI*io(ida)*(1-io(volta));alt=.37*(1-Math.cos(ang))/2}
-    if(ativo&&truque==="pular"){alt=.55*Math.sin(Math.PI*p);giro=Math.PI*2*io(p)}
-    g.rotation.z=ang;g.position.y=alt;g.rotation.y=BASE_Y+giro;
-    pernas.forEach((pp,i)=>pp.rotation.x=ang>2?Math.sin(t*16+i*1.7)*.45:0);
-    /* Cabeça: acompanha a bola; no hover, olha para o ponteiro; latindo, dá trancos para cima */
-    let alvoO=Math.sin(t*.23)*.25,alvoI=Math.sin(t*.4)*.05;
-    if(K.bola&&!ativo&&st.foco!=="Amora"){K.bola.getWorldPosition(vb);g.worldToLocal(vb);vb.sub(pesc.position);alvoO=Math.max(-.9,Math.min(.9,Math.atan2(vb.x,vb.z)));alvoI=-Math.atan2(vb.y-.3,Math.hypot(vb.x,vb.z))*.6}
-    if(st.foco==="Amora"&&!ativo){alvoO=(st.mx||0)*.6;alvoI=-.15}
-    if(ativo&&truque==="latir"){alvoO=.35;alvoI=-.3-Math.abs(Math.sin(t*15))*.28*(p<.85?1:0)}
-    olhar+=(alvoO-olhar)*Math.min(1,dt*5);incl+=(alvoI-incl)*Math.min(1,dt*8);pesc.rotation.y=olhar;cab.rotation.x=incl;
-    const feliz=st.foco==="Amora"||ativo;
-    rabo.rotation.y=Math.sin(t*(feliz?16:2.5))*(feliz?.7:.15);
-    orelhas.forEach((o,i)=>{const s=i?1:-1;o.rotation.z=s*(.25+(feliz?.35+Math.sin(t*14)*.08:0)+(Math.sin(t*.9+i)>.97?.2:0))});
+    const hover=st.foco==="Amora",feliz=t-tC<2.2,late=t-latindo<1.1;
+    let alvoYaw=Math.sin(t*.23)*.25,alvoPitch=Math.sin(t*.4)*.04;
+    if(K.bola&&!hover&&!feliz){K.bola.getWorldPosition(vb);g.worldToLocal(vb);vb.sub(pesc.position);alvoYaw=Math.max(-.9,Math.min(.9,Math.atan2(vb.x,vb.z)));alvoPitch=-Math.atan2(vb.y-.3,Math.hypot(vb.x,vb.z))*.6}
+    if(hover){alvoYaw=.35+(st.mx||0)*.3;alvoPitch=-.12}
+    if(feliz){alvoYaw=.45;alvoPitch=-.32}
+    yaw.alvo=alvoYaw;pitch.alvo=alvoPitch+(late?-Math.abs(Math.sin((t-latindo)*Math.PI*2/.55))*.3:0);
+    tilt.alvo=hover?.32:feliz?-.18:0;orel.alvo=hover||feliz?1:0;abana.alvo=hover||feliz?1:.15;peito.alvo=0;
+    pesc.rotation.y=yaw.x;cab.rotation.x=pitch.x;cab.rotation.z=tilt.x;
+    corpo.position.y=Math.max(0,peito.x)*.04;pesc.position.y=.24+Math.max(0,peito.x)*.05;
+    rabo.rotation.y=Math.sin(t*(4+abana.x*12))*(.12+abana.x*.55);
+    const pisca=Math.sin(t*.9)>.97?.2:0;
+    orelhas.forEach((o,i)=>{const sg=i?1:-1;o.rotation.z=sg*(.25+orel.x*.4+pisca);o.rotation.x=-orel.x*.25});
   }};
 }
 window.acervoEstudioGente={diego,amora};

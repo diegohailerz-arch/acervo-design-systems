@@ -4,15 +4,22 @@
    O 3D vem de estudio-modelos.js + estudio-moveis.js + estudio-gente.js + estudio-3d.js; a janela de carregamento, de carregando.js. Prefixo st- */
 (()=>{
 const THREE_URL="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js";
-/* Seções principais (as mesmas da barra superior), cada uma com a frase do cartão em linhas e a forma */
-const CARTOES=()=>[
-  ["sistemas","circulo",[`${SYS.length} design systems`,"públicos, da Apple","à IBM e à Microsoft,","com site, código","e Storybook."]],
-  ["diretorios","quadrado",[`${DIRS.length} guias, bases`,"de tokens, ícones","e ferramentas para","quem desenha","sistemas."]],
-  ["componentes","meia",[`${COMPS.length} padrões de`,"componente com","os nomes que cada","sistema usa."]],
-  ["animacoes","anel",["Elementos de","interface animados","com molas, gestos","e microinterações."]],
-  ["motion","barras",[`${REFS_MOTION.length} referências`,"de animação,","transições e","direção de filme."]],
-  ["videos","losango",[`${DATA.videos.length} vídeos de`,"lançamento com","capítulos, créditos","e o post original."]]];
+/* Seções principais (as mesmas da barra superior). Cada cartão: nome, número grande, frase e uma prévia viva do conteúdo */
 const nomeRota=id=>(ROUTES.find(r=>r[0]===id)||[,id])[1];
+const thumbMux=v=>`https://image.mux.com/${v.mux}/thumbnail.webp?time=${v.thumbT||5}&width=320`;
+const CARTOES=()=>[
+  ["sistemas",SYS.length,"design systems públicos, com site, código e Storybook.",
+    ()=>`<div class="st-v-mono">${[...SYS.filter(x=>x.destaque),...SYS.filter(x=>!x.destaque)].slice(0,12).map((x,i)=>`<span style="--c:${x.cor};--i:${i}" title="${esc(x.empresa)}">${esc(initials(x.empresa))}</span>`).join("")}</div>`],
+  ["diretorios",DIRS.length,"guias, tokens, ícones, acessibilidade e ferramentas.",
+    ()=>`<ul class="st-v-lista">${DIRS.slice(0,6).map(d=>`<li><b>${esc(d.nome)}</b><span>${esc(d.tipo)}</span></li>`).join("")}</ul>`],
+  ["componentes",COMPS.length,"padrões de componente com os nomes que cada sistema usa.",
+    ()=>`<div class="st-v-comp">${[["btn","Botão"],["tgl","Switch"],["chk","Checkbox"],["sld","Slider"],["tabs","Abas"],["av","Avatares"]].map(([k,n])=>`<figure>${glyph(k)}<figcaption>${n}</figcaption></figure>`).join("")}</div>`],
+  ["animacoes",null,"elementos de interface animados com molas, gestos e microinterações.",
+    ()=>`<div class="st-v-anim"><span class="bola"></span><span class="chave"><i></i></span><span class="barras"><i></i><i></i><i></i><i></i></span></div>`],
+  ["motion",REFS_MOTION.length,"referências de animação, transições e direção de filme.",
+    ()=>`<canvas class="st-v-tela" width="360" height="240" aria-hidden="true"></canvas>`],
+  ["videos",DATA.videos.length,"vídeos de lançamento com capítulos, créditos e o post original.",
+    ()=>`<div class="st-v-vid">${DATA.videos.slice(0,6).map(v=>`<span><b>${esc(initials(v.empresa))}</b><img src="${thumbMux(v)}" alt="" loading="lazy" onerror="this.remove()"></span>`).join("")}</div>`]];
 
 V.inicio=()=>{
   const cs=CARTOES();
@@ -26,18 +33,36 @@ V.inicio=()=>{
     </div>
   </section>
   <section class="st-faixa" aria-label="Seções principais">
-    <div class="st-regua" id="stRegua" role="scrollbar" aria-orientation="horizontal" aria-controls="stCards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" aria-label="Posição na faixa de seções">${"<i></i>".repeat(18)}<b></b></div>
-    <div class="st-cards" id="stCards">${cs.map(([id,forma,linhas])=>`<a class="st-card" href="#${id}" data-r="${id}" aria-label="${esc(nomeRota(id))}: ${esc(linhas.join(" "))}"><span class="st-forma ${forma}" aria-hidden="true"></span>
-        <span class="st-rotulo" aria-hidden="true">${esc(nomeRota(id))}</span><p class="st-texto" aria-hidden="true">${linhas.map((l,i)=>`<span${i%2?` class="rec"`:""}>${esc(l)}</span>`).join("")}</p><span class="st-abrir" aria-hidden="true">Abrir ${arrow}</span></a>`).join("")}</div>
+    <div class="st-faixa-topo"><h2>Por onde começar</h2>
+      <div class="st-regua" id="stRegua" role="scrollbar" aria-orientation="horizontal" aria-controls="stCards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" aria-label="Posição na faixa de seções">${"<i></i>".repeat(18)}<b></b></div></div>
+    <div class="st-cards" id="stCards">${cs.map(([id,n,frase,vis])=>{const nome=nomeRota(id);
+      const qtd=n??(()=>{try{return CONTA[id]}catch(e){return ""}})();
+      return `<a class="st-card" href="#${id}" data-r="${id}">
+        <div class="st-info"><h3>${esc(nome)}</h3><p class="st-num">${qtd||""}</p><p class="st-frase">${frase}</p><span class="st-abrir">Abrir ${arrow}</span></div>
+        <div class="st-vis" aria-hidden="true">${vis()}</div></a>`}).join("")}</div>
   </section>`;
 };
+
+/* Prévia de Motion: o ato Harmonia (John Whitney) do campo de pixels, rodando só enquanto o cartão aparece na tela */
+function telaMotion(){
+  const cv=document.querySelector(".st-v-tela");if(!cv)return()=>{};
+  const g=cv.getContext("2d"),ato=(window.acervoAtos||[])[1],W=cv.width,H=cv.height;let raf=0,vis=false,t0=performance.now();
+  const cores=["#E8E8EC","#7C98FF","#D946EF","#4FC98A","#F59E0B"];
+  const pinta=agora=>{const t=(agora-t0)/1000;g.fillStyle="rgba(10,11,14,.35)";g.fillRect(0,0,W,H);
+    if(ato){const e={t,tl:t%9,W,H,G:10,mouse:null};ato.quadro(e);g.save();
+      ato.livres(e,(c,a,x,y,sz)=>{g.globalAlpha=Math.min(1,a);g.fillStyle=cores[c]||cores[0];g.fillRect(x-sz/2,y-sz/2,sz,sz)});g.restore();g.globalAlpha=1}
+    raf=vis?requestAnimationFrame(pinta):0};
+  const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting&&!Mola.reduzir();if(vis&&!raf)raf=requestAnimationFrame(pinta)});io.observe(cv);
+  if(Mola.reduzir())pinta(performance.now()+4000);
+  return()=>{vis=false;cancelAnimationFrame(raf);io.disconnect()};
+}
 
 let jaCarregou=false;
 const antes=AFTER.inicio;
 AFTER.inicio=()=>{
   antes&&antes();
   const el=$("#estudio");if(!el)return;
-  trilho();
+  trilho();const pararMotion=telaMotion();
 
   /* 3D: janela de carregamento só na primeira visita da sessão */
   const reduzir=Mola.reduzir(),mostrar=!jaCarregou&&!reduzir;jaCarregou=true;
@@ -55,7 +80,7 @@ AFTER.inicio=()=>{
 
   el.querySelector(".st-modo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ctl)return;
     el.querySelectorAll(".st-modo button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));ctl.modo(b.dataset.m)});
-  const fim=()=>{vivo=false;ctl&&ctl.parar();removeEventListener("hashchange",fim)};
+  const fim=()=>{vivo=false;ctl&&ctl.parar();pararMotion();removeEventListener("hashchange",fim)};
   addEventListener("hashchange",fim);
 };
 

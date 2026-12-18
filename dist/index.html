@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Acervo de Design Systems</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23000%27/%3E%3Ctext x=%2732%27 y=%2748%27 text-anchor=%27middle%27 font-family=%27Helvetica,Arial,sans-serif%27 font-weight=%27700%27 font-size=%2746%27 fill=%27%23fff%27%3Ed%3C/text%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -284,7 +285,9 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 
 /* Página inicial: estúdio 3D e faixa de cartões das seções principais (estudio.js). Prefixo st-
    Amarelo como destaque da cena (pontos, ARCHIVE, modo ativo); os cartões seguem o papel claro do rauno.me nos dois temas */
-:root{--st-amarelo:#F5C518;--st-amarelo-tinta:#141414;--st-noite:#060608;--st-papel:#FBFBF9;--st-tinta:#141414;--st-tinta-2:#6B6B6B}
+:root{--st-destaque:#141418;--st-amarelo:#F5C518;--st-amarelo-tinta:#141414;--st-noite:#060608;--st-papel:#FBFBF9;--st-tinta:#141414;--st-tinta-2:#6B6B6B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--st-destaque:#F5C518}}
+:root[data-theme="dark"]{--st-destaque:#F5C518}
 .st-inicio{display:flex;flex-direction:column}
 /* Na página inicial a cena vai de ponta a ponta, como na basement: sem a margem nem o canto arredondado do painel */
 .app:has(.st-inicio){padding-left:0;padding-right:0}
@@ -342,42 +345,71 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .st-falha p{margin:0;color:rgba(255,255,255,.65);max-width:40ch}
 .st-palco.falhou .st-modo{display:none}
 
-/* Faixa estilo rauno.me: régua com indicador e cartões grandes na horizontal. O texto usa mistura por diferença:
-   claro sobre o cartão e escuro onde passa pela forma amarela, nos dois temas */
-.st-faixa{display:flex;flex-direction:column;gap:26px;padding:72px 10px 56px}
-.st-regua{position:relative;align-self:center;display:flex;gap:7px;align-items:center;height:22px;padding:0 2px;cursor:ew-resize;touch-action:none}
+/* Faixa estilo rauno.me: título, régua com indicador e cartões na horizontal; cada cartão tem o texto à esquerda e uma prévia viva à direita */
+.st-faixa{display:flex;flex-direction:column;gap:28px;padding:80px 10px 64px}
+.st-faixa-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:0 8px}
+.st-faixa-topo h2{margin:0;font-family:var(--display);font-size:clamp(32px,4.2vw,56px);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.st-regua{position:relative;display:flex;gap:7px;align-items:center;height:22px;padding:0 2px;margin-bottom:8px;cursor:ew-resize;touch-action:none;flex:none}
 .st-regua i{width:1px;height:14px;background:var(--muted);opacity:.6}
 .st-regua b{position:absolute;left:calc(var(--p,0) * (100% - 30px));top:3px;width:30px;height:16px;border:1px solid var(--fg);border-radius:2px;background:var(--panel)}
 .st-regua:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-.st-cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:0 0 8px;scrollbar-width:none;cursor:crosshair;overscroll-behavior-x:contain}
+.st-cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 8px 8px;scroll-padding-inline:8px;scrollbar-width:none;overscroll-behavior-x:contain}
 .st-cards::-webkit-scrollbar{display:none}
-.st-card{flex:none;width:min(720px,62vw);height:min(460px,40vw);min-height:340px;scroll-snap-align:start;position:relative;overflow:hidden;isolation:isolate;border-radius:14px;
-  background:var(--soft);color:#fff;padding:32px 36px;display:flex;flex-direction:column;justify-content:space-between}
+.st-card{flex:none;width:min(880px,74vw);height:clamp(360px,34vw,440px);scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;
+  border-radius:18px;background:var(--soft);padding:12px;color:var(--fg);transition:background var(--duration-quick) var(--ease-smooth-out)}
+.st-card:hover{background:color-mix(in srgb,var(--soft) 80%,var(--fg) 6%)}
 .st-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.st-rotulo,.st-texto,.st-abrir{position:relative;mix-blend-mode:difference}
-.st-rotulo{font-size:17px;font-weight:600;letter-spacing:-.01em}
-.st-texto{margin:0;display:flex;flex-direction:column;font-family:var(--display);font-weight:500;font-size:clamp(26px,2.9vw,44px);line-height:1.08;letter-spacing:-.035em}
-.st-texto span{white-space:nowrap}
-.st-texto .rec{padding-left:1.1em}
-.st-abrir{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
-.st-forma{position:absolute;background:var(--st-amarelo);transition:translate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out)),rotate var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out)),scale var(--mola-soft-t,600ms) var(--mola-soft,var(--ease-smooth-out))}
-.st-forma.circulo{width:58%;aspect-ratio:1;border-radius:50%;right:-10%;top:50%;translate:0 -50%}
-.st-forma.quadrado{width:36%;aspect-ratio:1;right:9%;top:50%;translate:0 -50%;rotate:8deg}
-.st-forma.meia{width:62%;aspect-ratio:2/1;border-radius:999px 999px 0 0;right:-6%;bottom:0}
-.st-forma.anel{width:46%;aspect-ratio:1;border-radius:50%;background:transparent;border:clamp(24px,3.2vw,48px) solid var(--st-amarelo);right:4%;top:50%;translate:0 -50%}
-.st-forma.barras{width:42%;top:0;bottom:0;right:5%;background:repeating-linear-gradient(90deg,var(--st-amarelo) 0 14%,transparent 14% 25%)}
-.st-forma.losango{width:34%;aspect-ratio:1;right:12%;top:50%;translate:0 -50%;rotate:45deg}
-.st-card:hover .st-forma{scale:1.06}
-.st-card:hover .st-forma.quadrado{rotate:-4deg}
-.st-card:hover .st-forma.losango{rotate:30deg}
-.st-card:hover .st-abrir svg{translate:4px 0}
+.st-info{display:flex;flex-direction:column;padding:22px 18px 20px 22px;min-width:0}
+.st-info h3{margin:0;font-family:var(--display);font-size:clamp(26px,2.6vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1}
+.st-num{margin:auto 0 0;font-family:var(--display);font-size:clamp(64px,7vw,104px);font-weight:700;letter-spacing:-.06em;line-height:.9;color:var(--st-destaque)}
+.st-num:empty{display:none}
+.st-frase{margin:12px 0 0;font-size:17px;line-height:1.4;color:var(--muted);max-width:30ch;text-wrap:pretty}
+.st-num:empty+.st-frase{margin-top:auto;font-size:22px;color:var(--fg);max-width:22ch}
+.st-abrir{margin-top:22px;display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
 .st-abrir svg{transition:translate var(--duration-fast) var(--mola-pop)}
+.st-card:hover .st-abrir svg{translate:5px 0}
+/* Prévias */
+.st-vis{position:relative;overflow:hidden;border-radius:12px;background:var(--st-noite);display:grid;place-items:center;min-width:0}
+.st-v-mono{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:24px}
+.st-v-mono span{width:clamp(44px,4.6vw,62px);aspect-ratio:1;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(14px,1.3vw,18px);
+  box-shadow:0 0 0 3px var(--st-noite);animation:st-flutua 5s var(--ease-io,ease-in-out) infinite;animation-delay:calc(var(--i) * -.37s)}
+@keyframes st-flutua{50%{translate:0 -6px}}
+.st-v-lista{list-style:none;margin:0;padding:22px;width:100%;display:flex;flex-direction:column;gap:2px}
+.st-v-lista li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 12px;border-radius:9px;color:#f1f1ef;font-size:15px}
+.st-v-lista li:nth-child(2){background:rgba(245,197,24,.14)}
+.st-v-lista b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.st-v-lista span{color:rgba(255,255,255,.5);font-size:13.5px;white-space:nowrap}
+.st-v-comp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px;width:100%;--panel:#16171B;--fg:#ECEDF0;--line:#2A2C33;--muted:#9295A0;--accent:#7C98FF;--accent-soft:#1E2747;--soft:#1E2025}
+.st-v-comp figure{margin:0;height:100%;min-height:92px;border-radius:10px;background:#16171b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#ececf0}
+.st-v-comp figcaption{font-size:13px;color:rgba(255,255,255,.55)}
+.st-v-anim{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,44px);width:100%;height:100%}
+.st-v-anim .bola{width:44px;height:44px;border-radius:50%;background:var(--st-amarelo);animation:st-quica 1.1s infinite}
+@keyframes st-quica{0%,100%{translate:0 -60px;scale:.92 1.08;animation-timing-function:cubic-bezier(.5,0,.85,.4)}48%{translate:0 40px;scale:1}52%{translate:0 46px;scale:1.25 .72;animation-timing-function:cubic-bezier(.15,.6,.5,1)}}
+.st-v-anim .chave{width:64px;height:36px;border-radius:999px;background:#2a2c33;position:relative;animation:st-chave-fundo 2.4s infinite}
+.st-v-anim .chave i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;animation:st-chave 2.4s var(--mola-pop,ease) infinite}
+@keyframes st-chave{0%,40%{translate:0}50%,90%{translate:28px}}
+@keyframes st-chave-fundo{0%,40%{background:#2a2c33}50%,90%{background:#7C98FF}}
+.st-v-anim .barras{display:flex;gap:6px;align-items:flex-end;height:60px}
+.st-v-anim .barras i{width:10px;border-radius:3px;background:#E8E8EC;animation:st-barra 1s ease-in-out infinite}
+.st-v-anim .barras i:nth-child(2){animation-delay:-.2s}.st-v-anim .barras i:nth-child(3){animation-delay:-.4s}.st-v-anim .barras i:nth-child(4){animation-delay:-.6s}
+@keyframes st-barra{0%,100%{height:14px}50%{height:58px}}
+.st-v-tela{width:100%;height:100%;object-fit:cover;display:block}
+.st-v-vid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px;padding:12px;width:100%;height:100%}
+.st-v-vid span{position:relative;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#1e2747,#16171b);display:grid;place-items:center}
+.st-v-vid b{color:rgba(255,255,255,.55);font-size:18px}
+.st-v-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.st-v-mono span,.st-v-anim *{animation:none!important}}
 
 @media (max-width:860px){
   .st-hud{padding:18px 18px 70px}
   .st-palco{height:clamp(420px,70vh,600px)}
-  .st-card{width:84vw;height:auto;aspect-ratio:4/5;padding:24px}
-  .st-texto{font-size:clamp(24px,7vw,36px)}
+  .st-faixa{padding:48px 0 40px}
+  .st-faixa-topo{padding:0 16px}
+  .st-regua{display:none}
+  .st-cards{padding:0 16px 8px;scroll-padding-inline:16px}
+  .st-card{width:84vw;height:auto;grid-template-columns:1fr;grid-template-rows:auto 220px}
+  .st-info{padding:14px 10px 8px}
+  .st-num{margin-top:16px;font-size:64px}
 }
 @media (prefers-reduced-motion:reduce){.st-forma,.st-pino i{transition:none}}
 
@@ -1734,7 +1766,6 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
     </a>
     <nav class="nav" id="nav" aria-label="Seções principais"></nav>
     <div class="topo-dir">
-      <a class="atualizado" id="atualizado" href="https://github.com/diegohailerz-arch/acervo-design-systems/commits/main" target="_blank" rel="noopener" title="Histórico de alterações no GitHub"><i aria-hidden="true"></i>Atualizado <time datetime="2026-12-18T21:04:11.432Z">2026-12-18T21:04:11.432Z</time></a>
       <button class="topo-mais" id="maisBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Todas as seções"><span aria-hidden="true">·····</span></button>
       <button class="topo-busca" id="openPal" type="button" title="Buscar (Ctrl+K)">Buscar</button>
     </div>
@@ -2389,28 +2420,27 @@ function amora(K){
   const orelhas=[-1,1].map(s=>{const o=grupo(s*.075,.06,-.01,cab);esfera(.065,pelo,s*.02,-.065,0,o,[.3,1,.7]);o.rotation.z=s*.25;return o});
   /* Rabo deitado no chão, curvado para o lado */
   const rabo=grupo(0,.12,-.48,g);const r1=grupo(0,0,0,rabo);osso([0,0,0],[.04,-.07,-.17],.026,pelo,r1);const r2=grupo(.04,-.07,-.17,r1);osso([0,0,0],[.12,-.03,-.12],.02,pelo,r2);
-  /* Truques, um por clique, em ciclo: rolar de barriga para cima, pular girando, latir */
-  const TRUQUES=["rolar","pular","latir"],DUR={rolar:2.8,pular:1.3,latir:1.3};
-  let truque=null,tT=-9,nT=0,olhar=0,incl=0;const vb=new T.Vector3();
-  const io=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-  return{afagar:t=>{if(truque&&t-tT<DUR[truque])return null;truque=TRUQUES[nT++%TRUQUES.length];tT=t;return truque},atualiza(t,dt,st){
-    const p=truque?(t-tT)/DUR[truque]:1,ativo=truque&&p<1;
+  /* Comportamento de cachorro, tudo com molas (nada de acrobacia):
+     - parada: respira, pisca as orelhas de vez em quando e acompanha a bola com a cabeça
+     - hover: inclina a cabeça de lado ("hã?"), levanta as orelhas e abana o rabo
+     - clique: levanta a cabeça feliz com um pulinho do peito e corações; a cada três cliques, late */
+  const mola=(x,p)=>Mola.criar(x,p),yaw=mola(0,"soft"),pitch=mola(0,"soft"),tilt=mola(0,"pop"),orel=mola(0,"pop"),abana=mola(0,"soft"),peito=mola(0,"pop");
+  let cliques=0,tC=-9,latindo=-9;const vb=new T.Vector3();
+  return{afagar:t=>{cliques++;tC=t;peito.empurrar(1.6);if(cliques%3===0){latindo=t;return"latir"}return"carinho"},atualiza(t,dt,st){
+    [yaw,pitch,tilt,orel,abana,peito].forEach(m=>m.passo(dt));
     corpo.scale.y=1+Math.sin(t*2.4)*.012;
-    /* Rolar: deita de lado e vira de barriga para cima, patas balançando, e volta */
-    let ang=0,alt=0,giro=0;
-    if(ativo&&truque==="rolar"){const ida=Math.min(1,p/.22),volta=Math.max(0,(p-.78)/.22);ang=Math.PI*io(ida)*(1-io(volta));alt=.37*(1-Math.cos(ang))/2}
-    if(ativo&&truque==="pular"){alt=.55*Math.sin(Math.PI*p);giro=Math.PI*2*io(p)}
-    g.rotation.z=ang;g.position.y=alt;g.rotation.y=BASE_Y+giro;
-    pernas.forEach((pp,i)=>pp.rotation.x=ang>2?Math.sin(t*16+i*1.7)*.45:0);
-    /* Cabeça: acompanha a bola; no hover, olha para o ponteiro; latindo, dá trancos para cima */
-    let alvoO=Math.sin(t*.23)*.25,alvoI=Math.sin(t*.4)*.05;
-    if(K.bola&&!ativo&&st.foco!=="Amora"){K.bola.getWorldPosition(vb);g.worldToLocal(vb);vb.sub(pesc.position);alvoO=Math.max(-.9,Math.min(.9,Math.atan2(vb.x,vb.z)));alvoI=-Math.atan2(vb.y-.3,Math.hypot(vb.x,vb.z))*.6}
-    if(st.foco==="Amora"&&!ativo){alvoO=(st.mx||0)*.6;alvoI=-.15}
-    if(ativo&&truque==="latir"){alvoO=.35;alvoI=-.3-Math.abs(Math.sin(t*15))*.28*(p<.85?1:0)}
-    olhar+=(alvoO-olhar)*Math.min(1,dt*5);incl+=(alvoI-incl)*Math.min(1,dt*8);pesc.rotation.y=olhar;cab.rotation.x=incl;
-    const feliz=st.foco==="Amora"||ativo;
-    rabo.rotation.y=Math.sin(t*(feliz?16:2.5))*(feliz?.7:.15);
-    orelhas.forEach((o,i)=>{const s=i?1:-1;o.rotation.z=s*(.25+(feliz?.35+Math.sin(t*14)*.08:0)+(Math.sin(t*.9+i)>.97?.2:0))});
+    const hover=st.foco==="Amora",feliz=t-tC<2.2,late=t-latindo<1.1;
+    let alvoYaw=Math.sin(t*.23)*.25,alvoPitch=Math.sin(t*.4)*.04;
+    if(K.bola&&!hover&&!feliz){K.bola.getWorldPosition(vb);g.worldToLocal(vb);vb.sub(pesc.position);alvoYaw=Math.max(-.9,Math.min(.9,Math.atan2(vb.x,vb.z)));alvoPitch=-Math.atan2(vb.y-.3,Math.hypot(vb.x,vb.z))*.6}
+    if(hover){alvoYaw=.35+(st.mx||0)*.3;alvoPitch=-.12}
+    if(feliz){alvoYaw=.45;alvoPitch=-.32}
+    yaw.alvo=alvoYaw;pitch.alvo=alvoPitch+(late?-Math.abs(Math.sin((t-latindo)*Math.PI*2/.55))*.3:0);
+    tilt.alvo=hover?.32:feliz?-.18:0;orel.alvo=hover||feliz?1:0;abana.alvo=hover||feliz?1:.15;peito.alvo=0;
+    pesc.rotation.y=yaw.x;cab.rotation.x=pitch.x;cab.rotation.z=tilt.x;
+    corpo.position.y=Math.max(0,peito.x)*.04;pesc.position.y=.24+Math.max(0,peito.x)*.05;
+    rabo.rotation.y=Math.sin(t*(4+abana.x*12))*(.12+abana.x*.55);
+    const pisca=Math.sin(t*.9)>.97?.2:0;
+    orelhas.forEach((o,i)=>{const sg=i?1:-1;o.rotation.z=sg*(.25+orel.x*.4+pisca);o.rotation.x=-orel.x*.25});
   }};
 }
 window.acervoEstudioGente={diego,amora};
@@ -2444,7 +2474,9 @@ K=>{const{T,M,caixa,grupo,osso,esfera,alvo,mat}=K;const g=alvo(grupo(.15,0,-1.75
 
 /* Animações: bola que quica com achatamento e esticamento (os princípios da animação) */
 K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(.45,0,1.15),"Animações","Bola quicando: molas e princípios","#animacoes");
-  const bola=esfera(.24,M(LARANJA,{r:.35}),0,.24,0,g);K.bola=bola;const sombra=add(new T.CircleGeometry(.26,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);
+  const bola=esfera(.24,M(LARANJA,{r:.35}),0,.24,0,g);K.bola=bola;
+  /* Área de clique fixa e invisível em volta do caminho da bola: dá para clicar mesmo com ela no ar */
+  const alvoBola=K.caixa(.9,1.9,.9,new T.MeshBasicMaterial({visible:false}),0,.95,0,g);alvoBola.castShadow=alvoBola.receiveShadow=false;K.semAresta.add(alvoBola);const sombra=add(new T.CircleGeometry(.26,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);
   [[.0,AZUL],[.6,ROSA]].forEach(([d],i)=>{});
   return(t)=>{const p=(t*1.15)%1,h=4*p*(1-p),y=.24+h*1.3,ch=p<.06||p>.94;bola.position.y=ch?.2:y;bola.scale.set(ch?1.25:1-h*.12,ch?.72:1+h*.18,ch?1.25:1-h*.12);
     const s=.55+.45*(1-h);sombra.scale.setScalar(s);sombra.material.opacity=.15+.35*(1-h)}},
@@ -2816,15 +2848,22 @@ window.acervoEstudio3D={iniciar};
    O 3D vem de estudio-modelos.js + estudio-moveis.js + estudio-gente.js + estudio-3d.js; a janela de carregamento, de carregando.js. Prefixo st- */
 (()=>{
 const THREE_URL="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js";
-/* Seções principais (as mesmas da barra superior), cada uma com a frase do cartão em linhas e a forma */
-const CARTOES=()=>[
-  ["sistemas","circulo",[`${SYS.length} design systems`,"públicos, da Apple","à IBM e à Microsoft,","com site, código","e Storybook."]],
-  ["diretorios","quadrado",[`${DIRS.length} guias, bases`,"de tokens, ícones","e ferramentas para","quem desenha","sistemas."]],
-  ["componentes","meia",[`${COMPS.length} padrões de`,"componente com","os nomes que cada","sistema usa."]],
-  ["animacoes","anel",["Elementos de","interface animados","com molas, gestos","e microinterações."]],
-  ["motion","barras",[`${REFS_MOTION.length} referências`,"de animação,","transições e","direção de filme."]],
-  ["videos","losango",[`${DATA.videos.length} vídeos de`,"lançamento com","capítulos, créditos","e o post original."]]];
+/* Seções principais (as mesmas da barra superior). Cada cartão: nome, número grande, frase e uma prévia viva do conteúdo */
 const nomeRota=id=>(ROUTES.find(r=>r[0]===id)||[,id])[1];
+const thumbMux=v=>`https://image.mux.com/${v.mux}/thumbnail.webp?time=${v.thumbT||5}&width=320`;
+const CARTOES=()=>[
+  ["sistemas",SYS.length,"design systems públicos, com site, código e Storybook.",
+    ()=>`<div class="st-v-mono">${[...SYS.filter(x=>x.destaque),...SYS.filter(x=>!x.destaque)].slice(0,12).map((x,i)=>`<span style="--c:${x.cor};--i:${i}" title="${esc(x.empresa)}">${esc(initials(x.empresa))}</span>`).join("")}</div>`],
+  ["diretorios",DIRS.length,"guias, tokens, ícones, acessibilidade e ferramentas.",
+    ()=>`<ul class="st-v-lista">${DIRS.slice(0,6).map(d=>`<li><b>${esc(d.nome)}</b><span>${esc(d.tipo)}</span></li>`).join("")}</ul>`],
+  ["componentes",COMPS.length,"padrões de componente com os nomes que cada sistema usa.",
+    ()=>`<div class="st-v-comp">${[["btn","Botão"],["tgl","Switch"],["chk","Checkbox"],["sld","Slider"],["tabs","Abas"],["av","Avatares"]].map(([k,n])=>`<figure>${glyph(k)}<figcaption>${n}</figcaption></figure>`).join("")}</div>`],
+  ["animacoes",null,"elementos de interface animados com molas, gestos e microinterações.",
+    ()=>`<div class="st-v-anim"><span class="bola"></span><span class="chave"><i></i></span><span class="barras"><i></i><i></i><i></i><i></i></span></div>`],
+  ["motion",REFS_MOTION.length,"referências de animação, transições e direção de filme.",
+    ()=>`<canvas class="st-v-tela" width="360" height="240" aria-hidden="true"></canvas>`],
+  ["videos",DATA.videos.length,"vídeos de lançamento com capítulos, créditos e o post original.",
+    ()=>`<div class="st-v-vid">${DATA.videos.slice(0,6).map(v=>`<span><b>${esc(initials(v.empresa))}</b><img src="${thumbMux(v)}" alt="" loading="lazy" onerror="this.remove()"></span>`).join("")}</div>`]];
 
 V.inicio=()=>{
   const cs=CARTOES();
@@ -2838,18 +2877,36 @@ V.inicio=()=>{
     </div>
   </section>
   <section class="st-faixa" aria-label="Seções principais">
-    <div class="st-regua" id="stRegua" role="scrollbar" aria-orientation="horizontal" aria-controls="stCards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" aria-label="Posição na faixa de seções">${"<i></i>".repeat(18)}<b></b></div>
-    <div class="st-cards" id="stCards">${cs.map(([id,forma,linhas])=>`<a class="st-card" href="#${id}" data-r="${id}" aria-label="${esc(nomeRota(id))}: ${esc(linhas.join(" "))}"><span class="st-forma ${forma}" aria-hidden="true"></span>
-        <span class="st-rotulo" aria-hidden="true">${esc(nomeRota(id))}</span><p class="st-texto" aria-hidden="true">${linhas.map((l,i)=>`<span${i%2?` class="rec"`:""}>${esc(l)}</span>`).join("")}</p><span class="st-abrir" aria-hidden="true">Abrir ${arrow}</span></a>`).join("")}</div>
+    <div class="st-faixa-topo"><h2>Por onde começar</h2>
+      <div class="st-regua" id="stRegua" role="scrollbar" aria-orientation="horizontal" aria-controls="stCards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" aria-label="Posição na faixa de seções">${"<i></i>".repeat(18)}<b></b></div></div>
+    <div class="st-cards" id="stCards">${cs.map(([id,n,frase,vis])=>{const nome=nomeRota(id);
+      const qtd=n??(()=>{try{return CONTA[id]}catch(e){return ""}})();
+      return `<a class="st-card" href="#${id}" data-r="${id}">
+        <div class="st-info"><h3>${esc(nome)}</h3><p class="st-num">${qtd||""}</p><p class="st-frase">${frase}</p><span class="st-abrir">Abrir ${arrow}</span></div>
+        <div class="st-vis" aria-hidden="true">${vis()}</div></a>`}).join("")}</div>
   </section>`;
 };
+
+/* Prévia de Motion: o ato Harmonia (John Whitney) do campo de pixels, rodando só enquanto o cartão aparece na tela */
+function telaMotion(){
+  const cv=document.querySelector(".st-v-tela");if(!cv)return()=>{};
+  const g=cv.getContext("2d"),ato=(window.acervoAtos||[])[1],W=cv.width,H=cv.height;let raf=0,vis=false,t0=performance.now();
+  const cores=["#E8E8EC","#7C98FF","#D946EF","#4FC98A","#F59E0B"];
+  const pinta=agora=>{const t=(agora-t0)/1000;g.fillStyle="rgba(10,11,14,.35)";g.fillRect(0,0,W,H);
+    if(ato){const e={t,tl:t%9,W,H,G:10,mouse:null};ato.quadro(e);g.save();
+      ato.livres(e,(c,a,x,y,sz)=>{g.globalAlpha=Math.min(1,a);g.fillStyle=cores[c]||cores[0];g.fillRect(x-sz/2,y-sz/2,sz,sz)});g.restore();g.globalAlpha=1}
+    raf=vis?requestAnimationFrame(pinta):0};
+  const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting&&!Mola.reduzir();if(vis&&!raf)raf=requestAnimationFrame(pinta)});io.observe(cv);
+  if(Mola.reduzir())pinta(performance.now()+4000);
+  return()=>{vis=false;cancelAnimationFrame(raf);io.disconnect()};
+}
 
 let jaCarregou=false;
 const antes=AFTER.inicio;
 AFTER.inicio=()=>{
   antes&&antes();
   const el=$("#estudio");if(!el)return;
-  trilho();
+  trilho();const pararMotion=telaMotion();
 
   /* 3D: janela de carregamento só na primeira visita da sessão */
   const reduzir=Mola.reduzir(),mostrar=!jaCarregou&&!reduzir;jaCarregou=true;
@@ -2867,7 +2924,7 @@ AFTER.inicio=()=>{
 
   el.querySelector(".st-modo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ctl)return;
     el.querySelectorAll(".st-modo button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));ctl.modo(b.dataset.m)});
-  const fim=()=>{vivo=false;ctl&&ctl.parar();removeEventListener("hashchange",fim)};
+  const fim=()=>{vivo=false;ctl&&ctl.parar();pararMotion();removeEventListener("hashchange",fim)};
   addEventListener("hashchange",fim);
 };
 
@@ -5604,4 +5661,4 @@ addEventListener("keydown",e=>{
 
 </script>
 
-<!--acervo:5689c18d1fcfedde 2026-12-18T21:04:11.432Z-->
+<!--acervo:7bc641ecd8d76f66 2026-12-18T21:37:40.154Z-->

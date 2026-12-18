@@ -44,7 +44,6 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 | Botão Código (HTML + CSS recortado + JS recortado do GitHub, baixa .html independente) | `src/secoes/codigo.{css,js}` — prefixo `codigo-`; o recorte de JS depende dos comentários `/* Nome */` nos blocos de `AFTER.<seção>` e dos ids dos cards |
 | Contagem das seções na barra e no menu | `src/rotas.js` (`CONTA`/`contar()`: conta `vt-card`/`gx-card`/`gx-kpi`/`an-card` no HTML da view) |
 | Montagem da página e validação dos dados | `scripts/build.mjs` |
-| Selo "Atualizado …" na barra superior | `src/index.html` (`#atualizado`) + fim de `src/rotas.js`; a data vem do build e só muda quando o HTML gerado muda (hash no comentário `<!--acervo:…-->` no fim do dist) |
 
 ## Convenções
 

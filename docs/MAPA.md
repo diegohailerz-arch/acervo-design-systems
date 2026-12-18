@@ -5,7 +5,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 
 ## src/index.html (55 linhas)
 
-- `src/index.html:9` __CSS__
+- `src/index.html:10` __CSS__
 - `src/index.html:53` __JS__
 
 ## src/base.css (216 linhas)
@@ -296,7 +296,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-3d.js:144` Movimento reduzido: um quadro parado já no modo Humano
 - `src/secoes/estudio-3d.js:147` função parar()
 
-## src/secoes/estudio-gente.js (147 linhas)
+## src/secoes/estudio-gente.js (146 linhas)
 
 - `src/secoes/estudio-gente.js:9` Textura de ruído fino (trama de tecido ou pelo), compartilhada
 - `src/secoes/estudio-gente.js:15` função diego()
@@ -307,9 +307,6 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-gente.js:93` função amora()
 - `src/secoes/estudio-gente.js:108` Pescoço erguido e cabeça em alerta
 - `src/secoes/estudio-gente.js:119` Rabo deitado no chão, curvado para o lado
-- `src/secoes/estudio-gente.js:121` Truques, um por clique, em ciclo: rolar de barriga para cima, pular girando, latir
-- `src/secoes/estudio-gente.js:128` Rolar: deita de lado e vira de barriga para cima, patas balançando, e volta
-- `src/secoes/estudio-gente.js:134` Cabeça: acompanha a bola; no hover, olha para o ponteiro; latindo, dá trancos para cima
 
 ## src/secoes/estudio-modelos.js (195 linhas)
 
@@ -337,31 +334,33 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-modelos.js:173` função anima()
 - `src/secoes/estudio-modelos.js:183` função desenharAto()
 
-## src/secoes/estudio-moveis.js (45 linhas)
+## src/secoes/estudio-moveis.js (47 linhas)
 
 - `src/secoes/estudio-moveis.js:7` constante AMARELO
 - `src/secoes/estudio-moveis.js:11` Diretórios: fichário de biblioteca com gavetinhas e puxadores de latão
 - `src/secoes/estudio-moveis.js:17` Componentes: bancada com peças de interface em 3D (botão, switch, slider, checkbox, card)
 - `src/secoes/estudio-moveis.js:27` Animações: bola que quica com achatamento e esticamento (os princípios da animação)
-- `src/secoes/estudio-moveis.js:34` Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play
+- `src/secoes/estudio-moveis.js:36` Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play
 
-## src/secoes/estudio.css (99 linhas)
+## src/secoes/estudio.css (130 linhas)
 
-- `src/secoes/estudio.css:10` Painel 3D: sempre à noite, nos dois temas
-- `src/secoes/estudio.css:15` Título sobre a cena, com um degradê escuro para a leitura
-- `src/secoes/estudio.css:21` Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção
-- `src/secoes/estudio.css:41` Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende
-- `src/secoes/estudio.css:50` Truques da Amora: corações em pixel e "AU!" sobem e somem
+- `src/secoes/estudio.css:12` Painel 3D: sempre à noite, nos dois temas
+- `src/secoes/estudio.css:17` Título sobre a cena, com um degradê escuro para a leitura
+- `src/secoes/estudio.css:23` Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção
+- `src/secoes/estudio.css:43` Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende
+- `src/secoes/estudio.css:52` Truques da Amora: corações em pixel e "AU!" sobem e somem
+- `src/secoes/estudio.css:86` Prévias
 
-## src/secoes/estudio.js (80 linhas)
+## src/secoes/estudio.js (105 linhas)
 
 - `src/secoes/estudio.js:6` constante THREE_URL
-- `src/secoes/estudio.js:8` constante CARTOES
-- `src/secoes/estudio.js:17` página #inicio
-- `src/secoes/estudio.js:37` comportamento #inicio
-- `src/secoes/estudio.js:42` 3D: janela de carregamento só na primeira visita da sessão
-- `src/secoes/estudio.js:63` função trilho()
-- `src/secoes/estudio.js:75` Roda do mouse na vertical vira rolagem horizontal enquanto houver cartão para os lados
+- `src/secoes/estudio.js:10` constante CARTOES
+- `src/secoes/estudio.js:24` página #inicio
+- `src/secoes/estudio.js:47` função telaMotion()
+- `src/secoes/estudio.js:62` comportamento #inicio
+- `src/secoes/estudio.js:67` 3D: janela de carregamento só na primeira visita da sessão
+- `src/secoes/estudio.js:88` função trilho()
+- `src/secoes/estudio.js:100` Roda do mouse na vertical vira rolagem horizontal enquanto houver cartão para os lados
 
 ## src/secoes/gif.css (19 linhas)
 
