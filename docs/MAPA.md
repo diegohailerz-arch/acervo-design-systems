@@ -272,7 +272,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estilos.js:35` comportamento #estilos
 - `src/secoes/estilos.js:36` Grupos dependem da fonte escolhida
 
-## src/secoes/estudio-3d.js (144 linhas)
+## src/secoes/estudio-3d.js (154 linhas)
 
 - `src/secoes/estudio-3d.js:7` constante POS_V
 - `src/secoes/estudio-3d.js:8` constante POS_F
@@ -287,26 +287,31 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-3d.js:77` Número de cada seção na mesma ordem do trilho e da barra lateral
 - `src/secoes/estudio-3d.js:87` Clique: voo da câmera até o objeto e passagem em pixels para a seção
 - `src/secoes/estudio-3d.js:88` função acionar()
-- `src/secoes/estudio-3d.js:102` Laço
-- `src/secoes/estudio-3d.js:104` função quadro()
-- `src/secoes/estudio-3d.js:111` Hover a cada 2 quadros; a etiqueta sob o ponteiro tem prioridade
-- `src/secoes/estudio-3d.js:118` Varredura entre os modos
-- `src/secoes/estudio-3d.js:134` Movimento reduzido: um quadro parado já no modo Humano
-- `src/secoes/estudio-3d.js:137` função parar()
+- `src/secoes/estudio-3d.js:97` função festa()
+- `src/secoes/estudio-3d.js:102` função latido()
+- `src/secoes/estudio-3d.js:112` Laço
+- `src/secoes/estudio-3d.js:114` função quadro()
+- `src/secoes/estudio-3d.js:121` Hover a cada 2 quadros; a etiqueta sob o ponteiro tem prioridade
+- `src/secoes/estudio-3d.js:128` Varredura entre os modos
+- `src/secoes/estudio-3d.js:144` Movimento reduzido: um quadro parado já no modo Humano
+- `src/secoes/estudio-3d.js:147` função parar()
 
-## src/secoes/estudio-gente.js (109 linhas)
+## src/secoes/estudio-gente.js (147 linhas)
 
 - `src/secoes/estudio-gente.js:9` Textura de ruído fino (trama de tecido ou pelo), compartilhada
 - `src/secoes/estudio-gente.js:15` função diego()
 - `src/secoes/estudio-gente.js:23` Quadril, coxas para a frente e abertas, canelas descendo até o degrau de baixo
 - `src/secoes/estudio-gente.js:28` Tronco em torno (peito largo, cintura fina), curvado para a frente
-- `src/secoes/estudio-gente.js:44` Braços: ombro (manga curta), cotovelo e mão; duas poses misturadas, celular e "hang loose"
-- `src/secoes/estudio-gente.js:52` Celular entre as mãos, com a tela acesa iluminando o rosto
-- `src/secoes/estudio-gente.js:69` função amora()
-- `src/secoes/estudio-gente.js:83` Pescoço erguido e cabeça em alerta
-- `src/secoes/estudio-gente.js:94` Rabo deitado no chão, curvado para o lado
+- `src/secoes/estudio-gente.js:53` Cigarro entre os dedos da mão direita: papel, filtro e brasa que acende no trago
+- `src/secoes/estudio-gente.js:82` Fio de fumaça da brasa e baforada da boca
+- `src/secoes/estudio-gente.js:93` função amora()
+- `src/secoes/estudio-gente.js:108` Pescoço erguido e cabeça em alerta
+- `src/secoes/estudio-gente.js:119` Rabo deitado no chão, curvado para o lado
+- `src/secoes/estudio-gente.js:121` Truques, um por clique, em ciclo: rolar de barriga para cima, pular girando, latir
+- `src/secoes/estudio-gente.js:128` Rolar: deita de lado e vira de barriga para cima, patas balançando, e volta
+- `src/secoes/estudio-gente.js:134` Cabeça: acompanha a bola; no hover, olha para o ponteiro; latindo, dá trancos para cima
 
-## src/secoes/estudio-modelos.js (183 linhas)
+## src/secoes/estudio-modelos.js (182 linhas)
 
 - `src/secoes/estudio-modelos.js:7` constante COR_TELA
 - `src/secoes/estudio-modelos.js:9` função montar()
@@ -324,12 +329,12 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-modelos.js:116` Letreiro ARCHIVE em neon embaixo do mezanino
 - `src/secoes/estudio-modelos.js:124` Parede de TVs passando os atos do campo de pixels
 - `src/secoes/estudio-modelos.js:134` Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js)
-- `src/secoes/estudio-modelos.js:148` Poeira flutuando no feixe de luz
-- `src/secoes/estudio-modelos.js:153` Arestas para o modo Máquina
-- `src/secoes/estudio-modelos.js:156` Paredes e chão no modo Máquina: só o contorno da sala
-- `src/secoes/estudio-modelos.js:160` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
-- `src/secoes/estudio-modelos.js:161` função anima()
-- `src/secoes/estudio-modelos.js:171` função desenharAto()
+- `src/secoes/estudio-modelos.js:147` Poeira flutuando no feixe de luz
+- `src/secoes/estudio-modelos.js:152` Arestas para o modo Máquina
+- `src/secoes/estudio-modelos.js:155` Paredes e chão no modo Máquina: só o contorno da sala
+- `src/secoes/estudio-modelos.js:159` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
+- `src/secoes/estudio-modelos.js:160` função anima()
+- `src/secoes/estudio-modelos.js:170` função desenharAto()
 
 ## src/secoes/estudio-moveis.js (45 linhas)
 
@@ -339,12 +344,13 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-moveis.js:27` Animações: bola que quica com achatamento e esticamento (os princípios da animação)
 - `src/secoes/estudio-moveis.js:34` Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play
 
-## src/secoes/estudio.css (86 linhas)
+## src/secoes/estudio.css (97 linhas)
 
-- `src/secoes/estudio.css:6` Painel 3D: sempre à noite, nos dois temas
-- `src/secoes/estudio.css:11` Título sobre a cena, com um degradê escuro para a leitura
-- `src/secoes/estudio.css:17` Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção
-- `src/secoes/estudio.css:37` Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende
+- `src/secoes/estudio.css:11` Painel 3D: sempre à noite, nos dois temas
+- `src/secoes/estudio.css:16` Título sobre a cena, com um degradê escuro para a leitura
+- `src/secoes/estudio.css:22` Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção
+- `src/secoes/estudio.css:42` Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende
+- `src/secoes/estudio.css:51` Truques da Amora: corações em pixel e "AU!" sobem e somem
 
 ## src/secoes/estudio.js (81 linhas)
 

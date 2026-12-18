@@ -2,9 +2,14 @@
    Amarelo como destaque da cena (pontos, ARCHIVE, modo ativo); os cartões seguem o papel claro do rauno.me nos dois temas */
 :root{--st-amarelo:#F5C518;--st-amarelo-tinta:#141414;--st-noite:#060608;--st-papel:#FBFBF9;--st-tinta:#141414;--st-tinta-2:#6B6B6B}
 .st-inicio{display:flex;flex-direction:column}
+/* Na página inicial a cena vai de ponta a ponta, como na basement: sem a margem nem o canto arredondado do painel */
+.app:has(.st-inicio){padding-left:0;padding-right:0}
+.main:has(.st-inicio){padding-block:0}
+.panel:has(.st-inicio){padding:0;border-radius:0;background:var(--bg)}
+.st-faixa{padding-left:10px;padding-right:10px}
 
 /* Painel 3D: sempre à noite, nos dois temas */
-.st-palco{position:relative;height:clamp(440px,calc(100vh - 92px),820px);border-radius:16px;overflow:hidden;background:var(--st-noite);cursor:crosshair;isolation:isolate}
+.st-palco{position:relative;height:max(460px,calc(100vh - 52px));border-radius:0;overflow:hidden;background:var(--st-noite);cursor:crosshair;isolation:isolate}
 .st-palco.aponta{cursor:pointer}
 .st-tela{position:absolute;inset:0;display:block}
 
@@ -17,10 +22,10 @@
 /* Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção */
 .st-pinos{position:absolute;inset:0;z-index:4;pointer-events:none}
 .st-pino{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:28px;height:28px;translate:-50% -50%;pointer-events:auto;cursor:pointer;display:grid;place-items:center;will-change:transform}
-.st-pino i{width:8px;height:8px;border-radius:50%;background:var(--st-amarelo);box-shadow:0 0 0 3px rgba(245,197,24,.2);opacity:.85;
+.st-pino i{width:10px;height:10px;border-radius:50%;background:var(--st-amarelo);box-shadow:0 0 0 3px rgba(245,197,24,.2);opacity:.85;
   transition:width var(--duration-fast) var(--mola-pop),height var(--duration-fast) var(--mola-pop),opacity var(--duration-quick) var(--ease-smooth-out)}
 .st-pino span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.st-pino:hover i,.st-pino.on i,.st-pino:focus-visible i{width:12px;height:12px;opacity:1;box-shadow:0 0 0 5px rgba(245,197,24,.28)}
+.st-pino:hover i,.st-pino.on i,.st-pino:focus-visible i{width:14px;height:14px;opacity:1;box-shadow:0 0 0 5px rgba(245,197,24,.28)}
 .st-pino:focus-visible{outline:2px solid var(--st-amarelo);outline-offset:1px;border-radius:50%}
 .st-pino[hidden]{display:none}
 .st-palco.aponta .st-pino:not(.on) i{opacity:.3}
@@ -29,7 +34,7 @@
 .st-sel{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible;opacity:0;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
 .st-sel line{stroke:rgba(255,255,255,.42);stroke-width:1}
 .st-sel polygon{fill:url(#stHachura);stroke:rgba(255,255,255,.75);stroke-width:1;stroke-linejoin:round}
-.st-tag{position:absolute;left:0;top:0;z-index:4;translate:-50% -50%;pointer-events:none;white-space:nowrap;font:600 15px var(--display);letter-spacing:-.01em;color:#fff;
+.st-tag{position:absolute;left:0;top:0;z-index:4;translate:-50% -50%;pointer-events:none;white-space:nowrap;font:600 18px var(--display);letter-spacing:-.01em;color:#fff;
   text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);opacity:0;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
 .st-sel.vis,.st-tag.vis{opacity:1}
 .st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-modo,.st-palco.indo .st-sel,.st-palco.indo .st-tag{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
@@ -37,12 +42,18 @@
 /* Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende */
 .st-modo{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:5;display:flex;align-items:center;padding:3px;border-radius:999px;
   background:rgba(8,8,10,.78);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(var(--blur-large))}
-.st-modo button{all:unset;cursor:pointer;font:600 14px var(--display);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:8px 16px;border-radius:999px;
+.st-modo button{all:unset;cursor:pointer;font:600 15px var(--display);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:9px 18px;border-radius:999px;
   transition:color var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
 .st-modo button:hover{color:#fff}
 .st-modo button[aria-pressed="true"]{color:var(--st-amarelo);background:rgba(255,255,255,.07)}
 .st-modo button:focus-visible{outline:2px solid var(--st-amarelo);outline-offset:1px}
 
+/* Truques da Amora: corações em pixel e "AU!" sobem e somem */
+.st-festa{position:absolute;z-index:6;pointer-events:none;color:#ff5a8a;translate:-50% 0;animation:st-sobe 1.6s var(--ease-smooth-out) both}
+.st-palco.brinca .st-sel,.st-palco.brinca .st-tag{opacity:0}
+.st-festa.au{color:var(--st-amarelo);font:800 28px var(--display);letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+@keyframes st-sobe{0%{opacity:0;translate:-50% 10px;scale:.6}15%{opacity:1;scale:1}100%{opacity:0;translate:-50% -90px}}
+@media (prefers-reduced-motion:reduce){.st-festa{animation-duration:.01s}}
 .st-falha{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:#f2f2f2;padding:24px}
 .st-falha span{font-family:var(--pixel);font-size:clamp(40px,8vw,88px)}
 .st-falha p{margin:0;color:rgba(255,255,255,.65);max-width:40ch}

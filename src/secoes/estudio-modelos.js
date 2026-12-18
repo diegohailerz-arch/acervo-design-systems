@@ -103,7 +103,7 @@ function montar(T){
   [-.37,.37].forEach(x=>{const f=caixa(.02,1.7,.02,new T.MeshBasicMaterial({color:new T.Color("#F5C518").multiplyScalar(1.6)}),x,.9,.34,fl);semAresta.add(f)});
 
   /* Porta de vidro com a placa dos andares */
-  const porta=grupo(.9,0,-4.94);
+  const porta=grupo(.35,0,-4.94);
   caixa(1.9,2.95,.08,mat.aco,0,1.475,0,porta);caixa(1.7,2.75,.04,mat.vidro,0,1.45,.05,porta);
   const placa=tela(256,256,(g)=>{g.clearRect(0,0,256,256);g.fillStyle="#f1f1f1";g.font="600 44px Geist, sans-serif";g.fillText("2",30,70);g.fillText("1",30,170);
     g.font="13px 'Geist Mono', monospace";g.fillStyle="#cfcfcf";["Motion","Peças de filme","Estilos","Trilha sonora"].forEach((s,i)=>g.fillText(s,84,40+i*16));
@@ -118,18 +118,18 @@ function montar(T){
     g.font="64px Silkscreen, monospace";g.textAlign="center";g.textBaseline="middle";g.shadowColor="rgba(255,255,255,.9)";g.shadowBlur=18*liga;
     g.fillStyle=`rgba(255,255,255,${.95*liga})`;g.fillText("ARCHIVE",256,66);g.shadowBlur=0});
   const nm=new T.MeshBasicMaterial({map:neon.tx,transparent:true});nm.color.setScalar(2.2);
-  const ne=grupo(4.7,2.25,-4.9);const np=add(new T.PlaneGeometry(2.8,.7),nm,0,0,0,ne);semAresta.add(np);
-  const luzNeon=new T.PointLight("#dfe6ff",3.5,7,2);luzNeon.position.set(4.7,2.2,-4.2);cena.add(luzNeon);
+  const ne=grupo(2.75,2.35,-4.9);const np=add(new T.PlaneGeometry(2.8,.7),nm,0,0,0,ne);semAresta.add(np);
+  const luzNeon=new T.PointLight("#dfe6ff",3.5,7,2);luzNeon.position.set(2.75,2.3,-4.2);cena.add(luzNeon);
 
   /* Parede de TVs passando os atos do campo de pixels */
-  const tvs=alvo(grupo(4.6,0,-4.05),"Motion","Parede de TVs: referências de animação","#motion");
+  const tvs=alvo(grupo(3.05,0,-4.05),"Motion","Parede de TVs: referências de animação","#motion");
   const ATOS=window.acervoAtos||[];
   [[-1.3,0,.86,.68,0],[-.38,0,.8,.62,1],[.5,0,.96,.74,2],[1.45,0,.78,.6,3],[-.9,.68,.74,.58,4],[.05,.62,.86,.66,0],[1.05,.74,.7,.54,2]].forEach(([x,y,w,h,a],i)=>{
     const b=grupo(x,y,0,tvs);b.rotation.y=(i%3-1)*.12;caixa(w,h,.55,mat.plastico,0,h/2,0,b);
     const W=112,H=Math.round(112*h/w),ato=ATOS[(a+i)%Math.max(1,ATOS.length)];
     const tl=tela(W,H,(g,t)=>desenharAto(g,ato,t+i*3,W,H));
     const s=add(new T.PlaneGeometry(w*.8,h*.76),matTela(tl,1.35),0,h/2,.28,b);semAresta.add(s)});
-  const luzTV=new T.PointLight("#8fa4ff",5,6,2);luzTV.position.set(4.6,1.1,-3);cena.add(luzTV);
+  const luzTV=new T.PointLight("#8fa4ff",5,6,2);luzTV.position.set(3.05,1.1,-3);cena.add(luzTV);
 
   /* Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js) */
   const K={T,cena,M,mat,add,caixa,grupo,osso,esfera,tela,matTela,alvo,semAresta};
@@ -144,7 +144,6 @@ function montar(T){
   const mancha=document.createElement("canvas");mancha.width=mancha.height=128;{const g=mancha.getContext("2d"),gr=g.createLinearGradient(0,0,128,0);
     gr.addColorStop(0,"rgba(255,255,255,0)");gr.addColorStop(.2,"rgba(255,255,255,1)");gr.addColorStop(.8,"rgba(255,255,255,1)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,8,128,112)}
   const mtM=new T.MeshBasicMaterial({map:new T.CanvasTexture(mancha),transparent:true,opacity:.07,blending:T.AdditiveBlending,depthWrite:false,color:"#ffe9cf"});
-  [[.2,1.2],[1.6,2.4],[3.1,1.6]].forEach(([x,z],i)=>{const m=add(new T.PlaneGeometry(1.1,1.5),mtM,x,.012,z);m.rotation.set(-Math.PI/2,0,.5);m.castShadow=m.receiveShadow=false;semAresta.add(m)});
   /* Poeira flutuando no feixe de luz */
   const nP=260,pp=new Float32Array(nP*3);for(let i=0;i<nP;i++){pp[i*3]=-1.5+Math.random()*5;pp[i*3+1]=Math.random()*4;pp[i*3+2]=-.5+Math.random()*3.5}
   const pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pp,3));

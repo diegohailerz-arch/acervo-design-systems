@@ -44,9 +44,9 @@ function iniciar(el,T){
   let W=1,H=1;const base=new T.Vector3(),olhar=new T.Vector3();
   const medir=()=>{W=el.clientWidth;H=el.clientHeight;const pr=Math.min(1.5,devicePixelRatio||1);ren.setPixelRatio(pr);ren.setSize(W,H,false);
     cv.style.width=W+"px";cv.style.height=H+"px";A.setSize(W*pr,H*pr);B.setSize(W*pr,H*pr);U.res.value.set(W*pr,H*pr);
-    const asp=W/H;cam.aspect=asp;cam.fov=asp<.9?64:asp<1.3?52:46;cam.updateProjectionMatrix();
+    const asp=W/H;cam.aspect=asp;cam.fov=asp<.9?62:asp<1.3?54:50;cam.updateProjectionMatrix();
     /* Tela em pé: a câmera procura o Diego e a Amora */
-    if(asp<.9){base.set(.4,2.6,8.2);olhar.set(-2.2,1.5,-.6)}else{base.set(4.1,3.05,9.9);olhar.set(.4,2.15,-1.6)}};
+    if(asp<.9){base.set(-.6,1.7,6.6);olhar.set(-2.6,1.6,-.6)}else{base.set(2.2,1.45,6.3);olhar.set(-1.2,2.05,-2.2)}};
   const ro=new ResizeObserver(medir);ro.observe(el);medir();
 
   /* Câmera: entra de longe e encosta; o ponteiro dá paralaxe com mola */
@@ -73,7 +73,7 @@ function iniciar(el,T){
     for(const q of p.slice().reverse()){while(hi.length>1&&x(hi[hi.length-2],hi[hi.length-1],q)<=0)hi.pop();hi.push(q)}
     return lo.slice(0,-1).concat(hi.slice(0,-1))};
   const poli=sel.querySelector("polygon");
-  const rotulo=g=>g.userData.nome==="Amora"?"[Fazer carinho]":`[Abrir ${g.userData.rota==="#sobre"?"Sobre":g.userData.nome}]`;
+  const rotulo=g=>g.userData.nome==="Amora"?"[Brincar com a Amora]":`[Abrir ${g.userData.rota==="#sobre"?"Sobre":g.userData.nome}]`;
   /* Número de cada seção na mesma ordem do trilho e da barra lateral */
   const NUM={};ROUTES.filter(([id])=>!["inicio","sobre"].includes(id)).forEach(([id],i)=>NUM["#"+id]=String(i+1).padStart(2,"0"));
   const caixaPinos=document.createElement("div");caixaPinos.className="st-pinos";el.appendChild(caixaPinos);
@@ -86,12 +86,22 @@ function iniciar(el,T){
     const X=(v3.x+1)/2*W,Y=(1-v3.y)/2*H,ok=v3.z<1&&X>14&&X<W-14&&Y>70&&Y<H-60;b.style.transform=`translate(${X}px,${Y}px)`;b.hidden=!ok;b.classList.toggle("on",foco===g)});
   /* Clique: voo da câmera até o objeto e passagem em pixels para a seção */
   function acionar(g){if(indo)return;
-    if(g.userData.nome==="Amora"){Mo.afagar(t);try{window.acervoSom&&acervoSom.tocar("sucesso")}catch(err){}return}
+    if(g.userData.nome==="Amora"){const tr=Mo.afagar(t);if(tr)festa(g,tr);return}
     const rota=g.userData.rota;if(!rota)return;
     if(Mola.reduzir()||!window.acervoPassagem){location.hash=rota;return}
     const b=caixa(g),c=b.getCenter(new T.Vector3()),tam=b.getSize(new T.Vector3()).length(),dir=cam.position.clone().sub(c).normalize();
     indo={t0:t,de:cam.position.clone(),para:c.clone().add(dir.multiplyScalar(Math.max(1.3,tam*1.05))),olhar0:olharAtual.clone(),c};
     el.classList.add("indo");setTimeout(()=>acervoPassagem.ir(rota,g.userData.nome,NUM[rota]||""),480)}
+  /* Truques da Amora: corações em pixel ou "AU! AU!" sobem de cima dela; latido sintetizado se o som do site estiver ligado */
+  const CORACAO='<svg viewBox="0 0 7 6" width="21" height="18" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>';
+  function festa(g,tr){el.classList.add("brinca");clearTimeout(festa.t);festa.t=setTimeout(()=>el.classList.remove("brinca"),2700);const b=caixa(g),c=b.getCenter(new T.Vector3());c.y=b.max.y;c.project(cam);const X=(c.x+1)/2*W,Y=(1-c.y)/2*H;
+    const n=tr==="latir"?2:6;for(let i=0;i<n;i++){const s=document.createElement("span");s.className="st-festa"+(tr==="latir"?" au":"");s.innerHTML=tr==="latir"?"AU!":CORACAO;
+      s.style.left=X+(Math.random()-.5)*(tr==="latir"?50:90)+"px";s.style.top=Y-10+"px";s.style.animationDelay=(tr==="latir"?i*.32:i*.09)+"s";el.appendChild(s);setTimeout(()=>s.remove(),2200)}
+    if(tr==="latir"){let somOk=false;try{somOk=JSON.parse(localStorage.getItem("som")||"false")}catch(e){}if(somOk)latido()}}
+  let ac=null;
+  function latido(){try{ac=ac||new AudioContext();[0,.32].forEach(d=>{const t0=ac.currentTime+d,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
+    o.type="sawtooth";o.frequency.setValueAtTime(620,t0);o.frequency.exponentialRampToValueAtTime(240,t0+.13);f.type="bandpass";f.frequency.value=900;f.Q.value=1.2;
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.012);g.gain.exponentialRampToValueAtTime(.001,t0+.16);o.connect(f).connect(g).connect(ac.destination);o.start(t0);o.stop(t0+.18)})}catch(e){}}
   const mv=e=>{const r=el.getBoundingClientRect();mouse={x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)}};
   const sai=()=>{mouse=null};
   const clique=e=>{if(e.target.closest("button,a"))return;mv(e);ptr.set(mouse.x,mouse.y);ray.setFromCamera(ptr,cam);
@@ -119,7 +129,7 @@ function iniciar(el,T){
     const pt=Mola.t.clamp((t-tTroca)/1.5),varrendo=pt>0&&pt<1;
     U.frente.value=pt<=0?-.1:Mola.t.io(pt)*1.2-.08;U.de.value=de;U.para.value=para;U.t.value=t;U.pix.value=pixel.x;
     const precisaA=varrendo||para===0||pt<=0&&de===0,precisaB=varrendo||para===1||pt<=0&&de===1;
-    if(precisaA){cam.layers.set(0);ren.setRenderTarget(A);ren.render(cena,cam)}
+    if(precisaA){cam.layers.set(0);cam.layers.enable(2);ren.setRenderTarget(A);ren.render(cena,cam)}
     if(precisaB){const sa=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;const bg=cena.background,fg=cena.fog;cena.background=null;cena.fog=null;
       ren.setRenderTarget(B);ren.setClearColor("#020203");ren.clear();cam.layers.set(0);cena.overrideMaterial=oclusor;ren.render(cena,cam);
       cena.overrideMaterial=null;ren.autoClear=false;cam.layers.set(1);ren.render(cena,cam);ren.autoClear=true;cena.background=bg;cena.fog=fg;ren.shadowMap.autoUpdate=sa}

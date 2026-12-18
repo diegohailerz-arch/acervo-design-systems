@@ -15,7 +15,7 @@ K=>{const{T,M,caixa,grupo,alvo,mat}=K;const g=alvo(grupo(-5.75,0,-4.5),"Diretór
   return(t)=>{const i=Math.floor(t/1.6)%gav.length;gav.forEach((d,j)=>d.position.z=.31+(j===i?Math.sin((t%1.6)/1.6*Math.PI)*.18:0))}},
 
 /* Componentes: bancada com peças de interface em 3D (botão, switch, slider, checkbox, card) */
-K=>{const{T,M,caixa,grupo,osso,esfera,alvo,mat}=K;const g=alvo(grupo(.35,0,-1.15),"Componentes","Bancada: padrões de componente","#componentes");g.rotation.y=-.12;
+K=>{const{T,M,caixa,grupo,osso,esfera,alvo,mat}=K;const g=alvo(grupo(.15,0,-1.75),"Componentes","Bancada: padrões de componente","#componentes");g.rotation.y=-.12;
   caixa(1.7,.06,.8,mat.madeira,0,.9,0,g);[[-.8,-.35],[.8,-.35],[-.8,.35],[.8,.35]].forEach(([x,z])=>caixa(.05,.9,.05,mat.aco,x,.45,z,g));
   osso([-.62,.99,.05],[-.32,.99,.05],.05,M(AMARELO,{r:.4}),g);
   osso([-.12,.97,-.12],[.12,.97,-.12],.045,M(AZUL,{r:.4}),g);const knob=esfera(.04,M("#ffffff",{r:.3}),.1,.97,-.12,g);
@@ -25,15 +25,15 @@ K=>{const{T,M,caixa,grupo,osso,esfera,alvo,mat}=K;const g=alvo(grupo(.35,0,-1.15
   return(t)=>{const k=(Math.sin(t*1.4)+1)/2;knob.position.x=-.1+k*.2;sld.position.x=.07+(Math.sin(t*.9)+1)/2*.36;chk.rotation.y=Math.floor(t/2)%2?Math.PI/4:0}},
 
 /* Animações: bola que quica com achatamento e esticamento (os princípios da animação) */
-K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(1.7,0,1.35),"Animações","Bola quicando: molas e princípios","#animacoes");
+K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(.45,0,1.15),"Animações","Bola quicando: molas e princípios","#animacoes");
   const bola=esfera(.24,M(LARANJA,{r:.35}),0,.24,0,g);K.bola=bola;const sombra=add(new T.CircleGeometry(.26,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);
   [[.0,AZUL],[.6,ROSA]].forEach(([d],i)=>{});
   return(t)=>{const p=(t*1.15)%1,h=4*p*(1-p),y=.24+h*1.3,ch=p<.06||p>.94;bola.position.y=ch?.2:y;bola.scale.set(ch?1.25:1-h*.12,ch?.72:1+h*.18,ch?1.25:1-h*.12);
     const s=.55+.45*(1-h);sombra.scale.setScalar(s);sombra.material.opacity=.15+.35*(1-h)}},
 
 /* Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play */
-K=>{const{T,M,caixa,add,grupo,alvo,tela,matTela,mat}=K;const g=alvo(grupo(2.75,5.05,-2.15),"Launch videos","Telão: vídeos de lançamento","#videos");
-  caixa(2.5,1.45,.08,M("#0b0b0d",{r:.4}),0,0,0,g);[-1.1,1.1].forEach(x=>caixa(.015,2.2,.015,mat.aco,2.75+x,6.85,-2.15));
+K=>{const{T,M,caixa,add,grupo,alvo,tela,matTela,mat}=K;const g=alvo(grupo(1.55,4.15,-2.15),"Launch videos","Telão: vídeos de lançamento","#videos");
+  caixa(2.5,1.45,.08,M("#0b0b0d",{r:.4}),0,0,0,g);[-1.1,1.1].forEach(x=>caixa(.015,3.1,.015,mat.aco,1.55+x,6.4,-2.15));
   const tl=tela(256,144,(c,t)=>{c.fillStyle="#0a0b10";c.fillRect(0,0,256,144);const p=t%6;
     if(p<3){c.fillStyle="#F5C518";c.font="64px Silkscreen, monospace";c.textAlign="center";c.textBaseline="middle";c.fillText(String(3-Math.floor(p)),128,70);
       c.strokeStyle="#F5C518";c.lineWidth=3;c.beginPath();c.arc(128,72,52,-Math.PI/2,-Math.PI/2+(p%1)*Math.PI*2);c.stroke()}
