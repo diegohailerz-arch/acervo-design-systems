@@ -214,6 +214,31 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/audio.js:78` página #audio
 - `src/secoes/audio.js:106` comportamento #audio
 
+## src/secoes/campo.css (15 linhas)
+
+- `src/secoes/campo.css:1` Campo de pixels atrás do hero (campo.js) e entrada do título. Prefixo cp
+
+## src/secoes/campo.js (146 linhas)
+
+- `src/secoes/campo.js:12` função campo()
+- `src/secoes/campo.js:23` Tamanho do canvas e da grade; refaz os alvos do ARCHIVE
+- `src/secoes/campo.js:24` função medir()
+- `src/secoes/campo.js:31` ARCHIVE: desenha o texto fora da tela com a mesma fonte e amostra os pixels acesos
+- `src/secoes/campo.js:32` função alvos()
+- `src/secoes/campo.js:48` Primeira vez: cada pixel sai de um ponto da grade e chega da esquerda para a direita
+- `src/secoes/campo.js:54` Ondas e confete
+- `src/secoes/campo.js:56` função onda()
+- `src/secoes/campo.js:57` função publicar()
+- `src/secoes/campo.js:65` Rastros: cada pintor acende os pontos perto do caminho que fez desde o último quadro
+- `src/secoes/campo.js:66` função pintar()
+- `src/secoes/campo.js:83` função mover()
+- `src/secoes/campo.js:97` Desenho em lotes: um caminho por cor e por nível de opacidade
+- `src/secoes/campo.js:100` função desenhar()
+- `src/secoes/campo.js:108` Cintilar: cada ponto tem sua fase; poucos acendem ao mesmo tempo
+- `src/secoes/campo.js:121` Um laço só, enquanto a página inicial está aberta, a aba visível e o hero na tela
+- `src/secoes/campo.js:138` Para tudo quando a página inicial sai de cena
+- `src/secoes/campo.js:144` comportamento #inicio
+
 ## src/secoes/codigo.css (14 linhas)
 
 - (sem marcadores)
@@ -512,17 +537,18 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/palco.css:68` Badge: a versão nova sobe por baixo da antiga
 - `src/secoes/palco.css:76` Movimento reduzido: quadro parado em volta do switch, sem cursores
 
-## src/secoes/palco.js (102 linhas)
+## src/secoes/palco.js (105 linhas)
 
 - `src/secoes/palco.js:7` função palco()
 - `src/secoes/palco.js:30` Um laço só de requestAnimationFrame enquanto a página inicial está aberta e a aba visível
 - `src/secoes/palco.js:38` Ações
-- `src/secoes/palco.js:57` Switch: desliga e liga
-- `src/secoes/palco.js:61` Slider: segura o botão e arrasta; o cursor segue o botão
-- `src/secoes/palco.js:67` Checkbox
-- `src/secoes/palco.js:91` Para tudo quando a página inicial sai de cena
-- `src/secoes/palco.js:96` Liga depois do comportamento que app.js já tem para a página inicial
-- `src/secoes/palco.js:98` comportamento #inicio
+- `src/secoes/palco.js:47` Cada clique abre uma onda no campo de pixels (campo.js) com a cor de quem clicou
+- `src/secoes/palco.js:59` Switch: desliga e liga
+- `src/secoes/palco.js:63` Slider: segura o botão e arrasta; o cursor segue o botão
+- `src/secoes/palco.js:69` Checkbox
+- `src/secoes/palco.js:94` Para tudo quando a página inicial sai de cena
+- `src/secoes/palco.js:99` Liga depois do comportamento que app.js já tem para a página inicial
+- `src/secoes/palco.js:101` comportamento #inicio
 
 ## src/secoes/pecas.css (20 linhas)
 

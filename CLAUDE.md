@@ -22,6 +22,7 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 | Casca HTML (sidebar, painel, busca) | `src/index.html` |
 | Redirecionamento do GitHub Pages para `dist/` | `index.html` (raiz; não mexer) |
 | Palco da página inicial (cursores Diego e Lais usando switch, slider, checkbox e botão; quadro de seleção estilo Figma) | `src/secoes/palco.{css,js}` — prefixo `pl-`; markup em `V.inicio` (`src/app.js`); para quando sai da página ou a aba some; movimento reduzido mostra quadro parado |
+| Campo de pixels atrás do hero (ARCHIVE montado por pixels que fogem do ponteiro, rastros de luz do Diego, da Lais e de quem visita, ondas a cada clique, confete de pixels ao publicar; entrada do título palavra por palavra) | `src/secoes/campo.{css,js}` — prefixo `cp-`; canvas único com desenho em lotes; API `acervoCampo.onda(el, força, cor)` e `.publicar(el)`, chamada pelo `palco.js`; movimento reduzido desenha só a grade parada e mantém o ARCHIVE em texto |
 | Molas e tokens de movimento (presets follow/settle/soft/lead/trail/pop/fade, `Mola.criar/animar/segmentado`, curvas `Mola.t`) | `src/secoes/mola.{css,js}` — carrega antes de todas as seções |
 | Interações (28 microinterações com mola; cada uma tem `init` e `demo(t)`) | `src/secoes/interacoes.{css,js}` (1 a 18) + `interacoes-mais.{css,js}` (19 em diante, exporta `window.acervoIxMais`; o card ganha `data-fonte` para o botão Código ler o arquivo certo) — prefixo `ix-` |
 | Vitrine estilo Apple (calendário, anéis, ajustes…) | `src/secoes/vitrine.{css,js}` — tokens `--vt-*` |

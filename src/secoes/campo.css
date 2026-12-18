@@ -1,0 +1,14 @@
+/* Campo de pixels atrás do hero (campo.js) e entrada do título. Prefixo cp- */
+.hero{position:relative;isolation:isolate}
+.cp-tela{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
+/* Com o campo vivo, o ARCHIVE é desenhado pelos pixels; o texto continua no HTML para leitores de tela e seleção */
+.hero.cp-vivo h1 .px{color:transparent}
+
+/* Entrada: as palavras sobem com a mola settle, uma depois da outra; texto de apoio e palco chegam em seguida */
+.cp-w{display:inline-block;animation:cp-sobe var(--mola-settle-t,600ms) var(--mola-settle,var(--ease-smooth-out)) both;animation-delay:calc(var(--i) * 90ms + 80ms)}
+.hero>p{animation:cp-sobe var(--mola-settle-t,600ms) var(--mola-settle,var(--ease-smooth-out)) .42s both}
+.hero>.explore{animation:cp-sobe var(--mola-settle-t,600ms) var(--mola-settle,var(--ease-smooth-out)) .52s both}
+.hero>.stage{animation:cp-surge var(--duration-very-slow) var(--ease-smooth-out) .6s both}
+@keyframes cp-sobe{from{opacity:0;translate:0 .35em;filter:blur(var(--blur-large))}}
+@keyframes cp-surge{from{opacity:0;translate:0 var(--distance-large)}}
+@media (prefers-reduced-motion:reduce){.cp-w,.hero>p,.hero>.explore,.hero>.stage{animation:none}}

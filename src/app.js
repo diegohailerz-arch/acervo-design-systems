@@ -160,7 +160,7 @@ const V = {
   const pop = SYS.filter(s=>s.destaque);
   return `
   <section class="hero">
-    <h1>Didi's Design Systems<span class="px">Archive</span></h1>
+    <h1><span class="cp-w" style="--i:0">Didi's</span> <span class="cp-w" style="--i:1">Design</span> <span class="cp-w" style="--i:2">Systems</span><span class="px">Archive</span></h1>
     <p>${SYS.length} design systems públicos de empresas como Apple, Adobe, Atlassian, IBM e Microsoft, com diretórios, componentes e portais de desenvolvedores em um só lugar.</p>
     <a class="explore" href="#sistemas">Explorar <span class="dot">${arrow}</span></a>
     <div class="stage" id="palco" aria-hidden="true">

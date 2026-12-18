@@ -29,7 +29,7 @@ function palco(st){
   };
   /* Um laço só de requestAnimationFrame enquanto a página inicial está aberta e a aba visível */
   let raf=0,ultimo=0;
-  const quadro=t=>{const dt=Math.min(.05,(t-ultimo)/1000||0);ultimo=t;molas.forEach(m=>m.passo(dt));pinta();raf=vivo?requestAnimationFrame(quadro):0};
+  const quadro=t=>{const dt=Math.max(0,Math.min(.05,(t-ultimo)/1000||0));ultimo=t;molas.forEach(m=>m.passo(dt));pinta();raf=vivo?requestAnimationFrame(quadro):0};
   const ligar=()=>{if(!raf&&vivo&&!document.hidden){ultimo=performance.now();raf=requestAnimationFrame(quadro)}};
   const desligar=()=>{cancelAnimationFrame(raf);raf=0};
   const vis=()=>document.hidden?desligar():ligar();
@@ -44,7 +44,9 @@ function palco(st){
   const soltar=()=>{sel.a.alvo=0};
   const irPara=async(c,[x,y],ms=900)=>{c.x.alvo=x;c.y.alvo=y;const t0=performance.now();
     while(vivo&&performance.now()-t0<ms&&Math.hypot(c.x.x-x,c.y.x-y)>1.5)await espera(30)};
-  const clique=async(cEl)=>{cEl.classList.remove("clica");void cEl.offsetWidth;cEl.classList.add("clica");await espera(140)};
+  /* Cada clique abre uma onda no campo de pixels (campo.js) com a cor de quem clicou */
+  const clique=async(cEl,forca=.8)=>{cEl.classList.remove("clica");void cEl.offsetWidth;cEl.classList.add("clica");
+    window.acervoCampo&&acervoCampo.onda(cEl.querySelector("svg"),forca,cEl===el.lais?2:1);await espera(140)};
   const ondas=()=>{el.av.classList.remove("acena");void el.av.offsetWidth;el.av.classList.add("acena")};
   const subirVersao=()=>{versao[2]++;if(versao[2]>9){versao[2]=0;versao[1]++}
     const novo=document.createElement("span");novo.className="pl-ver entra";novo.textContent=`v${versao.join(".")}`;
@@ -73,6 +75,7 @@ function palco(st){
       aperto.alvo=.93;await clique(el.diego);aperto.alvo=1;el.tip.classList.remove("mostra");
       el.btn.classList.add("enviando");await espera(1100);
       el.btn.classList.remove("enviando");el.btn.classList.add("feito");el.rot.textContent="Publicado";subirVersao();ondas();
+      window.acervoCampo&&acervoCampo.publicar(el.btn);
       el.card.classList.remove("brilha");void el.card.offsetWidth;el.card.classList.add("brilha");
       soltar();await irPara(diego,centro(el.btn,1.35,-.35),700);await espera(1500);
       el.btn.classList.remove("feito");el.rot.textContent="Publicar";await espera(400);
@@ -83,7 +86,7 @@ function palco(st){
     while(vivo){
       await irPara(lais,centro(el.card,.78,.42),1400);await espera(900);
       await irPara(lais,centro(el.card,.3,.78),1100);await espera(700);
-      await irPara(lais,centro(el.av,.7,.55),1500);ondas();await espera(1600);
+      await irPara(lais,centro(el.av,.7,.55),1500);await clique(el.lais,.6);ondas();await espera(1600);
       await irPara(lais,centro(el.badge,-.4,.2),1500);await espera(1800);
     }
   }
