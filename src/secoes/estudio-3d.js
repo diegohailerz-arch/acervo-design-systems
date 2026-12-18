@@ -66,6 +66,14 @@ function iniciar(el,T){
   const projetar=g=>{const b=caixa(g);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const v=new T.Vector3();
     for(let i=0;i<8;i++){v.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).project(cam);const X=(v.x+1)/2*W,Y=(1-v.y)/2*H;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
     return[Math.max(6,x0),Math.max(28,y0),Math.min(W-6,x1),Math.min(H-6,y1)]};
+  /* Seleção estilo basement: casco convexo dos 8 cantos da caixa projetados, com hachura e rótulo [Abrir …] no centro */
+  const casco=g=>{const b=caixa(g),v=new T.Vector3(),p=[];for(let i=0;i<8;i++){v.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).project(cam);p.push([(v.x+1)/2*W,(1-v.y)/2*H])}
+    p.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],hi=[];
+    for(const q of p){while(lo.length>1&&x(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+    for(const q of p.slice().reverse()){while(hi.length>1&&x(hi[hi.length-2],hi[hi.length-1],q)<=0)hi.pop();hi.push(q)}
+    return lo.slice(0,-1).concat(hi.slice(0,-1))};
+  const poli=sel.querySelector("polygon");
+  const rotulo=g=>g.userData.nome==="Amora"?"[Fazer carinho]":`[Abrir ${g.userData.rota==="#sobre"?"Sobre":g.userData.nome}]`;
   /* Número de cada seção na mesma ordem do trilho e da barra lateral */
   const NUM={};ROUTES.filter(([id])=>!["inicio","sobre"].includes(id)).forEach(([id],i)=>NUM["#"+id]=String(i+1).padStart(2,"0"));
   const caixaPinos=document.createElement("div");caixaPinos.className="st-pinos";el.appendChild(caixaPinos);
@@ -95,18 +103,16 @@ function iniciar(el,T){
   let t=0,ultimo=performance.now(),raf=0,vivo=true,naTela=true,q=0;
   function quadro(agora){
     const dt=Math.max(0,Math.min(.05,(agora-ultimo)/1000));ultimo=agora;t+=dt;q++;
-    [px,py,dolly,pixel,sx,sy,sw,sh].forEach(m=>m.passo(dt));
+    [px,py,dolly,pixel].forEach(m=>m.passo(dt));
     if(!fixo){px.alvo=mouse&&!indo?mouse.x:0;py.alvo=mouse&&!indo?mouse.y:0}
     if(indo){const p=Mola.t.clamp((t-indo.t0)/.85),e=Mola.t.io(p);cam.position.lerpVectors(indo.de,indo.para,e);olharAtual.lerpVectors(indo.olhar0,indo.c,Math.min(1,e*1.4));pixel.alvo=p>.5?18:1}
     else{cam.position.set(base.x+px.x*.55+dolly.x*2.2,base.y+py.x*.3+dolly.x*1.1,base.z+dolly.x*3.4);olharAtual.set(olhar.x+px.x*.25,olhar.y+py.x*.12,olhar.z)}
     cam.lookAt(olharAtual);
     /* Hover a cada 2 quadros; a etiqueta sob o ponteiro tem prioridade */
     if(q%2===0&&!indo){let novo=fixo;if(!novo&&mouse){ptr.set(mouse.x,mouse.y);ray.setFromCamera(ptr,cam);const hit=ray.intersectObjects(alvos,true)[0];novo=hit?achar(hit.object):null}
-      if(novo!==foco){foco=novo;el.classList.toggle("aponta",!!foco);
-        if(foco){const[x0,y0,x1,y1]=projetar(foco);if(sel.hidden){sx.fixar(x0);sy.fixar(y0);sw.fixar(x1-x0);sh.fixar(y1-y0)}sel.hidden=false;
-          tag.innerHTML=`<b>${NUM[foco.userData.rota]?NUM[foco.userData.rota]+" ":""}${foco.userData.nome}</b> ${foco.userData.desc}`}else sel.hidden=true}}
-    if(foco){const[x0,y0,x1,y1]=projetar(foco);sx.alvo=x0;sy.alvo=y0;sw.alvo=x1-x0;sh.alvo=y1-y0;
-      sel.style.transform=`translate(${sx.x}px,${sy.x}px)`;sel.style.width=Math.max(10,sw.x)+"px";sel.style.height=Math.max(10,sh.x)+"px"}
+      if(novo!==foco){foco=novo;el.classList.toggle("aponta",!!foco);sel.classList.toggle("vis",!!foco);tag.classList.toggle("vis",!!foco);if(foco)tag.textContent=rotulo(foco)}}
+    if(foco){const h=casco(foco);poli.setAttribute("points",h.map(q=>q.map(n=>n.toFixed(1)).join(",")).join(" "));
+      let cx=0,cy=0;h.forEach(q=>{cx+=q[0];cy+=q[1]});cx/=h.length;cy/=h.length;tag.style.transform=`translate(${Math.max(70,Math.min(W-70,cx))}px,${Math.max(90,Math.min(H-70,cy))}px)`}
     posPinos();
     Mo.anima(t,dt,{mx:mouse?mouse.x:null,foco:foco?foco.userData.nome:null,quadro:q});
     /* Varredura entre os modos */

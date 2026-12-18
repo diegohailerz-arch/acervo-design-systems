@@ -272,7 +272,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estilos.js:35` comportamento #estilos
 - `src/secoes/estilos.js:36` Grupos dependem da fonte escolhida
 
-## src/secoes/estudio-3d.js (138 linhas)
+## src/secoes/estudio-3d.js (144 linhas)
 
 - `src/secoes/estudio-3d.js:7` constante POS_V
 - `src/secoes/estudio-3d.js:8` constante POS_F
@@ -284,25 +284,27 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-3d.js:55` Estado das transições entre Humano e Máquina
 - `src/secoes/estudio-3d.js:57` função modo()
 - `src/secoes/estudio-3d.js:60` Hover, etiquetas e clique
-- `src/secoes/estudio-3d.js:69` Número de cada seção na mesma ordem do trilho e da barra lateral
-- `src/secoes/estudio-3d.js:79` Clique: voo da câmera até o objeto e passagem em pixels para a seção
-- `src/secoes/estudio-3d.js:80` função acionar()
-- `src/secoes/estudio-3d.js:94` Laço
-- `src/secoes/estudio-3d.js:96` função quadro()
-- `src/secoes/estudio-3d.js:103` Hover a cada 2 quadros; a etiqueta sob o ponteiro tem prioridade
-- `src/secoes/estudio-3d.js:112` Varredura entre os modos
-- `src/secoes/estudio-3d.js:128` Movimento reduzido: um quadro parado já no modo Humano
-- `src/secoes/estudio-3d.js:131` função parar()
+- `src/secoes/estudio-3d.js:77` Número de cada seção na mesma ordem do trilho e da barra lateral
+- `src/secoes/estudio-3d.js:87` Clique: voo da câmera até o objeto e passagem em pixels para a seção
+- `src/secoes/estudio-3d.js:88` função acionar()
+- `src/secoes/estudio-3d.js:102` Laço
+- `src/secoes/estudio-3d.js:104` função quadro()
+- `src/secoes/estudio-3d.js:111` Hover a cada 2 quadros; a etiqueta sob o ponteiro tem prioridade
+- `src/secoes/estudio-3d.js:118` Varredura entre os modos
+- `src/secoes/estudio-3d.js:134` Movimento reduzido: um quadro parado já no modo Humano
+- `src/secoes/estudio-3d.js:137` função parar()
 
-## src/secoes/estudio-gente.js (95 linhas)
+## src/secoes/estudio-gente.js (109 linhas)
 
-- `src/secoes/estudio-gente.js:10` função diego()
-- `src/secoes/estudio-gente.js:16` Quadril e pernas abertas, como na foto, com bolsos cargo
-- `src/secoes/estudio-gente.js:23` Cabeça: rosto, cabelo curto na nuca, boné creme com aba e logo, olhos e sorriso
-- `src/secoes/estudio-gente.js:34` Braços em grupos (ombro e cotovelo) para misturar duas poses: digitando e "hang loose"
-- `src/secoes/estudio-gente.js:41` Laptop no colo, com a tela tocando um palco de componentes
-- `src/secoes/estudio-gente.js:60` função amora()
-- `src/secoes/estudio-gente.js:74` Cabeça de filhote: maior em relação ao corpo
+- `src/secoes/estudio-gente.js:9` Textura de ruído fino (trama de tecido ou pelo), compartilhada
+- `src/secoes/estudio-gente.js:15` função diego()
+- `src/secoes/estudio-gente.js:23` Quadril, coxas para a frente e abertas, canelas descendo até o degrau de baixo
+- `src/secoes/estudio-gente.js:28` Tronco em torno (peito largo, cintura fina), curvado para a frente
+- `src/secoes/estudio-gente.js:44` Braços: ombro (manga curta), cotovelo e mão; duas poses misturadas, celular e "hang loose"
+- `src/secoes/estudio-gente.js:52` Celular entre as mãos, com a tela acesa iluminando o rosto
+- `src/secoes/estudio-gente.js:69` função amora()
+- `src/secoes/estudio-gente.js:83` Pescoço erguido e cabeça em alerta
+- `src/secoes/estudio-gente.js:94` Rabo deitado no chão, curvado para o lado
 
 ## src/secoes/estudio-modelos.js (183 linhas)
 
@@ -348,7 +350,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 
 ## src/secoes/estudio.css (117 linhas)
 
-- `src/secoes/estudio.css:37` Painel 3D: sempre à noite, nos dois temas
+- `src/secoes/estudio.css:36` Painel 3D: sempre à noite, nos dois temas
 - `src/secoes/estudio.css:59` Tese estilo basement: frase enorme e parágrafo curto
 - `src/secoes/estudio.css:64` Trilho estilo Rauno: régua de traços e cards grandes na horizontal
 

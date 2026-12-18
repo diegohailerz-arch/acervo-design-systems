@@ -14,8 +14,8 @@
 .st-status{position:absolute;left:20px;bottom:22px;z-index:5;margin:0;display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);color:rgba(255,255,255,.7)}
 .st-status i{width:7px;height:7px;border-radius:50%;background:var(--st-amarelo);box-shadow:0 0 0 3px rgba(245,197,24,.22);animation:st-pulsa 2s ease-in-out infinite}
 @keyframes st-pulsa{50%{box-shadow:0 0 0 6px rgba(245,197,24,0)}}
-.st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-modo,.st-palco.indo .st-status,.st-palco.indo .st-dica,.st-palco.indo .st-sel{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
-/* Marcadores: um ponto amarelo discreto por seção; o nome aparece no quadro de seleção ao passar o mouse */
+.st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-modo,.st-palco.indo .st-status,.st-palco.indo .st-dica,.st-palco.indo .st-sel,.st-palco.indo .st-tag{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
+/* Marcadores: um ponto amarelo discreto por seção; o nome aparece na seleção ao passar o mouse */
 .st-pinos{position:absolute;inset:0;z-index:4;pointer-events:none}
 .st-pino{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:26px;height:26px;translate:-50% -50%;pointer-events:auto;cursor:pointer;display:grid;place-items:center;will-change:transform}
 .st-pino i{width:7px;height:7px;border-radius:50%;background:var(--st-amarelo);box-shadow:0 0 0 3px rgba(245,197,24,.18);opacity:.75;
@@ -33,17 +33,17 @@
 .st-pilula kbd{font:500 11px var(--mono);color:var(--muted);text-transform:none}
 .st-pilula.forte{background:var(--fg);color:var(--panel)}
 .st-pilula.forte span{font-family:var(--mono);font-weight:500;color:var(--st-amarelo)}
-
 /* Painel 3D: sempre à noite, nos dois temas */
 .st-palco{position:relative;height:clamp(420px,72vh,760px);border-radius:16px;overflow:hidden;background:var(--st-noite);cursor:crosshair;isolation:isolate}
 .st-palco.aponta{cursor:pointer}
 .st-tela{position:absolute;inset:0;display:block}
-.st-sel{position:absolute;left:0;top:0;z-index:3;border:1.5px solid var(--st-amarelo);border-radius:3px;pointer-events:none;will-change:transform}
-.st-sel i{position:absolute;width:8px;height:8px;background:var(--st-noite);border:1.5px solid var(--st-amarelo)}
-.st-sel i:nth-of-type(1){left:-5px;top:-5px}.st-sel i:nth-of-type(2){right:-5px;top:-5px}
-.st-sel i:nth-of-type(3){left:-5px;bottom:-5px}.st-sel i:nth-of-type(4){right:-5px;bottom:-5px}
-.st-tag{position:absolute;left:-1.5px;top:calc(100% + 6px);white-space:nowrap;font:500 11px var(--mono);background:var(--st-amarelo);color:var(--st-amarelo-tinta);padding:4px 7px;border-radius:4px}
-.st-tag b{font-weight:600;margin-right:6px}
+/* Seleção estilo basement: polígono hachurado que segue a perspectiva do objeto e rótulo [Abrir …] no centro */
+.st-sel{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible;opacity:0;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
+.st-sel line{stroke:rgba(255,255,255,.42);stroke-width:1}
+.st-sel polygon{fill:url(#stHachura);stroke:rgba(255,255,255,.75);stroke-width:1;stroke-linejoin:round}
+.st-tag{position:absolute;left:0;top:0;z-index:4;translate:-50% -50%;pointer-events:none;white-space:nowrap;font:600 14px var(--display);letter-spacing:-.01em;color:#fff;
+  text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);opacity:0;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
+.st-sel.vis,.st-tag.vis{opacity:1}
 .st-modo{position:absolute;left:50%;bottom:18px;translate:-50% 0;z-index:4;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,12,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(var(--blur-large))}
 .st-modo button{all:unset;cursor:pointer;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.75);padding:7px 12px;border-radius:999px;transition:color var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
 .st-modo button[aria-pressed="true"]{color:var(--st-amarelo-tinta);background:var(--st-amarelo)}
