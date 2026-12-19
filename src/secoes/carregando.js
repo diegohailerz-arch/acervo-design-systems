@@ -31,7 +31,7 @@ function abrir(){
   if(el)return;
   el=document.createElement("div");el.className="ld-fundo";el.setAttribute("role","status");el.setAttribute("aria-live","polite");
   el.innerHTML=`<div class="ld-janela">
-    <figure class="ld-quadro"><canvas class="ld-foto" width="168" height="168" role="img" aria-label="Estátua de um dourado saltando, na rotatória de entrada de Piraju"></canvas><figcaption>Piraju · SP</figcaption></figure>
+    <figure class="ld-quadro"><canvas class="ld-foto" width="168" height="168" role="img" aria-label="Estátua de um dourado saltando, na rotatória de entrada de Piraju"></canvas></figure>
     <div class="ld-info">
       <div class="ld-titulo"><span>ARCHIVE</span><svg viewBox="0 0 64 30" aria-hidden="true"><g fill="currentColor">${[0,5,10,15,20,25].map((y,i)=>`<rect x="${Math.max(0,32-Math.sqrt(Math.max(0,30*30-(30-y)*(30-y))))}" y="${y+1}" width="${2*Math.sqrt(Math.max(0,30*30-(30-y)*(30-y)))}" height="${2.4+i*.35}"/>`).join("")}</g></svg></div>
       <b class="ld-versao">Didi's Design Systems Archive · Versão 2026.12</b>
