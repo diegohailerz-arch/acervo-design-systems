@@ -4,7 +4,7 @@
 /* Título: palavra por palavra, saindo do desfoque; ARCHIVE acende letra a letra, piscando como letreiro (revelação de 600 a 1200 ms) */
 .st-titulo b{display:inline-block;font-weight:inherit}
 .st-titulo i{font-style:normal}
-.st-lede{margin:16px 0 0;max-width:40ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.74);text-wrap:pretty}
+.st-lede{margin:16px 0 0;max-width:40ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.86);text-wrap:pretty;text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.8)}
 .st-hud.espera .st-titulo b,.st-hud.espera .st-lede{opacity:0;translate:0 .35em;filter:blur(var(--blur-large))}
 .st-hud.espera .st-titulo i{opacity:0}
 .st-hud.entrou .st-titulo b,.st-hud.entrou .st-lede{transition:opacity var(--duration-slow) var(--ease-smooth-out),translate var(--mola-soft-t) var(--mola-soft),filter var(--duration-slow) var(--ease-smooth-out);

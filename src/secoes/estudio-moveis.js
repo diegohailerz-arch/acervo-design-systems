@@ -25,7 +25,7 @@ K=>{const{T,M,caixa,grupo,osso,esfera,alvo,mat}=K;const g=alvo(grupo(.15,0,-1.75
   return(t)=>{const k=(Math.sin(t*1.4)+1)/2;knob.position.x=-.1+k*.2;sld.position.x=.07+(Math.sin(t*.9)+1)/2*.36;chk.rotation.y=Math.floor(t/2)%2?Math.PI/4:0}},
 
 /* Animações: bola que quica com achatamento e esticamento (os princípios da animação) */
-K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(.45,0,1.15),"Animações","Bola quicando: molas e princípios","#animacoes");
+K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(.95,0,1.55),"Animações","Bola quicando: molas e princípios","#animacoes");
   const R=.17,bola=K.vivo(esfera(R,M(LARANJA,{r:.3}),0,R,0,g));K.bola=bola;bola.castShadow=false;
   /* Área de clique fixa e invisível em volta do caminho da bola: dá para clicar mesmo com ela no ar */
   const alvoBola=K.caixa(.9,1.9,.9,new T.MeshBasicMaterial({visible:false}),0,.95,0,g);alvoBola.castShadow=alvoBola.receiveShadow=false;K.semAresta.add(alvoBola);const sombra=add(new T.CircleGeometry(.2,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);K.vivo(sombra);

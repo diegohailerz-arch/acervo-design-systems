@@ -30,7 +30,7 @@ K=>{const{T,M,add,caixa,mat,semAresta}=K;const cores=(typeof SYS!=="undefined"?S
     (g,w,h)=>{g.fillStyle="#F5C518";g.fillRect(0,0,w,h);g.strokeStyle="rgba(20,20,20,.3)";g.lineWidth=1;g.beginPath();for(let x=16;x<w;x+=16){g.moveTo(x,0);g.lineTo(x,h)}for(let y=16;y<h;y+=16){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();
       g.fillStyle="#141414";g.beginPath();g.arc(w/2,h*.4,72,0,7);g.fill();g.font="700 44px Geist, sans-serif";g.fillText("8pt",24,h-28)}];
   artes.forEach((f,i)=>{const tx=pintar(T,256,360,f),m=M("#ffffff",{r:.8});m.map=tx;m.emissive.set("#ffffff");m.emissiveMap=tx;m.emissiveIntensity=.3;
-    const x=3.3+i*1.05;caixa(1.04,1.44,.04,mat.plastico,x,5.3,-4.96);const p=add(new T.PlaneGeometry(.96,1.36),m,x,5.3,-4.935);p.castShadow=false;semAresta.add(p)})},
+    const x=3.3+i*1.05;caixa(1.04,1.44,.04,mat.plastico,x,5.05,-4.96);const p=add(new T.PlaneGeometry(.96,1.36),m,x,5.05,-4.935);p.castShadow=false;semAresta.add(p)})},
 
 /* Plantas: vaso claro e folhas largas em hastes inclinadas (embaixo da escada e no mezanino) */
 K=>{const{T,M,add,grupo,esfera}=K;const vaso=M("#d8d2c4",{r:.7}),terra=M("#2a1d14",{r:1}),folhas=["#2f6b3f","#3a7d49","#285c38"].map(c=>M(c,{r:.55}));

@@ -126,9 +126,9 @@ function diego(K){
     bracos.forEach(refazBraco);
     const forte=ida>.5?1:0;brasaM.color.setRGB(1,.35+.25*forte+.08*Math.sin(t*13),.08);luzB.intensity=.25+.9*forte;
     brasa.getWorldPosition(pw);
-    if(t-ultFio>.09){ultFio=t;soltar(pw,new T.Vector3((Math.random()-.5)*.02,.16+Math.random()*.05,(Math.random()-.5)*.02),2.6,.015,.16,.28,t)}
+    if(t-ultFio>.09){ultFio=t;soltar(pw,new T.Vector3((Math.random()-.5)*.02,.16+Math.random()*.05,(Math.random()-.5)*.02),2.6,.012,.12,.13,t)}
     if(!baforou&&t-trago>1.8){baforou=true;cab.localToWorld(bocaW.set(0,.012,.11));const fr=new T.Vector3(0,0,1).applyQuaternion(cab.getWorldQuaternion(new T.Quaternion()));
-      for(let i=0;i<14;i++)soltar(bocaW,fr.clone().multiplyScalar(.25+Math.random()*.2).add(new T.Vector3((Math.random()-.5)*.08,.05+Math.random()*.06,(Math.random()-.5)*.08)),2.2+Math.random(),.04,.38,.32,t+i*.04)}
+      for(let i=0;i<14;i++)soltar(bocaW,fr.clone().multiplyScalar(.25+Math.random()*.2).add(new T.Vector3((Math.random()-.5)*.08,.05+Math.random()*.06,(Math.random()-.5)*.08)),2.2+Math.random(),.035,.3,.15,t+i*.04)}
     fumaca.forEach(q=>{if(!q.sp.visible)return;const a=(t-q.t0)/q.vida;if(a<0)return;if(a>=1){q.sp.visible=false;return}
       q.sp.position.addScaledVector(q.v,dt);q.v.multiplyScalar(1-dt*.6);q.v.x+=Math.sin(t*1.3+q.t0)*dt*.02;
       const sc=q.ini+(q.fim-q.ini)*Math.sqrt(a);q.sp.scale.set(sc,sc,1);q.sp.material.opacity=q.op*Math.min(1,a*6)*(1-a)});
@@ -137,7 +137,7 @@ function diego(K){
 
 function amora(K){
   const{T,add,grupo,esfera,alvo}=K,tx=trama(T);
-  const pelo=new T.MeshPhysicalMaterial({color:"#141416",roughness:.6,sheen:.45,sheenRoughness:.5,sheenColor:new T.Color("#3c3c40"),map:tx});
+  const pelo=new T.MeshPhysicalMaterial({color:"#202026",roughness:.55,sheen:.9,sheenRoughness:.45,sheenColor:new T.Color("#6a7190"),map:tx});
   const focinho=new T.MeshPhysicalMaterial({color:"#0a0a0b",roughness:.25,clearcoat:.8}),creme=new T.MeshPhysicalMaterial({color:"#8e7d66",roughness:.85,sheen:.6,sheenColor:new T.Color("#fff1dc")}),
     olho=new T.MeshPhysicalMaterial({color:"#3a2212",roughness:.05,clearcoat:1}),brilho=new T.MeshBasicMaterial({color:"#ffffff"}),
     corrente=new T.MeshStandardMaterial({color:"#c9cdd3",metalness:.95,roughness:.28}),placa=new T.MeshStandardMaterial({color:"#cfd3d8",metalness:.9,roughness:.25});

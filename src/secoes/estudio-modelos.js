@@ -178,7 +178,7 @@ function montar(T){
   /* Poeira flutuando no feixe de luz */
   const nP=260,pp=new Float32Array(nP*3);for(let i=0;i<nP;i++){pp[i*3]=-1.5+Math.random()*5;pp[i*3+1]=Math.random()*4;pp[i*3+2]=-.5+Math.random()*3.5}
   const pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pp,3));
-  const poeira=new T.Points(pg,new T.PointsMaterial({color:"#fff3e0",size:.012,transparent:true,opacity:.2,depthWrite:false}));cena.add(poeira);semAresta.add(poeira);
+  const poeira=new T.Points(pg,new T.PointsMaterial({color:"#fff3e0",size:.012,transparent:true,opacity:.09,depthWrite:false}));cena.add(poeira);semAresta.add(poeira);
 
   /* Arestas para o modo Máquina */
   cena.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||semAresta.has(o)||o.geometry.type==="PlaneGeometry"&&o.material===mat.parede)return;

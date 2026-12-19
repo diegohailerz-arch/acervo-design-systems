@@ -414,7 +414,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 /* Título: palavra por palavra, saindo do desfoque; ARCHIVE acende letra a letra, piscando como letreiro (revelação de 600 a 1200 ms) */
 .st-titulo b{display:inline-block;font-weight:inherit}
 .st-titulo i{font-style:normal}
-.st-lede{margin:16px 0 0;max-width:40ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.74);text-wrap:pretty}
+.st-lede{margin:16px 0 0;max-width:40ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.86);text-wrap:pretty;text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.8)}
 .st-hud.espera .st-titulo b,.st-hud.espera .st-lede{opacity:0;translate:0 .35em;filter:blur(var(--blur-large))}
 .st-hud.espera .st-titulo i{opacity:0}
 .st-hud.entrou .st-titulo b,.st-hud.entrou .st-lede{transition:opacity var(--duration-slow) var(--ease-smooth-out),translate var(--mola-soft-t) var(--mola-soft),filter var(--duration-slow) var(--ease-smooth-out);
@@ -2621,9 +2621,9 @@ function diego(K){
     bracos.forEach(refazBraco);
     const forte=ida>.5?1:0;brasaM.color.setRGB(1,.35+.25*forte+.08*Math.sin(t*13),.08);luzB.intensity=.25+.9*forte;
     brasa.getWorldPosition(pw);
-    if(t-ultFio>.09){ultFio=t;soltar(pw,new T.Vector3((Math.random()-.5)*.02,.16+Math.random()*.05,(Math.random()-.5)*.02),2.6,.015,.16,.28,t)}
+    if(t-ultFio>.09){ultFio=t;soltar(pw,new T.Vector3((Math.random()-.5)*.02,.16+Math.random()*.05,(Math.random()-.5)*.02),2.6,.012,.12,.13,t)}
     if(!baforou&&t-trago>1.8){baforou=true;cab.localToWorld(bocaW.set(0,.012,.11));const fr=new T.Vector3(0,0,1).applyQuaternion(cab.getWorldQuaternion(new T.Quaternion()));
-      for(let i=0;i<14;i++)soltar(bocaW,fr.clone().multiplyScalar(.25+Math.random()*.2).add(new T.Vector3((Math.random()-.5)*.08,.05+Math.random()*.06,(Math.random()-.5)*.08)),2.2+Math.random(),.04,.38,.32,t+i*.04)}
+      for(let i=0;i<14;i++)soltar(bocaW,fr.clone().multiplyScalar(.25+Math.random()*.2).add(new T.Vector3((Math.random()-.5)*.08,.05+Math.random()*.06,(Math.random()-.5)*.08)),2.2+Math.random(),.035,.3,.15,t+i*.04)}
     fumaca.forEach(q=>{if(!q.sp.visible)return;const a=(t-q.t0)/q.vida;if(a<0)return;if(a>=1){q.sp.visible=false;return}
       q.sp.position.addScaledVector(q.v,dt);q.v.multiplyScalar(1-dt*.6);q.v.x+=Math.sin(t*1.3+q.t0)*dt*.02;
       const sc=q.ini+(q.fim-q.ini)*Math.sqrt(a);q.sp.scale.set(sc,sc,1);q.sp.material.opacity=q.op*Math.min(1,a*6)*(1-a)});
@@ -2632,7 +2632,7 @@ function diego(K){
 
 function amora(K){
   const{T,add,grupo,esfera,alvo}=K,tx=trama(T);
-  const pelo=new T.MeshPhysicalMaterial({color:"#141416",roughness:.6,sheen:.45,sheenRoughness:.5,sheenColor:new T.Color("#3c3c40"),map:tx});
+  const pelo=new T.MeshPhysicalMaterial({color:"#202026",roughness:.55,sheen:.9,sheenRoughness:.45,sheenColor:new T.Color("#6a7190"),map:tx});
   const focinho=new T.MeshPhysicalMaterial({color:"#0a0a0b",roughness:.25,clearcoat:.8}),creme=new T.MeshPhysicalMaterial({color:"#8e7d66",roughness:.85,sheen:.6,sheenColor:new T.Color("#fff1dc")}),
     olho=new T.MeshPhysicalMaterial({color:"#3a2212",roughness:.05,clearcoat:1}),brilho=new T.MeshBasicMaterial({color:"#ffffff"}),
     corrente=new T.MeshStandardMaterial({color:"#c9cdd3",metalness:.95,roughness:.28}),placa=new T.MeshStandardMaterial({color:"#cfd3d8",metalness:.9,roughness:.25});
@@ -2713,7 +2713,7 @@ K=>{const{T,M,caixa,grupo,osso,esfera,alvo,mat}=K;const g=alvo(grupo(.15,0,-1.75
   return(t)=>{const k=(Math.sin(t*1.4)+1)/2;knob.position.x=-.1+k*.2;sld.position.x=.07+(Math.sin(t*.9)+1)/2*.36;chk.rotation.y=Math.floor(t/2)%2?Math.PI/4:0}},
 
 /* Animações: bola que quica com achatamento e esticamento (os princípios da animação) */
-K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(.45,0,1.15),"Animações","Bola quicando: molas e princípios","#animacoes");
+K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(.95,0,1.55),"Animações","Bola quicando: molas e princípios","#animacoes");
   const R=.17,bola=K.vivo(esfera(R,M(LARANJA,{r:.3}),0,R,0,g));K.bola=bola;bola.castShadow=false;
   /* Área de clique fixa e invisível em volta do caminho da bola: dá para clicar mesmo com ela no ar */
   const alvoBola=K.caixa(.9,1.9,.9,new T.MeshBasicMaterial({visible:false}),0,.95,0,g);alvoBola.castShadow=alvoBola.receiveShadow=false;K.semAresta.add(alvoBola);const sombra=add(new T.CircleGeometry(.2,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);K.vivo(sombra);
@@ -2765,7 +2765,7 @@ K=>{const{T,M,add,caixa,mat,semAresta}=K;const cores=(typeof SYS!=="undefined"?S
     (g,w,h)=>{g.fillStyle="#F5C518";g.fillRect(0,0,w,h);g.strokeStyle="rgba(20,20,20,.3)";g.lineWidth=1;g.beginPath();for(let x=16;x<w;x+=16){g.moveTo(x,0);g.lineTo(x,h)}for(let y=16;y<h;y+=16){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();
       g.fillStyle="#141414";g.beginPath();g.arc(w/2,h*.4,72,0,7);g.fill();g.font="700 44px Geist, sans-serif";g.fillText("8pt",24,h-28)}];
   artes.forEach((f,i)=>{const tx=pintar(T,256,360,f),m=M("#ffffff",{r:.8});m.map=tx;m.emissive.set("#ffffff");m.emissiveMap=tx;m.emissiveIntensity=.3;
-    const x=3.3+i*1.05;caixa(1.04,1.44,.04,mat.plastico,x,5.3,-4.96);const p=add(new T.PlaneGeometry(.96,1.36),m,x,5.3,-4.935);p.castShadow=false;semAresta.add(p)})},
+    const x=3.3+i*1.05;caixa(1.04,1.44,.04,mat.plastico,x,5.05,-4.96);const p=add(new T.PlaneGeometry(.96,1.36),m,x,5.05,-4.935);p.castShadow=false;semAresta.add(p)})},
 
 /* Plantas: vaso claro e folhas largas em hastes inclinadas (embaixo da escada e no mezanino) */
 K=>{const{T,M,add,grupo,esfera}=K;const vaso=M("#d8d2c4",{r:.7}),terra=M("#2a1d14",{r:1}),folhas=["#2f6b3f","#3a7d49","#285c38"].map(c=>M(c,{r:.55}));
@@ -2983,7 +2983,7 @@ function montar(T){
   /* Poeira flutuando no feixe de luz */
   const nP=260,pp=new Float32Array(nP*3);for(let i=0;i<nP;i++){pp[i*3]=-1.5+Math.random()*5;pp[i*3+1]=Math.random()*4;pp[i*3+2]=-.5+Math.random()*3.5}
   const pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pp,3));
-  const poeira=new T.Points(pg,new T.PointsMaterial({color:"#fff3e0",size:.012,transparent:true,opacity:.2,depthWrite:false}));cena.add(poeira);semAresta.add(poeira);
+  const poeira=new T.Points(pg,new T.PointsMaterial({color:"#fff3e0",size:.012,transparent:true,opacity:.09,depthWrite:false}));cena.add(poeira);semAresta.add(poeira);
 
   /* Arestas para o modo Máquina */
   cena.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||semAresta.has(o)||o.geometry.type==="PlaneGeometry"&&o.material===mat.parede)return;
@@ -6144,4 +6144,4 @@ addEventListener("keydown",e=>{
 
 </script>
 
-<!--acervo:5497d484841ccb4a 2026-12-19T15:50:06.876Z-->
+<!--acervo:1c61a58eabaa60e0 2026-12-19T16:19:38.917Z-->
