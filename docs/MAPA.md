@@ -303,7 +303,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-cenario.js:35` Plantas: vaso claro e folhas largas em hastes inclinadas (embaixo da escada e no mezanino)
 - `src/secoes/estudio-cenario.js:60` Mezanino: fita de LED na borda (acende o que está embaixo) e mesa com monitor
 
-## src/secoes/estudio-gente.js (193 linhas)
+## src/secoes/estudio-gente.js (198 linhas)
 
 - `src/secoes/estudio-gente.js:11` Textura de ruído fino (trama de tecido ou pelo), compartilhada
 - `src/secoes/estudio-gente.js:19` função tubo()
@@ -312,14 +312,14 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-gente.js:41` função esculpir()
 - `src/secoes/estudio-gente.js:44` função diego()
 - `src/secoes/estudio-gente.js:58` Tênis: corpo arredondado (tubo achatado), biqueira e sola clara
-- `src/secoes/estudio-gente.js:81` Bigode fino e cavanhaque
-- `src/secoes/estudio-gente.js:91` Mão: palma arredondada, dedos dobrados, polegar e mindinho que se abrem no hang loose
-- `src/secoes/estudio-gente.js:101` Cigarro entre os dedos da mão direita: papel, filtro e brasa que acende no trago
-- `src/secoes/estudio-gente.js:138` função amora()
-- `src/secoes/estudio-gente.js:149` Pata de trás dobrada de lado: coxa cheia e a pata deitada no chão
-- `src/secoes/estudio-gente.js:153` Pata da frente esticada para a frente
-- `src/secoes/estudio-gente.js:156` Pescoço erguido, correntinha prateada com plaquinha
-- `src/secoes/estudio-gente.js:169` Rabo deitado no chão, curvado para o lado
+- `src/secoes/estudio-gente.js:86` Bigode fino e cavanhaque
+- `src/secoes/estudio-gente.js:96` Mão: palma arredondada, dedos dobrados, polegar e mindinho que se abrem no hang loose
+- `src/secoes/estudio-gente.js:106` Cigarro entre os dedos da mão direita: papel, filtro e brasa que acende no trago
+- `src/secoes/estudio-gente.js:143` função amora()
+- `src/secoes/estudio-gente.js:154` Pata de trás dobrada de lado: coxa cheia e a pata deitada no chão
+- `src/secoes/estudio-gente.js:158` Pata da frente esticada para a frente
+- `src/secoes/estudio-gente.js:161` Pescoço erguido, correntinha prateada com plaquinha
+- `src/secoes/estudio-gente.js:174` Rabo deitado no chão, curvado para o lado
 
 ## src/secoes/estudio-modelos.js (248 linhas)
 

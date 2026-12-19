@@ -2496,7 +2496,7 @@ window.acervoEstudioPos={criar};
 /* ---------- Estúdio 3D: Diego e Amora (referências: fotos dele e da Amora; pose e clima dos personagens da basement.studio) ----------
    Modelagem por superfícies contínuas: braços, pernas, tronco da Amora e rabo são tubos que afinam ao longo de uma curva suave
    (tubo()), em vez de cápsulas emendadas. Rosto esculpido a partir de uma esfera deformada. Tecido e pelo com brilho de veludo (sheen).
-   Diego: sentado na arquibancada, curvado, fumando (brasa acende no trago, fumaça sobe e sai da boca). Cabelo escuro ondulado com volume no topo, bigode fino e cavanhaque (como na foto de perfil dele), relógio no pulso esquerdo, camiseta preta,
+   Diego: sentado na arquibancada, curvado, fumando (brasa acende no trago, fumaça sobe e sai da boca). Boné branco (copa acima da sobrancelha, para o rosto continuar aparecendo), cabelo escuro curto nas laterais, bigode fino e cavanhaque (como na foto de perfil dele), relógio no pulso esquerdo, camiseta preta,
    calça cargo bege larga, tênis cinza. Faz "hang loose" com a mão esquerda no hover e às vezes sozinho.
    Amora: filhote preta deitada de cabeça erguida, orelhas caídas, queixo claro, olhos castanhos, correntinha prateada; segue a bola
    de Animações (K.bola) com a cabeça; hover inclina a cabeça e levanta as orelhas; clique: corações, e a cada três cliques late.
@@ -2572,7 +2572,12 @@ function diego(K){
   /* Cabelo: laterais e nuca curtas (faixa que não passa pela frente do rosto), topo mais alto na testa e tufos que dão o volume ondulado */
   add(new T.SphereGeometry(.105,24,14,Math.PI*.86,Math.PI*1.28,Math.PI*.2,Math.PI*.42),cabelo,0,.066,-.004,cab);
   const topo=add(new T.SphereGeometry(.106,24,10,0,Math.PI*2,0,Math.PI*.34),cabelo,0,.074,-.008,cab);topo.scale.set(1,1.04,1.08);topo.rotation.x=-.3;
-  [[0,.176,.04,.046],[.042,.17,.022,.042],[-.044,.168,.02,.042],[.006,.184,-.004,.048],[-.024,.176,-.045,.044],[.03,.174,-.05,.042],[.018,.164,.066,.032]].forEach(([x,y,z,r],i)=>esfera(r,cabelo,x,y,z,cab,[1,.74,1.05]).rotation.set(i*.7,i*1.9,i*.4));
+  /* Boné branco: copa inclinada para trás (a borda da frente fica acima da sobrancelha), botão no topo e aba curta.
+     Branco fosco e um pouco abaixo do branco puro, para não estourar na luz da janela */
+  const bn=fisico("#d6d3cc",{r:.95});
+  const copa=add(new T.SphereGeometry(.111,28,14,0,Math.PI*2,0,Math.PI*.47),bn,0,.084,-.006,cab);copa.scale.set(1,.93,1.09);copa.rotation.x=-.1;
+  esfera(.009,bn,0,.19,-.016,cab);
+  const aba=add(new T.CylinderGeometry(.078,.078,.008,20),bn,0,.103,.108,cab);aba.scale.set(1.05,1,1);aba.rotation.x=.16;
   /* Bigode fino e cavanhaque */
   [-1,1].forEach(s=>{const b=add(new T.CapsuleGeometry(.0034,.015,4,8),sobr,s*.012,.031,.097,cab);b.rotation.z=Math.PI/2-s*.28});
   esfera(.013,sobr,0,-.036,.083,cab,[1.25,1,.6]);
@@ -6144,4 +6149,4 @@ addEventListener("keydown",e=>{
 
 </script>
 
-<!--acervo:1c61a58eabaa60e0 2026-12-19T16:19:38.917Z-->
+<!--acervo:562ac4d41ad58b4b 2026-12-19T16:22:47.994Z-->
