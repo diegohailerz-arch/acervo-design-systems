@@ -10,11 +10,11 @@
 .ld-titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-bottom:3px double var(--ld-tinta);padding-bottom:2px;background:var(--ld-papel)}
 .ld-titulo span{font-family:var(--pixel);font-size:clamp(26px,6vw,38px);line-height:.9;letter-spacing:.02em}
 .ld-titulo svg{width:52px;height:24px;color:var(--ld-tinta);flex:none}
-.ld-versao,.ld-legenda,.ld-creditos,.ld-copy{background:var(--ld-papel);align-self:flex-start}
-.ld-versao{font-weight:500;margin-top:6px}
-.ld-legenda{font-size:inherit;margin-top:4px;border-left:3px solid var(--ld-peixe);padding-left:6px}
-.ld-creditos{font-style:italic}
-.ld-status{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;font-weight:500}
+.ld-poema{margin:auto 0;padding:2px 0 2px 12px;border-left:3px solid var(--ld-peixe);align-self:flex-start;background:var(--ld-papel)}
+.ld-poema p{margin:0;font-size:clamp(15px,2.3vw,19px);line-height:1.4;font-style:italic;font-weight:500;text-wrap:balance}
+.ld-poema cite{display:block;margin-top:10px;font-size:11px;font-style:normal;opacity:.72}
+.ld-assina{align-self:flex-end;margin-top:3px;font-size:10px;line-height:1.2;background:var(--ld-papel)}
+.ld-status{display:flex;justify-content:space-between;gap:8px;padding-top:10px;font-weight:500}
 .ld-status span{background:var(--ld-papel)}
 .ld-barra{display:flex;gap:2px;padding:2px;border:1px solid var(--ld-tinta);border-radius:3px;background:var(--ld-papel)}
 .ld-barra i{flex:1;height:12px;border-radius:1px;background:transparent}
@@ -24,5 +24,5 @@
 @keyframes ld-entra{from{opacity:0;scale:var(--scale-large);translate:0 var(--distance-medium)}}
 @keyframes ld-sai{to{opacity:0;scale:var(--scale-large);filter:blur(var(--blur-medium))}}
 @keyframes ld-some{to{opacity:0}}
-@media (max-width:600px){.ld-janela{flex-direction:column}.ld-quadro{width:100%;max-width:none}.ld-status{margin-top:8px}}
+@media (max-width:600px){.ld-janela{flex-direction:column}.ld-quadro{width:100%;max-width:none}.ld-poema{margin:14px 0 6px}}
 @media (prefers-reduced-motion:reduce){.ld-janela,.ld-fundo.sai,.ld-fundo.sai .ld-janela{animation:none}}
