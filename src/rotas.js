@@ -6,9 +6,19 @@ function route(){
   const view=$("#view"); const fresh=view.cloneNode(false); view.replaceWith(fresh);
   fresh.innerHTML=V[r]();
   AFTER[r]&&AFTER[r]();
+  pausarFora(fresh);
   navTopo(r);contar();fecharMenu();
   document.querySelectorAll("#nav a, #menu a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
   window.scrollTo(0,0);
+}
+/* Fluidez: as animações em CSS de um card só rodam enquanto ele aparece na tela (com uma folga de 200 px). Páginas como
+   Animações têm dezenas de cards animando em laço; sem isso todos repintam o tempo todo, mesmo fora da vista. */
+let ioFora=null;
+function pausarFora(view){
+  ioFora&&ioFora.disconnect();ioFora=null;if(!("IntersectionObserver" in window))return;
+  const cards=view.querySelectorAll(".an-card,.vt-card,.gx-card,.ix-card,.ts-card,.lab-card");if(!cards.length)return;
+  ioFora=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("fora-da-tela",!e.isIntersecting)),{rootMargin:"200px"});
+  cards.forEach(c=>ioFora.observe(c));
 }
 /* Contagem das seções de demonstração na sidebar: cards contados no HTML da própria view (sem montá-la na página) */
 const CONTA={};ROUTES.forEach(([id,,c])=>{if(c||typeof V[id]!=="function")return;let n=0;

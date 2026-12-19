@@ -198,7 +198,7 @@ AFTER.animacoes=()=>{
   /* Uma mola "follow" por barra; a cada 85 ms um novo alvo vem de uma "voz" simulada (envelope senoidal com ruído) */
   const vc=$("#voice"),vb=[...vc.children],vm=vb.map(()=>Mola.criar(6,"follow"));let vcI=null;
   const anVc=Mola.animar(vm,()=>vb.forEach((b,i)=>b.style.height=vm[i].x.toFixed(1)+"px"));
-  const vcTick=()=>{if(!alive())return clearInterval(vcI);const e=.3+.7*Math.abs(Math.sin(performance.now()/430))*(.5+Math.random()*.5);vm.forEach((m,i)=>{m.alvo=6+e*42*(1-Math.abs(i-5.5)/7)*(.55+Math.random()*.45)});anVc.iniciar()};
+  const vcTick=()=>{if(!alive())return clearInterval(vcI);if(vc.closest(".fora-da-tela"))return;/* fora da tela não anima (classe posta por pausarFora, em rotas.js) */const e=.3+.7*Math.abs(Math.sin(performance.now()/430))*(.5+Math.random()*.5);vm.forEach((m,i)=>{m.alvo=6+e*42*(1-Math.abs(i-5.5)/7)*(.55+Math.random()*.45)});anVc.iniciar()};
   const vcStart=()=>{clearInterval(vcI);if(Mola.reduzir()){vm.forEach((m,i)=>m.fixar(6+30*(1-Math.abs(i-5.5)/7)));anVc.iniciar();return}vcI=setInterval(vcTick,85);vcTick()};
   vc.addEventListener("click",()=>{const on=vc.classList.toggle("on");vc.setAttribute("aria-pressed",on);vc.setAttribute("aria-label",on?"Pausar":"Retomar");if(on)vcStart();else{clearInterval(vcI);vm.forEach(m=>m.alvo=6);anVc.iniciar()}});
   vcStart();

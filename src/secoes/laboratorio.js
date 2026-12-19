@@ -105,6 +105,11 @@ RoughNotation.<b>annotationGroup</b>([a, marca, c]).show()`,true)}
 AFTER.laboratorio=()=>{
   const st=$("#labStatus"),alive=()=>!!document.getElementById("lab-spring");
   const fail=(id,e)=>{const s=document.querySelector(`#lab-${id} .an-stage`);if(s)s.innerHTML=`<span class="lab-status">Não carregou: ${e.message}</span>`};
+  /* Fluidez: cada demonstração só roda enquanto o card dela aparece na tela (aoVer), e tudo é desligado ao sair da página (fins).
+     Antes, os laços de Anime.js, Lottie e Two.js continuavam rodando escondidos em todas as outras páginas. */
+  const fins=[],sair=()=>{removeEventListener("hashchange",sair);fins.splice(0).forEach(f=>{try{f()}catch(e){}})};addEventListener("hashchange",sair);
+  const aoVer=(el,liga,desliga)=>{const card=el.closest(".an-card")||el;let on=false;const io=new IntersectionObserver(([e])=>{if(e.isIntersecting===on)return;on=e.isIntersecting;on?liga():desliga()},{rootMargin:"120px"});
+    io.observe(card);fins.push(()=>{io.disconnect();if(on){on=false;desliga()}})};
   const total=Object.keys(LIBS).length;let ok=0;const done=()=>{if(++ok===total)st.textContent=total+" bibliotecas carregadas"};
 
   /* Motion */
@@ -127,7 +132,8 @@ AFTER.laboratorio=()=>{
     $("#labDots").addEventListener("click",e=>{const i=dots.indexOf(e.target);if(i>=0)wave(i)});
     wave(45);
     const draw=A.svg.createDrawable(["#dr1","#dr2","#dr3","#dr4"]);
-    A.animate(draw,{draw:["0 0","0 1"],duration:1800,delay:A.stagger(250),ease:"inOutQuad",loop:true,alternate:true,loopDelay:400});
+    const traco=A.animate(draw,{draw:["0 0","0 1"],duration:1800,delay:A.stagger(250),ease:"inOutQuad",loop:true,alternate:true,loopDelay:400,autoplay:false});
+    aoVer($("#dr1"),()=>traco.play(),()=>traco.pause());
   }).catch(e=>{fail("grid",e);fail("draw",e)});
 
   /* Konva */
@@ -155,7 +161,7 @@ AFTER.laboratorio=()=>{
     const waves=[0,1,2].map(k=>{const pts=Array.from({length:40},()=>new T.Anchor());const p=two.makePath(pts,false);p.noFill();p.stroke=["--vt-s1","--vt-s3","--vt-s4"].map(tok)[k];p.linewidth=2.5;p.curved=true;return p});
     two.bind("update",f=>{const W=two.width,H=two.height;sun.translation.set(W/2,H*.38);sun.rotation=f/120;sun.scale=1+Math.sin(f/30)*.05;
       waves.forEach((p,k)=>p.vertices.forEach((v,i)=>{v.x=i/39*W;v.y=H*.8+k*9+Math.sin(i/5+f/(18+k*6))*(10-k*2)}))});
-    reduce()?two.update():two.play();
+    if(reduce())two.update();else aoVer(el,()=>two.play(),()=>two.pause());
   }).catch(e=>fail("two",e));
 
   /* Lottie */
@@ -165,7 +171,9 @@ AFTER.laboratorio=()=>{
     an.addEventListener("enterFrame",()=>{fr.value=Math.floor(an.currentFrame);fr.style.setProperty("--v",fr.value/59*100+"%")});
     fr.addEventListener("input",()=>{an.goToAndStop(+fr.value,true);pl.textContent="Tocar";fr.style.setProperty("--v",fr.value/59*100+"%")});
     pl.textContent=an.isPaused?"Tocar":"Pausar";
-    pl.addEventListener("click",()=>{if(an.isPaused){an.play();pl.textContent="Pausar"}else{an.pause();pl.textContent="Tocar"}});
+    /* Fora da tela a animação pausa; ao voltar, retoma só se a pessoa não tinha pausado */
+    let querTocar=!reduce();aoVer($("#lotBox"),()=>{if(querTocar)an.play()},()=>an.pause());fins.push(()=>an.destroy());
+    pl.addEventListener("click",()=>{if(an.isPaused){an.play();querTocar=true;pl.textContent="Pausar"}else{an.pause();querTocar=false;pl.textContent="Tocar"}});
     sp.addEventListener("click",()=>{speed=speed===1?.5:speed===.5?2:1;an.setSpeed(speed);sp.textContent=`Velocidade ${String(speed).replace(".",",")}×`});
   }).catch(e=>fail("lottie",e));
 
@@ -198,7 +206,8 @@ AFTER.laboratorio=()=>{
     el.addEventListener("pointermove",e=>{if(drag===null)return;g.rotation.y+=(e.clientX-drag)*.012;drag=e.clientX});
     const solta=()=>{drag=null};el.addEventListener("pointerup",solta);el.addEventListener("pointercancel",solta);
     const quadro=()=>{if(!alive()){r.setAnimationLoop(null);r.dispose();return}if(drag===null)g.rotation.y+=.008;ang+=.02;astro.position.set(Math.cos(ang)*2.3,2.7+Math.sin(ang*1.3)*.25,Math.sin(ang)*2.3);r.render(cena,cam)};
-    reduce()?quadro():r.setAnimationLoop(quadro);
+    if(reduce())quadro();else aoVer(el,()=>r.setAnimationLoop(quadro),()=>r.setAnimationLoop(null));
+    fins.push(()=>{r.setAnimationLoop(null);r.dispose()});
     new ResizeObserver(()=>{if(!el.clientWidth)return;r.setSize(W(),H);cam.aspect=W()/H;cam.updateProjectionMatrix();if(reduce())quadro()}).observe(el);
   }).catch(e=>fail("three",e));
 
@@ -217,8 +226,8 @@ AFTER.laboratorio=()=>{
     const mouse=M.Mouse.create(box);box.removeEventListener("wheel",mouse.mousewheel);
     M.Composite.add(mundo,M.MouseConstraint.create(motor,{mouse,constraint:{stiffness:.2}}));
     $("#fisDe").addEventListener("click",soltar);
-    const quadro=()=>{if(!alive())return;M.Engine.update(motor,1000/60);pinta();requestAnimationFrame(quadro)};
-    requestAnimationFrame(quadro);
+    let rodando=false;const quadro=()=>{if(!alive()||!rodando)return;M.Engine.update(motor,1000/60);pinta();requestAnimationFrame(quadro)};
+    aoVer(box,()=>{rodando=true;requestAnimationFrame(quadro)},()=>{rodando=false});
   }).catch(e=>fail("matter",e));
 
   /* Zdog */
@@ -228,8 +237,8 @@ AFTER.laboratorio=()=>{
     new Z.Ellipse({addTo:ilo,diameter:150,stroke:6,color:tok("--vt-s1"),rotate:{x:Z.TAU/4}});
     new Z.Ellipse({addTo:ilo,diameter:196,stroke:3,color:tok("--vt-ink3"),rotate:{x:Z.TAU/4}});
     const orbita=new Z.Anchor({addTo:ilo});new Z.Shape({addTo:orbita,translate:{x:75},stroke:22,color:tok("--vt-s3")});new Z.Shape({addTo:orbita,translate:{x:-98},stroke:14,color:tok("--vt-s4")});
-    const quadro=()=>{if(!alive())return;if(solto)ilo.rotate.y+=.008;orbita.rotate.y-=.02;ilo.updateRenderGraph();requestAnimationFrame(quadro)};
-    reduce()?ilo.updateRenderGraph():quadro();
+    let rodando=false;const quadro=()=>{if(!alive()||!rodando)return;if(solto)ilo.rotate.y+=.008;orbita.rotate.y-=.02;ilo.updateRenderGraph();requestAnimationFrame(quadro)};
+    if(reduce())ilo.updateRenderGraph();else aoVer($("#zdogSvg"),()=>{rodando=true;quadro()},()=>{rodando=false});
   }).catch(e=>fail("zdog",e));
 
   /* Rough Notation */

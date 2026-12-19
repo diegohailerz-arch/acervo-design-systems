@@ -1,11 +1,26 @@
 /* ---------- Página inicial: estúdio 3D e cartões das seções principais ----------
    Referências: basement.studio (cena 3D do estúdio com pessoa e cachorro, seleção hachurada, botão Humano/Máquina) e
    rauno.me (faixa de cartões grandes na horizontal, texto em linhas recuadas, uma forma geométrica por cartão, régua com indicador).
-   O 3D vem de estudio-modelos.js + estudio-moveis.js + estudio-gente.js + estudio-3d.js; a janela de carregamento, de carregando.js. Prefixo st- */
+   O 3D vem de estudio-modelos.js + estudio-moveis.js + estudio-cenario.js + estudio-gente.js + estudio-3d.js + estudio-pos.js; a janela de carregamento, de carregando.js.
+   O movimento dos cartões, da régua e do rodapé fica em estudio-pagina.js. Prefixo st- */
 (()=>{
 const THREE_URL="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js";
 /* Seções principais (as mesmas da barra superior). Cada cartão: nome, número grande, frase e uma prévia viva do conteúdo */
 const nomeRota=id=>(ROUTES.find(r=>r[0]===id)||[,id])[1];
+/* Número da seção: a mesma ordem das etiquetas do 3D e da passagem em pixels */
+const NUM=id=>{const i=ROUTES.filter(([r])=>!["inicio","sobre"].includes(r)).findIndex(([r])=>r===id);return i<0?"":String(i+1).padStart(2,"0")};
+const SETA_BAIXO='<svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor" aria-hidden="true"><path d="M4 0h2v8h2v2H6v2H4v-2H2V8h2zM0 6h2v2H0zM8 6h2v2H8zM4 12h2v2H4z"/></svg>';
+/* Odômetro: uma coluna de 0 a 9 por dígito; o CSS rola até o dígito certo quando o cartão aparece (o <u> invisível dá a largura do dígito final) */
+const digitos=n=>`<span class="st-vh">${n}</span>`+String(n).split("").map((d,i)=>`<span class="st-dig" style="--d:${d};--i:${i}" aria-hidden="true"><u>${d}</u><i>${"0123456789".split("").join("<br>")}</i></span>`).join("");
+/* Rodapé: esteira de monogramas, índice de todas as seções e a marca em pixel */
+const fim=()=>{const mono=s=>`<span style="--c:${s.cor}">${esc(initials(s.empresa))}</span>`,l=[...SYS.filter(x=>x.destaque),...SYS.filter(x=>!x.destaque)].slice(0,48);
+  const conta=(id,c)=>{try{return c||CONTA[id]||""}catch(e){return c||""}};
+  return `<section class="st-fim" aria-label="Todas as seções">
+    <a class="st-mural" href="#sistemas" aria-label="Ver os ${SYS.length} design systems"><div class="st-esteira" aria-hidden="true">${l.slice(0,24).map(mono).join("").repeat(2)}</div><div class="st-esteira volta" aria-hidden="true">${l.slice(24).map(mono).join("").repeat(2)}</div></a>
+    <div class="st-indice"><h2>O acervo inteiro</h2><ol>${ROUTES.filter(([id])=>id!=="inicio").map(([id,nome,c])=>`<li><a href="#${id}" data-r="${id}"><small>${NUM(id)}</small><b>${esc(nome)}</b><span>${conta(id,c)}</span>${arrow}</a></li>`).join("")}</ol></div>
+    <p class="st-assina">Feito por Diego Hailer, com a Lais e a Amora.</p>
+    <p class="st-marca" aria-hidden="true">ARCHIVE</p>
+  </section>`};
 const thumbMux=v=>`https://image.mux.com/${v.mux}/thumbnail.webp?time=${v.thumbT||5}&width=320`;
 const CARTOES=()=>[
   ["sistemas",SYS.length,"design systems públicos, com site, código e Storybook.",
@@ -26,10 +41,12 @@ V.inicio=()=>{
   return `
   <section class="st-inicio">
     <div class="st-palco" id="estudio">
-      <div class="st-hud"><h1 class="st-titulo">Didi's Design Systems <span>Archive</span></h1></div>
+      <div class="st-hud"><h1 class="st-titulo" aria-label="Didi's Design Systems Archive">${["Didi's","Design","Systems"].map((p,i)=>`<b style="--i:${i}" aria-hidden="true">${p}</b>`).join(" ")} <span aria-hidden="true">${[..."Archive"].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join("")}</span></h1>
+        <p class="st-lede" style="--i:4">Referências públicas de design systems, componentes e motion. Cada objeto do estúdio abre uma seção.</p></div>
       <svg class="st-sel" aria-hidden="true"><defs><pattern id="stHachura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs><polygon points=""/></svg><span class="st-tag" aria-hidden="true"></span>
       <div class="st-falha" hidden><span>ARCHIVE</span><p>Não deu para carregar o estúdio 3D agora. O resto da página funciona normalmente.</p></div>
       <div class="st-modo" role="group" aria-label="Como ver o estúdio"><button type="button" data-m="humano" aria-pressed="true">Humano</button><button type="button" data-m="maquina" aria-pressed="false">Máquina</button></div>
+      <button type="button" class="st-role">Role ${SETA_BAIXO}</button><div class="st-costura" aria-hidden="true"></div>
     </div>
   </section>
   <section class="st-faixa" aria-label="Seções principais">
@@ -38,9 +55,10 @@ V.inicio=()=>{
     <div class="st-cards" id="stCards">${cs.map(([id,n,frase,vis])=>{const nome=nomeRota(id);
       const qtd=n??(()=>{try{return CONTA[id]}catch(e){return ""}})();
       return `<a class="st-card" href="#${id}" data-r="${id}">
-        <div class="st-info"><h3>${esc(nome)}</h3><p class="st-num">${qtd||""}</p><p class="st-frase">${frase}</p><span class="st-abrir">Abrir ${arrow}</span></div>
+        <div class="st-info"><h3><small>${NUM(id)}</small>${esc(nome)}</h3><p class="st-num">${qtd?digitos(qtd):""}</p><p class="st-frase">${frase}</p><span class="st-abrir">Abrir ${arrow}</span></div>
         <div class="st-vis" aria-hidden="true">${vis()}</div></a>`}).join("")}</div>
-  </section>`;
+    <div class="st-pontos" aria-hidden="true">${"<i></i>".repeat(cs.length)}</div>
+  </section>${fim()}`;
 };
 
 /* Prévia de Motion: o ato Harmonia (John Whitney) do campo de pixels, rodando só enquanto o cartão aparece na tela */
@@ -62,7 +80,9 @@ const antes=AFTER.inicio;
 AFTER.inicio=()=>{
   antes&&antes();
   const el=$("#estudio");if(!el)return;
-  trilho();const pararMotion=telaMotion();
+  trilho();const pararMotion=telaMotion(),pararPagina=window.acervoInicio?acervoInicio.ligar():()=>{};
+  /* Título: espera o estúdio (e a janela de carregamento) para entrar palavra por palavra */
+  const hud=el.querySelector(".st-hud"),entra=()=>hud.classList.replace("espera","entrou");if(!Mola.reduzir())hud.classList.add("espera");
 
   /* 3D: janela de carregamento só na primeira visita da sessão */
   const reduzir=Mola.reduzir(),mostrar=!jaCarregou&&!reduzir;jaCarregou=true;
@@ -75,19 +95,22 @@ AFTER.inicio=()=>{
     if(mostrar){L.progresso(.82,"Montando o estúdio");await new Promise(r=>setTimeout(r,60))}
     try{await document.fonts.load("64px Silkscreen")}catch(e){}
     ctl=window.acervoEstudio3D.iniciar(el,T);
+    /* Espera os programas do 3D compilarem (fora da thread principal) antes de fechar a janela de carregamento */
+    await ctl.pronto;
     if(mostrar){L.progresso(.94,"Chamando a Amora");await new Promise(r=>setTimeout(r,Math.max(0,1500-(performance.now()-t0))));await L.fechar()}
-  }).catch(err=>{clearInterval(fila);if(mostrar)L.fechar();el.querySelector(".st-falha").hidden=false;el.classList.add("falhou")});
+    entra();
+  }).catch(err=>{entra();clearInterval(fila);if(mostrar)L.fechar();el.querySelector(".st-falha").hidden=false;el.classList.add("falhou")});
 
   el.querySelector(".st-modo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ctl)return;
     el.querySelectorAll(".st-modo button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));ctl.modo(b.dataset.m)});
-  const fim=()=>{vivo=false;ctl&&ctl.parar();pararMotion();removeEventListener("hashchange",fim)};
+  const fim=()=>{vivo=false;ctl&&ctl.parar();pararMotion();pararPagina();removeEventListener("hashchange",fim)};
   addEventListener("hashchange",fim);
 };
 
 /* Faixa estilo Rauno: cartões na horizontal; na régua, o retângulo desliza conforme a rolagem; clicar ou arrastar na régua leva até lá */
 function trilho(){
   const box=$("#stCards"),regua=$("#stRegua"),ind=regua.querySelector("b"),cards=[...box.querySelectorAll(".st-card")];
-  cards.forEach(c=>c.addEventListener("click",e=>{if(!window.acervoPassagem||e.ctrlKey||e.metaKey)return;e.preventDefault();acervoPassagem.ir("#"+c.dataset.r,nomeRota(c.dataset.r),"")}));
+  cards.forEach(c=>c.addEventListener("click",e=>{if(!window.acervoPassagem||e.ctrlKey||e.metaKey)return;e.preventDefault();acervoPassagem.ir("#"+c.dataset.r,nomeRota(c.dataset.r),NUM(c.dataset.r))}));
   const marca=()=>{const max=box.scrollWidth-box.clientWidth,p=max>0?box.scrollLeft/max:0;ind.style.setProperty("--p",p.toFixed(4));regua.setAttribute("aria-valuenow",Math.round(p*100))};
   box.addEventListener("scroll",marca,{passive:true});addEventListener("resize",marca);marca();
   const ir=(p,suave)=>box.scrollTo({left:Math.max(0,Math.min(1,p))*(box.scrollWidth-box.clientWidth),behavior:suave&&!Mola.reduzir()?"smooth":"auto"});

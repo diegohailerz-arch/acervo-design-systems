@@ -10,27 +10,27 @@ const brilho=(T,c,k=1.8)=>{const m=new T.MeshBasicMaterial({color:new T.Color(c)
 window.acervoEstudioMoveis=[
 /* Diretórios: fichário de biblioteca com gavetinhas e puxadores de latão */
 K=>{const{T,M,caixa,grupo,alvo,mat}=K;const g=alvo(grupo(-5.75,0,-4.5),"Diretórios","Fichário: guias, tokens e ferramentas","#diretorios");
-  caixa(1.3,1.25,.6,mat.madeira,0,.625,0,g);const lat=M("#c9a04a",{r:.3,m:.8}),gav=[];
-  for(let r=0;r<4;r++)for(let c=0;c<4;c++){const d=caixa(.28,.25,.04,M("#8a5a33",{r:.6}),-.45+c*.3,.25+r*.28,.31,g);caixa(.07,.02,.02,lat,-.45+c*.3,.25+r*.28,.34,g);gav.push(d)}
+  caixa(1.3,1.25,.6,mat.madeira,0,.625,0,g);const lat=M("#c9a04a",{r:.3,m:.8}),frente=M("#8a5a33",{r:.6}),gav=[];
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){const d=K.vivo(caixa(.28,.25,.04,frente,-.45+c*.3,.25+r*.28,.31,g));caixa(.07,.02,.02,lat,-.45+c*.3,.25+r*.28,.34,g);gav.push(d)}
   return(t)=>{const i=Math.floor(t/1.6)%gav.length;gav.forEach((d,j)=>d.position.z=.31+(j===i?Math.sin((t%1.6)/1.6*Math.PI)*.18:0))}},
 
 /* Componentes: bancada com peças de interface em 3D (botão, switch, slider, checkbox, card) */
 K=>{const{T,M,caixa,grupo,osso,esfera,alvo,mat}=K;const g=alvo(grupo(.15,0,-1.75),"Componentes","Bancada: padrões de componente","#componentes");g.rotation.y=-.12;
   caixa(1.7,.06,.8,mat.madeira,0,.9,0,g);[[-.8,-.35],[.8,-.35],[-.8,.35],[.8,.35]].forEach(([x,z])=>caixa(.05,.9,.05,mat.aco,x,.45,z,g));
   osso([-.62,.99,.05],[-.32,.99,.05],.05,M(AMARELO,{r:.4}),g);
-  osso([-.12,.97,-.12],[.12,.97,-.12],.045,M(AZUL,{r:.4}),g);const knob=esfera(.04,M("#ffffff",{r:.3}),.1,.97,-.12,g);
-  caixa(.4,.012,.03,M("#3a3d46"),.25,.94,.18,g);const sld=esfera(.035,M("#f0f0f0",{r:.3}),.25,.95,.18,g);
-  const chk=caixa(.09,.09,.09,M(VERDE,{r:.4}),.62,.98,-.1,g);
+  osso([-.12,.97,-.12],[.12,.97,-.12],.045,M(AZUL,{r:.4}),g);const knob=K.vivo(esfera(.04,M("#ffffff",{r:.3}),.1,.97,-.12,g));
+  caixa(.4,.012,.03,M("#3a3d46"),.25,.94,.18,g);const sld=K.vivo(esfera(.035,M("#f0f0f0",{r:.3}),.25,.95,.18,g));
+  const chk=K.vivo(caixa(.09,.09,.09,M(VERDE,{r:.4}),.62,.98,-.1,g));
   const card=caixa(.34,.02,.24,M("#e9e9ee",{r:.6}),-.35,.94,-.18,g);card.rotation.y=.2;caixa(.26,.004,.1,M(AZUL),-.35,.955,-.22,g).rotation.y=.2;
   return(t)=>{const k=(Math.sin(t*1.4)+1)/2;knob.position.x=-.1+k*.2;sld.position.x=.07+(Math.sin(t*.9)+1)/2*.36;chk.rotation.y=Math.floor(t/2)%2?Math.PI/4:0}},
 
 /* Animações: bola que quica com achatamento e esticamento (os princípios da animação) */
 K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(.45,0,1.15),"Animações","Bola quicando: molas e princípios","#animacoes");
-  const bola=esfera(.24,M(LARANJA,{r:.35}),0,.24,0,g);K.bola=bola;
+  const R=.17,bola=K.vivo(esfera(R,M(LARANJA,{r:.3}),0,R,0,g));K.bola=bola;bola.castShadow=false;
   /* Área de clique fixa e invisível em volta do caminho da bola: dá para clicar mesmo com ela no ar */
-  const alvoBola=K.caixa(.9,1.9,.9,new T.MeshBasicMaterial({visible:false}),0,.95,0,g);alvoBola.castShadow=alvoBola.receiveShadow=false;K.semAresta.add(alvoBola);const sombra=add(new T.CircleGeometry(.26,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);
+  const alvoBola=K.caixa(.9,1.9,.9,new T.MeshBasicMaterial({visible:false}),0,.95,0,g);alvoBola.castShadow=alvoBola.receiveShadow=false;K.semAresta.add(alvoBola);const sombra=add(new T.CircleGeometry(.2,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);K.vivo(sombra);
   [[.0,AZUL],[.6,ROSA]].forEach(([d],i)=>{});
-  return(t)=>{const p=(t*1.15)%1,h=4*p*(1-p),y=.24+h*1.3,ch=p<.06||p>.94;bola.position.y=ch?.2:y;bola.scale.set(ch?1.25:1-h*.12,ch?.72:1+h*.18,ch?1.25:1-h*.12);
+  return(t)=>{const p=(t*1.15)%1,h=4*p*(1-p),y=R+h*1.05,ch=p<.06||p>.94;bola.position.y=ch?R*.8:y;bola.scale.set(ch?1.18:1-h*.07,ch?.78:1+h*.1,ch?1.18:1-h*.07);
     const s=.55+.45*(1-h);sombra.scale.setScalar(s);sombra.material.opacity=.15+.35*(1-h)}},
 
 /* Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play */

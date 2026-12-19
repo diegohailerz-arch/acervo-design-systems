@@ -23,9 +23,9 @@ function ir(rota,nome,num){
       const fs=Math.min(96,W/(nome.length*.75+2));g.fillStyle=amarelo;g.font=`${Math.round(fs*.42)}px Silkscreen, monospace`;g.fillText(num?`${num}`:"",W/2,H/2-fs*.72);
       g.fillStyle="#f2f2f2";g.font=`${Math.round(fs)}px Silkscreen, monospace`;g.fillText(nome.toUpperCase(),W/2,H/2+fs*.1);g.globalAlpha=1}};
   const anima=(ms,de,para,tit,fim)=>{const t0=performance.now();const f=agora=>{const p=Math.min(1,(agora-t0)/ms),v=de+(para-de)*ease(p);pinta(v,tit(p));p<1?requestAnimationFrame(f):fim()};requestAnimationFrame(f)};
-  anima(420,0,1,p=>Math.max(0,(p-.55)/.45),()=>{
+  anima(340,0,1,p=>Math.max(0,(p-.55)/.45),()=>{
     location.hash=rota;
-    setTimeout(()=>anima(560,1,0,p=>Math.max(0,1-p*2.2),()=>{cv.remove();ocupado=false}),260);
+    setTimeout(()=>anima(420,1,0,p=>Math.max(0,1-p*2.2),()=>{cv.remove();ocupado=false}),160);
   });
 }
 window.acervoPassagem={ir};

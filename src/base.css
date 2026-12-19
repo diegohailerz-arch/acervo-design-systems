@@ -213,3 +213,6 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .grouph{margin:30px 0 12px;font-size:19px;letter-spacing:-.01em;display:flex;gap:8px;align-items:baseline}
 .grouph:first-of-type{margin-top:6px}
 .grouph small{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+
+/* Animações em CSS param nos cards que estão fora da tela (classe posta por pausarFora em rotas.js) */
+.fora-da-tela,.fora-da-tela *,.fora-da-tela *::before,.fora-da-tela *::after{animation-play-state:paused!important}

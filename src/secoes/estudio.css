@@ -41,7 +41,7 @@
 .st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-modo,.st-palco.indo .st-sel,.st-palco.indo .st-tag{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
 
 /* Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende */
-.st-modo{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:5;display:flex;align-items:center;padding:3px;border-radius:999px;
+.st-modo{position:absolute;left:50%;bottom:78px;translate:-50% 0;z-index:5;display:flex;align-items:center;padding:3px;border-radius:999px;
   background:rgba(8,8,10,.78);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(var(--blur-large))}
 .st-modo button{all:unset;cursor:pointer;font:600 15px var(--display);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:9px 18px;border-radius:999px;
   transition:color var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
@@ -87,7 +87,7 @@
 .st-vis{position:relative;overflow:hidden;border-radius:12px;background:var(--st-noite);display:grid;place-items:center;min-width:0}
 .st-v-mono{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:24px}
 .st-v-mono span{width:clamp(44px,4.6vw,62px);aspect-ratio:1;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(14px,1.3vw,18px);
-  box-shadow:0 0 0 3px var(--st-noite);animation:st-flutua 5s var(--ease-io,ease-in-out) infinite;animation-delay:calc(var(--i) * -.37s)}
+  box-shadow:0 0 0 3px var(--st-noite);animation:st-flutua 5s var(--ease-io) infinite;animation-delay:calc(var(--i) * -.37s)}
 @keyframes st-flutua{50%{translate:0 -6px}}
 .st-v-lista{list-style:none;margin:0;padding:22px;width:100%;display:flex;flex-direction:column;gap:2px}
 .st-v-lista li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 12px;border-radius:9px;color:#f1f1ef;font-size:15px}
@@ -98,16 +98,6 @@
 .st-v-comp figure{margin:0;height:100%;min-height:92px;border-radius:10px;background:#16171b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#ececf0}
 .st-v-comp figcaption{font-size:13px;color:rgba(255,255,255,.55)}
 .st-v-anim{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,44px);width:100%;height:100%}
-.st-v-anim .bola{width:44px;height:44px;border-radius:50%;background:var(--st-amarelo);animation:st-quica 1.1s infinite}
-@keyframes st-quica{0%,100%{translate:0 -60px;scale:.92 1.08;animation-timing-function:cubic-bezier(.5,0,.85,.4)}48%{translate:0 40px;scale:1}52%{translate:0 46px;scale:1.25 .72;animation-timing-function:cubic-bezier(.15,.6,.5,1)}}
-.st-v-anim .chave{width:64px;height:36px;border-radius:999px;background:#2a2c33;position:relative;animation:st-chave-fundo 2.4s infinite}
-.st-v-anim .chave i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;animation:st-chave 2.4s var(--mola-pop,ease) infinite}
-@keyframes st-chave{0%,40%{translate:0}50%,90%{translate:28px}}
-@keyframes st-chave-fundo{0%,40%{background:#2a2c33}50%,90%{background:#7C98FF}}
-.st-v-anim .barras{display:flex;gap:6px;align-items:flex-end;height:60px}
-.st-v-anim .barras i{width:10px;border-radius:3px;background:#E8E8EC;animation:st-barra 1s ease-in-out infinite}
-.st-v-anim .barras i:nth-child(2){animation-delay:-.2s}.st-v-anim .barras i:nth-child(3){animation-delay:-.4s}.st-v-anim .barras i:nth-child(4){animation-delay:-.6s}
-@keyframes st-barra{0%,100%{height:14px}50%{height:58px}}
 .st-v-tela{width:100%;height:100%;object-fit:cover;display:block}
 .st-v-vid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px;padding:12px;width:100%;height:100%}
 .st-v-vid span{position:relative;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#1e2747,#16171b);display:grid;place-items:center}

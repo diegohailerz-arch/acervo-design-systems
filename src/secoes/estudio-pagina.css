@@ -1,0 +1,88 @@
+/* Página inicial: entrada do título, costura do palco, vida dos cartões, pontos do celular e rodapé (estudio.js + estudio-pagina.js). Prefixo st- */
+.st-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Título: palavra por palavra, saindo do desfoque; ARCHIVE acende letra a letra, piscando como letreiro (revelação de 600 a 1200 ms) */
+.st-titulo b{display:inline-block;font-weight:inherit}
+.st-titulo i{font-style:normal}
+.st-lede{margin:16px 0 0;max-width:40ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.74);text-wrap:pretty}
+.st-hud.espera .st-titulo b,.st-hud.espera .st-lede{opacity:0;translate:0 .35em;filter:blur(var(--blur-large))}
+.st-hud.espera .st-titulo i{opacity:0}
+.st-hud.entrou .st-titulo b,.st-hud.entrou .st-lede{transition:opacity var(--duration-slow) var(--ease-smooth-out),translate var(--mola-soft-t) var(--mola-soft),filter var(--duration-slow) var(--ease-smooth-out);
+  transition-delay:calc(var(--i) * 90ms)}
+.st-hud.entrou .st-titulo i{animation:st-liga .5s steps(1) both;animation-delay:calc(320ms + var(--i) * 70ms)}
+@keyframes st-liga{0%{opacity:0}20%{opacity:1}40%{opacity:.15}60%{opacity:1}}
+
+/* Costura: a borda de baixo do palco se desfaz em blocos na cor da página; "Role" avisa que há mais abaixo */
+.st-costura{position:absolute;left:0;right:0;bottom:-1px;height:64px;z-index:5;pointer-events:none;background:var(--bg);
+  -webkit-mask:var(--st-bayer) repeat-x left bottom/64px 64px;mask:var(--st-bayer) repeat-x left bottom/64px 64px}
+.st-role{all:unset;position:absolute;right:30px;bottom:84px;z-index:5;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:400 13px var(--pixel);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.7);
+  transition:color var(--duration-quick) var(--ease-smooth-out),opacity var(--duration-quick) var(--ease-smooth-out)}
+.st-role:hover{color:var(--st-amarelo)}
+.st-role:focus-visible{outline:2px solid var(--st-amarelo);outline-offset:4px}
+.st-role svg{animation:st-desce 1.2s steps(3) infinite}
+@keyframes st-desce{0%{translate:0 -4px}100%{translate:0 5px}}
+.st-palco.indo .st-role,.st-palco.falhou .st-role{opacity:0}
+
+/* Cartões: número da seção, entrada em cascata e odômetro */
+.st-info h3 small{display:block;margin-bottom:10px;font:500 13px var(--mono);letter-spacing:.04em;color:var(--muted)}
+.st-card{transform-style:preserve-3d;will-change:transform}
+.st-abrir{align-self:flex-start}
+.st-vivo .st-card{opacity:0;translate:0 var(--distance-large)}
+.st-vivo .st-card.viu{opacity:1;translate:0 0;
+  transition:opacity var(--duration-medium) var(--ease-smooth-out) calc(var(--k,0) * 2 * var(--duration-stagger)),translate var(--mola-soft-t) var(--mola-soft) calc(var(--k,0) * 2 * var(--duration-stagger)),background var(--duration-quick) var(--ease-smooth-out)}
+.st-dig{position:relative;display:inline-block;height:.9em;overflow:hidden;vertical-align:top}
+.st-dig u{visibility:hidden;text-decoration:none}
+.st-dig i{position:absolute;left:0;top:0;display:block;font-style:normal;line-height:.9;translate:0 calc(var(--d) * -10%)}
+.st-vivo .st-dig i{translate:0 0}
+.st-vivo .viu .st-dig i{translate:0 calc(var(--d) * -10%);transition:translate var(--mola-settle-t) var(--mola-settle) calc(240ms + var(--k,0) * 80ms + var(--i) * 70ms)}
+
+/* Prévia de Animações: posições de repouso (o movimento vem de estudio-pagina.js) */
+.st-v-anim .bola{width:44px;height:44px;border-radius:50%;background:var(--st-amarelo);translate:0 46px}
+.st-v-anim .chave{width:64px;height:36px;border-radius:999px;background:#2a2c33;position:relative;transition:background var(--duration-quick) var(--ease-smooth-out)}
+.st-v-anim .chave.on{background:#7C98FF}
+.st-v-anim .chave i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff}
+.st-v-anim .barras{display:flex;gap:6px;align-items:flex-end;height:60px}
+.st-v-anim .barras i{width:10px;height:20px;border-radius:3px;background:#E8E8EC}
+.st-v-anim .barras i:nth-child(2){height:44px}.st-v-anim .barras i:nth-child(3){height:30px}.st-v-anim .barras i:nth-child(4){height:52px}
+
+/* Régua: lupa nos traços e indicador que acompanha com mola */
+.st-regua i{scale:1 var(--s,1);transition:scale var(--duration-quick) var(--mola-pop)}
+.st-regua b{transition:left var(--duration-quick) var(--mola-follow)}
+.st-pontos{display:none;justify-content:center;gap:8px;padding-top:4px}
+.st-pontos i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.45;transition:width var(--duration-fast) var(--mola-pop),opacity var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
+.st-pontos i.on{width:20px;border-radius:3px;opacity:1;background:var(--st-destaque)}
+
+/* Rodapé: esteira de monogramas, índice de todas as seções e a marca em pixel */
+.st-fim{display:flex;flex-direction:column;gap:56px;padding:24px 0 0;overflow:hidden}
+.st-mural{display:flex;flex-direction:column;gap:12px;padding:6px 0;color:inherit;
+  -webkit-mask:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.st-esteira{display:flex;width:max-content;animation:st-esteira 70s linear infinite}
+.st-esteira.volta{animation-direction:reverse}
+.st-mural:hover .st-esteira{animation-play-state:paused}
+.st-esteira span{flex:none;width:64px;height:64px;margin-right:12px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;letter-spacing:-.02em}
+@keyframes st-esteira{to{translate:-50% 0}}
+.st-mural:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.st-indice{padding:0 18px}
+.st-indice h2{margin:0 0 22px;font-family:var(--display);font-size:clamp(32px,4.2vw,56px);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.st-indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+.st-indice a{display:flex;align-items:baseline;gap:12px;padding:15px 6px;border-top:1px solid var(--line);color:var(--fg);font-size:18px;transition:background var(--duration-quick) var(--ease-smooth-out),padding var(--duration-fast) var(--mola-soft)}
+.st-indice small{flex:none;width:2.2em;font:500 13px var(--mono);color:var(--muted)}
+.st-indice b{font-weight:600;letter-spacing:-.015em}
+.st-indice span{margin-left:auto;font:500 13px var(--mono);color:var(--muted)}
+.st-indice svg{flex:none;align-self:center;opacity:0;translate:-6px 0;transition:opacity var(--duration-quick) var(--ease-smooth-out),translate var(--duration-fast) var(--mola-pop)}
+.st-indice a:hover,.st-indice a:focus-visible{background:var(--soft);padding-inline:12px;outline:none}
+.st-indice a:hover svg,.st-indice a:focus-visible svg{opacity:1;translate:0 0}
+.st-vivo .st-indice li{opacity:0;translate:0 var(--distance-medium)}
+.st-vivo .st-indice li.viu{opacity:1;translate:0 0;transition:opacity var(--duration-medium) var(--ease-smooth-out) calc(var(--k,0) * var(--duration-stagger)),translate var(--mola-soft-t) var(--mola-soft) calc(var(--k,0) * var(--duration-stagger))}
+.st-assina{margin:0;padding:0 24px;font:500 13px var(--mono);color:var(--muted)}
+.st-marca{margin:-28px 0 0;font-family:var(--pixel);font-size:clamp(64px,19.5vw,330px);line-height:.74;text-align:center;white-space:nowrap;color:var(--st-destaque);user-select:none}
+
+@media (max-width:860px){
+  .st-lede{font-size:15px;max-width:32ch}
+  .st-role{right:18px;bottom:80px}
+  .st-pontos{display:flex}
+  .st-indice ol{grid-template-columns:1fr}
+  .st-esteira span{width:52px;height:52px;font-size:15px}
+  .st-fim{gap:40px}
+}
+@media (prefers-reduced-motion:reduce){.st-esteira,.st-role svg,.st-hud.entrou .st-titulo i{animation:none}}
