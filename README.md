@@ -22,7 +22,7 @@ src/rotas.js         roteamento por hash, tema e busca Ctrl+K
 src/secoes/          seções interativas, cada uma com .css e .js:
   estudio            página inicial: topo, trilho de seções e mural (estudio.js) e o estúdio 3D (estudio-modelos.js, estudio-moveis.js, estudio-gente.js, estudio-3d.js)
   passagem           transição em pixels ao abrir uma seção
-  carregando         janela de carregamento estilo instalador antigo
+  carregando         tela de início estilo console (cartão de memória girando e "Aperte Start")
   campo-atos         5 atos de pixel (Lucas Pope, John Whitney, Bridget Riley, Vera Molnar, Ryoji Ikeda) usados nas TVs do estúdio
   vitrine            calendário, gráficos, anéis, ajustes, seletores (estilo Apple)
   graficos           22 tipos de gráfico com tooltip, animação e tabela

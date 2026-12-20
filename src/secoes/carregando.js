@@ -1,75 +1,123 @@
-/* ---------- Janela de carregamento no estilo de instalador antigo (referência: Poolsuite) ----------
-   Foto: duas, uma por visita, alternando (a última fica em localStorage): o dourado da rotatória de Piraju (SP), onde o Diego
-   nasceu, e a ponte Hercílio Luz, em Florianópolis, onde ele mora. As duas em 1 bit com o pontilhado de Atkinson e pixels
-   dobrados (168 bits mostrados em 336 px), na tela desde o primeiro quadro. O amarelo sobe de baixo para cima conforme o
-   carregamento avança: o peixe vai dourando (pirá-ju: "peixe amarelo" em tupi) e as lâmpadas da ponte vão acendendo.
-   A água cintila em degraus. A janela fica no mínimo MINIMO ms na tela.
-   Ao lado da foto, versos de um poema sobre a cidade (versos e fonte em cada item), com crédito ao autor; o único outro
-   nome na janela é "Diego Hailer", pequeno, no canto inferior direito.
-   Cada item de FOTOS: bits = 168 x 168 bits em base64 (1 = tinta); masc = faixas do que fica amarelo, por linha, em base 36;
-   cheio = pinta a faixa inteira (lâmpadas) em vez de só os pixels de papel (corpo do peixe); agua = linha onde a água começa;
-   topo e pe = linhas entre as quais o amarelo sobe.
-   Barra em blocos e o nome do arquivo da vez.
-   API: window.acervoCarregando.abrir(), .progresso(0..1, texto), .fechar() -> Promise. Prefixo ld- */
+/* ---------- Tela de início no estilo de console dos anos 2000 (navegador de cartão de memória + "aperte Start") ----------
+   Um cartão de memória cinza, com a etiqueta ACERVO, gira num palco verde enquanto os dados carregam. Quando tudo está pronto,
+   a barra dá lugar a "APERTE START" piscando: a tela só sai com um clique, toque, tecla ou botão de controle (Gamepad API).
+   O cartão é desenhado por um rasterizador próprio, em 224 x 168 pixels, sem Three.js (que ainda está chegando nessa hora):
+   caixa de 6 faces, vértices presos à grade de pixels, textura afim, luz por face e cor em 15 bits com pontilhado de Bayer.
+   As texturas são desenhadas em canvas (mesmo desenho do objeto `cartao` do kit de objetos).
+   Em navegador automatizado (navigator.webdriver, caso do scripts/fluidez.cjs) o Start é apertado sozinho.
+   API: window.acervoCarregando.abrir(), .progresso(0..1, texto), .fechar() -> Promise (resolve depois do Start). Prefixo ld- */
 (()=>{
-let el=null,raf=0,mostra=0,alvo=0,t0=0;
-const FOTOS=[
-{nome:"dourado",agua:156,topo:18,pe:158,cheio:false,alt:"Estátua de um dourado saltando, na rotatória de entrada de Piraju",
- versos:["Piraju nasce de um peixe com o ouro","do sol nas escamas filigranadas."],fonte:"José Carlos Brandão, “Piraju”, 2011",
- bits:"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJIEkkmCAAAAAAQCAAAAAgCEkIEEmgRAAAAIACSYgBAARCSAQkAAAAgBIEgBAAAJAJEmAABJEYEAAAhAIACAJRAMAAAEGIRACSIAEBggACACAQQAABBAAAgQAGIIIICSQAAAgIAAABABAAAQAIIAJgiCJBEEAQAAIAAACCAAASAAIiCkgIkkgURgAkJAgAAoQgAGAAEACSggACAAEBAAAkAAAiCAAIAAhAAAQQIAAAQQBAAAAAAACAAAgIgIJAAMAAAAAADAAQEBAAAAgQAADACCQSQAkAAAAAAEJJAQAAAAIGASAAAQkQASAAAAAAADICIABmAIAATAMAIEDECAAAAAAAAAkAAAAIkAQAAAgAgJYJEgAAIAAAgAkAAAAAABASAQgAgIAggEQAIAAAYCQIQAIAAABAAAAEACkEiQAAAAtMDQAAEiBkIIQAhIIAASFSIAAABAABAQAkAgQBBBAIAAAAAEQAJJMkJASEkhAAyJAYAEBCSQBAAJIshCQAACIgQAEwAAIiJIUQQAIAAIiAEQAAQkAJCEgAAAAAAAABALEAgCEyREBJEARAIAAAAgQ+ABBAIAwAARQCSIQAAQAEjISAACHvgAQCAMCAAMTIIjCEIBIgAiAyAAd/4ACAgBEAgAICkAAQiICJSSIAg/3+cAABAEQAASAwAAECAiQEQAAIHg/+UAQEAAiAAEABAkhIQAFQABEAcD//GEEIAGJIAJIAEAIBFZAAAAABwP/+CCAQkgAAQICSRJCRAAAAAAAHgf7uDAhAAAAAAkAJACQAAAAAAQAcB/+8DABAIBBAAEBkaQAAAQAACEwwD//8HiEAAYAAQRAAAAAAAAJLYgDgP89+OgIAEAAAAAAAAAACTJAAAAGAf/fcegiABgBAAAAAACVoAASAgCMF/vvO+ggAAAgAQAADAQAAQCCIAgIP/r7v9iAAiAAAAASYCEAAAIAAAIYv/efv9iEQIhAAQFJEIgkEAAAAMgxf33855kAASAACCRJEAIAQAQACCBjf/t7e+gAJCAAgAAACECSChDbQgTH/26zOdgIJAAAARAACBgAIMIARAGP532vvdgIAAAgAAAAEIJJBAIABCMP7/Nu+5gEACAAgACJJCAAADAAAAY/73t/W+ggAAAAAQJIIAkkyIkCEAw/Z3n5WbgAIAAggAECEkBAAAAAAIj/935vf7AAACAgmkRCQBAAEyAAABn997ts87AAAAAAAAAICASRAAABoDP+Zv2+79BIIAAAAAAIgSAEYAAMLSP7u57b63AAAAAggAZAJAMggACQAGf5uf5ztuEAABAAAAAwAJgkEgCQEk/ObY+e06BKIAAQAAAECAAAACZAxM932vPbz6IQAACAAACAAkETQJACCZ95ZvbkL+GAABAEABAAkBBAAAAIIT9vOza9u8AAIAIEACIABQQgBgABAz27mdmzX0AAACAQAEAAAEgAUAAgRnzc1t3M38AAABAIAES2IAAAAAAABHbfdrZtvoCAIAAgAQAACQCACQABDP8nOad79IAAACAgAQIAEgIEAAAIGe3p+22f54AAABGABAABAAAAQAAAE+26XtvnaQCAAIBABAAAABNgCAABN9PO1rZ5OQCAEAAACAAkgAAAAAAAb553NbWdnwAAAhAAEAEAIIAACAA0T223rd2m5gAAIAQAIAAQDDAECEAEz2dO6m9s9gCAAAAAQALAQQgAARABn5tz2zv/1BSAEFgAQAACBMkwAAADG9u115L77AAAEAABAAAEiCSCSAAGOffsZu27rEAAAAABAABAYwSJCAAPpnTre+2/6ACAQQAEAAAJENJkgAAf75s3GdvzmAABEAAEAAIklBASAJA+2bOV1m//mAAAAgAIAAIEgQAJCAB+zW3e1q/vMABCCAAIAADAAAYIAAD/rczms7ufMAAABACQEAAAAAAgAAH9tvO5rN/bcACIEEAhQEAAAAABAAPeUn57bdZ/cAAAACBAAAAAAAAxIAf7X03M83f+MABACABAAAAAAJJAAA++bdM2nm3+IABAABAAEyASSQAASB9+tzbLae3uIAISRgQmiAJCQAkgAD36s2zpbTt2IABCMSEIIIAIBCAIAHb2zZk9ldp+IABAAQQABECAIQSAsPr1fN/GZl3v4AAABIJSQAIgCBAkAc/9JmbbM2R4QAAAAGIAESAKQEAhQ/nxtzZ37058QABAAgAgAgGABAJCRz3629mW67BwwAAAAABJIIAAkSEEj876+c2zMuThwACkITJASCCAQghEHPb5tmZtnLFbgAEAAEAiBAIkBIJQPzf5lrNM5YPXgQEAQAEiAICBkSSQa9r7WZmzM0ZtkAIAJiAQEgSYAEkk7P/qaX87Wkc/BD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",
- masc:".....................3035.2x37.2v39.2o3a.2l3a.2j3b.2h3b.2f3c.2d3c.2c3d.2a3d.293d.283d.283d.273d.263d.253d.243d.233d.223d.213d.203d.203c.1z3c.1y3c.1y3c.1x3b.1x3b.1w3b.1v3b.1v3a.1u3a.1t3a.1t39.1s39.1r39.1r38.1q38.1p38.1p37.1o37.1n36.1m36.1l36.1k35.1j35.1i35.1h34.1g34.1f34.1e34.1d34.1c33.1b33.1a33.1933.1833.1732.1632.1532.1432.1331.1231.1131.1030.0z30.1130.132z.162z.192z.1c2y.1g2y.1h2x.1h2x.1h2w.1i2v.1i2v.1j2u.1j2u.1j2t.1k2t.1k2s.1l2s.1l2r.1m2r.1m2r.1n2q.1n2q.1o2p.1o2p.1p2p.1p2p.1q2p.1q2o.1r2o.1s2n.1s2m.1t2l.1u2l.1v2m3o3q.1v2m3l3q.1w2n3i3r.1x2n3f3r.1y2n3d3r.1z2o3c3r.1z2o3a3r.212o393q.222p383q.232q363p.242r353p.252s333o.262t323o.272t303n.282u2y3n.2a2v2x3n.2b3p.2c3q.2e3r.2g3t.2h3u.2j3u.2k3t.2o3t.2t3t.2y3t.323t.343t.363t.383s.3a3r.3c3q.3e3p.3g3o.3i3o.3k3n............"},
-{nome:"ponte",agua:139,topo:0,pe:167,cheio:true,alt:"Ponte Hercílio Luz ao entardecer, com as lâmpadas acesas e a cidade ao fundo",
- versos:["Um pedacinho de terra,","perdido no mar!...","Num pedacinho de terra,","beleza sem par..."],fonte:"Zininho, “Rancho de Amor à Ilha”, 1965",
- bits:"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/7//////UEZRRlDHO3//////////////////w279///////v//////5//////////////////////////9v/////////f/3+//////////////7////vz/vf///////////////+2b///48zaDZt/////9pIAAAAAAAAAA///44ebzy5AAAAAAAEkkiJAAABJk///57evd8+AAAAAAW1szMydttss0///9zMmnn7Ns2SSTAQTJTMkkkmmC///8092rp7hDBkkktLEMSTKSSSRK3//79/Xvf9SQYtkkjJpksybbbZZtPD3/zzffXfEUmISSSUaTJMkkklmTDzX+3vP/3mBEkyZZYzGZTJkk0mVbr//+1t27e/ZLSFEZGJlk0zbbLZVM/vf83b27e3EwSxSyRkYWMkSSrJrn7xv/3a2/v3AEIKQysWTJjNlso2qb//v+9u/755zBBIt4jJkpZZMlm2Zq////s7P/+/I/+ShzZpMmUmaZbJmt/9//7J/HmmL//4TkUmTUmyzbJNs1///9//f/77/7f/ntmUzVqalm22bT///////////e2/zpJZsmZmck2zTZ+f/8k223//3d/v7KbLJpGRmbJNst//79/bbcmb93Z7fGkkyZzczZrZttn//9Ztt397v//d/wk0mWZGZGayTTe3t/W223bu6zv3v8bDNkkzM0yO2aX//93bbbbv/e6++/AYRJmpm3Nptunv/9tt97u5t/3v//7/EzaszJZtJmP//+7tms+/7t153b//4ECEJJGTWbv/7+a27vTn++/fd7///8xzs2kyUz2/59mb//d5vzv3/+22//////////399//////f7fvt+///v////////v//////////99//+3bb9////////9v/////e///vv//79/u3bbdtt7v/////+3t/7//7u+9/ft////3//f7b/v///9/7/v/97n/32/7btt+bf3f+3v///f//3+/vf/79/3////f/7/3/7/////v/f//73/vvbd222379++/ff///+7+/////7m/7//f///vvv7/3f////+/7/f7m7vfe237f97e+/f9/+/////7/99////f3/9/2/f//7/vb7v/////v3////v/9tv9//293v7/////////+///+9v/f////9/7d/ff//P//////////z+f2/5/u/fn//337/PX////////93/u+////v8/z/+//////////////73/r2//3+//3///v///////////+/v97/v+9//n///////f/////P7/77///////////f+//v///3//////////////////7f9///////////3/7e+/73329//v+7//7//7v+///vf/3////////+f/7/9///////9/R3//3//3/4//Pf39v////3/////////////39////7///////97///////////////X////v/////6I///////////////fuGAQAEAAABX/pH/JKbGts////////+EZRJISTMHXM3/tu3bmb////////+3Jdrve9r3zWn/2zW7bz////////mAkgAAAAIP/yX/iZak0tC3/3v23/vu/v79/23v/9n/tvrfvv7tr+zt32/OzN7dz/tz8////+/fv/8/f39t5+X3dkZ28rvT8//97b/X99nz23f2fv+3fv72//v1d/v9/vbe/v/f+373t5tmqrrd3dtzc//99//Xv/5k/ms95/tu7t71dnv3W//9//9X99v/v3/vb8+rdnbu9+v0e//92t/f//ybu3z7b/3tm277v7s0W//9//vfvvf/23/t/23n/tzd7Pv1+//97/93/9/9/382zm8+1t71f9712//9+vfX7/kn7nv27/vm3nb923P3X/v9/7/fvv3/m2/9937Pe2y9/v/1X//97/7X/9/Z/35tLm397t7m5ts3W//9u/ffffp7TXOz7+2mvtbdv9v1X//9/t/39/uz+3/e3ntms359/fvdf///9/t3v9+fv+7/d/d//tru3u73+//9/f/f/vbiznu3z23Xbt7787u1H//9v2/fe/mbe3/5vm3ZszbZPbNtn//97/33/9///2zNZ/5u3ezu73/3f//9+7fft357tW///2fvdN5u2223v////v/e//vb339zLnm1tlrbdvd83//9t9t37v7bT2dt7t7du+/Z3ttOPf/9/f////SycnnbcubOzrT3+9v3P///333e/d/739/+3v/3/v7+b37/v//+99/fv/t7/f9m3tl1M27N2e+2///9/ff/77",
- masc:"3334.33353g3h.33353f3i.32353f3i.3335...3c3e.2t2v3c3e.2t2v....2l2n32343m3o.2m2n32353m3o.3234.2y2z..2g2i.2c2d3w3y.2a2b2c2d.2829.2728292b.282a.23252628.2122242533344749.202132354849.2g2h3135.3134.1u1v.1t1w3637.1u1v36373d3f4h4j.36373d3f.3d3f.1m1n3f3h.1y20.1h1i1w1y1z20.1g1h1v1w1y1z.1d1e1h1i1s1t1v1w.1c1e1r1s1t1u.1a1b1d1e1o1q3134.1m1n1p1q3134.15161l1m1n1o3134.14161i1k1m1n3133.111215161f1i1k1l.10121e1g1h1j.1c1d1f1i.0w0y1e1g.0w0x.0r0s15161819.0o0p13143637.0n0p0r0s111315163637.0k0m0z1113143637.0l0m10123637.0f0h.0f0h.0b0c.0709.0709.04050k0l.06070k0l.0001................3032.3033.3033.3032......2c2d2u2w.0v0w13141c1d1k1m1t1v22242b2e2l2n2u2w.06080e0g0m0o0v0x13151c1e1k1m1u1v23242c2d.06080f0g..1819.......30313233.3034.2z33.2z33.3031...........3031.2z32.2z32.2z32.2z31.......0e0f...1315..090b0k0l3032.1j1l1v1x23242a2c2z323n3p4647.2a2c2p2q2z333l3m3t3u48494d4e4g4h4m4n.3032.010206070b0c2z32.191a1p1q1y2028292j2k2y323m3n3v3w44454d4e.1i1j1v1y2c2d2p2q2w384j4k.2x38.1n1o23242x2y2z333436.2324.18192324....3738.2y333638.2y333638.2z3031333538.2y3031333638.2y3031323638.31333638.31323638.2z333638.2z323638.17192y3031323638.17182z3031323638.2y3031323638.18192z3031323638.2z3031323638.17182z323638.2z303638.2z313638.17182z3031323638.17182z313638.30323638.3738.06072z303637.2z313637.30323637"}];
-const N=168,MINIMO=2800,CHAVE="acervo-ld-foto";
-/* Uma foto por visita, alternando; sem localStorage, sorteia */
-function daVez(){let i=Math.random()*FOTOS.length|0;try{const u=localStorage.getItem(CHAVE);if(u!==null)i=(+u+1)%FOTOS.length;localStorage.setItem(CHAVE,i)}catch(e){}return FOTOS[i]||FOTOS[0]}
-/* Limiar de Bayer 8x8 (0 a 63), a mesma lógica da passagem em pixels: serrilha a linha do dourado que sobe */
-const ordem=(x,y)=>{let v=0;for(let b=0;b<3;b++){const xb=x>>b&1,yb=y>>b&1;v=v<<2|(xb^yb)<<1|yb}return v};
-/* Prepara a foto f; pinta(g, q, nivel) desenha na tela com a água no passo q e o amarelo até a fração nivel (0 a 1) */
-function revelar(f,papel,tinta,ouro){
-  const c=document.createElement("canvas");c.width=c.height=1;const g0=c.getContext("2d");
-  const cor=s=>{g0.fillStyle=s;g0.fillRect(0,0,1,1);const d=g0.getImageData(0,0,1,1).data;return(255<<24|d[2]<<16|d[1]<<8|d[0])>>>0};
-  const P=cor(papel),T=cor(tinta),O=cor(ouro),bin=atob(f.bits),base=new Uint32Array(N*N),corpo=new Uint8Array(N*N),lim=new Float32Array(N*N);
-  for(let i=0;i<N*N;i++){base[i]=bin.charCodeAt(i>>3)&128>>(i&7)?T:P;lim[i]=(ordem(i%N&7,(i/N|0)&7)/64-.5)*14}
-  f.masc.split(".").forEach((r,y)=>{for(let k=0;k<r.length;k+=4){const a=parseInt(r.slice(k,k+2),36),b=parseInt(r.slice(k+2,k+4),36);for(let x=a;x<b;x++)corpo[y*N+x]=1}});
-  let im=null,px=null;
-  const pinta=(g,q,nivel)=>{if(!im){im=g.createImageData(N,N);px=new Uint32Array(im.data.buffer)}
-    const linha=nivel>=1?-99:nivel<=0?999:f.pe+7-(f.pe-f.topo+14)*nivel;
-    for(let i=0;i<N*N;i++)px[i]=corpo[i]&&(f.cheio||base[i]===P)&&(i/N|0)+lim[i]>=linha?O:base[i];
-    if(q>=0)for(let y=f.agua;y<N;y++){const d=y&1?q:-q,larg=2+(y-f.agua)%3;for(let x=0;x<N;x++){const i=y*N+x;if(base[i]===P&&!corpo[i]&&(((x+d+y*7)%23)+23)%23<larg)px[i]=T}}
-    g.putImageData(im,0,0)};
-  return{pinta};
+let el=null,raf=0,mostra=0,alvo=0,t0=0,estado=0,apertar=null; /* estado: 0 lendo, 1 esperando o Start, 2 saindo */
+const W=224,H=168,MINIMO=1600,BLOCOS=16;
+const CZ="#b4b7c2",ES="#7d808c",P2="#15151c",PAPEL="#f4f1e6",ROSA="#ff3d9a";
+/* Pontilhado de Bayer 4x4: leva um canal de 8 bits para 5 bits (15 bits de cor, como nos consoles da época) */
+const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const q5=(v,x,y)=>{const q=Math.floor(v*31/255+B4[(y&3)<<2|x&3]/16);return(q>31?31:q<0?0:q)*255/31|0};
+const rgb=(r,g,b,x,y)=>(255<<24|q5(b,x,y)<<16|q5(g,x,y)<<8|q5(r,x,y))>>>0;
+
+/* Textura: desenha num canvas e guarda os pixels */
+function tex(w,h,fn){const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});fn(g,w,h);return{w,h,d:g.getImageData(0,0,w,h).data}}
+const texto=(g,s,x,y,px,peso="900")=>{g.fillStyle=P2;g.font=`${peso} ${px}px 'Arial Black',Impact,sans-serif`;g.textAlign="center";g.fillText(s,x,y)};
+function texturas(){
+  const frente=tex(64,96,(g,w,h)=>{g.fillStyle=CZ;g.fillRect(0,0,w,h);g.fillStyle=ES;g.fillRect(0,0,w,14);g.fillStyle=P2;for(let x=6;x<w-4;x+=7)g.fillRect(x,3,4,8);
+    g.fillStyle=PAPEL;g.fillRect(6,22,w-12,44);g.fillStyle=ROSA;g.fillRect(6,22,w-12,6);texto(g,"ACERVO",w/2,44,13);texto(g,"1373 BLOCOS",w/2,57,8,"bold");
+    g.fillStyle=ES;for(let y=74;y<92;y+=4)g.fillRect(10,y,w-20,2)});
+  const verso=tex(64,96,(g,w,h)=>{g.fillStyle=CZ;g.fillRect(0,0,w,h);g.fillStyle=ES;g.fillRect(0,0,w,14);g.fillRect(8,30,w-16,2);g.fillRect(8,36,w-16,2);
+    g.fillRect(8,76,20,12);g.fillStyle=CZ;g.fillRect(10,78,16,8);g.fillStyle=P2;g.fillRect(48,80,6,6);g.fillStyle=CZ;g.fillRect(50,82,2,2)});
+  const lado=tex(4,4,(g,w,h)=>{g.fillStyle=ES;g.fillRect(0,0,w,h)});
+  const topo=tex(32,4,(g,w,h)=>{g.fillStyle=ES;g.fillRect(0,0,w,h);g.fillStyle=P2;for(let x=3;x<w-2;x+=4)g.fillRect(x,1,2,2)});
+  const base=tex(4,4,(g,w,h)=>{g.fillStyle=ES;g.fillRect(0,0,w,h)});
+  return{frente,verso,lado,topo,base};
 }
+/* Caixa do cartão: cada face tem 4 cantos (em cima à esquerda, em cima à direita, embaixo à direita, embaixo à esquerda,
+   vistos de fora), a normal e a textura */
+function faces(T){const x=.475,y=.71,z=.1;return[
+  {c:[[-x,y,z],[x,y,z],[x,-y,z],[-x,-y,z]],n:[0,0,1],t:T.frente},
+  {c:[[x,y,-z],[-x,y,-z],[-x,-y,-z],[x,-y,-z]],n:[0,0,-1],t:T.verso},
+  {c:[[x,y,z],[x,y,-z],[x,-y,-z],[x,-y,z]],n:[1,0,0],t:T.lado},
+  {c:[[-x,y,-z],[-x,y,z],[-x,-y,z],[-x,-y,-z]],n:[-1,0,0],t:T.lado},
+  {c:[[-x,y,-z],[x,y,-z],[x,y,z],[-x,y,z]],n:[0,1,0],t:T.topo},
+  {c:[[-x,-y,z],[x,-y,z],[x,-y,-z],[-x,-y,-z]],n:[0,-1,0],t:T.base}]}
+
+function palco(g){
+  const im=g.createImageData(W,H),px=new Uint32Array(im.data.buffer),fundo=new Uint32Array(W*H),F=faces(texturas());
+  const CX=W/2,CY=H*.46,FOCO=352,DIST=4.2,LUZ=[.42,.74,.52],SOMBRA=rgb(4,40,12,0,0);
+  /* Fundo: verde que cai para as bordas, com uma grade fina; já sai pontilhado */
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=(x-CX)/(W/2),dy=(y-CY)/(H/2),k=Math.max(0,1-Math.hypot(dx,dy*1.05)/1.28),k2=k*k,
+    linha=(x%14===6||y%14===0)?6+26*k:0;fundo[y*W+x]=rgb(6+84*k2*k+linha*.5,22+226*Math.pow(k,1.25)+linha,8+52*k2+linha*.4,x,y)}
+  const P=[[0,0],[0,0],[0,0],[0,0]];
+  /* Triângulo com textura afim (sem correção de perspectiva, de propósito) */
+  const tri=(x0,y0,u0,v0,x1,y1,u1,v1,x2,y2,u2,v2,t,l)=>{
+    let A=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(!A)return;
+    const xa=Math.max(0,Math.min(x0,x1,x2)),xb=Math.min(W-1,Math.max(x0,x1,x2)),ya=Math.max(0,Math.min(y0,y1,y2)),yb=Math.min(H-1,Math.max(y0,y1,y2)),d=t.d,tw=t.w,th=t.h;
+    for(let y=ya;y<=yb;y++)for(let x=xa;x<=xb;x++){const fx=x+.5,fy=y+.5,
+      w0=((x1-fx)*(y2-fy)-(x2-fx)*(y1-fy))/A,w1=((x2-fx)*(y0-fy)-(x0-fx)*(y2-fy))/A,w2=1-w0-w1;if(w0<0||w1<0||w2<0)continue;
+      const tu=Math.min(tw-1,Math.max(0,(w0*u0+w1*u1+w2*u2)*tw|0)),tv=Math.min(th-1,Math.max(0,(w0*v0+w1*v1+w2*v2)*th|0)),i=(tv*tw+tu)*4;
+      px[y*W+x]=rgb(Math.min(255,d[i]*l),Math.min(255,d[i+1]*l),Math.min(255,d[i+2]*l),x,y)}};
+  /* ang = giro em torno do eixo vertical; sobe e brilho só mexem na saída */
+  return(ang,t,sobe,brilho)=>{
+    px.set(fundo);
+    const ca=Math.cos(ang),sa=Math.sin(ang),INC=-.1,ci=Math.cos(INC),si=Math.sin(INC),VISTA=.3,cv=Math.cos(VISTA),sv=Math.sin(VISTA),
+      alto=Math.sin(t*1.7)*.035+sobe*sobe*2.6,escala=1+sobe*.5;
+    /* inclina o cartão, gira e olha um pouco de cima */
+    const gira=(p,o)=>{const x1=p[0]*ci-p[1]*si,y1=p[0]*si+p[1]*ci,x2=x1*ca+p[2]*sa,z2=-x1*sa+p[2]*ca;o[0]=x2;o[1]=y1*cv-z2*sv;o[2]=y1*sv+z2*cv;return o};
+    /* sombra pontilhada no chão: estreita quando o cartão fica de lado e some conforme ele sobe */
+    const rx=(.475*Math.abs(ca)+.1*Math.abs(sa)+.2)*FOCO/DIST*(1-sobe*.6),ry=7*(1-sobe*.6),sy=Math.round(CY+74);
+    if(rx>2)for(let y=Math.max(0,Math.ceil(sy-ry));y<=Math.min(H-1,sy+ry);y++){const m=rx*Math.sqrt(Math.max(0,1-(y-sy)*(y-sy)/(ry*ry)));
+      for(let x=Math.max(0,Math.ceil(CX-m));x<=Math.min(W-1,CX+m);x++)if((x+y)&1)px[y*W+x]=SOMBRA}
+    const n=[0,0,0],v=[0,0,0];
+    for(const f of F){gira(f.n,n);gira(f.c[0],v);
+      /* só as faces viradas para a câmera (em 0, 0, DIST) */
+      if(n[0]*v[0]+n[1]*(v[1]+alto)+n[2]*(v[2]-DIST)>=0)continue;
+      for(let i=0;i<4;i++){gira(f.c[i],v);const z=DIST-v[2]*escala;P[i][0]=Math.round(CX+v[0]*escala*FOCO/z);P[i][1]=Math.round(CY-(v[1]*escala+alto)*FOCO/z)}
+      const l=.42+.78*Math.max(0,n[0]*LUZ[0]+n[1]*LUZ[1]+n[2]*LUZ[2])+brilho;
+      tri(P[0][0],P[0][1],0,0,P[1][0],P[1][1],1,0,P[2][0],P[2][1],1,1,f.t,l);tri(P[0][0],P[0][1],0,0,P[2][0],P[2][1],1,1,P[3][0],P[3][1],0,1,f.t,l)}
+    g.putImageData(im,0,0)};
+}
+
 function abrir(){
-  if(el)return;const f=daVez();
-  el=document.createElement("div");el.className="ld-fundo";el.setAttribute("role","status");el.setAttribute("aria-live","polite");
-  el.innerHTML=`<div class="ld-janela">
-    <figure class="ld-quadro"><canvas class="ld-foto" width="168" height="168" role="img" aria-label="${f.alt}"></canvas></figure>
-    <div class="ld-info">
-      <div class="ld-titulo"><span>ARCHIVE</span><svg viewBox="0 0 64 30" aria-hidden="true"><g fill="currentColor">${[0,5,10,15,20,25].map((y,i)=>`<rect x="${Math.max(0,32-Math.sqrt(Math.max(0,30*30-(30-y)*(30-y))))}" y="${y+1}" width="${2*Math.sqrt(Math.max(0,30*30-(30-y)*(30-y)))}" height="${2.4+i*.35}"/>`).join("")}</g></svg></div>
-      <blockquote class="ld-poema"><p>${f.versos.join("<br>")}</p><cite>${f.fonte}</cite></blockquote>
-      <div class="ld-status"><span class="ld-txt">Carregando sistemas.json</span><span class="ld-pct">0%</span></div>
-      <div class="ld-barra" aria-hidden="true">${"<i></i>".repeat(34)}</div>
-      <small class="ld-assina">Diego Hailer</small>
-    </div></div>`;
-  document.body.appendChild(el);t0=performance.now();mostra=0;alvo=0;
-  const foto=el.querySelector(".ld-foto").getContext("2d"),blocos=[...el.querySelectorAll(".ld-barra i")],pct=el.querySelector(".ld-pct");
-  const cs=getComputedStyle(el),tinta=cs.getPropertyValue("--ld-tinta").trim()||"#111",papel=cs.getPropertyValue("--ld-papel").trim()||"#fff",ouro=cs.getPropertyValue("--ld-peixe").trim()||"#F5C518";
-  const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,P=revelar(f,papel,tinta,ouro);let agua=null,ouroEm=-1;
-  const passo=agora=>{const t=(agora-t0)/1000;mostra+=(alvo-mostra)*.12;
-    /* A água anda 6 passos por segundo; o dourado sobe com a barra. Só redesenha quando um dos dois muda */
-    const q=calmo?-1:Math.floor(t*6),nivel=calmo?1:Math.round(mostra*200)/200;
-    if(q!==agua||nivel!==ouroEm){agua=q;ouroEm=nivel;P.pinta(foto,q,nivel)}
-    const n=Math.round(mostra*blocos.length);blocos.forEach((b,i)=>b.classList.toggle("on",i<n));pct.textContent=Math.round(mostra*100)+"%";
+  if(el)return;
+  el=document.createElement("div");el.className="ld-fundo";
+  el.innerHTML=`<div class="ld-tela">
+    <div class="ld-topo"><span>Didi's archive &rsaquo; Cartão de memória</span><span>Entrada 1</span></div>
+    <canvas class="ld-palco" width="${W}" height="${H}" role="img" aria-label="Cartão de memória cinza, com a etiqueta ACERVO, girando sobre um fundo verde"></canvas>
+    <p class="ld-aviso">Lendo o cartão de memória</p>
+    <p class="ld-nome">Didi&#39;s Design<br>Systems Archive</p>
+    <div class="ld-vez">
+      <div class="ld-carga"><div class="ld-status" role="status" aria-live="polite"><span class="ld-txt">Carregando sistemas.json</span><span class="ld-pct">0%</span></div>
+        <div class="ld-barra" aria-hidden="true">${"<i></i>".repeat(BLOCOS)}</div></div>
+      <div class="ld-inicio"><button class="ld-start" type="button" tabindex="-1">Aperte Start</button><small class="ld-dica">clique, toque ou aperte qualquer tecla</small></div>
+    </div>
+    <div class="ld-pe"><span>Não retire o cartão de memória nem desligue o console durante o carregamento.</span><span>Diego Hailer</span></div>
+  </div>`;
+  document.body.appendChild(el);t0=performance.now();mostra=0;alvo=0;estado=0;apertar=null;
+  const desenha=palco(el.querySelector(".ld-palco").getContext("2d")),blocos=[...el.querySelectorAll(".ld-barra i")],pct=el.querySelector(".ld-pct");
+  const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;let ang=.55,vel=1.5,sobe=0,ant=t0,feitos=-1;
+  const passo=agora=>{const dt=Math.min(.05,(agora-ant)/1000);ant=agora;mostra+=(alvo-mostra)*.12;
+    /* Depois do Start o cartão gira rápido, sobe e clareia */
+    if(estado===2){vel+=(17-vel)*Math.min(1,dt*7);sobe=Math.min(1,sobe+dt*1.5)}
+    if(!calmo||estado===2)ang+=vel*dt;
+    desenha(ang,calmo?0:agora/1000,sobe,sobe*1.1);
+    const n=Math.round(mostra*BLOCOS);if(n!==feitos){feitos=n;blocos.forEach((b,i)=>b.classList.toggle("on",i<n))}pct.textContent=Math.round(mostra*100)+"%";
+    /* Botão de controle: qualquer um vale como Start */
+    if(estado===1&&apertar&&navigator.getGamepads)for(const c of navigator.getGamepads())if(c&&c.buttons.some(b=>b.pressed)){apertar();break}
     raf=requestAnimationFrame(passo)};
   raf=requestAnimationFrame(passo);
 }
 function progresso(p,txt){if(!el)return;alvo=Math.max(alvo,Math.min(1,p));if(txt)el.querySelector(".ld-txt").textContent=txt}
-/* Fecha só depois de MINIMO ms de janela aberta, para a foto ser vista; o amarelo termina de subir antes de sair */
+/* Mostra "Aperte Start" e espera a pessoa: clique ou toque em qualquer ponto, qualquer tecla (menos Tab e atalhos) ou botão de controle */
+function esperar(e,ok){
+  estado=1;e.classList.add("pronto");e.querySelector(".ld-aviso").textContent="Dados carregados";
+  const botao=e.querySelector(".ld-start");botao.tabIndex=0;try{botao.focus({preventScroll:true})}catch(x){}
+  const vai=ev=>{if(estado!==1)return;
+    if(ev&&ev.type==="keydown"){if(ev.ctrlKey||ev.metaKey||ev.altKey||["Tab","Shift","Control","Alt","Meta","CapsLock"].includes(ev.key))return;ev.preventDefault();ev.stopPropagation()}
+    estado=2;apertar=null;removeEventListener("keydown",vai,true);e.classList.add("foi");
+    setTimeout(()=>{e.classList.add("sai");setTimeout(()=>{cancelAnimationFrame(raf);e.remove();if(el===e)el=null;ok()},420)},620)};
+  apertar=vai;addEventListener("keydown",vai,true);e.addEventListener("pointerdown",vai);botao.addEventListener("click",vai);
+  if(navigator.webdriver)setTimeout(vai,500);
+}
+/* A barra termina de encher (no mínimo MINIMO ms de tela) e só então aparece o Start; a Promise resolve quando a tela sai */
 function fechar(){return new Promise(ok=>{if(!el)return ok();const e=el,falta=Math.max(0,MINIMO-(performance.now()-t0));
-  setTimeout(()=>{if(el!==e)return ok();progresso(1,"Pronto");
-    setTimeout(()=>{e.classList.add("sai");setTimeout(()=>{cancelAnimationFrame(raf);e.remove();if(el===e)el=null;ok()},420)},520)},falta)})}
+  setTimeout(()=>{if(el!==e)return ok();progresso(1,"Pronto");setTimeout(()=>{if(el!==e)return ok();esperar(e,ok)},520)},falta)})}
 window.acervoCarregando={abrir,progresso,fechar};
 })();
