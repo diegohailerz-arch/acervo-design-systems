@@ -1,6 +1,6 @@
 /* ---------- Estúdio 3D: cenário (o que dá clima à sala e não leva a nenhuma seção) ----------
-   Cones de luz sob as lâmpadas, tapete, cartazes na parede do mezanino, plantas, poltrona com luminária de piso,
-   fita de LED na borda do mezanino e mesa com monitor lá em cima. Nada aqui é clicável.
+   Cones de luz sob as lâmpadas, tapete, cartazes na parede do mezanino, plantas, banco com poste de rua,
+   fita de LED na borda do mezanino, mesa com computador lá em cima e os objetos de rua do kit (estudio-objetos.js). Nada aqui é clicável.
    Cada entrada recebe o kit de estudio-modelos.js e pode devolver uma função de animação (t, dt, estado). */
 (()=>{
 const pintar=(T,w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;return tx};
@@ -39,31 +39,29 @@ K=>{const{T,M,add,grupo,esfera}=K;const vaso=M("#d8d2c4",{r:.7}),terra=M("#2a1d1
       add(new T.CylinderGeometry(.007,.011,alt,6),folhas[2],0,alt/2,0,q);const f=esfera(.2,folhas[i%3],0,alt+.15,0,q,[.62,1,.07]);f.rotation.set(0,.3,-.5)}};
   planta(-3.95,0,-3.45,1.25,11);planta(6.05,3.31,-3.1,1.1,9)},
 
-/* Canto de leitura: poltrona de veludo azul virada para a arquibancada e luminária de piso acesa.
-   A luminária não é uma luz de verdade (cada luz custa em todos os pixels): a cúpula brilha e uma mancha quente pintada no chão faz o resto */
-K=>{const{T,M,add,caixa,grupo,esfera,mat,cena}=K;
-  const veludo=new T.MeshPhysicalMaterial({color:"#2d3fae",roughness:.8,sheen:1,sheenRoughness:.45,sheenColor:new T.Color("#9fb0ff")});
-  const p=grupo(3.15,0,.55);p.rotation.y=-Math.PI/2+.35;
-  caixa(.72,.2,.7,veludo,0,.36,0,p);caixa(.72,.56,.16,veludo,0,.68,-.3,p).rotation.x=-.15;[-.38,.38].forEach(x=>caixa(.12,.34,.7,veludo,x,.5,0,p));
-  esfera(.3,veludo,0,.47,.03,p,[1.08,.24,1.02]);[[-.3,-.28],[.3,-.28],[-.3,.28],[.3,.28]].forEach(([x,z])=>add(new T.CylinderGeometry(.018,.014,.26,8),mat.aco,x,.13,z,p));
-  const l=grupo(3.65,0,-.3);add(new T.CylinderGeometry(.16,.17,.03,24),mat.aco,0,.015,0,l);add(new T.CylinderGeometry(.012,.012,1.5,8),mat.aco,0,.78,0,l);
-  const cup=new T.MeshBasicMaterial({color:new T.Color("#ffd29a").multiplyScalar(1.7),side:T.DoubleSide});K.semAresta.add(add(new T.CylinderGeometry(.12,.2,.26,28,1,true),cup,0,1.62,0,l));
+/* Poste de rua aceso no lugar da luminária, com um cone ao pé. O poste não é uma luz de verdade (cada luz custa em todos os pixels):
+   a lâmpada brilha e uma mancha quente pintada no chão faz o resto */
+K=>{const{T,add}=K;K.obj("poste",3.75,0,-.5,Math.PI,.6);K.obj("cone",3.3,0,.25,.3);
   const halo=new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:new T.Color("#ffb776").multiplyScalar(.2),map:pintar(T,128,128,(g,w)=>{const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,"#fff");gr.addColorStop(.35,"rgba(255,255,255,.4)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,w,w)})});
-  const h=add(new T.PlaneGeometry(3.4,3.4),halo,3.6,.02,-.1);h.rotation.x=-Math.PI/2;h.castShadow=h.receiveShadow=false;h.layers.set(2);K.semAresta.add(h)},
+  const h=add(new T.PlaneGeometry(3.4,3.4),halo,3.2,.02,-.4);h.rotation.x=-Math.PI/2;h.castShadow=h.receiveShadow=false;h.layers.set(2);K.semAresta.add(h)},
 
 /* Sombras de contato: manchas escuras pintadas embaixo de cada móvel, para nada parecer flutuar. Uma textura e um material só (viram um desenho) */
 K=>{const{T,add,semAresta}=K;
   const m=new T.MeshBasicMaterial({transparent:true,depthWrite:false,color:"#000",opacity:.62,map:pintar(T,64,64,(g,w)=>{const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,"#fff");gr.addColorStop(.55,"rgba(255,255,255,.55)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,w,w)})});
-  [[3.15,.55,1.5,1.5],[.15,-1.75,2.5,1.5],[-2.35,-2.55,1.5,1.5],[-5.75,-4.4,2,1.2],[-3.95,-3.45,1,1],[3.1,-4,3.9,1.5],[3.65,-.3,.7,.7]].forEach(([x,z,w,d])=>{
+  [[3.3,.25,.7,.7],[1.55,-2.8,1.1,.6],[.15,-1.75,2.5,1.5],[-2.35,-2.55,1.5,1.5],[-5.75,-4.4,2.2,1.2],[-3.95,-3.45,1,1],[3.1,-4,3.9,1.5],[6.35,-1.3,2.2,2.4],[-1.7,-3.3,1,1],[6.7,-4.3,.9,.9]].forEach(([x,z,w,d])=>{
     const p=add(new T.PlaneGeometry(w,d),m,x,.016,z);p.rotation.x=-Math.PI/2;p.castShadow=p.receiveShadow=false;p.layers.set(2);semAresta.add(p)})},
 
 /* Mezanino: fita de LED na borda (acende o que está embaixo) e mesa com monitor */
 K=>{const{T,add,caixa,mat,semAresta}=K;const led=caixa(8.2,.02,.02,mat.led,3.1,3.075,-2.5);led.castShadow=false;semAresta.add(led);
   caixa(1.5,.05,.7,mat.madeira,4.2,4.05,-4.3);[-.7,.7].forEach(x=>caixa(.05,.74,.6,mat.aco,4.2+x,3.68,-4.3));
-  caixa(.74,.46,.03,mat.plastico,4.2,4.42,-4.45);caixa(.04,.14,.04,mat.aco,4.2,4.14,-4.45);
-  const tx=pintar(T,256,160,(g,w,h)=>{g.fillStyle="#0e1018";g.fillRect(0,0,w,h);g.fillStyle="#1b1e2c";g.fillRect(0,0,56,h);
-    ["#F5C518","#7C98FF","#D946EF","#4FC98A"].forEach((c,i)=>{g.fillStyle=c;g.fillRect(72+i*44,20,36,36)});
-    g.fillStyle="#e8e8ec";for(let i=0;i<5;i++)g.fillRect(72,76+i*15,150-i*22,6);g.fillStyle="#7C98FF";for(let i=0;i<6;i++)g.fillRect(10,16+i*18,36,8)});
-  const m=new T.MeshBasicMaterial({map:tx});m.color.setScalar(1.5);semAresta.add(add(new T.PlaneGeometry(.7,.42),m,4.2,4.42,-4.433))}
+  K.obj("computador",4.2,4.075,-4.35,0,1.3)},
+
+/* Rua dentro do porão: fliperama na frente da escada, orelhão embaixo dela, a marca d. entre a bancada e as TVs, caixa de som na arquibancada,
+   rampa, cone, banco e tambor do lado direito (aparecem quando a câmera se mexe), skate, latas de tinta e caixas-arquivo espalhados */
+K=>{const o=K.obj;
+  o("fliperama",-2.35,0,-2.55,.6,1.2);o("orelhao",-1.7,0,-3.3,.3,.85);
+  o("d",1.55,0,-2.8,-.2,1.1);o("boombox",-4.6,.9,2.7,Math.PI/2-.3,1.2);o("skate",-3.1,.45,2.75,1.2);o("spray",-3.3,.45,.25,.5);
+  o("rampa",6.35,0,-1.3);o("cone",5.3,0,-.3,.3);o("banco",5.6,0,1.3,-Math.PI/2);o("tambor",6.7,0,-4.3,.4);
+  o("spray",5.0,0,-4.6,1);o("spray",5.3,0,-4.45,2.2);o("caixa",-4.7,0,-4.55,.1,1.6);o("caixa",-4.72,.4,-4.55,-.15,1.6)}
 ];
 })();

@@ -295,11 +295,11 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-3d.js:133` Movimento reduzido: um quadro parado
 - `src/secoes/estudio-3d.js:144` função parar()
 
-## src/secoes/estudio-cenario.js (70 linhas)
+## src/secoes/estudio-cenario.js (68 linhas)
 
 - `src/secoes/estudio-cenario.js:17` Tapete com borda creme e grade de pontos amarelos, entre a arquibancada e a poltrona
 - `src/secoes/estudio-cenario.js:35` Plantas: vaso claro e folhas largas em hastes inclinadas (embaixo da escada e no mezanino)
-- `src/secoes/estudio-cenario.js:60` Mezanino: fita de LED na borda (acende o que está embaixo) e mesa com monitor
+- `src/secoes/estudio-cenario.js:54` Mezanino: fita de LED na borda (acende o que está embaixo) e mesa com monitor
 
 ## src/secoes/estudio-gente.js (199 linhas)
 
@@ -320,7 +320,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-gente.js:162` Pescoço erguido, correntinha prateada com plaquinha
 - `src/secoes/estudio-gente.js:175` Rabo deitado no chão, curvado para o lado
 
-## src/secoes/estudio-modelos.js (202 linhas)
+## src/secoes/estudio-modelos.js (199 linhas)
 
 - `src/secoes/estudio-modelos.js:7` constante COR_TELA
 - `src/secoes/estudio-modelos.js:9` função montar()
@@ -332,22 +332,20 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-modelos.js:56` Mezanino com guarda-corpo
 - `src/secoes/estudio-modelos.js:61` Escada de aço sem espelho, encostada na parede do fundo
 - `src/secoes/estudio-modelos.js:85` Arquibancada de carpete na frente da estante
-- `src/secoes/estudio-modelos.js:92` Porta de vidro com a placa dos andares
-- `src/secoes/estudio-modelos.js:103` Letreiro ARCHIVE em neon embaixo do mezanino
-- `src/secoes/estudio-modelos.js:111` Parede de TVs passando os atos do campo de pixels
-- `src/secoes/estudio-modelos.js:121` Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js)
-- `src/secoes/estudio-modelos.js:137` Poeira flutuando no feixe de luz
-- `src/secoes/estudio-modelos.js:179` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
-- `src/secoes/estudio-modelos.js:180` função anima()
-- `src/secoes/estudio-modelos.js:190` função desenharAto()
+- `src/secoes/estudio-modelos.js:88` Porta de vidro com a placa dos andares
+- `src/secoes/estudio-modelos.js:99` Letreiro ARCHIVE em neon embaixo do mezanino
+- `src/secoes/estudio-modelos.js:134` Poeira flutuando no feixe de luz
+- `src/secoes/estudio-modelos.js:176` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
+- `src/secoes/estudio-modelos.js:177` função anima()
+- `src/secoes/estudio-modelos.js:187` função desenharAto()
 
-## src/secoes/estudio-moveis.js (48 linhas)
+## src/secoes/estudio-moveis.js (31 linhas)
 
-- `src/secoes/estudio-moveis.js:7` constante AMARELO
-- `src/secoes/estudio-moveis.js:11` Diretórios: fichário de biblioteca com gavetinhas e puxadores de latão
-- `src/secoes/estudio-moveis.js:17` Componentes: bancada com peças de interface em 3D (botão, switch, slider, checkbox, card)
-- `src/secoes/estudio-moveis.js:27` Animações: bola que quica com achatamento e esticamento (os princípios da animação)
-- `src/secoes/estudio-moveis.js:37` Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play
+- `src/secoes/estudio-moveis.js:9` Diretórios: três fichários de aço lado a lado
+
+## src/secoes/estudio-objetos.js (143 linhas)
+
+- `src/secoes/estudio-objetos.js:9` função criarKit()
 
 ## src/secoes/estudio-pagina.css (89 linhas)
 
@@ -377,14 +375,12 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-pos.js:38` função criar()
 - `src/secoes/estudio-pos.js:52` W×H: a cena em baixa resolução; Wf×Hf: o quadro final, na resolução da tela
 
-## src/secoes/estudio-ps2.js (81 linhas)
+## src/secoes/estudio-ps2.js (68 linhas)
 
 - `src/secoes/estudio-ps2.js:8` constante TEX
 - `src/secoes/estudio-ps2.js:22` função kit()
 - `src/secoes/estudio-ps2.js:37` função vestir()
-- `src/secoes/estudio-ps2.js:52` função fliperama()
-- `src/secoes/estudio-ps2.js:72` Bola amarela (120 polígonos, textura de 64 × 32 com a faixa clara em onda)
-- `src/secoes/estudio-ps2.js:73` função bola()
+- `src/secoes/estudio-ps2.js:51` função objetos()
 
 ## src/secoes/estudio.css (110 linhas)
 

@@ -1,7 +1,7 @@
 /* ---------- Estúdio 3D: a cara de PS2 ("Rua 2003": jogo de skate, tijolo, compensado, grafite, luz de fim de tarde) ----------
    O que faz a cara de PS2: 448 linhas de resolução interna sem suavização, cor em 15 bits com pontilhado de Bayer (estudio-pos.js),
    malhas com poucos polígonos e sombreamento liso, luz só difusa, sombra dura, neblina de cor e texturas de foto de 128 px.
-   API: window.acervoPS2 = {P, kit(T), vestir(K), fliperama(K, grupo), bola(K, raio, pai)}
+   API: window.acervoPS2 = {P, kit(T), vestir(K), objetos(K)}
    - P: o preset (linhas, fator de gomos, fundo, neblina, texturas por material, ajuste das luzes e uniformes do quadro final)
    Texturas: geradas no Magnific e reduzidas para 128 px (webp), embutidas abaixo. */
 (()=>{
@@ -43,38 +43,25 @@ function vestir(K){
     const b=add(new T.PlaneGeometry(11,3),m2,7.485,1.5,-.5);b.rotation.y=-Math.PI/2;b.castShadow=false;semAresta.add(b);
     const c=add(new T.PlaneGeometry(5.6,2.8),m,-3.9,1.5,-4.985);c.castShadow=false;semAresta.add(c)}
 }
-/* Modelos do estudo "G · Item" (canvas Logos do Acervo): poucos polígonos facetados e texturas minúsculas sem filtro.
-   Usam o Three original (K.T.cru), sem a redução de gomos do kit, porque já nascem com a contagem certa. */
-const pix=(T,w,h,fn)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.imageSmoothingEnabled=false;fn(g,w,h);
-  const t=new T.CanvasTexture(c);t.magFilter=t.minFilter=T.NearestFilter;t.generateMipmaps=false;t.colorSpace=T.SRGBColorSpace;return t};
-const facetas=g=>{const n=g.index?g.toNonIndexed():g;n.computeVertexNormals();return n};
-/* Fliperama azul (≈ 80 polígonos, 4 texturas): letreiro ACERVO, tela com o d. e a pontuação piscando, painel e porta das fichas */
-function fliperama(K,fl){
-  const{add,semAresta,tela,matTela}=K,T=K.T.cru||K.T;fl.scale.setScalar(1);
-  const f=new T.Group();f.scale.setScalar(1.1);f.position.y=1.1;fl.add(f);
-  const perfil=new T.Shape([[-.45,-1],[.35,-1],[.35,-.15],[.55,-.05],[.55,.02],[.2,.12],[.12,.72],[.38,.8],[.38,1],[-.45,1]].map(([x,y])=>new T.Vector2(x,y)));
-  const corpo=add(facetas(new T.ExtrudeGeometry(perfil,{depth:.9,bevelEnabled:false})),new T.MeshLambertMaterial({color:"#3a1fb8"}),.45,0,0,f);corpo.rotation.y=-Math.PI/2;
-  const letreiro=pix(T,96,24,(g,w,h)=>{g.fillStyle="#ff3d9a";g.fillRect(0,0,w,h);g.fillStyle="#ffd21a";g.fillRect(0,0,w,4);g.fillRect(0,h-4,w,4);g.fillStyle="#17140c";g.font="900 15px 'Arial Black',Impact,sans-serif";g.textAlign="center";g.fillText("ACERVO",w/2,17)});
-  const D=[[4,0],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[3,6],[2,6],[1,6],[0,5],[0,4],[0,3],[1,2],[2,2],[3,2]];
-  const tl=tela(64,64,(g,t)=>{g.imageSmoothingEnabled=false;g.fillStyle="#070a2a";g.fillRect(0,0,64,64);g.fillStyle="#f4f4f2";const u=5,ox=16,oy=12;D.forEach(([c,l])=>g.fillRect(ox+c*u,oy+l*u,u,u));
-    if(Math.floor(t*2)%2===0){g.fillStyle="#ffd21a";g.fillRect(ox+6*u,oy+6*u,u,u)}
-    g.fillStyle="#7cffb0";g.font="bold 8px Arial,sans-serif";g.textAlign="center";g.fillText("1373 PTS",32,58);g.fillStyle="rgba(0,0,0,.28)";for(let y=0;y<64;y+=2)g.fillRect(0,y,64,1)});
-  tl.tx.magFilter=tl.tx.minFilter=T.NearestFilter;tl.tx.generateMipmaps=false;
-  const painel=pix(T,64,24,(g,w,h)=>{g.fillStyle="#17140c";g.fillRect(0,0,w,h);[["#ff3d2e",34],["#ffd21a",44],["#35d04a",54]].forEach(([c,x])=>{g.fillStyle=c;g.beginPath();g.arc(x,12,4,0,7);g.fill()})});
-  const porta=pix(T,32,36,(g,w,h)=>{g.fillStyle="#8d90a0";g.fillRect(0,0,w,h);g.fillStyle="#4a4c58";g.fillRect(3,3,w-6,h-6);g.fillStyle="#ff3d2e";g.fillRect(12,9,8,8);g.fillStyle="#17140c";g.fillRect(14,22,4,8)});
-  const placa=(m,w,h,x,y,z,rx)=>{const p=add(new T.PlaneGeometry(w,h),m,x,y,z,f);p.rotation.x=rx;p.castShadow=false;semAresta.add(p)};
-  const aceso=new T.MeshBasicMaterial({map:letreiro});aceso.color.setScalar(1.15);
-  placa(aceso,.86,.2,0,.9,.384,0);placa(matTela(tl,1.6),.74,.56,0,.42,.174,-.133);
-  placa(new T.MeshLambertMaterial({map:painel}),.86,.34,0,.077,.38,-1.293);placa(new T.MeshLambertMaterial({map:porta}),.36,.42,0,-.58,.354,0);
-  add(facetas(new T.CylinderGeometry(.018,.018,.16,4)),new T.MeshLambertMaterial({color:"#d5d8de"}),-.2,.19,.36,f);
-  add(facetas(new T.IcosahedronGeometry(.055,0)),new T.MeshLambertMaterial({color:"#ff3d2e"}),-.2,.29,.36,f);
-}
-/* Bola amarela (120 polígonos, textura de 64 × 32 com a faixa clara em onda) */
-function bola(K,R,pai){
+/* objetos(): liga o kit de poucos polígonos (estudio-objetos.js) aos materiais da cena e devolve obj(nome, x, y, z, giro, escala, pai).
+   - Tinta chapada vira material difuso comum (a fusão de estudio-modelos.js junta todas num desenho só); textura vira difuso com mapa;
+     peça acesa (luz: false) vira material sem luz, um pouco acima do branco para o brilho pegar.
+   - Caixa com uma textura por face chega com seis materiais numa malha só, o que custa seis desenhos e não funde: cada face vira uma
+     malha própria. Usa o Three original (K.T.cru): os modelos já nascem com a contagem certa de gomos. */
+function objetos(K){
   const T=K.T.cru||K.T;
-  const t=pix(T,64,32,(g,w,h)=>{g.fillStyle="#ffd21a";g.fillRect(0,0,w,h);g.fillStyle="#e0b000";for(let i=0;i<90;i++)g.fillRect((i*37)%w,(i*53)%h,1,1);
-    g.strokeStyle="#fffbe6";g.lineWidth=3;g.beginPath();for(let x=0;x<=w;x++){const y=h/2+Math.sin(x/w*Math.PI*4)*h*.24;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});
-  const b=K.add(new T.SphereGeometry(R,10,7),new T.MeshLambertMaterial({map:t}),0,R,0,pai);b.rotation.z=.35;return b;
+  const kit=window.acervoObjetos.criarKit(T,{mat:o=>{
+    if(o.map){o.map.colorSpace=T.SRGBColorSpace;o.map.needsUpdate=true}
+    if(o.luz===false){const m=new T.MeshBasicMaterial(o.map?{map:o.map}:{color:o.tinta});m.color.multiplyScalar(1.15);return m}
+    return new T.MeshLambertMaterial({map:o.map||null,color:o.map?"#ffffff":o.tinta,vertexColors:!!o.cores,side:o.dupla?T.DoubleSide:T.FrontSide})}});
+  return(nome,x=0,y=0,z=0,giro=0,escala=1,pai=K.cena)=>{
+    const g=kit.objetos[nome](),varias=[];g.position.set(x,y,z);g.rotation.y=giro;g.scale.setScalar(escala);
+    g.traverse(o=>{if(o.isMesh&&Array.isArray(o.material))varias.push(o)});
+    varias.forEach(o=>{const ix=o.geometry.index.array;o.geometry.groups.forEach(f=>{const geo=o.geometry.clone();geo.clearGroups();geo.setIndex(Array.from(ix.slice(f.start,f.start+f.count)));
+      const m=new T.Mesh(geo,o.material[f.materialIndex]);m.position.copy(o.position);m.quaternion.copy(o.quaternion);m.scale.copy(o.scale);o.parent.add(m)});o.removeFromParent();o.geometry.dispose()});
+    /* Cor por vértice (o d. da marca) fica fora da fusão, que não leva o atributo de cor de quem já vem pintado */
+    g.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=!!o.material.isMeshLambertMaterial;if(o.material.vertexColors)o.userData.solto=true});
+    pai.add(g);return g};
 }
-window.acervoPS2={P,kit,vestir,fliperama,bola};
+window.acervoPS2={P,kit,vestir,objetos};
 })();

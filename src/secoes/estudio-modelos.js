@@ -85,10 +85,6 @@ function montar(T){
   /* Arquibancada de carpete na frente da estante */
   [[4.3,0,.225],[3.3,.45,.675],[2.3,.9,1.125]].forEach(([w,,y],i)=>caixa(w,.45,3.9,mat.degrau,-6.95+w/2,y,1.6));
 
-  /* Fliperama na frente da escada, virado para a câmera (o modelo é o de poucos polígonos de estudio-ps2.js) */
-  const fl=grupo(-2.35,0,-2.55);fl.rotation.y=.6;fl.scale.setScalar(1.15);
-  acervoPS2.fliperama({T,add,semAresta,tela,matTela},fl);
-
   /* Porta de vidro com a placa dos andares */
   const porta=grupo(.35,0,-4.94);
   caixa(1.9,2.95,.08,mat.aco,0,1.475,0,porta);caixa(1.7,2.75,.04,mat.vidro,0,1.45,.05,porta);
@@ -108,19 +104,20 @@ function montar(T){
   const ne=grupo(2.75,2.35,-4.9);const np=add(new T.PlaneGeometry(2.8,.7),nm,0,0,0,ne);semAresta.add(np);
   const luzNeon=new T.PointLight("#dfe6ff",3.5,7,2);luzNeon.position.set(2.75,2.3,-4.2);cena.add(luzNeon);
 
-  /* Parede de TVs passando os atos do campo de pixels */
+  /* Kit da cena: o que os outros arquivos do estúdio recebem. obj(nome, x, y, z, giro, escala, pai) põe um modelo de estudio-objetos.js */
+  const K={T,cena,M,mat,add,caixa,grupo,osso,esfera,tela,matTela,alvo,semAresta,vivo,lampadas:LAMP};K.obj=acervoPS2.objetos(K);
+  acervoPS2.vestir(K);
+
+  /* Parede de TVs (Motion): sete TVs de tubo empilhadas, cada tela passando um ato do campo de pixels */
   const tvs=alvo(grupo(3.05,0,-4.05),"Motion","Parede de TVs: referências de animação","#motion");
   const ATOS=window.acervoAtos||[];
-  [[-1.3,0,.86,.68,0],[-.38,0,.8,.62,1],[.5,0,.96,.74,2],[1.45,0,.78,.6,3],[-.9,.68,.74,.58,4],[.05,.62,.86,.66,0],[1.05,.74,.7,.54,2]].forEach(([x,y,w,h,a],i)=>{
-    const b=grupo(x,y,0,tvs);b.rotation.y=(i%3-1)*.12;caixa(w,h,.55,mat.plastico,0,h/2,0,b);
-    const W=112,H=Math.round(112*h/w),ato=ATOS[(a+i)%Math.max(1,ATOS.length)];
+  [[-1.3,0,-.1],[-.38,0,.08],[.55,0,-.05],[1.5,0,.12],[-.85,.71,.1],[.1,.71,-.08],[1.05,.71,.05]].forEach(([x,y,ry],i)=>{
+    const dentro=K.obj("tv",x,y,0,ry,1.55,tvs).children[0],W=112,H=96,ato=ATOS[i%Math.max(1,ATOS.length)];
     const tl=tela(W,H,(g,t)=>desenharAto(g,ato,t+i*3,W,H));
-    const s=add(new T.PlaneGeometry(w*.8,h*.76),matTela(tl,1.35),0,h/2,.28,b);semAresta.add(s)});
+    add(new T.PlaneGeometry(.62,.53),matTela(tl,1.35),-.07,.49,.374,dentro).castShadow=false});
   const luzTV=new T.PointLight("#8fa4ff",5,6,2);luzTV.position.set(3.05,1.1,-3);cena.add(luzTV);
 
-  /* Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js) */
-  const K={T,cena,M,mat,add,caixa,grupo,osso,esfera,tela,matTela,alvo,semAresta,vivo,lampadas:LAMP};
-  acervoPS2.vestir(K);
+  /* Diego, Amora, os móveis de cada seção e o cenário (estudio-gente.js, estudio-moveis.js, estudio-cenario.js) */
   const gente=window.acervoEstudioGente,pDiego=gente.diego(K),pAmora=gente.amora(K);
   const moveis=(window.acervoEstudioMoveis||[]).concat(window.acervoEstudioCenario||[]).map(f=>f(K)).filter(Boolean);
 
