@@ -26,7 +26,7 @@ src/secoes/          seções interativas, cada uma com .css e .js:
   campo-atos         5 atos de pixel (Lucas Pope, John Whitney, Bridget Riley, Vera Molnar, Ryoji Ikeda) usados nas TVs do estúdio
   vitrine            calendário, gráficos, anéis, ajustes, seletores (estilo Apple)
   graficos           22 tipos de gráfico com tooltip, animação e tabela
-  animacoes          46 elementos de UI animados (molas, gestos, microinterações); os cards 39 em diante ficam em animacoes-mais.js
+  animacoes          64 elementos de UI animados (molas, gestos, microinterações); cards 39 a 46 em animacoes-mais.js, 47 a 55 em animacoes-bits.js e 56 a 64 em animacoes-ponteiro.js
   transicoes         12 transições entre telas e estados (padrões do Material e do iOS com os tokens de movimento)
   motion             página de referências de motion (animação, motion em design systems, transições, componentes animados, direção de filme), com busca e filtro por tipo
   pecas              página Peças de filme: 192 movimentos com quando usar e o que evitar, busca e filtros por categoria e função

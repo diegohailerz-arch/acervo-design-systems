@@ -79,6 +79,38 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/rotas.js:67` função palOpen()
 - `src/rotas.js:68` função palClose()
 
+## src/secoes/animacoes-bits.css (74 linhas)
+
+- `src/secoes/animacoes-bits.css:2` 47 Texto giratório
+- `src/secoes/animacoes-bits.css:10` 48 Texto que se funde
+- `src/secoes/animacoes-bits.css:15` 49 Texto por proximidade
+- `src/secoes/animacoes-bits.css:19` 50 Contorno revelado
+- `src/secoes/animacoes-bits.css:24` 51 Texto circular
+- `src/secoes/animacoes-bits.css:34` 52 Meteoros
+- `src/secoes/animacoes-bits.css:42` 53 Ondas concêntricas
+- `src/secoes/animacoes-bits.css:53` 54 Órbitas
+- `src/secoes/animacoes-bits.css:63` 55 Feixe entre nós
+
+## src/secoes/animacoes-bits.js (75 linhas)
+
+- `src/secoes/animacoes-bits.js:6` constante GIRA
+- `src/secoes/animacoes-bits.js:7` constante FUNDE
+- `src/secoes/animacoes-bits.js:8` constante PROX
+- `src/secoes/animacoes-bits.js:12` constante METEOROS
+- `src/secoes/animacoes-bits.js:13` constante ORBITA
+- `src/secoes/animacoes-bits.js:14` constante FEIXES
+- `src/secoes/animacoes-bits.js:16` constante MAIS_V
+- `src/secoes/animacoes-bits.js:28` constante MAIS_AFTER
+- `src/secoes/animacoes-bits.js:33` Texto giratório
+- `src/secoes/animacoes-bits.js:41` Texto que se funde
+- `src/secoes/animacoes-bits.js:46` Texto por proximidade
+- `src/secoes/animacoes-bits.js:54` Contorno revelado
+- `src/secoes/animacoes-bits.js:61` Ondas concêntricas
+- `src/secoes/animacoes-bits.js:66` Botões Repetir
+- `src/secoes/animacoes-bits.js:71` Liga os cards novos à página de Animações
+- `src/secoes/animacoes-bits.js:72` página #animacoes
+- `src/secoes/animacoes-bits.js:73` comportamento #animacoes
+
 ## src/secoes/animacoes-mais.css (162 linhas)
 
 - `src/secoes/animacoes-mais.css:2` 31 Faixa infinita
@@ -118,6 +150,40 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/animacoes-mais.js:77` Liga os cards novos à página de Animações
 - `src/secoes/animacoes-mais.js:78` página #animacoes
 - `src/secoes/animacoes-mais.js:79` comportamento #animacoes
+
+## src/secoes/animacoes-ponteiro.css (86 linhas)
+
+- `src/secoes/animacoes-ponteiro.css:2` 56 Grade de pixels
+- `src/secoes/animacoes-ponteiro.css:9` 57 Faíscas no clique
+- `src/secoes/animacoes-ponteiro.css:17` 58 Lente
+- `src/secoes/animacoes-ponteiro.css:29` 59 Destaque que segue
+- `src/secoes/animacoes-ponteiro.css:38` 60 Entrada pela borda
+- `src/secoes/animacoes-ponteiro.css:48` 61 Cartões em leque
+- `src/secoes/animacoes-ponteiro.css:55` 62 Antes e depois
+- `src/secoes/animacoes-ponteiro.css:68` 63 Carrossel 3D
+- `src/secoes/animacoes-ponteiro.css:75` 64 Cursor com etiqueta
+
+## src/secoes/animacoes-ponteiro.js (121 linhas)
+
+- `src/secoes/animacoes-ponteiro.js:6` constante MENU
+- `src/secoes/animacoes-ponteiro.js:7` constante LEQUE
+- `src/secoes/animacoes-ponteiro.js:8` constante GALERIA
+- `src/secoes/animacoes-ponteiro.js:9` constante BARRAS
+- `src/secoes/animacoes-ponteiro.js:12` constante MAIS_V
+- `src/secoes/animacoes-ponteiro.js:24` constante MAIS_AFTER
+- `src/secoes/animacoes-ponteiro.js:29` Grade de pixels
+- `src/secoes/animacoes-ponteiro.js:43` Faíscas no clique
+- `src/secoes/animacoes-ponteiro.js:49` Lente
+- `src/secoes/animacoes-ponteiro.js:57` Destaque que segue
+- `src/secoes/animacoes-ponteiro.js:64` Entrada pela borda
+- `src/secoes/animacoes-ponteiro.js:73` Cartões em leque
+- `src/secoes/animacoes-ponteiro.js:80` Antes e depois
+- `src/secoes/animacoes-ponteiro.js:90` Carrossel 3D
+- `src/secoes/animacoes-ponteiro.js:100` Cursor com etiqueta
+- `src/secoes/animacoes-ponteiro.js:111` Botões Repetir
+- `src/secoes/animacoes-ponteiro.js:117` Liga os cards novos à página de Animações
+- `src/secoes/animacoes-ponteiro.js:118` página #animacoes
+- `src/secoes/animacoes-ponteiro.js:119` comportamento #animacoes
 
 ## src/secoes/animacoes.css (300 linhas)
 
@@ -226,19 +292,33 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/campo-atos.js:24` Grade própria de 8 px dentro da caixa de cada toro, mais fina que a do campo
 - `src/secoes/campo-atos.js:41` Os pontos ficam fora da grade (livres) e deixam um rastro curto dos últimos quadros
 
-## src/secoes/carregando.css (29 linhas)
+## src/secoes/carregando.css (42 linhas)
 
-- `src/secoes/carregando.css:1` Janela de carregamento estilo instalador antigo (carregando.js). Prefixo ld
+- `src/secoes/carregando.css:14` barra e Start ocupam o mesmo lugar: a troca não mexe no resto da tela
+- `src/secoes/carregando.css:29` Start apertado: fica aceso em amarelo, sem piscar
+- `src/secoes/carregando.css:38` telas grandes: pixels triplicados
 
-## src/secoes/carregando.js (76 linhas)
+## src/secoes/carregando.js (124 linhas)
 
-- `src/secoes/carregando.js:16` constante FOTOS
-- `src/secoes/carregando.js:26` Uma foto por visita, alternando; sem localStorage, sorteia
-- `src/secoes/carregando.js:27` função daVez()
-- `src/secoes/carregando.js:31` função revelar()
-- `src/secoes/carregando.js:45` função abrir()
-- `src/secoes/carregando.js:69` função progresso()
-- `src/secoes/carregando.js:71` função fechar()
+- `src/secoes/carregando.js:12` constante CZ
+- `src/secoes/carregando.js:14` constante B4
+- `src/secoes/carregando.js:18` Textura: desenha num canvas e guarda os pixels
+- `src/secoes/carregando.js:19` função tex()
+- `src/secoes/carregando.js:21` função texturas()
+- `src/secoes/carregando.js:34` função faces()
+- `src/secoes/carregando.js:42` função palco()
+- `src/secoes/carregando.js:45` Fundo: verde que cai para as bordas, com uma grade fina; já sai pontilhado
+- `src/secoes/carregando.js:49` Triângulo com textura afim (sem correção de perspectiva, de propósito)
+- `src/secoes/carregando.js:57` ang = giro em torno do eixo vertical; sobe e brilho só mexem na saída
+- `src/secoes/carregando.js:62` inclina o cartão, gira e olha um pouco de cima
+- `src/secoes/carregando.js:64` sombra pontilhada no chão: estreita quando o cartão fica de lado e some conforme ele sobe
+- `src/secoes/carregando.js:70` só as faces viradas para a câmera (em 0, 0, DIST)
+- `src/secoes/carregando.js:78` função abrir()
+- `src/secoes/carregando.js:97` Depois do Start o cartão gira rápido, sobe e clareia
+- `src/secoes/carregando.js:102` Botão de controle: qualquer um vale como Start
+- `src/secoes/carregando.js:107` função progresso()
+- `src/secoes/carregando.js:109` função esperar()
+- `src/secoes/carregando.js:120` função fechar()
 
 ## src/secoes/codigo.css (14 linhas)
 

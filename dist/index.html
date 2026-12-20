@@ -257,34 +257,47 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .vt-tip:not([hidden]){animation:t-tip var(--duration-quick) var(--ease-smooth-out)}
 @media (prefers-reduced-motion:reduce){.pal,.pal-box,.gif-modal,.gif-box,.vt-tip{animation:none!important}}
 
-/* Janela de carregamento estilo instalador antigo (carregando.js). Prefixo ld- */
-.ld-fundo{--ld-papel:#F7F1E7;--ld-tinta:#141414;--ld-marca:var(--accent);--ld-peixe:#F5C518;position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;
-  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(var(--blur-small))}
-.ld-janela{display:flex;gap:10px;width:min(760px,100%);padding:8px;background:var(--ld-papel);color:var(--ld-tinta);border:1px solid var(--ld-tinta);border-radius:7px;
-  box-shadow:0 24px 60px -18px rgba(0,0,0,.35);animation:ld-entra var(--mola-settle-t,500ms) var(--mola-settle,var(--ease-smooth-out)) both}
-.ld-quadro{position:relative;flex:none;width:336px;max-width:48%;margin:0;align-self:flex-start}
-.ld-foto{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--ld-tinta);border-radius:3px;image-rendering:pixelated;background:var(--ld-papel)}
-.ld-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;font-family:var(--mono);font-size:12px;line-height:1.4;
-  background-image:radial-gradient(color-mix(in srgb,var(--ld-tinta) 16%,transparent) .6px,transparent .7px);background-size:3px 3px}
-.ld-titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-bottom:3px double var(--ld-tinta);padding-bottom:2px;background:var(--ld-papel)}
-.ld-titulo span{font-family:var(--pixel);font-size:clamp(26px,6vw,38px);line-height:.9;letter-spacing:.02em}
-.ld-titulo svg{width:52px;height:24px;color:var(--ld-tinta);flex:none}
-.ld-poema{margin:auto 0;padding:2px 0 2px 12px;border-left:3px solid var(--ld-peixe);align-self:flex-start;background:var(--ld-papel)}
-.ld-poema p{margin:0;font-size:clamp(15px,2.3vw,19px);line-height:1.4;font-style:italic;font-weight:500;text-wrap:balance}
-.ld-poema cite{display:block;margin-top:10px;font-size:11px;font-style:normal;opacity:.72}
-.ld-assina{align-self:flex-end;margin-top:3px;font-size:10px;line-height:1.2;background:var(--ld-papel)}
-.ld-status{display:flex;justify-content:space-between;gap:8px;padding-top:10px;font-weight:500}
-.ld-status span{background:var(--ld-papel)}
-.ld-barra{display:flex;gap:2px;padding:2px;border:1px solid var(--ld-tinta);border-radius:3px;background:var(--ld-papel)}
-.ld-barra i{flex:1;height:12px;border-radius:1px;background:transparent}
-.ld-barra i.on{background:var(--ld-marca)}
+/* Tela de início estilo console dos anos 2000: cartão de memória girando e "Aperte Start" (carregando.js). Prefixo ld-
+   As cores são da própria tela (não seguem o tema claro/escuro do site): fundo azul-noite, texto claro, amarelo e rosa do cartão. */
+.ld-fundo{--ld-noite:#04051a;--ld-texto:#e9ebf5;--ld-fraco:#8d91b8;--ld-ouro:#ffd21a;--ld-rosa:#ff3d9a;--ld-linha:#343a78;--ld-risco:rgba(0,0,0,.26);
+  position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px 16px;overflow:auto;background:var(--ld-noite);color:var(--ld-texto);
+  font-family:var(--mono);font-size:12px;line-height:1.4;cursor:default;-webkit-user-select:none;user-select:none}
+/* linhas de varredura de TV de tubo no fundo (o palco fica por cima, para não brigar com os pixels dele) */
+.ld-fundo::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,var(--ld-risco) 2px 3px)}
+.ld-tela{position:relative;z-index:1;display:flex;flex-direction:column;width:min(448px,100%);animation:ld-entra var(--duration-slow) var(--ease-smooth-out) both}
+.ld-topo,.ld-pe{display:flex;justify-content:space-between;gap:16px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ld-fraco)}
+.ld-topo{padding-bottom:8px}
+.ld-palco{display:block;width:100%;height:auto;aspect-ratio:4/3;image-rendering:pixelated;border:1px solid var(--ld-texto);outline:1px solid var(--ld-linha);outline-offset:3px;background:var(--ld-noite)}
+.ld-aviso{margin:20px 0 0;font-family:var(--pixel);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ld-ouro)}
+.ld-nome{margin:4px 0 0;font-family:var(--pixel);font-size:clamp(24px,7.4vw,34px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase}
+/* barra e Start ocupam o mesmo lugar: a troca não mexe no resto da tela */
+.ld-vez{display:grid;margin-top:18px;min-height:62px}
+.ld-carga,.ld-inicio{grid-area:1/1;align-self:start}
+.ld-status{display:flex;justify-content:space-between;gap:8px;padding-bottom:6px;font-variant-numeric:tabular-nums}
+.ld-barra{display:flex;gap:3px;padding:3px;border:1px solid var(--ld-linha)}
+.ld-barra i{flex:1;height:14px;background:color-mix(in srgb,var(--ld-linha) 45%,transparent)}
+.ld-barra i.on{background:var(--ld-ouro)}
+.ld-inicio{display:flex;flex-direction:column;align-items:center;gap:8px;visibility:hidden}
+.ld-start{appearance:none;border:0;border-radius:0;margin:0;padding:6px 14px 8px;background:transparent;color:var(--ld-texto);font-family:var(--pixel);font-size:clamp(20px,6vw,26px);line-height:1;
+  letter-spacing:.04em;text-transform:uppercase;cursor:pointer;animation:ld-pisca 1.1s steps(1) infinite}
+.ld-start:focus-visible{outline:1px solid var(--ld-ouro);outline-offset:2px}
+.ld-dica{font-size:11px;color:var(--ld-fraco)}
+.ld-fundo.pronto .ld-inicio{visibility:visible}
+.ld-fundo.pronto .ld-carga{visibility:hidden}
+.ld-fundo.pronto{cursor:pointer}
+/* Start apertado: fica aceso em amarelo, sem piscar */
+.ld-fundo.foi .ld-start{animation:none;background:var(--ld-ouro);color:var(--ld-noite)}
+.ld-fundo.foi .ld-dica{visibility:hidden}
+.ld-pe{margin-top:22px;padding-top:10px;border-top:1px solid var(--ld-linha);text-transform:none;letter-spacing:0;line-height:1.35}
+.ld-pe span:last-child{flex:none;align-self:flex-end;color:var(--ld-texto)}
 .ld-fundo.sai{animation:ld-some var(--duration-slow) var(--ease-smooth-out) forwards}
-.ld-fundo.sai .ld-janela{animation:ld-sai var(--duration-slow) var(--ease-smooth-out) forwards}
-@keyframes ld-entra{from{opacity:0;scale:var(--scale-large);translate:0 var(--distance-medium)}}
-@keyframes ld-sai{to{opacity:0;scale:var(--scale-large);filter:blur(var(--blur-medium))}}
+@keyframes ld-entra{from{opacity:0}}
 @keyframes ld-some{to{opacity:0}}
-@media (max-width:600px){.ld-janela{flex-direction:column}.ld-quadro{width:100%;max-width:none}.ld-poema{margin:14px 0 6px}}
-@media (prefers-reduced-motion:reduce){.ld-janela,.ld-fundo.sai,.ld-fundo.sai .ld-janela{animation:none}}
+@keyframes ld-pisca{0%{opacity:1}55%{opacity:0}}
+/* telas grandes: pixels triplicados */
+@media (min-width:1100px) and (min-height:860px){.ld-tela{width:672px}.ld-aviso{font-size:14px}.ld-nome{font-size:46px}.ld-topo,.ld-pe{font-size:11px}}
+@media (max-height:620px){.ld-tela{width:min(340px,100%)}.ld-aviso{margin-top:12px}.ld-vez{margin-top:12px}.ld-pe{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){.ld-tela,.ld-fundo.sai,.ld-start{animation:none}}
 
 /* Passagem em pixels entre a página inicial e uma seção (passagem.js). Prefixo ps- */
 .ps-tela{position:fixed;inset:0;width:100vw;height:100vh;z-index:70;pointer-events:none;image-rendering:pixelated}
@@ -1165,6 +1178,166 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .an-aur .in{position:relative;text-align:center;display:flex;flex-direction:column;gap:4px}
 .an-aur .in b{font-family:var(--vt-round);font-size:23px;letter-spacing:-.02em}
 @keyframes an-aur{to{transform:translate(34%,22%) scale(1.3)}}
+
+/* ===== Animações, parte 4: cards 47 a 55 (animacoes-bits.js). Texto e fundos: releituras em HTML, CSS e JS puro de componentes do React Bits, Magic UI, Aceternity UI e Motion Primitives ===== */
+/* 47 Texto giratório */
+.an-gira{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--vt-round);font-size:25px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.an-gira .pl{display:inline-flex;justify-content:center;overflow:hidden;box-sizing:border-box;height:44px;align-items:center;padding:0 14px;border-radius:13px;background:var(--vt-s1);color:#fff;transition:width var(--mola-settle-t) var(--mola-settle)}
+.an-gira .pl i{display:inline-block;font-style:normal;white-space:pre;animation:an-gira-in var(--mola-settle-t) var(--mola-settle) both;animation-delay:calc(var(--i)*var(--duration-stagger)/2)}
+.an-gira .pl.sai i{animation:an-gira-out var(--duration-quick) var(--ease-smooth-out) both}
+@keyframes an-gira-in{from{transform:translateY(130%);opacity:0}}
+@keyframes an-gira-out{to{transform:translateY(-130%);opacity:0}}
+
+/* 48 Texto que se funde */
+.an-funde{position:relative;width:100%;height:70px;filter:url(#an-funde-f)}
+.an-funde b{--t:calc(var(--duration-very-slow)*1.7);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--vt-round);font-size:40px;letter-spacing:-.03em;opacity:0;filter:blur(10px);transition:opacity var(--t) var(--ease-io),filter var(--t) var(--ease-io)}
+.an-funde b.on{opacity:1;filter:blur(0)}
+
+/* 49 Texto por proximidade */
+.an-prox{display:flex;font-family:var(--vt-round);font-size:24px;font-weight:700;letter-spacing:-.01em;cursor:default}
+.an-prox i{display:inline-block;font-style:normal;white-space:pre;transform-origin:50% 85%;transform:translateY(calc(var(--p,0)*-7px)) scale(calc(1 + var(--p,0)*.4));margin:0 calc(var(--p,0)*2.5px);color:color-mix(in srgb,var(--vt-s1) calc(var(--p,0)*100%),var(--vt-ink));transition:transform var(--duration-quick) var(--ease-smooth-out),margin var(--duration-quick) var(--ease-smooth-out),color var(--duration-quick) var(--ease-smooth-out)}
+
+/* 50 Contorno revelado */
+.an-cont{width:100%;max-width:290px;overflow:visible}
+.an-cont text{font:800 62px var(--vt-round);letter-spacing:-.02em;text-anchor:middle;dominant-baseline:central;fill:none;stroke:var(--vt-ink3);stroke-width:1.2}
+.an-cont .c{stroke:url(#an-cont-g);stroke-width:1.9}
+
+/* 51 Texto circular */
+.an-circ{position:relative;width:172px;height:172px;display:grid;place-items:center;cursor:pointer}
+.an-circ .gi{position:absolute;inset:0;transition:transform var(--mola-pop-t) var(--mola-pop)}
+.an-circ:hover .gi{transform:rotate(80deg) scale(1.07)}
+.an-circ svg{width:100%;height:100%;animation:an-roda 18s linear infinite}
+.an-circ text{font:600 15px var(--vt-font);fill:var(--vt-ink)}
+.an-circ b{width:58px;height:58px;border-radius:50%;background:var(--vt-ink);color:var(--vt-card);display:grid;place-items:center;font-size:25px;transition:transform var(--mola-pop-t) var(--mola-pop)}
+.an-circ:hover b{transform:rotate(45deg) scale(1.08)}
+@keyframes an-roda{to{transform:rotate(360deg)}}
+
+/* 52 Meteoros */
+.an-met{position:relative;width:100%;max-width:280px;height:172px;border-radius:20px;overflow:hidden;background:var(--vt-card);box-shadow:var(--vt-shadow);display:grid;place-items:center}
+.an-met i{position:absolute;top:-4px;left:var(--x);width:2px;height:2px;border-radius:50%;background:var(--vt-ink);opacity:0;transform:rotate(215deg);animation:an-met var(--t) linear infinite;animation-delay:var(--d)}
+.an-met i::before{content:"";position:absolute;top:50%;left:0;width:56px;height:1px;transform:translateY(-50%);background:linear-gradient(90deg,var(--vt-ink2),transparent)}
+.an-met .in{position:relative;text-align:center;display:flex;flex-direction:column;gap:4px}
+.an-met .in b{font-family:var(--vt-round);font-size:23px;letter-spacing:-.02em}
+@keyframes an-met{0%{transform:rotate(215deg) translateX(0);opacity:1}70%{opacity:1}100%{transform:rotate(215deg) translateX(-380px);opacity:0}}
+
+/* 53 Ondas concêntricas */
+.an-ondas{all:unset;cursor:pointer;position:relative;width:224px;height:200px;display:grid;place-items:center}
+.an-ondas i{--s:calc(70px + var(--i)*46px);position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;box-sizing:border-box;background:color-mix(in srgb,var(--vt-s1) 9%,transparent);border:1px solid color-mix(in srgb,var(--vt-s1) calc(36% - var(--i)*8%),transparent);animation:an-ondas 3.4s var(--ease-io) infinite;animation-delay:calc(var(--i)*.14s)}
+.an-ondas b{position:relative;width:54px;height:54px;border-radius:50%;background:var(--vt-s1);color:#fff;display:grid;place-items:center;transition:transform var(--mola-pop-t) var(--mola-pop)}
+.an-ondas:active b{transform:scale(var(--scale-large))}
+.an-ondas b svg{width:24px;height:24px;fill:currentColor}
+.an-ondas.pulso i{animation:an-ondas-p var(--mola-pop-t) var(--mola-soft) both;animation-delay:calc(var(--i)*var(--duration-stagger)*1.5)}
+.an-ondas:focus-visible b{outline:3px solid var(--vt-blue-soft);outline-offset:3px}
+@keyframes an-ondas{50%{transform:scale(.9)}}
+@keyframes an-ondas-p{40%{transform:scale(1.15);background:color-mix(in srgb,var(--vt-s1) 24%,transparent)}}
+
+/* 54 Órbitas */
+.an-orb{position:relative;width:206px;height:206px;display:grid;place-items:center}
+.an-orb .tr{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border-radius:50%;border:1px solid var(--vt-sep);box-sizing:border-box}
+.an-orb i{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:var(--vt-shadow);transform:rotate(calc(var(--f)*360deg)) translateX(var(--r)) rotate(calc(var(--f)*-360deg));animation:an-orb var(--t) linear infinite;animation-delay:calc(var(--t)*var(--f)*-1)}
+.an-orb i.inv{animation-direction:reverse}
+.an-orb:hover i{animation-play-state:paused}
+.an-orb i svg{width:16px;height:16px;fill:currentColor}
+.an-orb b{width:54px;height:54px;border-radius:17px;background:var(--vt-ink);color:var(--vt-card);display:grid;place-items:center;font:700 23px var(--vt-round)}
+@keyframes an-orb{from{transform:rotate(0deg) translateX(var(--r)) rotate(0deg)}to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
+
+/* 55 Feixe entre nós */
+.an-feixe{position:relative;width:232px;height:160px}
+.an-feixe>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round}
+.an-feixe .tr{stroke:var(--vt-sep);stroke-width:2}
+.an-feixe .fx{stroke:var(--c);stroke-width:2.5;stroke-dasharray:.3 1.2;stroke-dashoffset:.3;animation:an-feixe 2.6s linear infinite;animation-delay:var(--d)}
+.an-feixe .no{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:13px;background:var(--vt-card);box-shadow:var(--vt-shadow);display:grid;place-items:center;color:var(--c,var(--vt-ink))}
+.an-feixe .no.hub{width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:17px;background:var(--vt-ink);color:var(--vt-card)}
+.an-feixe .no svg{width:20px;height:20px;fill:currentColor}
+@keyframes an-feixe{to{stroke-dashoffset:-1}}
+
+@media (prefers-reduced-motion:reduce){.an-gira .pl i,.an-gira .pl.sai i,.an-circ svg,.an-ondas i,.an-ondas.pulso i,.an-orb i,.an-feixe .fx{animation:none}.an-funde b{transition:none}.an-met i{display:none}.an-feixe .fx{stroke-dashoffset:-.35}}
+
+/* ===== Animações, parte 5: cards 56 a 64 (animacoes-ponteiro.js). Componentes que respondem ao ponteiro: releituras em HTML, CSS e JS puro do React Bits, Magic UI, Aceternity UI, Motion Primitives e Animate UI ===== */
+/* 56 Grade de pixels */
+.an-pix{position:relative;width:100%;max-width:260px;height:168px;border-radius:20px;overflow:hidden;background:var(--vt-card);box-shadow:var(--vt-shadow);display:grid;place-items:center;cursor:pointer}
+.an-pix canvas{position:absolute;inset:0;width:100%;height:100%}
+.an-pix .in{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:transform var(--mola-settle-t) var(--mola-settle)}
+.an-pix:hover .in{transform:scale(1.05)}
+.an-pix .in b{font-family:var(--vt-round);font-size:22px;letter-spacing:-.02em}
+
+/* 57 Faíscas no clique */
+.an-faisca{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.an-faisca b{font-size:16px}
+.an-faisca small{font-size:13px;color:var(--vt-ink2)}
+.an-fa{position:absolute;left:0;top:0;pointer-events:none}
+.an-fa i{position:absolute;left:-1.5px;top:-6px;width:3px;height:12px;border-radius:2px;background:var(--vt-s2);transform:rotate(var(--a)) translateY(-10px);animation:an-faisca var(--duration-slow) var(--ease-smooth-out) forwards}
+@keyframes an-faisca{to{transform:rotate(var(--a)) translateY(-32px) scaleY(0)}}
+
+/* 58 Lente */
+.an-lente{position:relative;width:100%;max-width:232px;border-radius:16px;background:var(--vt-card);box-shadow:var(--vt-shadow);cursor:none;text-align:left}
+.an-lente .ct{padding:14px 16px;display:flex;flex-direction:column;gap:7px;box-sizing:border-box}
+.an-lente b{font-size:13px}
+.an-lente p{margin:0;font-size:9px;line-height:1.5;color:var(--vt-ink2)}
+.an-lente small{font-size:7px;color:var(--vt-ink3)}
+.an-lente .br{display:flex;gap:4px;align-items:flex-end;height:30px}
+.an-lente .br i{flex:1;height:var(--h);border-radius:3px;background:var(--c)}
+.an-lente .lp{position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;overflow:hidden;background:var(--vt-card);box-shadow:0 0 0 2px var(--vt-card),0 0 0 3px var(--vt-sep),0 12px 28px -8px rgba(0,0,0,.35);pointer-events:none;opacity:0;translate:var(--x,0px) var(--y,0px);scale:.6;transition:opacity var(--duration-quick) var(--ease-smooth-out),scale var(--mola-settle-t) var(--mola-settle)}
+.an-lente.on .lp{opacity:1;scale:1}
+.an-lente .lp .ct{position:absolute;left:0;top:0;width:var(--w);transform-origin:0 0;transform:translate(calc(48px - var(--x,0px)*1.9),calc(48px - var(--y,0px)*1.9)) scale(1.9)}
+
+/* 59 Destaque que segue */
+.an-segue{position:relative;display:flex;flex-direction:column;width:204px;padding:6px;border-radius:16px;background:var(--vt-card);box-shadow:var(--vt-shadow);box-sizing:border-box}
+.an-segue .pl{position:absolute;left:6px;right:6px;top:0;height:38px;border-radius:10px;background:var(--vt-fill);opacity:0;transform:translateY(var(--y,6px));transition:transform var(--mola-settle-t) var(--mola-settle),opacity var(--duration-quick) var(--ease-smooth-out)}
+.an-segue.on .pl{opacity:1}
+.an-segue.pula .pl{transition:opacity var(--duration-quick) var(--ease-smooth-out)}
+.an-segue button{all:unset;cursor:pointer;position:relative;height:38px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500;box-sizing:border-box;border-radius:10px}
+.an-segue button span{font-size:12px;color:var(--vt-ink2);font-variant-numeric:tabular-nums}
+.an-segue button:focus-visible{outline:3px solid var(--vt-blue-soft)}
+
+/* 60 Entrada pela borda */
+.an-borda{display:flex;gap:10px}
+.an-borda .t{all:unset;cursor:pointer;position:relative;width:108px;height:136px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;box-shadow:var(--vt-shadow)}
+.an-borda .t>b{position:absolute;left:12px;bottom:12px;font-size:14px}
+.an-borda .ov{position:absolute;inset:0;background:var(--vt-ink);color:var(--vt-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:translate(var(--x,0%),var(--y,-101%));transition:transform var(--mola-soft-t) var(--mola-soft)}
+.an-borda .ov.sem{transition:none}
+.an-borda .ov b{font-size:15px}
+.an-borda .ov small{font-size:12px;opacity:.7}
+.an-borda .t:focus-visible{outline:3px solid var(--vt-blue-soft);outline-offset:3px}
+
+/* 61 Cartões em leque */
+.an-leque{position:relative;width:232px;height:150px}
+.an-leque i{position:absolute;left:50%;top:50%;width:84px;height:110px;margin:-55px 0 0 -42px;border-radius:16px;border:3px solid var(--vt-card);box-shadow:var(--vt-shadow);box-sizing:border-box;display:flex;align-items:flex-end;padding:8px;color:#fff;font-style:normal;font-size:12px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));transform:translateX(calc(var(--x) + var(--e,0px))) rotate(var(--r,var(--r0))) scale(var(--s,1));transition:transform var(--mola-settle-t) var(--mola-settle)}
+.an-leque i.f{--r:0deg;--s:1.12;z-index:1}
+.an-leque.on i{animation:an-leque var(--mola-pop-t) var(--mola-pop) backwards;animation-delay:calc(var(--i)*var(--duration-stagger)*2)}
+@keyframes an-leque{from{transform:translateX(var(--x)) rotate(var(--r0)) scale(0)}}
+
+/* 62 Antes e depois */
+.an-comp{--p:50%;position:relative;width:100%;max-width:240px;height:156px;border-radius:18px;overflow:hidden;box-shadow:var(--vt-shadow);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.an-comp .cm{position:absolute;inset:0;background:var(--vt-card);padding:16px 16px 34px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}
+.an-comp .cm>b{width:46%;height:10px;border-radius:5px;background:var(--vt-ink)}
+.an-comp .br{flex:1;display:flex;align-items:flex-end;gap:6px}
+.an-comp .br i{flex:1;height:var(--h);border-radius:5px 5px 2px 2px;background:var(--c)}
+.an-comp .a{clip-path:inset(0 calc(100% - var(--p)) 0 0);background:var(--vt-bg)}
+.an-comp .a>b,.an-comp .a .br i{background:none;border:1.5px dashed var(--vt-ink3);box-sizing:border-box}
+.an-comp .al{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--vt-card);box-shadow:0 0 0 .5px var(--vt-sep)}
+.an-comp .al b{position:absolute;top:50%;left:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--vt-card);box-shadow:0 0 0 .5px var(--vt-sep),0 2px 8px rgba(0,0,0,.25)}
+.an-comp .rt{position:absolute;bottom:8px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--vt-fill);color:var(--vt-ink2)}
+.an-comp:focus-visible{outline:3px solid var(--vt-blue-soft);outline-offset:3px}
+
+/* 63 Carrossel 3D */
+.an-c3d{position:relative;width:232px;height:160px;perspective:700px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.an-c3d .cd{all:unset;cursor:pointer;position:absolute;left:50%;top:50%;width:104px;height:136px;margin:-68px 0 0 -52px;border-radius:18px;box-sizing:border-box;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;text-align:left;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 14px 30px -14px rgba(0,0,0,.5);transform:translateX(calc(var(--o)*58px)) translateZ(calc(var(--ab)*-90px)) rotateY(calc(var(--o)*-34deg));opacity:calc(1.3 - var(--ab)*.42);overflow:hidden;transition:transform var(--mola-settle-t) var(--mola-settle),opacity var(--duration-fast) var(--ease-smooth-out)}
+.an-c3d .cd b{font-size:13px}
+.an-c3d .cd span{font-size:12px;opacity:.8}
+.an-c3d .cd:focus-visible{outline:3px solid var(--vt-blue-soft);outline-offset:3px}
+
+/* 64 Cursor com etiqueta */
+.an-cur{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;cursor:none}
+.an-cur .al{width:100px;padding:14px 12px;border-radius:16px;background:var(--vt-card);box-shadow:var(--vt-shadow);display:flex;flex-direction:column;gap:2px;text-align:left;box-sizing:border-box;transition:transform var(--mola-settle-t) var(--mola-settle)}
+.an-cur .al.h{transform:scale(1.05)}
+.an-cur .al b{font-size:14px}
+.an-cur .al small{font-size:12px;color:var(--vt-ink2)}
+.an-cur .pt{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.an-cur .pt svg{display:block;width:23px;height:23px;fill:var(--vt-s1);stroke:var(--vt-card);stroke-width:1.5;stroke-linejoin:round}
+.an-cur .pt em{position:absolute;left:15px;top:17px;font-style:normal;font-size:11px;font-weight:600;white-space:nowrap;padding:3px 8px;border-radius:4px 999px 999px 999px;background:var(--vt-s1);color:#fff;transform:translate(var(--lx,0px),var(--ly,0px))}
+
+@media (prefers-reduced-motion:reduce){.an-fa i{display:none}.an-leque.on i{animation:none}.an-borda .ov,.an-segue .pl,.an-c3d .cd,.an-leque i{transition:none}}
 
 /* Transições: trocas de tela e de estado. Prefixo ts-. Reusa .an-grid/.an-card/.an-stage/.an-meta e os tokens --vt-* */
 .ts-col{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -2303,79 +2476,127 @@ const dados={nome:"Dados",ref:"Ryoji Ikeda, test pattern (2008)",
 window.acervoAtos=[toro,harmonia,corrente,desordem,dados];
 })();
 
-/* ---------- Janela de carregamento no estilo de instalador antigo (referência: Poolsuite) ----------
-   Foto: duas, uma por visita, alternando (a última fica em localStorage): o dourado da rotatória de Piraju (SP), onde o Diego
-   nasceu, e a ponte Hercílio Luz, em Florianópolis, onde ele mora. As duas em 1 bit com o pontilhado de Atkinson e pixels
-   dobrados (168 bits mostrados em 336 px), na tela desde o primeiro quadro. O amarelo sobe de baixo para cima conforme o
-   carregamento avança: o peixe vai dourando (pirá-ju: "peixe amarelo" em tupi) e as lâmpadas da ponte vão acendendo.
-   A água cintila em degraus. A janela fica no mínimo MINIMO ms na tela.
-   Ao lado da foto, versos de um poema sobre a cidade (versos e fonte em cada item), com crédito ao autor; o único outro
-   nome na janela é "Diego Hailer", pequeno, no canto inferior direito.
-   Cada item de FOTOS: bits = 168 x 168 bits em base64 (1 = tinta); masc = faixas do que fica amarelo, por linha, em base 36;
-   cheio = pinta a faixa inteira (lâmpadas) em vez de só os pixels de papel (corpo do peixe); agua = linha onde a água começa;
-   topo e pe = linhas entre as quais o amarelo sobe.
-   Barra em blocos e o nome do arquivo da vez.
-   API: window.acervoCarregando.abrir(), .progresso(0..1, texto), .fechar() -> Promise. Prefixo ld- */
+/* ---------- Tela de início no estilo de console dos anos 2000 (navegador de cartão de memória + "aperte Start") ----------
+   Um cartão de memória cinza, com a etiqueta ACERVO, gira num palco verde enquanto os dados carregam. Quando tudo está pronto,
+   a barra dá lugar a "APERTE START" piscando: a tela só sai com um clique, toque, tecla ou botão de controle (Gamepad API).
+   O cartão é desenhado por um rasterizador próprio, em 224 x 168 pixels, sem Three.js (que ainda está chegando nessa hora):
+   caixa de 6 faces, vértices presos à grade de pixels, textura afim, luz por face e cor em 15 bits com pontilhado de Bayer.
+   As texturas são desenhadas em canvas (mesmo desenho do objeto `cartao` do kit de objetos).
+   Em navegador automatizado (navigator.webdriver, caso do scripts/fluidez.cjs) o Start é apertado sozinho.
+   API: window.acervoCarregando.abrir(), .progresso(0..1, texto), .fechar() -> Promise (resolve depois do Start). Prefixo ld- */
 (()=>{
-let el=null,raf=0,mostra=0,alvo=0,t0=0;
-const FOTOS=[
-{nome:"dourado",agua:156,topo:18,pe:158,cheio:false,alt:"Estátua de um dourado saltando, na rotatória de entrada de Piraju",
- versos:["Piraju nasce de um peixe com o ouro","do sol nas escamas filigranadas."],fonte:"José Carlos Brandão, “Piraju”, 2011",
- bits:"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJIEkkmCAAAAAAQCAAAAAgCEkIEEmgRAAAAIACSYgBAARCSAQkAAAAgBIEgBAAAJAJEmAABJEYEAAAhAIACAJRAMAAAEGIRACSIAEBggACACAQQAABBAAAgQAGIIIICSQAAAgIAAABABAAAQAIIAJgiCJBEEAQAAIAAACCAAASAAIiCkgIkkgURgAkJAgAAoQgAGAAEACSggACAAEBAAAkAAAiCAAIAAhAAAQQIAAAQQBAAAAAAACAAAgIgIJAAMAAAAAADAAQEBAAAAgQAADACCQSQAkAAAAAAEJJAQAAAAIGASAAAQkQASAAAAAAADICIABmAIAATAMAIEDECAAAAAAAAAkAAAAIkAQAAAgAgJYJEgAAIAAAgAkAAAAAABASAQgAgIAggEQAIAAAYCQIQAIAAABAAAAEACkEiQAAAAtMDQAAEiBkIIQAhIIAASFSIAAABAABAQAkAgQBBBAIAAAAAEQAJJMkJASEkhAAyJAYAEBCSQBAAJIshCQAACIgQAEwAAIiJIUQQAIAAIiAEQAAQkAJCEgAAAAAAAABALEAgCEyREBJEARAIAAAAgQ+ABBAIAwAARQCSIQAAQAEjISAACHvgAQCAMCAAMTIIjCEIBIgAiAyAAd/4ACAgBEAgAICkAAQiICJSSIAg/3+cAABAEQAASAwAAECAiQEQAAIHg/+UAQEAAiAAEABAkhIQAFQABEAcD//GEEIAGJIAJIAEAIBFZAAAAABwP/+CCAQkgAAQICSRJCRAAAAAAAHgf7uDAhAAAAAAkAJACQAAAAAAQAcB/+8DABAIBBAAEBkaQAAAQAACEwwD//8HiEAAYAAQRAAAAAAAAJLYgDgP89+OgIAEAAAAAAAAAACTJAAAAGAf/fcegiABgBAAAAAACVoAASAgCMF/vvO+ggAAAgAQAADAQAAQCCIAgIP/r7v9iAAiAAAAASYCEAAAIAAAIYv/efv9iEQIhAAQFJEIgkEAAAAMgxf33855kAASAACCRJEAIAQAQACCBjf/t7e+gAJCAAgAAACECSChDbQgTH/26zOdgIJAAAARAACBgAIMIARAGP532vvdgIAAAgAAAAEIJJBAIABCMP7/Nu+5gEACAAgACJJCAAADAAAAY/73t/W+ggAAAAAQJIIAkkyIkCEAw/Z3n5WbgAIAAggAECEkBAAAAAAIj/935vf7AAACAgmkRCQBAAEyAAABn997ts87AAAAAAAAAICASRAAABoDP+Zv2+79BIIAAAAAAIgSAEYAAMLSP7u57b63AAAAAggAZAJAMggACQAGf5uf5ztuEAABAAAAAwAJgkEgCQEk/ObY+e06BKIAAQAAAECAAAACZAxM932vPbz6IQAACAAACAAkETQJACCZ95ZvbkL+GAABAEABAAkBBAAAAIIT9vOza9u8AAIAIEACIABQQgBgABAz27mdmzX0AAACAQAEAAAEgAUAAgRnzc1t3M38AAABAIAES2IAAAAAAABHbfdrZtvoCAIAAgAQAACQCACQABDP8nOad79IAAACAgAQIAEgIEAAAIGe3p+22f54AAABGABAABAAAAQAAAE+26XtvnaQCAAIBABAAAABNgCAABN9PO1rZ5OQCAEAAACAAkgAAAAAAAb553NbWdnwAAAhAAEAEAIIAACAA0T223rd2m5gAAIAQAIAAQDDAECEAEz2dO6m9s9gCAAAAAQALAQQgAARABn5tz2zv/1BSAEFgAQAACBMkwAAADG9u115L77AAAEAABAAAEiCSCSAAGOffsZu27rEAAAAABAABAYwSJCAAPpnTre+2/6ACAQQAEAAAJENJkgAAf75s3GdvzmAABEAAEAAIklBASAJA+2bOV1m//mAAAAgAIAAIEgQAJCAB+zW3e1q/vMABCCAAIAADAAAYIAAD/rczms7ufMAAABACQEAAAAAAgAAH9tvO5rN/bcACIEEAhQEAAAAABAAPeUn57bdZ/cAAAACBAAAAAAAAxIAf7X03M83f+MABACABAAAAAAJJAAA++bdM2nm3+IABAABAAEyASSQAASB9+tzbLae3uIAISRgQmiAJCQAkgAD36s2zpbTt2IABCMSEIIIAIBCAIAHb2zZk9ldp+IABAAQQABECAIQSAsPr1fN/GZl3v4AAABIJSQAIgCBAkAc/9JmbbM2R4QAAAAGIAESAKQEAhQ/nxtzZ37058QABAAgAgAgGABAJCRz3629mW67BwwAAAAABJIIAAkSEEj876+c2zMuThwACkITJASCCAQghEHPb5tmZtnLFbgAEAAEAiBAIkBIJQPzf5lrNM5YPXgQEAQAEiAICBkSSQa9r7WZmzM0ZtkAIAJiAQEgSYAEkk7P/qaX87Wkc/BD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",
- masc:".....................3035.2x37.2v39.2o3a.2l3a.2j3b.2h3b.2f3c.2d3c.2c3d.2a3d.293d.283d.283d.273d.263d.253d.243d.233d.223d.213d.203d.203c.1z3c.1y3c.1y3c.1x3b.1x3b.1w3b.1v3b.1v3a.1u3a.1t3a.1t39.1s39.1r39.1r38.1q38.1p38.1p37.1o37.1n36.1m36.1l36.1k35.1j35.1i35.1h34.1g34.1f34.1e34.1d34.1c33.1b33.1a33.1933.1833.1732.1632.1532.1432.1331.1231.1131.1030.0z30.1130.132z.162z.192z.1c2y.1g2y.1h2x.1h2x.1h2w.1i2v.1i2v.1j2u.1j2u.1j2t.1k2t.1k2s.1l2s.1l2r.1m2r.1m2r.1n2q.1n2q.1o2p.1o2p.1p2p.1p2p.1q2p.1q2o.1r2o.1s2n.1s2m.1t2l.1u2l.1v2m3o3q.1v2m3l3q.1w2n3i3r.1x2n3f3r.1y2n3d3r.1z2o3c3r.1z2o3a3r.212o393q.222p383q.232q363p.242r353p.252s333o.262t323o.272t303n.282u2y3n.2a2v2x3n.2b3p.2c3q.2e3r.2g3t.2h3u.2j3u.2k3t.2o3t.2t3t.2y3t.323t.343t.363t.383s.3a3r.3c3q.3e3p.3g3o.3i3o.3k3n............"},
-{nome:"ponte",agua:139,topo:0,pe:167,cheio:true,alt:"Ponte Hercílio Luz ao entardecer, com as lâmpadas acesas e a cidade ao fundo",
- versos:["Um pedacinho de terra,","perdido no mar!...","Num pedacinho de terra,","beleza sem par..."],fonte:"Zininho, “Rancho de Amor à Ilha”, 1965",
- bits:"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/7//////UEZRRlDHO3//////////////////w279///////v//////5//////////////////////////9v/////////f/3+//////////////7////vz/vf///////////////+2b///48zaDZt/////9pIAAAAAAAAAA///44ebzy5AAAAAAAEkkiJAAABJk///57evd8+AAAAAAW1szMydttss0///9zMmnn7Ns2SSTAQTJTMkkkmmC///8092rp7hDBkkktLEMSTKSSSRK3//79/Xvf9SQYtkkjJpksybbbZZtPD3/zzffXfEUmISSSUaTJMkkklmTDzX+3vP/3mBEkyZZYzGZTJkk0mVbr//+1t27e/ZLSFEZGJlk0zbbLZVM/vf83b27e3EwSxSyRkYWMkSSrJrn7xv/3a2/v3AEIKQysWTJjNlso2qb//v+9u/755zBBIt4jJkpZZMlm2Zq////s7P/+/I/+ShzZpMmUmaZbJmt/9//7J/HmmL//4TkUmTUmyzbJNs1///9//f/77/7f/ntmUzVqalm22bT///////////e2/zpJZsmZmck2zTZ+f/8k223//3d/v7KbLJpGRmbJNst//79/bbcmb93Z7fGkkyZzczZrZttn//9Ztt397v//d/wk0mWZGZGayTTe3t/W223bu6zv3v8bDNkkzM0yO2aX//93bbbbv/e6++/AYRJmpm3Nptunv/9tt97u5t/3v//7/EzaszJZtJmP//+7tms+/7t153b//4ECEJJGTWbv/7+a27vTn++/fd7///8xzs2kyUz2/59mb//d5vzv3/+22//////////399//////f7fvt+///v////////v//////////99//+3bb9////////9v/////e///vv//79/u3bbdtt7v/////+3t/7//7u+9/ft////3//f7b/v///9/7/v/97n/32/7btt+bf3f+3v///f//3+/vf/79/3////f/7/3/7/////v/f//73/vvbd222379++/ff///+7+/////7m/7//f///vvv7/3f////+/7/f7m7vfe237f97e+/f9/+/////7/99////f3/9/2/f//7/vb7v/////v3////v/9tv9//293v7/////////+///+9v/f////9/7d/ff//P//////////z+f2/5/u/fn//337/PX////////93/u+////v8/z/+//////////////73/r2//3+//3///v///////////+/v97/v+9//n///////f/////P7/77///////////f+//v///3//////////////////7f9///////////3/7e+/73329//v+7//7//7v+///vf/3////////+f/7/9///////9/R3//3//3/4//Pf39v////3/////////////39////7///////97///////////////X////v/////6I///////////////fuGAQAEAAABX/pH/JKbGts////////+EZRJISTMHXM3/tu3bmb////////+3Jdrve9r3zWn/2zW7bz////////mAkgAAAAIP/yX/iZak0tC3/3v23/vu/v79/23v/9n/tvrfvv7tr+zt32/OzN7dz/tz8////+/fv/8/f39t5+X3dkZ28rvT8//97b/X99nz23f2fv+3fv72//v1d/v9/vbe/v/f+373t5tmqrrd3dtzc//99//Xv/5k/ms95/tu7t71dnv3W//9//9X99v/v3/vb8+rdnbu9+v0e//92t/f//ybu3z7b/3tm277v7s0W//9//vfvvf/23/t/23n/tzd7Pv1+//97/93/9/9/382zm8+1t71f9712//9+vfX7/kn7nv27/vm3nb923P3X/v9/7/fvv3/m2/9937Pe2y9/v/1X//97/7X/9/Z/35tLm397t7m5ts3W//9u/ffffp7TXOz7+2mvtbdv9v1X//9/t/39/uz+3/e3ntms359/fvdf///9/t3v9+fv+7/d/d//tru3u73+//9/f/f/vbiznu3z23Xbt7787u1H//9v2/fe/mbe3/5vm3ZszbZPbNtn//97/33/9///2zNZ/5u3ezu73/3f//9+7fft357tW///2fvdN5u2223v////v/e//vb339zLnm1tlrbdvd83//9t9t37v7bT2dt7t7du+/Z3ttOPf/9/f////SycnnbcubOzrT3+9v3P///333e/d/739/+3v/3/v7+b37/v//+99/fv/t7/f9m3tl1M27N2e+2///9/ff/77",
- masc:"3334.33353g3h.33353f3i.32353f3i.3335...3c3e.2t2v3c3e.2t2v....2l2n32343m3o.2m2n32353m3o.3234.2y2z..2g2i.2c2d3w3y.2a2b2c2d.2829.2728292b.282a.23252628.2122242533344749.202132354849.2g2h3135.3134.1u1v.1t1w3637.1u1v36373d3f4h4j.36373d3f.3d3f.1m1n3f3h.1y20.1h1i1w1y1z20.1g1h1v1w1y1z.1d1e1h1i1s1t1v1w.1c1e1r1s1t1u.1a1b1d1e1o1q3134.1m1n1p1q3134.15161l1m1n1o3134.14161i1k1m1n3133.111215161f1i1k1l.10121e1g1h1j.1c1d1f1i.0w0y1e1g.0w0x.0r0s15161819.0o0p13143637.0n0p0r0s111315163637.0k0m0z1113143637.0l0m10123637.0f0h.0f0h.0b0c.0709.0709.04050k0l.06070k0l.0001................3032.3033.3033.3032......2c2d2u2w.0v0w13141c1d1k1m1t1v22242b2e2l2n2u2w.06080e0g0m0o0v0x13151c1e1k1m1u1v23242c2d.06080f0g..1819.......30313233.3034.2z33.2z33.3031...........3031.2z32.2z32.2z32.2z31.......0e0f...1315..090b0k0l3032.1j1l1v1x23242a2c2z323n3p4647.2a2c2p2q2z333l3m3t3u48494d4e4g4h4m4n.3032.010206070b0c2z32.191a1p1q1y2028292j2k2y323m3n3v3w44454d4e.1i1j1v1y2c2d2p2q2w384j4k.2x38.1n1o23242x2y2z333436.2324.18192324....3738.2y333638.2y333638.2z3031333538.2y3031333638.2y3031323638.31333638.31323638.2z333638.2z323638.17192y3031323638.17182z3031323638.2y3031323638.18192z3031323638.2z3031323638.17182z323638.2z303638.2z313638.17182z3031323638.17182z313638.30323638.3738.06072z303637.2z313637.30323637"}];
-const N=168,MINIMO=2800,CHAVE="acervo-ld-foto";
-/* Uma foto por visita, alternando; sem localStorage, sorteia */
-function daVez(){let i=Math.random()*FOTOS.length|0;try{const u=localStorage.getItem(CHAVE);if(u!==null)i=(+u+1)%FOTOS.length;localStorage.setItem(CHAVE,i)}catch(e){}return FOTOS[i]||FOTOS[0]}
-/* Limiar de Bayer 8x8 (0 a 63), a mesma lógica da passagem em pixels: serrilha a linha do dourado que sobe */
-const ordem=(x,y)=>{let v=0;for(let b=0;b<3;b++){const xb=x>>b&1,yb=y>>b&1;v=v<<2|(xb^yb)<<1|yb}return v};
-/* Prepara a foto f; pinta(g, q, nivel) desenha na tela com a água no passo q e o amarelo até a fração nivel (0 a 1) */
-function revelar(f,papel,tinta,ouro){
-  const c=document.createElement("canvas");c.width=c.height=1;const g0=c.getContext("2d");
-  const cor=s=>{g0.fillStyle=s;g0.fillRect(0,0,1,1);const d=g0.getImageData(0,0,1,1).data;return(255<<24|d[2]<<16|d[1]<<8|d[0])>>>0};
-  const P=cor(papel),T=cor(tinta),O=cor(ouro),bin=atob(f.bits),base=new Uint32Array(N*N),corpo=new Uint8Array(N*N),lim=new Float32Array(N*N);
-  for(let i=0;i<N*N;i++){base[i]=bin.charCodeAt(i>>3)&128>>(i&7)?T:P;lim[i]=(ordem(i%N&7,(i/N|0)&7)/64-.5)*14}
-  f.masc.split(".").forEach((r,y)=>{for(let k=0;k<r.length;k+=4){const a=parseInt(r.slice(k,k+2),36),b=parseInt(r.slice(k+2,k+4),36);for(let x=a;x<b;x++)corpo[y*N+x]=1}});
-  let im=null,px=null;
-  const pinta=(g,q,nivel)=>{if(!im){im=g.createImageData(N,N);px=new Uint32Array(im.data.buffer)}
-    const linha=nivel>=1?-99:nivel<=0?999:f.pe+7-(f.pe-f.topo+14)*nivel;
-    for(let i=0;i<N*N;i++)px[i]=corpo[i]&&(f.cheio||base[i]===P)&&(i/N|0)+lim[i]>=linha?O:base[i];
-    if(q>=0)for(let y=f.agua;y<N;y++){const d=y&1?q:-q,larg=2+(y-f.agua)%3;for(let x=0;x<N;x++){const i=y*N+x;if(base[i]===P&&!corpo[i]&&(((x+d+y*7)%23)+23)%23<larg)px[i]=T}}
-    g.putImageData(im,0,0)};
-  return{pinta};
+let el=null,raf=0,mostra=0,alvo=0,t0=0,estado=0,apertar=null; /* estado: 0 lendo, 1 esperando o Start, 2 saindo */
+const W=224,H=168,MINIMO=1600,BLOCOS=16;
+const CZ="#b4b7c2",ES="#7d808c",P2="#15151c",PAPEL="#f4f1e6",ROSA="#ff3d9a";
+/* Pontilhado de Bayer 4x4: leva um canal de 8 bits para 5 bits (15 bits de cor, como nos consoles da época) */
+const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const q5=(v,x,y)=>{const q=Math.floor(v*31/255+B4[(y&3)<<2|x&3]/16);return(q>31?31:q<0?0:q)*255/31|0};
+const rgb=(r,g,b,x,y)=>(255<<24|q5(b,x,y)<<16|q5(g,x,y)<<8|q5(r,x,y))>>>0;
+
+/* Textura: desenha num canvas e guarda os pixels */
+function tex(w,h,fn){const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});fn(g,w,h);return{w,h,d:g.getImageData(0,0,w,h).data}}
+const texto=(g,s,x,y,px,peso="900")=>{g.fillStyle=P2;g.font=`${peso} ${px}px 'Arial Black',Impact,sans-serif`;g.textAlign="center";g.fillText(s,x,y)};
+function texturas(){
+  const frente=tex(64,96,(g,w,h)=>{g.fillStyle=CZ;g.fillRect(0,0,w,h);g.fillStyle=ES;g.fillRect(0,0,w,14);g.fillStyle=P2;for(let x=6;x<w-4;x+=7)g.fillRect(x,3,4,8);
+    g.fillStyle=PAPEL;g.fillRect(6,22,w-12,44);g.fillStyle=ROSA;g.fillRect(6,22,w-12,6);texto(g,"ACERVO",w/2,44,13);texto(g,"1373 BLOCOS",w/2,57,8,"bold");
+    g.fillStyle=ES;for(let y=74;y<92;y+=4)g.fillRect(10,y,w-20,2)});
+  const verso=tex(64,96,(g,w,h)=>{g.fillStyle=CZ;g.fillRect(0,0,w,h);g.fillStyle=ES;g.fillRect(0,0,w,14);g.fillRect(8,30,w-16,2);g.fillRect(8,36,w-16,2);
+    g.fillRect(8,76,20,12);g.fillStyle=CZ;g.fillRect(10,78,16,8);g.fillStyle=P2;g.fillRect(48,80,6,6);g.fillStyle=CZ;g.fillRect(50,82,2,2)});
+  const lado=tex(4,4,(g,w,h)=>{g.fillStyle=ES;g.fillRect(0,0,w,h)});
+  const topo=tex(32,4,(g,w,h)=>{g.fillStyle=ES;g.fillRect(0,0,w,h);g.fillStyle=P2;for(let x=3;x<w-2;x+=4)g.fillRect(x,1,2,2)});
+  const base=tex(4,4,(g,w,h)=>{g.fillStyle=ES;g.fillRect(0,0,w,h)});
+  return{frente,verso,lado,topo,base};
 }
+/* Caixa do cartão: cada face tem 4 cantos (em cima à esquerda, em cima à direita, embaixo à direita, embaixo à esquerda,
+   vistos de fora), a normal e a textura */
+function faces(T){const x=.475,y=.71,z=.1;return[
+  {c:[[-x,y,z],[x,y,z],[x,-y,z],[-x,-y,z]],n:[0,0,1],t:T.frente},
+  {c:[[x,y,-z],[-x,y,-z],[-x,-y,-z],[x,-y,-z]],n:[0,0,-1],t:T.verso},
+  {c:[[x,y,z],[x,y,-z],[x,-y,-z],[x,-y,z]],n:[1,0,0],t:T.lado},
+  {c:[[-x,y,-z],[-x,y,z],[-x,-y,z],[-x,-y,-z]],n:[-1,0,0],t:T.lado},
+  {c:[[-x,y,-z],[x,y,-z],[x,y,z],[-x,y,z]],n:[0,1,0],t:T.topo},
+  {c:[[-x,-y,z],[x,-y,z],[x,-y,-z],[-x,-y,-z]],n:[0,-1,0],t:T.base}]}
+
+function palco(g){
+  const im=g.createImageData(W,H),px=new Uint32Array(im.data.buffer),fundo=new Uint32Array(W*H),F=faces(texturas());
+  const CX=W/2,CY=H*.46,FOCO=352,DIST=4.2,LUZ=[.42,.74,.52],SOMBRA=rgb(4,40,12,0,0);
+  /* Fundo: verde que cai para as bordas, com uma grade fina; já sai pontilhado */
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=(x-CX)/(W/2),dy=(y-CY)/(H/2),k=Math.max(0,1-Math.hypot(dx,dy*1.05)/1.28),k2=k*k,
+    linha=(x%14===6||y%14===0)?6+26*k:0;fundo[y*W+x]=rgb(6+84*k2*k+linha*.5,22+226*Math.pow(k,1.25)+linha,8+52*k2+linha*.4,x,y)}
+  const P=[[0,0],[0,0],[0,0],[0,0]];
+  /* Triângulo com textura afim (sem correção de perspectiva, de propósito) */
+  const tri=(x0,y0,u0,v0,x1,y1,u1,v1,x2,y2,u2,v2,t,l)=>{
+    let A=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(!A)return;
+    const xa=Math.max(0,Math.min(x0,x1,x2)),xb=Math.min(W-1,Math.max(x0,x1,x2)),ya=Math.max(0,Math.min(y0,y1,y2)),yb=Math.min(H-1,Math.max(y0,y1,y2)),d=t.d,tw=t.w,th=t.h;
+    for(let y=ya;y<=yb;y++)for(let x=xa;x<=xb;x++){const fx=x+.5,fy=y+.5,
+      w0=((x1-fx)*(y2-fy)-(x2-fx)*(y1-fy))/A,w1=((x2-fx)*(y0-fy)-(x0-fx)*(y2-fy))/A,w2=1-w0-w1;if(w0<0||w1<0||w2<0)continue;
+      const tu=Math.min(tw-1,Math.max(0,(w0*u0+w1*u1+w2*u2)*tw|0)),tv=Math.min(th-1,Math.max(0,(w0*v0+w1*v1+w2*v2)*th|0)),i=(tv*tw+tu)*4;
+      px[y*W+x]=rgb(Math.min(255,d[i]*l),Math.min(255,d[i+1]*l),Math.min(255,d[i+2]*l),x,y)}};
+  /* ang = giro em torno do eixo vertical; sobe e brilho só mexem na saída */
+  return(ang,t,sobe,brilho)=>{
+    px.set(fundo);
+    const ca=Math.cos(ang),sa=Math.sin(ang),INC=-.1,ci=Math.cos(INC),si=Math.sin(INC),VISTA=.3,cv=Math.cos(VISTA),sv=Math.sin(VISTA),
+      alto=Math.sin(t*1.7)*.035+sobe*sobe*2.6,escala=1+sobe*.5;
+    /* inclina o cartão, gira e olha um pouco de cima */
+    const gira=(p,o)=>{const x1=p[0]*ci-p[1]*si,y1=p[0]*si+p[1]*ci,x2=x1*ca+p[2]*sa,z2=-x1*sa+p[2]*ca;o[0]=x2;o[1]=y1*cv-z2*sv;o[2]=y1*sv+z2*cv;return o};
+    /* sombra pontilhada no chão: estreita quando o cartão fica de lado e some conforme ele sobe */
+    const rx=(.475*Math.abs(ca)+.1*Math.abs(sa)+.2)*FOCO/DIST*(1-sobe*.6),ry=7*(1-sobe*.6),sy=Math.round(CY+74);
+    if(rx>2)for(let y=Math.max(0,Math.ceil(sy-ry));y<=Math.min(H-1,sy+ry);y++){const m=rx*Math.sqrt(Math.max(0,1-(y-sy)*(y-sy)/(ry*ry)));
+      for(let x=Math.max(0,Math.ceil(CX-m));x<=Math.min(W-1,CX+m);x++)if((x+y)&1)px[y*W+x]=SOMBRA}
+    const n=[0,0,0],v=[0,0,0];
+    for(const f of F){gira(f.n,n);gira(f.c[0],v);
+      /* só as faces viradas para a câmera (em 0, 0, DIST) */
+      if(n[0]*v[0]+n[1]*(v[1]+alto)+n[2]*(v[2]-DIST)>=0)continue;
+      for(let i=0;i<4;i++){gira(f.c[i],v);const z=DIST-v[2]*escala;P[i][0]=Math.round(CX+v[0]*escala*FOCO/z);P[i][1]=Math.round(CY-(v[1]*escala+alto)*FOCO/z)}
+      const l=.42+.78*Math.max(0,n[0]*LUZ[0]+n[1]*LUZ[1]+n[2]*LUZ[2])+brilho;
+      tri(P[0][0],P[0][1],0,0,P[1][0],P[1][1],1,0,P[2][0],P[2][1],1,1,f.t,l);tri(P[0][0],P[0][1],0,0,P[2][0],P[2][1],1,1,P[3][0],P[3][1],0,1,f.t,l)}
+    g.putImageData(im,0,0)};
+}
+
 function abrir(){
-  if(el)return;const f=daVez();
-  el=document.createElement("div");el.className="ld-fundo";el.setAttribute("role","status");el.setAttribute("aria-live","polite");
-  el.innerHTML=`<div class="ld-janela">
-    <figure class="ld-quadro"><canvas class="ld-foto" width="168" height="168" role="img" aria-label="${f.alt}"></canvas></figure>
-    <div class="ld-info">
-      <div class="ld-titulo"><span>ARCHIVE</span><svg viewBox="0 0 64 30" aria-hidden="true"><g fill="currentColor">${[0,5,10,15,20,25].map((y,i)=>`<rect x="${Math.max(0,32-Math.sqrt(Math.max(0,30*30-(30-y)*(30-y))))}" y="${y+1}" width="${2*Math.sqrt(Math.max(0,30*30-(30-y)*(30-y)))}" height="${2.4+i*.35}"/>`).join("")}</g></svg></div>
-      <blockquote class="ld-poema"><p>${f.versos.join("<br>")}</p><cite>${f.fonte}</cite></blockquote>
-      <div class="ld-status"><span class="ld-txt">Carregando sistemas.json</span><span class="ld-pct">0%</span></div>
-      <div class="ld-barra" aria-hidden="true">${"<i></i>".repeat(34)}</div>
-      <small class="ld-assina">Diego Hailer</small>
-    </div></div>`;
-  document.body.appendChild(el);t0=performance.now();mostra=0;alvo=0;
-  const foto=el.querySelector(".ld-foto").getContext("2d"),blocos=[...el.querySelectorAll(".ld-barra i")],pct=el.querySelector(".ld-pct");
-  const cs=getComputedStyle(el),tinta=cs.getPropertyValue("--ld-tinta").trim()||"#111",papel=cs.getPropertyValue("--ld-papel").trim()||"#fff",ouro=cs.getPropertyValue("--ld-peixe").trim()||"#F5C518";
-  const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,P=revelar(f,papel,tinta,ouro);let agua=null,ouroEm=-1;
-  const passo=agora=>{const t=(agora-t0)/1000;mostra+=(alvo-mostra)*.12;
-    /* A água anda 6 passos por segundo; o dourado sobe com a barra. Só redesenha quando um dos dois muda */
-    const q=calmo?-1:Math.floor(t*6),nivel=calmo?1:Math.round(mostra*200)/200;
-    if(q!==agua||nivel!==ouroEm){agua=q;ouroEm=nivel;P.pinta(foto,q,nivel)}
-    const n=Math.round(mostra*blocos.length);blocos.forEach((b,i)=>b.classList.toggle("on",i<n));pct.textContent=Math.round(mostra*100)+"%";
+  if(el)return;
+  el=document.createElement("div");el.className="ld-fundo";
+  el.innerHTML=`<div class="ld-tela">
+    <div class="ld-topo"><span>Didi's archive &rsaquo; Cartão de memória</span><span>Entrada 1</span></div>
+    <canvas class="ld-palco" width="${W}" height="${H}" role="img" aria-label="Cartão de memória cinza, com a etiqueta ACERVO, girando sobre um fundo verde"></canvas>
+    <p class="ld-aviso">Lendo o cartão de memória</p>
+    <p class="ld-nome">Didi&#39;s Design<br>Systems Archive</p>
+    <div class="ld-vez">
+      <div class="ld-carga"><div class="ld-status" role="status" aria-live="polite"><span class="ld-txt">Carregando sistemas.json</span><span class="ld-pct">0%</span></div>
+        <div class="ld-barra" aria-hidden="true">${"<i></i>".repeat(BLOCOS)}</div></div>
+      <div class="ld-inicio"><button class="ld-start" type="button" tabindex="-1">Aperte Start</button><small class="ld-dica">clique, toque ou aperte qualquer tecla</small></div>
+    </div>
+    <div class="ld-pe"><span>Não retire o cartão de memória nem desligue o console durante o carregamento.</span><span>Diego Hailer</span></div>
+  </div>`;
+  document.body.appendChild(el);t0=performance.now();mostra=0;alvo=0;estado=0;apertar=null;
+  const desenha=palco(el.querySelector(".ld-palco").getContext("2d")),blocos=[...el.querySelectorAll(".ld-barra i")],pct=el.querySelector(".ld-pct");
+  const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;let ang=.55,vel=1.5,sobe=0,ant=t0,feitos=-1;
+  const passo=agora=>{const dt=Math.min(.05,(agora-ant)/1000);ant=agora;mostra+=(alvo-mostra)*.12;
+    /* Depois do Start o cartão gira rápido, sobe e clareia */
+    if(estado===2){vel+=(17-vel)*Math.min(1,dt*7);sobe=Math.min(1,sobe+dt*1.5)}
+    if(!calmo||estado===2)ang+=vel*dt;
+    desenha(ang,calmo?0:agora/1000,sobe,sobe*1.1);
+    const n=Math.round(mostra*BLOCOS);if(n!==feitos){feitos=n;blocos.forEach((b,i)=>b.classList.toggle("on",i<n))}pct.textContent=Math.round(mostra*100)+"%";
+    /* Botão de controle: qualquer um vale como Start */
+    if(estado===1&&apertar&&navigator.getGamepads)for(const c of navigator.getGamepads())if(c&&c.buttons.some(b=>b.pressed)){apertar();break}
     raf=requestAnimationFrame(passo)};
   raf=requestAnimationFrame(passo);
 }
 function progresso(p,txt){if(!el)return;alvo=Math.max(alvo,Math.min(1,p));if(txt)el.querySelector(".ld-txt").textContent=txt}
-/* Fecha só depois de MINIMO ms de janela aberta, para a foto ser vista; o amarelo termina de subir antes de sair */
+/* Mostra "Aperte Start" e espera a pessoa: clique ou toque em qualquer ponto, qualquer tecla (menos Tab e atalhos) ou botão de controle */
+function esperar(e,ok){
+  estado=1;e.classList.add("pronto");e.querySelector(".ld-aviso").textContent="Dados carregados";
+  const botao=e.querySelector(".ld-start");botao.tabIndex=0;try{botao.focus({preventScroll:true})}catch(x){}
+  const vai=ev=>{if(estado!==1)return;
+    if(ev&&ev.type==="keydown"){if(ev.ctrlKey||ev.metaKey||ev.altKey||["Tab","Shift","Control","Alt","Meta","CapsLock"].includes(ev.key))return;ev.preventDefault();ev.stopPropagation()}
+    estado=2;apertar=null;removeEventListener("keydown",vai,true);e.classList.add("foi");
+    setTimeout(()=>{e.classList.add("sai");setTimeout(()=>{cancelAnimationFrame(raf);e.remove();if(el===e)el=null;ok()},420)},620)};
+  apertar=vai;addEventListener("keydown",vai,true);e.addEventListener("pointerdown",vai);botao.addEventListener("click",vai);
+  if(navigator.webdriver)setTimeout(vai,500);
+}
+/* A barra termina de encher (no mínimo MINIMO ms de tela) e só então aparece o Start; a Promise resolve quando a tela sai */
 function fechar(){return new Promise(ok=>{if(!el)return ok();const e=el,falta=Math.max(0,MINIMO-(performance.now()-t0));
-  setTimeout(()=>{if(el!==e)return ok();progresso(1,"Pronto");
-    setTimeout(()=>{e.classList.add("sai");setTimeout(()=>{cancelAnimationFrame(raf);e.remove();if(el===e)el=null;ok()},420)},520)},falta)})}
+  setTimeout(()=>{if(el!==e)return ok();progresso(1,"Pronto");setTimeout(()=>{if(el!==e)return ok();esperar(e,ok)},520)},falta)})}
 window.acervoCarregando={abrir,progresso,fechar};
 })();
 
@@ -4478,6 +4699,202 @@ V.animacoes=(antes=>()=>antes().replace(/\s*<\/div><\/div><\/section>\s*$/,MAIS_
 AFTER.animacoes=(antes=>()=>{antes&&antes();MAIS_AFTER()})(AFTER.animacoes);
 })();
 
+/* ---------- Animações, parte 4 (cards 47 a 55): texto e fundos. Releituras em HTML, CSS e JS puro de componentes do React Bits, Magic UI,
+   Aceternity UI e Motion Primitives (a origem de cada um vai na descrição do card). Mesma forma de animacoes-mais.js: MAIS_V e MAIS_AFTER,
+   e o botão Código lê este arquivo pelos cards com data-fonte. ---------- */
+(function(){
+const card=(id,t,d,stage,again=true)=>`<div class="an-card" id="an-${id}" data-fonte="animacoes-bits"><div class="an-stage">${stage}</div><div class="an-meta"><div><h3>${t}</h3><p>${d}</p></div>${again?`<button class="an-again" data-again="${id}">Repetir</button>`:""}</div></div>`;
+const GIRA=["se move","responde","respira","convida"];
+const FUNDE=["Rascunho","Protótipo","Produto"];
+const PROX="Chegue mais perto";
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ic={bolt:svg(`<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>`),chart:svg(`<rect x="3" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="17" y="3" width="4" height="18" rx="1.5"/>`),
+ user:svg(`<circle cx="12" cy="8" r="4.5"/><path d="M3 21a9 9 0 0 1 18 0z"/>`),sino:svg(`<path d="M12 2a6 6 0 0 0-6 6v4l-2 4h16l-2-4V8a6 6 0 0 0-6-6zM9.5 18a2.5 2.5 0 0 0 5 0z"/>`),check:svg(`<path d="M9.5 17.6 4 12.1l2.1-2.1 3.4 3.4L17.9 5 20 7.1z"/>`)};
+const METEOROS=[[-6,3.2,0],[10,4.6,-1.2],[26,2.8,-2.6],[42,5.2,-.6],[56,3.8,-3.3],[70,4.2,-1.9],[84,3,-.3]];
+const ORBITA=[[50,9,0,"s1","chart",""],[50,9,.5,"s2","sino",""],[88,16,0,"s3","user","inv"],[88,16,.333,"s4","check","inv"],[88,16,.666,"s1","bolt","inv"]];
+const FEIXES=[["M22 26C70 26 70 80 116 80","s1",0],["M22 80H116","s2",-.9],["M22 134C70 134 70 80 116 80","s4",-1.7],["M116 80H210","s3",-1.3]];
+
+const MAIS_V=()=>`
+ ${card("abGira","Texto giratório","A palavra troca sozinha: as letras sobem em cascata e a pílula ajusta a largura com mola. Releitura do Rotating Text (React Bits).",`<div class="an-gira"><span>Design que</span><span class="pl" id="abGira"></span></div>`,false)}
+ ${card("abFunde","Texto que se funde","Uma palavra derrete na outra: desfoque cruzado mais um filtro de limiar, que junta as duas formas. Releitura do Morphing Text (Magic UI).",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="an-funde-f"><feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 255 -140"/></filter></svg><div class="an-funde" id="abFunde"><b class="on">${FUNDE[0]}</b><b></b></div>`,false)}
+ ${card("abProx","Texto por proximidade","Passe o ponteiro: cada letra cresce, sobe e ganha cor conforme a distância. Releitura do Variable Proximity (React Bits).",`<div class="an-prox" id="abProx" role="img" aria-label="${PROX}">${[...PROX].map(c=>`<i aria-hidden="true">${c===" "?"&nbsp;":c}</i>`).join("")}</div>`)}
+ ${card("abCont","Contorno revelado","O texto é só contorno; uma luz segue o ponteiro com mola e acende o traço em degradê. Releitura do Text Hover Effect (Aceternity UI).",`<svg class="an-cont" id="abCont" viewBox="0 0 300 100" role="img" aria-label="Acervo"><defs><linearGradient id="an-cont-g" x1="0" x2="1"><stop offset="0" style="stop-color:var(--vt-s2)"/><stop offset=".5" style="stop-color:var(--vt-s3)"/><stop offset="1" style="stop-color:var(--vt-s1)"/></linearGradient><radialGradient id="an-cont-r" gradientUnits="userSpaceOnUse" cx="150" cy="50" r="85"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="an-cont-m"><rect x="-20" y="-20" width="340" height="140" fill="url(#an-cont-r)"/></mask></defs><text x="150" y="50">ACERVO</text><text class="c" x="150" y="50" mask="url(#an-cont-m)">ACERVO</text></svg>`,false)}
+ ${card("abCirc","Texto circular","A frase gira devagar em volta do botão; no hover, o anel dá um tranco com mola. Releitura do Circular Text (React Bits) e do Spinning Text (Motion Primitives).",`<div class="an-circ"><div class="gi"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="an-circ-p" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs><text><textPath href="#an-circ-p" textLength="470">ACERVO DE DESIGN SYSTEMS · EM MOVIMENTO · </textPath></text></svg></div><b>↗</b></div>`,false)}
+ ${card("abMet","Meteoros","Riscos de luz cruzam o cartão em diagonal, cada um com seu tempo. Só CSS. Releitura do Meteors (Magic UI e Aceternity UI).",`<div class="an-met">${METEOROS.map(([x,t,d])=>`<i style="--x:${x}%;--t:${t}s;--d:${d}s"></i>`).join("")}<div class="in"><span class="vt-eyebrow">Lançamento</span><b>Versão 3.0</b></div></div>`,false)}
+ ${card("abOndas","Ondas concêntricas","Anéis respiram em volta do botão; o clique solta um pulso que atravessa todos. Releitura do Ripple (Magic UI).",`<button class="an-ondas" id="abOndas" aria-label="Emitir pulso">${[0,1,2,3].map(i=>`<i style="--i:${i}"></i>`).join("")}<b>${ic.bolt}</b></button>`)}
+ ${card("abOrb","Órbitas","Ícones giram em duas órbitas, em sentidos opostos, sem tombar. Pare o ponteiro em cima para pausar. Releitura do Orbiting Circles (Magic UI).",`<div class="an-orb"><span class="tr" style="--r:50px"></span><span class="tr" style="--r:88px"></span>${ORBITA.map(([r,t,f,c,k,cl])=>`<i class="${cl}" style="--r:${r}px;--t:${t}s;--f:${f};--c:var(--vt-${c})">${ic[k]}</i>`).join("")}<b>d.</b></div>`,false)}
+ ${card("abFeixe","Feixe entre nós","Um feixe de luz corre pelas linhas das fontes até o centro e dali para a saída: mostra dados em trânsito. Releitura do Animated Beam (Magic UI).",`<div class="an-feixe"><svg viewBox="0 0 232 160" aria-hidden="true">${FEIXES.map(([d])=>`<path class="tr" d="${d}"/>`).join("")}${FEIXES.map(([d,c,t])=>`<path class="fx" pathLength="1" d="${d}" style="--c:var(--vt-${c});--d:${t}s"/>`).join("")}</svg><span class="no" style="left:22px;top:26px;--c:var(--vt-s1)">${ic.chart}</span><span class="no" style="left:22px;top:80px;--c:var(--vt-s2)">${ic.sino}</span><span class="no" style="left:22px;top:134px;--c:var(--vt-s4)">${ic.user}</span><span class="no hub" style="left:116px;top:80px">${ic.bolt}</span><span class="no" style="left:210px;top:80px;--c:var(--vt-s3)">${ic.check}</span></div>`,false)}
+`;
+
+const MAIS_AFTER=()=>{
+  const alive=()=>!!document.getElementById("an-abGira");
+  const later=(f,t)=>setTimeout(()=>{if(alive())f()},t);
+  const fora=el=>!!el.closest(".fora-da-tela");/* fora da tela não anima (classe posta por pausarFora, em rotas.js) */
+
+  /* Texto giratório */
+  const gira=$("#abGira");let giraI=0;
+  const giraPoe=()=>{const w=GIRA[giraI++%GIRA.length],de=gira.offsetWidth;
+    gira.innerHTML=[...w].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join("");gira.setAttribute("aria-label",w);
+    gira.style.width="auto";const para=gira.offsetWidth;if(giraI>1){gira.style.width=de+"px";void gira.offsetWidth}gira.style.width=para+"px"};
+  const giraLoop=()=>later(()=>{if(!fora(gira)){gira.classList.add("sai");later(()=>{gira.classList.remove("sai");giraPoe()},Mola.reduzir()?0:160)}giraLoop()},2300);
+  giraPoe();giraLoop();
+
+  /* Texto que se funde */
+  const funde=$("#abFunde"),fundeB=[...funde.children];let fundeI=0;
+  const fundeLoop=()=>later(()=>{if(!fora(funde)){fundeI++;const entra=fundeB[fundeI%2];entra.textContent=FUNDE[fundeI%FUNDE.length];fundeB.forEach(b=>b.classList.toggle("on",b===entra))}fundeLoop()},2500);
+  fundeLoop();
+
+  /* Texto por proximidade */
+  const prox=$("#abProx"),proxL=[...prox.children],proxPalco=prox.closest(".an-stage");
+  const proxEm=(x,y)=>proxL.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(x-r.left-r.width/2,(y-r.top-r.height/2)*.6);l.style.setProperty("--p",Math.max(0,1-d/70).toFixed(3))});
+  proxPalco.addEventListener("pointermove",e=>proxEm(e.clientX,e.clientY));
+  proxPalco.addEventListener("pointerleave",()=>proxEm(-999,-999));
+  const runProx=()=>{const r=prox.getBoundingClientRect(),t0=performance.now();
+    const f=now=>{if(!alive())return;const p=(now-t0)/1500;if(p>=1)return proxEm(-999,-999);proxEm(r.left-30+(r.width+60)*p,r.top+r.height/2);requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+  /* Contorno revelado */
+  const cont=$("#abCont"),contR=$("#an-cont-r"),contM=[Mola.criar(150,"soft"),Mola.criar(50,"soft")],contPalco=cont.closest(".an-stage");
+  const contA=Mola.animar(contM,()=>{contR.setAttribute("cx",contM[0].x.toFixed(1));contR.setAttribute("cy",contM[1].x.toFixed(1))});
+  const contIr=(x,y)=>{contM[0].alvo=x;contM[1].alvo=y;contA.iniciar()};
+  contPalco.addEventListener("pointermove",e=>{const r=cont.getBoundingClientRect();contIr((e.clientX-r.left)/r.width*300,(e.clientY-r.top)/r.height*100)});
+  contPalco.addEventListener("pointerleave",()=>contIr(150,50));
+
+  /* Ondas concêntricas */
+  const ondas=$("#abOndas");
+  const runOndas=()=>{ondas.classList.remove("pulso");void ondas.offsetWidth;ondas.classList.add("pulso");later(()=>ondas.classList.remove("pulso"),900)};
+  ondas.addEventListener("click",runOndas);
+
+  /* Botões Repetir */
+  document.querySelector(".an-grid").addEventListener("click",e=>{const a=e.target.closest("[data-again]");if(!a)return;const k=a.dataset.again;
+    if(k==="abProx")runProx();if(k==="abOndas")runOndas()});
+};
+
+/* Liga os cards novos à página de Animações */
+V.animacoes=(antes=>()=>antes().replace(/\s*<\/div><\/div><\/section>\s*$/,MAIS_V()+" </div></div></section>"))(V.animacoes);
+AFTER.animacoes=(antes=>()=>{antes&&antes();MAIS_AFTER()})(AFTER.animacoes);
+})();
+
+/* ---------- Animações, parte 5 (cards 56 a 64): componentes que respondem ao ponteiro. Releituras em HTML, CSS e JS puro de componentes do
+   React Bits, Magic UI, Aceternity UI, Motion Primitives e Animate UI (a origem de cada um vai na descrição do card). Mesma forma de
+   animacoes-mais.js: MAIS_V e MAIS_AFTER, e o botão Código lê este arquivo pelos cards com data-fonte. ---------- */
+(function(){
+const card=(id,t,d,stage,again=true)=>`<div class="an-card" id="an-${id}" data-fonte="animacoes-ponteiro"><div class="an-stage">${stage}</div><div class="an-meta"><div><h3>${t}</h3><p>${d}</p></div>${again?`<button class="an-again" data-again="${id}">Repetir</button>`:""}</div></div>`;
+const MENU=[["Visão geral","12"],["Usinas","48"],["Alertas","3"],["Relatórios","27"]];
+const LEQUE=[["Tokens",-57,-10,"s1","s3"],["Ícones",-19,4,"s2","red"],["Padrões",19,-5,"s3","s1"],["Gráficos",57,9,"s4","s1"]];
+const GALERIA=[["Tokens","142 variáveis","s1","s3"],["Ícones","1.204 SVGs","s2","red"],["Componentes","58 prontos","s3","s1"],["Padrões","21 fluxos","s4","s1"],["Gráficos","22 tipos","s1","s4"]];
+const BARRAS=[[38,"s1"],[62,"s2"],[48,"s3"],[84,"s4"],[70,"s1"]];
+const painel=`<b></b><div class="br">${BARRAS.map(([h,c])=>`<i style="--h:${h}%;--c:var(--vt-${c})"></i>`).join("")}</div>`;
+
+const MAIS_V=()=>`
+ ${card("apPix","Grade de pixels","No hover, pixels acendem do centro para as bordas e ficam cintilando; ao sair, apagam de fora para dentro. Releitura do Pixel Card (React Bits).",`<div class="an-pix" id="apPix"><canvas aria-hidden="true"></canvas><div class="in"><span class="vt-eyebrow">Plano</span><b>Estúdio</b></div></div>`)}
+ ${card("apFa","Faíscas no clique","Cada clique solta oito riscos que se afastam e somem: resposta imediata, em qualquer ponto da área. Releitura do Click Spark (React Bits).",`<div class="an-faisca" id="apFa"><b>Clique em qualquer lugar</b><small>cada clique solta faíscas</small></div>`)}
+ ${card("apLente","Lente","Uma lupa segue o ponteiro e amplia o que está embaixo: boa para letra miúda, mapa e detalhe de produto. Releitura do Lens (Aceternity UI e Magic UI).",`<div class="an-lente" id="apLente"><div class="ct"><b>Contrato de manutenção</b><p>Cláusula 4.2: visitas preventivas a cada 90 dias, com relatório em até 5 dias úteis e limpeza dos módulos inclusa.</p><div class="br">${BARRAS.map(([h,c])=>`<i style="--h:${h}%;--c:var(--vt-${c})"></i>`).join("")}</div><small>Letra miúda: reajuste anual pelo IPCA, com aviso de 30 dias.</small></div><div class="lp" aria-hidden="true"></div></div>`)}
+ ${card("apSegue","Destaque que segue","O fundo do item viaja com mola até a linha sob o ponteiro, em vez de piscar de uma para outra. Releitura do Animated Background (Motion Primitives).",`<div class="an-segue" id="apSegue"><i class="pl"></i>${MENU.map(([a,b])=>`<button>${a}<span>${b}</span></button>`).join("")}</div>`)}
+ ${card("apBorda","Entrada pela borda","A camada entra pelo lado por onde o ponteiro chegou e sai pelo lado por onde ele foi embora. Releitura do Direction Aware Hover (Aceternity UI).",`<div class="an-borda" id="apBorda">${[["Relatórios","12 novos","s1","s3"],["Alertas","3 abertos","s2","red"]].map(([a,b,c1,c2])=>`<button class="t" style="--a:var(--vt-${c1});--b:var(--vt-${c2})"><b>${a}</b><span class="ov"><b>Abrir</b><small>${b}</small></span></button>`).join("")}</div>`)}
+ ${card("apLeque","Cartões em leque","Os cartões chegam quicando e ficam em leque; o que recebe o ponteiro endireita e empurra os vizinhos. Releitura do Bounce Cards (React Bits).",`<div class="an-leque on" id="apLeque">${LEQUE.map(([n,x,r,c1,c2],i)=>`<i style="--x:${x}px;--r0:${r}deg;--i:${i};--a:var(--vt-${c1});--b:var(--vt-${c2})">${n}</i>`).join("")}</div>`)}
+ ${card("apComp","Antes e depois","Arraste a alça (ou use as setas) para comparar o rascunho com a tela final. Releitura do Compare (Aceternity UI) e do Image Comparison (Motion Primitives).",`<div class="an-comp" id="apComp" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="cm d">${painel}</div><div class="cm a">${painel}</div><i class="al"><b></b></i><span class="rt" style="left:8px">Antes</span><span class="rt" style="right:8px">Depois</span></div>`)}
+ ${card("apC3d","Carrossel 3D","Os cartões ficam em perspectiva e o escolhido vem para a frente com mola. Clique num cartão, arraste ou use as setas. Releitura do carrossel 3D do ExpoKit e da Circular Gallery (React Bits).",`<div class="an-c3d" id="apC3d" role="group" aria-label="Carrossel 3D">${GALERIA.map(([a,b,c1,c2],i)=>`<button class="cd" style="--o:${i-2};--ab:${Math.abs(i-2)};z-index:${10-Math.abs(i-2)};align-items:${i>2?"flex-end":"flex-start"};--a:var(--vt-${c1});--b:var(--vt-${c2})"><b>${a}</b><span>${b}</span></button>`).join("")}</div>`)}
+ ${card("apCur","Cursor com etiqueta","O cursor vira uma seta com nome, a etiqueta vem atrás com uma mola mais lenta e muda conforme o alvo. Releitura do Cursor (Animate UI e Motion Primitives).",`<div class="an-cur" id="apCur"><div class="al" data-n="Relatório"><b>Relatório</b><small>PDF · 2,4 MB</small></div><div class="al" data-n="Usina"><b>Araucária</b><small>412 kW agora</small></div><span class="pt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l15 7.5-6.5 2-2 6.5z"/></svg><em>Você</em></span></div>`)}
+`;
+
+const MAIS_AFTER=()=>{
+  const alive=()=>!!document.getElementById("an-apPix");
+  const later=(f,t)=>setTimeout(()=>{if(alive())f()},t);
+  const lim=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+  /* Grade de pixels */
+  const pix=$("#apPix"),pixC=pix.querySelector("canvas"),pixG=pixC.getContext("2d");let pixOn=false,pixN=0,pixU=0,pixId=0,pixCor=[],pixW=0,pixH=0;
+  const pixQuadro=now=>{pixId=0;if(!alive())return;const dt=Math.min(.05,(now-pixU)/1000),m=Math.hypot(pixW,pixH)/2;pixU=now;pixN=lim(pixN+(pixOn?2.4:-3.4)*dt,0,1.5);
+    pixG.clearRect(0,0,pixW,pixH);
+    for(let y=4;y<pixH;y+=9)for(let x=4;x<pixW;x+=9){const v=lim((pixN-Math.hypot(x-pixW/2,y-pixH/2)/m)/.3,0,1);if(!v)continue;
+      const k=(x*7+y*13)%10,s=v*(2.4+(Mola.reduzir()?0:1.6*Math.sin(now/260+k)));pixG.globalAlpha=.3+.5*v;pixG.fillStyle=pixCor[k%3];pixG.fillRect(x-s/2,y-s/2,s,s)}
+    if(pixOn||pixN>0)pixId=requestAnimationFrame(pixQuadro)};
+  const pixLiga=v=>{pixOn=v;
+    if(v){const r=pix.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),cs=getComputedStyle(pix);pixW=r.width;pixH=r.height;pixC.width=Math.round(pixW*d);pixC.height=Math.round(pixH*d);pixG.setTransform(d,0,0,d,0,0);
+      pixCor=["--vt-s1","--vt-s3","--vt-ink3"].map(c=>cs.getPropertyValue(c).trim())}
+    if(!pixId){pixU=performance.now();pixId=requestAnimationFrame(pixQuadro)}};
+  pix.addEventListener("pointerenter",()=>pixLiga(true));pix.addEventListener("pointerleave",()=>pixLiga(false));
+  const runPix=()=>{pixLiga(true);later(()=>{if(!pix.matches(":hover"))pixLiga(false)},1600)};
+
+  /* Faíscas no clique */
+  const fa=$("#apFa");
+  const faisca=(x,y)=>{const s=document.createElement("span");s.className="an-fa";s.style.transform=`translate(${x}px,${y}px)`;s.innerHTML=Array.from({length:8},(_,i)=>`<i style="--a:${i*45}deg"></i>`).join("");fa.appendChild(s);setTimeout(()=>s.remove(),600)};
+  fa.addEventListener("pointerdown",e=>{const r=fa.getBoundingClientRect();faisca(e.clientX-r.left,e.clientY-r.top)});
+  const runFa=()=>[[.3,.32],[.7,.5],[.42,.78]].forEach(([a,b],i)=>later(()=>faisca(fa.clientWidth*a,fa.clientHeight*b),i*220));
+
+  /* Lente */
+  const lente=$("#apLente"),lenteL=lente.querySelector(".lp");lenteL.innerHTML=lente.querySelector(".ct").outerHTML;
+  const lenteEm=(x,y)=>{lente.style.setProperty("--w",lente.clientWidth+"px");lente.style.setProperty("--x",x.toFixed(1)+"px");lente.style.setProperty("--y",y.toFixed(1)+"px");lente.classList.add("on")};
+  lente.addEventListener("pointermove",e=>{const r=lente.getBoundingClientRect();lenteEm(e.clientX-r.left,e.clientY-r.top)});
+  lente.addEventListener("pointerleave",()=>lente.classList.remove("on"));
+  const runLente=()=>{const w=lente.clientWidth,h=lente.clientHeight,t0=performance.now();
+    const f=now=>{if(!alive())return;const p=(now-t0)/2400;if(p>=1){if(!lente.matches(":hover"))lente.classList.remove("on");return}lenteEm(w*(.15+.7*p),h*(.5+.3*Math.sin(p*Math.PI*2)));requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+  /* Destaque que segue */
+  const segue=$("#apSegue"),segueB=[...segue.querySelectorAll("button")];
+  const segueEm=b=>{const novo=!segue.classList.contains("on");segue.classList.toggle("pula",novo);segue.style.setProperty("--y",b.offsetTop+"px");if(novo)void segue.offsetWidth;segue.classList.remove("pula");segue.classList.add("on")};
+  segueB.forEach(b=>{b.addEventListener("pointerenter",()=>segueEm(b));b.addEventListener("focus",()=>segueEm(b))});
+  segue.addEventListener("pointerleave",()=>segue.classList.remove("on"));
+  const runSegue=()=>{segueB.forEach((b,i)=>later(()=>segueEm(b),i*380));later(()=>{if(!segue.matches(":hover"))segue.classList.remove("on")},segueB.length*380+500)};
+
+  /* Entrada pela borda */
+  const borda=$("#apBorda"),bordaT=[...borda.querySelectorAll(".t")];
+  const lado=(e,el)=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;return Math.abs(x)>Math.abs(y)?[x<0?-101:101,0]:[0,y<0?-101:101]};
+  const bordaPoe=(t,[x,y],anima)=>{const ov=t.querySelector(".ov");ov.classList.toggle("sem",!anima);ov.style.setProperty("--x",x+"%");ov.style.setProperty("--y",y+"%");if(!anima)void ov.offsetWidth};
+  const bordaIn=(t,d)=>{bordaPoe(t,d,false);bordaPoe(t,[0,0],true)},bordaOut=(t,d)=>bordaPoe(t,d,true);
+  bordaT.forEach(t=>{t.addEventListener("pointerenter",e=>bordaIn(t,lado(e,t)));t.addEventListener("pointerleave",e=>bordaOut(t,lado(e,t)));
+    t.addEventListener("focus",()=>{if(t.matches(":focus-visible"))bordaIn(t,[0,101])});t.addEventListener("blur",()=>{if(!t.matches(":hover"))bordaOut(t,[0,101])})});
+  const runBorda=()=>{const[a,b]=bordaT;bordaIn(a,[-101,0]);later(()=>bordaOut(a,[101,0]),900);later(()=>bordaIn(b,[0,-101]),700);later(()=>bordaOut(b,[0,101]),1700)};
+
+  /* Cartões em leque */
+  const leque=$("#apLeque"),lequeC=[...leque.children];
+  const lequeEm=k=>lequeC.forEach((c,i)=>{c.classList.toggle("f",i===k);c.style.setProperty("--e",k<0||i===k?"0px":(i<k?-20:20)+"px")});
+  lequeC.forEach((c,i)=>{c.addEventListener("pointerenter",()=>lequeEm(i));c.addEventListener("click",()=>lequeEm(i))});
+  leque.addEventListener("pointerleave",()=>lequeEm(-1));
+  const runLeque=()=>{lequeEm(-1);leque.classList.remove("on");void leque.offsetWidth;leque.classList.add("on")};
+
+  /* Antes e depois */
+  const comp=$("#apComp");
+  const compPoe=p=>{p=lim(p,0,100);comp.style.setProperty("--p",p.toFixed(1)+"%");comp.setAttribute("aria-valuenow",Math.round(p));return p};
+  const compM=Mola.criar(50,"soft"),compA=Mola.animar([compM],()=>compPoe(compM.x));
+  const compDe=e=>{const r=comp.getBoundingClientRect();compA.parar();compM.fixar(compPoe((e.clientX-r.left)/r.width*100))};
+  comp.addEventListener("pointerdown",e=>{comp.setPointerCapture(e.pointerId);compDe(e)});
+  comp.addEventListener("pointermove",e=>{if(comp.hasPointerCapture(e.pointerId))compDe(e)});
+  comp.addEventListener("keydown",e=>{const d={ArrowLeft:-5,ArrowRight:5}[e.key];if(d){e.preventDefault();compM.alvo=lim(compM.alvo+d,0,100);compA.iniciar()}});
+  const runComp=()=>[18,84,50].forEach((v,i)=>later(()=>{compM.alvo=v;compA.iniciar()},i*650));
+
+  /* Carrossel 3D */
+  const c3=$("#apC3d"),c3C=[...c3.children];let c3I=2,c3X=0,c3Arr=false;
+  const c3Ir=i=>{c3I=lim(i,0,c3C.length-1);c3C.forEach((c,k)=>{c.style.setProperty("--o",k-c3I);c.style.setProperty("--ab",Math.abs(k-c3I));c.style.zIndex=10-Math.abs(k-c3I);c.style.alignItems=k>c3I?"flex-end":"flex-start";c.tabIndex=k===c3I?0:-1})};
+  c3.addEventListener("pointerdown",e=>{c3X=e.clientX;c3Arr=false});
+  c3.addEventListener("pointerup",e=>{const d=e.clientX-c3X;if(Math.abs(d)>24){c3Arr=true;c3Ir(c3I-Math.sign(d)*(Math.abs(d)>90?2:1))}});
+  c3C.forEach((c,k)=>c.addEventListener("click",()=>{if(!c3Arr)c3Ir(k);c3Arr=false}));
+  c3.addEventListener("keydown",e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();c3Ir(c3I+d);c3C[c3I].focus({preventScroll:true})}});
+  c3Ir(2);
+  const runC3=()=>[0,1,2,3,4,2].forEach((v,i)=>later(()=>c3Ir(v),i*420));
+
+  /* Cursor com etiqueta */
+  const cur=$("#apCur"),curP=cur.querySelector(".pt"),curE=curP.querySelector("em"),curAl=[...cur.querySelectorAll(".al")];
+  const curM=[Mola.criar(34,"lead"),Mola.criar(34,"lead"),Mola.criar(34,"trail"),Mola.criar(34,"trail")];
+  const curA=Mola.animar(curM,()=>{const[x,y,a,b]=curM.map(m=>m.x);curP.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;curE.style.setProperty("--lx",(a-x).toFixed(1)+"px");curE.style.setProperty("--ly",(b-y).toFixed(1)+"px")});
+  const curIr=(x,y)=>{curM.forEach((m,i)=>m.alvo=i%2?y:x);curA.iniciar();const r=cur.getBoundingClientRect();let nome="Você";
+    curAl.forEach(a=>{const q=a.getBoundingClientRect(),h=x>q.left-r.left&&x<q.right-r.left&&y>q.top-r.top&&y<q.bottom-r.top;a.classList.toggle("h",h);if(h)nome=a.dataset.n});curE.textContent=nome};
+  cur.addEventListener("pointermove",e=>{const r=cur.getBoundingClientRect();curIr(e.clientX-r.left,e.clientY-r.top)});
+  cur.addEventListener("pointerleave",()=>curIr(34,34));
+  const runCur=()=>{const w=cur.clientWidth,h=cur.clientHeight;[[.3,.5],[.72,.52],[.5,.86],[.14,.18]].forEach(([a,b],i)=>later(()=>curIr(w*a,h*b),i*650))};
+  curIr(34,34);
+
+  /* Botões Repetir */
+  document.querySelector(".an-grid").addEventListener("click",e=>{const a=e.target.closest("[data-again]");if(!a)return;const k=a.dataset.again;
+    if(k==="apPix")runPix();if(k==="apFa")runFa();if(k==="apLente")runLente();if(k==="apSegue")runSegue();if(k==="apBorda")runBorda();
+    if(k==="apLeque")runLeque();if(k==="apComp")runComp();if(k==="apC3d")runC3();if(k==="apCur")runCur()});
+};
+
+/* Liga os cards novos à página de Animações */
+V.animacoes=(antes=>()=>antes().replace(/\s*<\/div><\/div><\/section>\s*$/,MAIS_V()+" </div></div></section>"))(V.animacoes);
+AFTER.animacoes=(antes=>()=>{antes&&antes();MAIS_AFTER()})(AFTER.animacoes);
+})();
+
 /* ---------- Transições: 12 trocas de tela e de estado (padrões do Material e do iOS, com os tokens de movimento) ---------- */
 (function(){
 const U=[["Araucária","412 kW","s1"],["Toledo","241 kW","s2"],["Cascavel","298 kW","s3"],["Maringá","355 kW","s4"]];
@@ -6269,4 +6686,4 @@ addEventListener("keydown",e=>{
 
 </script>
 
-<!--acervo:4f336cc211e39a3f 2026-12-20T15:58:28.509Z-->
+<!--acervo:d9c8c8a7d738b53a 2026-12-20T16:00:48.103Z-->
