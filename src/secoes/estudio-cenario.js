@@ -14,13 +14,9 @@ K=>{const{T,add,semAresta}=K;
     fragmentShader:`precision highp float;varying vec3 vN,vV;varying float vY;uniform vec3 cor;void main(){float f=pow(abs(dot(normalize(vN),normalize(vV))),2.4);gl_FragColor=vec4(cor,f*vY*vY*.22);}`});
   K.lampadas.slice(0,2).forEach(([x,z])=>{const c=add(new T.CylinderGeometry(.14,1.6,5.5,40,1,true),m,x,2.83,z);c.castShadow=c.receiveShadow=false;c.layers.set(2);semAresta.add(c)})},
 
-/* Tapete com borda creme e grade de pontos amarelos, entre a arquibancada e a poltrona */
-K=>{const{T,M,add}=K;
-  const tx=pintar(T,512,360,(g,w,h)=>{g.fillStyle="#1d1f2b";g.fillRect(0,0,w,h);
-    for(let i=0;i<5000;i++){const v=Math.random()<.5?0:255;g.fillStyle=`rgba(${v},${v},${v},.04)`;g.fillRect(Math.random()*w,Math.random()*h,2,2)}
-    g.strokeStyle="#e9e2d0";g.lineWidth=6;g.strokeRect(18,18,w-36,h-36);g.lineWidth=2;g.strokeRect(32,32,w-64,h-64);
-    g.fillStyle="#F5C518";for(let y=58;y<h-48;y+=24)for(let x=58;x<w-48;x+=24)g.fillRect(x,y,4,4)});
-  const m=M("#8a8a8a",{r:1});m.map=tx;const t=add(new T.PlaneGeometry(4.4,3.1),m,-.5,.012,1.75);t.rotation.x=-Math.PI/2;t.rotation.z=.06;t.castShadow=false},
+/* Tapete persa claro (foto de 256 px gerada no Magnific, em estudio-ps2.js), entre a arquibancada e o poste */
+K=>{const{T,add}=K,m=new T.MeshLambertMaterial({map:acervoPS2.textura(T,"tapete"),color:"#d8d0c4"});
+  const t=add(new T.PlaneGeometry(4.4,3.1),m,-.5,.012,1.75);t.rotation.x=-Math.PI/2;t.rotation.z=.06;t.castShadow=false},
 
 /* Cartazes na parede do mezanino: espécime de tipo, paleta com as cores dos sistemas e grade de 8 pt */
 K=>{const{T,M,add,caixa,mat,semAresta}=K;const cores=(typeof SYS!=="undefined"?SYS:[]).map(s=>s.cor).filter(Boolean);

@@ -14,8 +14,9 @@ K=>{const g=K.alvo(K.grupo(-5.75,0,-4.5),"Diretórios","Fichários: guias, token
 K=>{const g=K.alvo(K.grupo(.15,0,-1.75),"Componentes","Bancada: padrões de componente","#componentes");g.rotation.y=-.12;
   K.obj("bancada",0,0,0,0,1,g)},
 
-/* Animações: bola que quica com achatamento e esticamento (os princípios da animação); a base do grupo fica no chão */
-K=>{const{T,add,grupo,alvo}=K,g=alvo(grupo(.95,0,1.55),"Animações","Bola quicando: molas e princípios","#animacoes");
+/* Animações: bola que quica com achatamento e esticamento (os princípios da animação); a base do grupo fica no chão.
+   Fica no tapete, à esquerda da linha entre a câmera e a bancada, para não cobrir a bancada de Componentes */
+K=>{const{T,add,grupo,alvo}=K,g=alvo(grupo(.55,0,2.4),"Animações","Bola quicando: molas e princípios","#animacoes");
   const E=1.5,bola=K.vivo(K.obj("bola",0,0,0,0,E,g));K.bola=bola;bola.traverse(o=>{o.castShadow=false});
   /* Área de clique fixa e invisível em volta do caminho da bola: dá para clicar mesmo com ela no ar */
   const area=K.caixa(.9,1.9,.9,new T.MeshBasicMaterial({visible:false}),0,.95,0,g);area.castShadow=area.receiveShadow=false;

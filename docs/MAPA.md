@@ -375,11 +375,10 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-3d.js:133` Movimento reduzido: um quadro parado
 - `src/secoes/estudio-3d.js:144` função parar()
 
-## src/secoes/estudio-cenario.js (68 linhas)
+## src/secoes/estudio-cenario.js (64 linhas)
 
-- `src/secoes/estudio-cenario.js:17` Tapete com borda creme e grade de pontos amarelos, entre a arquibancada e a poltrona
-- `src/secoes/estudio-cenario.js:35` Plantas: vaso claro e folhas largas em hastes inclinadas (embaixo da escada e no mezanino)
-- `src/secoes/estudio-cenario.js:54` Mezanino: fita de LED na borda (acende o que está embaixo) e mesa com monitor
+- `src/secoes/estudio-cenario.js:31` Plantas: vaso claro e folhas largas em hastes inclinadas (embaixo da escada e no mezanino)
+- `src/secoes/estudio-cenario.js:50` Mezanino: fita de LED na borda (acende o que está embaixo) e mesa com monitor
 
 ## src/secoes/estudio-gente.js (199 linhas)
 
@@ -419,7 +418,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-modelos.js:177` função anima()
 - `src/secoes/estudio-modelos.js:187` função desenharAto()
 
-## src/secoes/estudio-moveis.js (31 linhas)
+## src/secoes/estudio-moveis.js (32 linhas)
 
 - `src/secoes/estudio-moveis.js:9` Diretórios: três fichários de aço lado a lado
 
@@ -455,12 +454,13 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-pos.js:38` função criar()
 - `src/secoes/estudio-pos.js:52` W×H: a cena em baixa resolução; Wf×Hf: o quadro final, na resolução da tela
 
-## src/secoes/estudio-ps2.js (68 linhas)
+## src/secoes/estudio-ps2.js (70 linhas)
 
 - `src/secoes/estudio-ps2.js:8` constante TEX
-- `src/secoes/estudio-ps2.js:22` função kit()
-- `src/secoes/estudio-ps2.js:37` função vestir()
-- `src/secoes/estudio-ps2.js:51` função objetos()
+- `src/secoes/estudio-ps2.js:23` função kit()
+- `src/secoes/estudio-ps2.js:37` textura(): uma das fotos embutidas acima, pronta para repetir
+- `src/secoes/estudio-ps2.js:40` função vestir()
+- `src/secoes/estudio-ps2.js:53` função objetos()
 
 ## src/secoes/estudio.css (110 linhas)
 
