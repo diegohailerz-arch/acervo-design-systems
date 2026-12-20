@@ -1,6 +1,7 @@
 /* ---------- Tela de início no estilo de console dos anos 2000 (navegador de cartão de memória + "aperte Start") ----------
    Um cartão de memória cinza, com a etiqueta ACERVO, gira num palco verde enquanto os dados carregam. Quando tudo está pronto,
-   a barra dá lugar a "APERTE START" piscando: a tela só sai com um clique, toque, tecla ou botão de controle (Gamepad API).
+   a barra dá lugar a "APERTE START" piscando: a tela só sai com um clique, toque, tecla ou botão de controle (Gamepad API);
+   na saída o cartão sobe girando e o fundo se desfaz em blocos, do centro para as bordas, mostrando o estúdio.
    O cartão é desenhado por um rasterizador próprio, em 224 x 168 pixels, sem Three.js (que ainda está chegando nessa hora):
    caixa de 6 faces, vértices presos à grade de pixels, textura afim, luz por face e cor em 15 bits com pontilhado de Bayer.
    As texturas são desenhadas em canvas (mesmo desenho do objeto `cartao` do kit de objetos).
@@ -105,6 +106,26 @@ function abrir(){
   raf=requestAnimationFrame(passo);
 }
 function progresso(p,txt){if(!el)return;alvo=Math.max(alvo,Math.min(1,p));if(txt)el.querySelector(".ld-txt").textContent=txt}
+/* Saída: o azul da tela se desfaz em blocos, do centro (onde o cartão estava) para as bordas, na ordem de Bayer, com uma
+   borda amarela na frente; o estúdio aparece por trás. A Promise resolve no meio do caminho, para o título da página inicial
+   começar a entrar enquanto os últimos blocos somem. */
+const ordem=(x,y)=>{let v=0;for(let b=0;b<3;b++){const xb=x>>b&1,yb=y>>b&1;v=v<<2|(xb^yb)<<1|yb}return v};
+function dissolver(e,ok){
+  const fim=()=>{cancelAnimationFrame(raf);e.remove();if(el===e)el=null};
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){fim();return ok()}
+  const CEL=innerWidth<700?16:24,cols=Math.ceil(innerWidth/CEL),lin=Math.ceil(innerHeight/CEL),DUR=680,BORDA=.035;
+  const cs=getComputedStyle(e),noite=cs.getPropertyValue("--ld-noite").trim()||"#04051a",ouro=cs.getPropertyValue("--ld-ouro").trim()||"#ffd21a";
+  const c=document.createElement("canvas");c.className="ld-po";c.width=cols;c.height=lin;c.style.width=cols*CEL+"px";c.style.height=lin*CEL+"px";
+  const g=c.getContext("2d"),lim=new Float32Array(cols*lin),raio=Math.hypot(cols,lin)/2;
+  for(let y=0;y<lin;y++)for(let x=0;x<cols;x++)lim[y*cols+x]=Math.hypot(x+.5-cols/2,y+.5-lin/2)/raio*.68+ordem(x&7,y&7)/64*.32;
+  g.fillStyle=noite;g.fillRect(0,0,cols,lin);e.insertBefore(c,e.firstChild);e.classList.add("sai");
+  const ini=performance.now();let avisou=false;
+  const quadro=agora=>{const p=(agora-ini)/DUR*(1+BORDA);g.clearRect(0,0,cols,lin);
+    for(let y=0;y<lin;y++)for(let x=0;x<cols;x++){const l=lim[y*cols+x];if(l>p){g.fillStyle=l<p+BORDA?ouro:noite;g.fillRect(x,y,1,1)}}
+    if(!avisou&&p>=.4){avisou=true;ok()}
+    if(p<1+BORDA)requestAnimationFrame(quadro);else{fim();if(!avisou)ok()}};
+  requestAnimationFrame(quadro);
+}
 /* Mostra "Aperte Start" e espera a pessoa: clique ou toque em qualquer ponto, qualquer tecla (menos Tab e atalhos) ou botão de controle */
 function esperar(e,ok){
   estado=1;e.classList.add("pronto");e.querySelector(".ld-aviso").textContent="Dados carregados";
@@ -112,7 +133,7 @@ function esperar(e,ok){
   const vai=ev=>{if(estado!==1)return;
     if(ev&&ev.type==="keydown"){if(ev.ctrlKey||ev.metaKey||ev.altKey||["Tab","Shift","Control","Alt","Meta","CapsLock"].includes(ev.key))return;ev.preventDefault();ev.stopPropagation()}
     estado=2;apertar=null;removeEventListener("keydown",vai,true);e.classList.add("foi");
-    setTimeout(()=>{e.classList.add("sai");setTimeout(()=>{cancelAnimationFrame(raf);e.remove();if(el===e)el=null;ok()},420)},620)};
+    setTimeout(()=>dissolver(e,ok),480)};
   apertar=vai;addEventListener("keydown",vai,true);e.addEventListener("pointerdown",vai);botao.addEventListener("click",vai);
   if(navigator.webdriver)setTimeout(vai,500);
 }

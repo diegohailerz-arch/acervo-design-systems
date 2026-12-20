@@ -292,33 +292,34 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/campo-atos.js:24` Grade própria de 8 px dentro da caixa de cada toro, mais fina que a do campo
 - `src/secoes/campo-atos.js:41` Os pontos ficam fora da grade (livres) e deixam um rastro curto dos últimos quadros
 
-## src/secoes/carregando.css (42 linhas)
+## src/secoes/carregando.css (46 linhas)
 
 - `src/secoes/carregando.css:14` barra e Start ocupam o mesmo lugar: a troca não mexe no resto da tela
 - `src/secoes/carregando.css:29` Start apertado: fica aceso em amarelo, sem piscar
-- `src/secoes/carregando.css:38` telas grandes: pixels triplicados
+- `src/secoes/carregando.css:42` telas grandes: pixels triplicados
 
-## src/secoes/carregando.js (124 linhas)
+## src/secoes/carregando.js (145 linhas)
 
-- `src/secoes/carregando.js:12` constante CZ
-- `src/secoes/carregando.js:14` constante B4
-- `src/secoes/carregando.js:18` Textura: desenha num canvas e guarda os pixels
-- `src/secoes/carregando.js:19` função tex()
-- `src/secoes/carregando.js:21` função texturas()
-- `src/secoes/carregando.js:34` função faces()
-- `src/secoes/carregando.js:42` função palco()
-- `src/secoes/carregando.js:45` Fundo: verde que cai para as bordas, com uma grade fina; já sai pontilhado
-- `src/secoes/carregando.js:49` Triângulo com textura afim (sem correção de perspectiva, de propósito)
-- `src/secoes/carregando.js:57` ang = giro em torno do eixo vertical; sobe e brilho só mexem na saída
-- `src/secoes/carregando.js:62` inclina o cartão, gira e olha um pouco de cima
-- `src/secoes/carregando.js:64` sombra pontilhada no chão: estreita quando o cartão fica de lado e some conforme ele sobe
-- `src/secoes/carregando.js:70` só as faces viradas para a câmera (em 0, 0, DIST)
-- `src/secoes/carregando.js:78` função abrir()
-- `src/secoes/carregando.js:97` Depois do Start o cartão gira rápido, sobe e clareia
-- `src/secoes/carregando.js:102` Botão de controle: qualquer um vale como Start
-- `src/secoes/carregando.js:107` função progresso()
-- `src/secoes/carregando.js:109` função esperar()
-- `src/secoes/carregando.js:120` função fechar()
+- `src/secoes/carregando.js:13` constante CZ
+- `src/secoes/carregando.js:15` constante B4
+- `src/secoes/carregando.js:19` Textura: desenha num canvas e guarda os pixels
+- `src/secoes/carregando.js:20` função tex()
+- `src/secoes/carregando.js:22` função texturas()
+- `src/secoes/carregando.js:35` função faces()
+- `src/secoes/carregando.js:43` função palco()
+- `src/secoes/carregando.js:46` Fundo: verde que cai para as bordas, com uma grade fina; já sai pontilhado
+- `src/secoes/carregando.js:50` Triângulo com textura afim (sem correção de perspectiva, de propósito)
+- `src/secoes/carregando.js:58` ang = giro em torno do eixo vertical; sobe e brilho só mexem na saída
+- `src/secoes/carregando.js:63` inclina o cartão, gira e olha um pouco de cima
+- `src/secoes/carregando.js:65` sombra pontilhada no chão: estreita quando o cartão fica de lado e some conforme ele sobe
+- `src/secoes/carregando.js:71` só as faces viradas para a câmera (em 0, 0, DIST)
+- `src/secoes/carregando.js:79` função abrir()
+- `src/secoes/carregando.js:98` Depois do Start o cartão gira rápido, sobe e clareia
+- `src/secoes/carregando.js:103` Botão de controle: qualquer um vale como Start
+- `src/secoes/carregando.js:108` função progresso()
+- `src/secoes/carregando.js:113` função dissolver()
+- `src/secoes/carregando.js:130` função esperar()
+- `src/secoes/carregando.js:141` função fechar()
 
 ## src/secoes/codigo.css (14 linhas)
 

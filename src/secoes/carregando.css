@@ -31,11 +31,15 @@
 .ld-fundo.foi .ld-dica{visibility:hidden}
 .ld-pe{margin-top:22px;padding-top:10px;border-top:1px solid var(--ld-linha);text-transform:none;letter-spacing:0;line-height:1.35}
 .ld-pe span:last-child{flex:none;align-self:flex-end;color:var(--ld-texto)}
-.ld-fundo.sai{animation:ld-some var(--duration-slow) var(--ease-smooth-out) forwards}
+/* saída: o fundo vira um canvas de blocos que somem (dissolver() em carregando.js) e o conteúdo apaga em degraus */
+.ld-po{position:fixed;left:0;top:0;image-rendering:pixelated;pointer-events:none}
+.ld-fundo.sai{background:transparent;cursor:default}
+.ld-fundo.sai::after{display:none}
+.ld-fundo.sai .ld-tela{animation:ld-some var(--duration-fast) steps(4) forwards}
 @keyframes ld-entra{from{opacity:0}}
 @keyframes ld-some{to{opacity:0}}
 @keyframes ld-pisca{0%{opacity:1}55%{opacity:0}}
 /* telas grandes: pixels triplicados */
 @media (min-width:1100px) and (min-height:860px){.ld-tela{width:672px}.ld-aviso{font-size:14px}.ld-nome{font-size:46px}.ld-topo,.ld-pe{font-size:11px}}
 @media (max-height:620px){.ld-tela{width:min(340px,100%)}.ld-aviso{margin-top:12px}.ld-vez{margin-top:12px}.ld-pe{margin-top:12px}}
-@media (prefers-reduced-motion:reduce){.ld-tela,.ld-fundo.sai,.ld-start{animation:none}}
+@media (prefers-reduced-motion:reduce){.ld-tela,.ld-fundo.sai .ld-tela,.ld-start{animation:none}}
