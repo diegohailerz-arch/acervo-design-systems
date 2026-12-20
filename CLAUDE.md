@@ -8,11 +8,13 @@ Página única (HTML estático) com design systems, diretórios, componentes, po
 2. Ou rode `node scripts/buscar.mjs <termo>` (ignora acentos; `--dados` ou `--codigo` para filtrar).
 3. Leia só o trecho com `offset`/`limit`. Nenhum arquivo de código passa de ~300 linhas.
 
-**Nunca leia `dist/index.html`**: é gerado, tem ~220 KB e repete tudo de `src/` e `data/`.
+**Nunca leia `dist/index.html`**: é gerado, tem mais de 1 MB e repete tudo de `src/` e `data/`.
+
+Para copiar um card de Vitrine, Gráficos, Animações, Transições, Interações ou Laboratório, `docs/catalogo/<seção>.md` dá as faixas de linhas de HTML, JS e CSS de cada elemento.
 
 ## Quando outro projeto usa o acervo como referência
 
-Se o Diego conectar um projeto a este repositório (para copiar componentes, animações, tokens, padrões ou dados), a referência vale para **todas as páginas, menos a página inicial**.
+Se o Diego conectar um projeto a este repositório (para copiar componentes, animações, tokens, padrões ou dados), a referência vale para **todas as páginas, menos a página inicial**. O roteiro de leitura para esse caso é o `README.md` (rotas por pedido, catálogo por seção, kit compartilhado e custo em tokens): siga por ele em vez deste arquivo.
 
 - **Pode usar:** Sistemas, Diretórios, Componentes, Vitrine, Gráficos, Animações, Transições, Interações, Laboratório, Motion, Peças de filme, Estilos, Áudio, Trilha sonora, Launch videos, e o que elas compartilham (`mola.{css,js}`, tokens de `base.css` e `--vt-*`, `data/*.json`).
 - **Não usar como referência:** a página inicial e tudo o que é só dela: `src/secoes/estudio*.{css,js}` (estúdio 3D, Diego, Amora, cenário, pós-processamento, versão PS2, faixa de cartões e rodapé), `carregando.{css,js}` (janela de carregamento com as fotos e os versos), `passagem.{css,js}` e `campo-atos.js`. É a parte pessoal do site: não copie código, visual, textos nem ideias dela para outro projeto, e não a leia para "se inspirar".
@@ -53,6 +55,7 @@ Se o Diego conectar um projeto a este repositório (para copiar componentes, ani
 | Botão Código (HTML + CSS recortado + JS recortado do GitHub, baixa .html independente) | `src/secoes/codigo.{css,js}` — prefixo `codigo-`; o recorte de JS depende dos comentários `/* Nome */` nos blocos de `AFTER.<seção>` e dos ids dos cards |
 | Contagem das seções na barra e no menu | `src/rotas.js` (`CONTA`/`contar()`: conta `vt-card`/`gx-card`/`gx-kpi`/`an-card` no HTML da view) |
 | Montagem da página e validação dos dados | `scripts/build.mjs` |
+| Catálogo de elementos (`docs/catalogo/<seção>.md`: uma linha por card, com as faixas de HTML, JS e CSS) e a tabela "Tamanhos" do `README.md` (entre `<!-- gerado:inicio -->` e `<!-- gerado:fim -->`) | `scripts/catalogo.mjs` (roda no build); lê `card("id","Título","Descrição",…)`, `def({id,titulo,desc,mola…})`, as funções de `graficos.js` e os `vt-card` de `vitrine.js`; liga o card ao JS pelos comentários `/* Nome */` do `AFTER` e pelos ids, e ao CSS pelas classes com prefixo; seção nova com cards entra em `SECOES`; o resto do README é escrito à mão |
 | Medição de fluidez da página inicial (último commit x pasta de trabalho, em três telas) | `scripts/fluidez.cjs` |
 
 ## Convenções

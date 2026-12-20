@@ -8,6 +8,7 @@
     "build": "node scripts/build.mjs",
     "check-links": "node scripts/check-links.mjs",
     "mapa": "node scripts/mapa.mjs",
+    "catalogo": "node scripts/catalogo.mjs",
     "buscar": "node scripts/buscar.mjs"
   },
   "engines": {

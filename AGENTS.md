@@ -1,4 +1,6 @@
 # Instruções para agentes de IA
 
-Leia `CLAUDE.md` (mapa de onde fica cada coisa, convenções e fluxo) e `docs/MAPA.md` (índice com arquivo:linha).
-Não leia `dist/index.html`: é gerado. Para achar algo: `node scripts/buscar.mjs <termo>`.
+- **Consultando o acervo a partir de outro projeto** (copiar um componente, animação, token ou dado): leia só o `README.md`. Ele leva ao catálogo da seção (`docs/catalogo/<seção>.md`) e às faixas de linhas exatas.
+- **Editando este repositório**: leia `CLAUDE.md` (onde fica cada coisa, convenções e fluxo).
+- Nunca leia `dist/index.html` (gerado) nem os arquivos de `data/` inteiros. Para achar algo: `node scripts/buscar.mjs <termo>` ou Grep em `docs/MAPA.md`.
+- A página inicial (`src/secoes/estudio*`, `carregando.*`, `passagem.*`, `campo-atos.js`) não serve de referência para outro projeto.

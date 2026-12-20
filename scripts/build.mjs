@@ -63,3 +63,4 @@ writeFileSync(join(root, "dist", "index.html"), out.replaceAll("__ATUALIZADO_ISO
 `);
 console.log(`dist/index.html · ${data.sistemas.length} sistemas · ${data.diretorios.length} diretórios · ${data.componentes.length} componentes · ${data.portais.length} portais · ${data.videos.length} launch videos · ${data.pecas.length} peças de filme · ${data.estilos.length} estilos · ${data.sons.length} sons · ${data.audio.length} referências de áudio · ${data.trilhaElementos.length} elementos e ${data.trilhaCues.length} cues de trilha`);
 await import("./mapa.mjs");
+await import("./catalogo.mjs");

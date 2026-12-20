@@ -892,13 +892,38 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/vitrine.js:272` Roda de horário
 - `src/secoes/vitrine.js:280` Segmented controls: pílula deslizante com mola (Mola.segmentado, em mola.js)
 
-## scripts/build.mjs (66 linhas)
+## scripts/build.mjs (67 linhas)
 
 - `scripts/build.mjs:50` constante ORDEM
 
 ## scripts/buscar.mjs (28 linhas)
 
 - (sem marcadores)
+
+## scripts/catalogo.mjs (243 linhas)
+
+- `scripts/catalogo.mjs:10` constante SEC
+- `scripts/catalogo.mjs:15` Seções com elementos de código
+- `scripts/catalogo.mjs:17` constante SECOES
+- `scripts/catalogo.mjs:25` constante CASCA
+- `scripts/catalogo.mjs:27` Utilidades
+- `scripts/catalogo.mjs:29` constante RX_CLASSE
+- `scripts/catalogo.mjs:46` CSS: unidades (regra, bloco de várias linhas ou keyframes) com as classes que citam
+- `scripts/catalogo.mjs:47` função folha()
+- `scripts/catalogo.mjs:65` função cssDe()
+- `scripts/catalogo.mjs:76` JS: declarações de apoio (topo do arquivo), elementos e blocos do comportamento
+- `scripts/catalogo.mjs:78` função apoios()
+- `scripts/catalogo.mjs:85` função apoiosUsados()
+- `scripts/catalogo.mjs:91` função blocos()
+- `scripts/catalogo.mjs:106` Leitura de cada tipo de seção: devolve { els, cab }
+- `scripts/catalogo.mjs:107` função lerCards()
+- `scripts/catalogo.mjs:138` função lerDef()
+- `scripts/catalogo.mjs:157` função lerGraficos()
+- `scripts/catalogo.mjs:170` função lerVitrine()
+- `scripts/catalogo.mjs:190` Escrita
+- `scripts/catalogo.mjs:191` constante LEITOR
+- `scripts/catalogo.mjs:217` Bloco gerado do README: tamanhos em tokens (estimativa: 1 token a cada 3,3 caracteres)
+- `scripts/catalogo.mjs:221` constante DADOS
 
 ## scripts/check-links.mjs (44 linhas)
 
