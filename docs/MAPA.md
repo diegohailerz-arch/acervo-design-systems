@@ -8,21 +8,21 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/index.html:10` __CSS__
 - `src/index.html:48` __JS__
 
-## src/base.css (220 linhas)
+## src/base.css (225 linhas)
 
-- `src/base.css:50` Menu completo: todas as seções em grupos, tema e som
-- `src/base.css:66` Larguras médias: some o status, depois os links (o menu ····· tem todos)
-- `src/base.css:70` Hero
-- `src/base.css:79` Stage: UI primitives with Figma-like selection
-- `src/base.css:106` Stat tiles
-- `src/base.css:114` Section
-- `src/base.css:122` List rows
-- `src/base.css:135` Filters
-- `src/base.css:146` Grid of cards (directories / components / portals)
-- `src/base.css:159` Checklist
-- `src/base.css:177` About
-- `src/base.css:184` Command palette
-- `src/base.css:195` Responsive
+- `src/base.css:55` Menu completo: todas as seções em grupos, tema e som
+- `src/base.css:71` Larguras médias: some o status, depois os links (o menu ····· tem todos)
+- `src/base.css:75` Hero
+- `src/base.css:84` Stage: UI primitives with Figma-like selection
+- `src/base.css:111` Stat tiles
+- `src/base.css:119` Section
+- `src/base.css:127` List rows
+- `src/base.css:140` Filters
+- `src/base.css:151` Grid of cards (directories / components / portals)
+- `src/base.css:164` Checklist
+- `src/base.css:182` About
+- `src/base.css:189` Command palette
+- `src/base.css:200` Responsive
 
 ## src/app.js (277 linhas)
 
