@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;image-rendering:pixelated}</style>
+<canvas id="c"></canvas>
+<script src="../../src/secoes/estudio-objetos.js"></script>
+<script type="module">
+// Gera os renders da marca e dos objetos do kit (src/secoes/estudio-objetos.js) no estilo de console: abra no Chrome e capture a janela.
+// Parâmetros no #: objs=nome:fundo,... (fundo: azul amarelo verde rosa cinza laranja roxo ciano vermelho, ou nenhum para transparente),
+// low (pixels por quadro), k (ampliação), frames (quadros de giro), ang (ângulo inicial), fit (aperta o enquadramento).
+// Marca da barra: #objs=d:nenhum&low=28&k=1&frames=16&ang=-0.35&fit=1.28 em janela de 448 x 28 (docs/marca/d-gira-28.png).
+// Favicon: #objs=d:rosa&low=64&k=1&ang=-0.35&fit=1.15 em janela de 64 x 64. Captura com fundo transparente pede --default-background-color=00000000.
+import * as T from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js";
+const { criarKit } = window.acervoObjetos;
+const P = Object.fromEntries(location.hash.slice(1).split("&").map(s => s.split("=")));
+const lista = (P.objs || "tv:ciano").split(",").map(s => s.split(":")), F = +(P.frames || 1), low = +(P.low || 180), k = +(P.k || 2), ang0 = +(P.ang || -0.6);
+const N = lista.length * F, cv = document.getElementById("c"); cv.style.width = N * low * k + "px"; cv.style.height = low * k + "px";
+const r = new T.WebGLRenderer({ canvas: cv, antialias: false, preserveDrawingBuffer: true, alpha: true }); r.setClearColor(0x000000, 0); r.setPixelRatio(1); r.setSize(N * low, low, false); r.autoClear = false; r.setScissorTest(true);
+const kit = criarKit(T, { low });
+const COMUM = `float b2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);} float b4(vec2 a){return b2(.5*a)*.25+b2(a);} vec3 quant(vec3 c){float d=b4(gl_FragCoord.xy)-.5;return floor(c*31.+.5+d)/31.;}`;
+const FUNDOS = { azul: ["#3a35ff", "#0b0a52"], amarelo: ["#ffd21a", "#c77b00"], verde: ["#35d04a", "#0a5a1c"], rosa: ["#ff4fa8", "#6b0f52"], cinza: ["#c9c9cf", "#5d5d66"], laranja: ["#ff8a1f", "#7a2400"], roxo: ["#8a3cff", "#2a0a66"], ciano: ["#2fd6e6", "#0a4a66"], vermelho: ["#ff4a3a", "#6b0a0a"] };
+const cam = new T.PerspectiveCamera(28, 1, .1, 50); cam.position.set(0, 1.35, 4.6); cam.lookAt(0, .05, 0);
+let v = 0;
+for (const [nome, fundoNome = "azul"] of lista) {
+  const vazio = fundoNome === "nenhum"; const [f1, f2] = FUNDOS[vazio ? "azul" : fundoNome];
+  const cena = new T.Scene();
+  const fundo = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { a: { value: new T.Color(f1) }, b: { value: new T.Color(f2) } }, vertexShader: `varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}`, fragmentShader: `uniform vec3 a;uniform vec3 b;varying vec2 v;${COMUM}void main(){float d=distance(v,vec2(.5,.56));gl_FragColor=vec4(quant(mix(a,b,smoothstep(.12,.78,d))),1.);}` })); fundo.frustumCulled = false; fundo.renderOrder = -2; if (!vazio) cena.add(fundo);
+  const g = kit.objetos[nome](); const cx = new T.Box3().setFromObject(g), tam = cx.getSize(new T.Vector3()), ctr = cx.getCenter(new T.Vector3());
+  const s = +(P.fit || 1) * 1.7 / Math.max(tam.y, Math.hypot(tam.x, tam.z)); const eixo = new T.Group(); g.scale.setScalar(s); g.position.set(-ctr.x * s, -ctr.y * s + .08, -ctr.z * s); eixo.add(g); cena.add(eixo);
+  const sombra = new T.Mesh(new T.CircleGeometry(1, 12), new T.ShaderMaterial({ uniforms: { c: { value: new T.Color(f2).multiplyScalar(.45) } }, vertexShader: `void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: `uniform vec3 c;void main(){if(mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<1.)discard;gl_FragColor=vec4(c,1.);}` }));
+  sombra.rotation.x = -Math.PI / 2; const rr = Math.hypot(tam.x, tam.z) * s * .62; sombra.scale.set(rr, rr * .55, 1); sombra.position.y = -tam.y * s / 2 + .075; if (!vazio) cena.add(sombra);
+  for (let i = 0; i < F; i++) { eixo.rotation.y = ang0 + i * Math.PI * 2 / F; r.setViewport(v * low, 0, low, low); r.setScissor(v * low, 0, low, low); r.clear(); r.render(cena, cam); v++; }
+}
+document.title = "pronto";
+</script>
