@@ -1,5 +1,5 @@
 /* ---------- Página inicial: estúdio 3D e cartões das seções principais ----------
-   Referências: basement.studio (cena 3D do estúdio com pessoa e cachorro, seleção hachurada, botão Humano/Máquina) e
+   Referências: basement.studio (cena 3D do estúdio com pessoa e cachorro, seleção hachurada) e
    rauno.me (faixa de cartões grandes na horizontal, texto em linhas recuadas, uma forma geométrica por cartão, régua com indicador).
    O 3D vem de estudio-modelos.js + estudio-moveis.js + estudio-cenario.js + estudio-gente.js + estudio-3d.js + estudio-pos.js; a janela de carregamento, de carregando.js.
    O movimento dos cartões, da régua e do rodapé fica em estudio-pagina.js. Prefixo st- */
@@ -45,7 +45,6 @@ V.inicio=()=>{
         <p class="st-lede" style="--i:4">Referências públicas de design systems, componentes e motion. Cada objeto do estúdio abre uma seção.</p></div>
       <svg class="st-sel" aria-hidden="true"><defs><pattern id="stHachura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs><polygon points=""/></svg><span class="st-tag" aria-hidden="true"></span>
       <div class="st-falha" hidden><span>ARCHIVE</span><p>Não deu para carregar o estúdio 3D agora. O resto da página funciona normalmente.</p></div>
-      <div class="st-modo" role="group" aria-label="Como ver o estúdio"><button type="button" data-m="humano" aria-pressed="true">Humano</button><button type="button" data-m="maquina" aria-pressed="false">Máquina</button></div>
       <button type="button" class="st-role">Role ${SETA_BAIXO}</button><div class="st-costura" aria-hidden="true"></div>
     </div>
   </section>
@@ -101,8 +100,6 @@ AFTER.inicio=()=>{
     entra();
   }).catch(err=>{entra();clearInterval(fila);if(mostrar)L.fechar();el.querySelector(".st-falha").hidden=false;el.classList.add("falhou")});
 
-  el.querySelector(".st-modo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ctl)return;
-    el.querySelectorAll(".st-modo button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));ctl.modo(b.dataset.m)});
   const fim=()=>{vivo=false;ctl&&ctl.parar();pararMotion();pararPagina();removeEventListener("hashchange",fim)};
   addEventListener("hashchange",fim);
 };
@@ -120,8 +117,13 @@ function trilho(){
   regua.addEventListener("pointermove",e=>{if(arrasta)ir(pos(e),false)});
   regua.addEventListener("pointerup",()=>{arrasta=false;box.style.scrollSnapType=""});
   regua.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();box.scrollBy({left:d*cards[0].offsetWidth,behavior:Mola.reduzir()?"auto":"smooth"})});
-  /* Roda do mouse na vertical vira rolagem horizontal enquanto houver cartão para os lados */
-  box.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const max=box.scrollWidth-box.clientWidth;
-    if((e.deltaY>0&&box.scrollLeft<max-2)||(e.deltaY<0&&box.scrollLeft>2)){e.preventDefault();box.scrollLeft+=e.deltaY}},{passive:false});
+  /* Roda do mouse na vertical passa um cartão inteiro por vez enquanto houver cartão para aquele lado; depois a página volta a rolar.
+     (Somar o delta ao scrollLeft não funciona: o encaixe obrigatório puxa de volta e a página fica presa no lugar.) */
+  let trava=0,acum=0;
+  box.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const max=box.scrollWidth-box.clientWidth,d=Math.sign(e.deltaY);
+    if(!(d>0&&box.scrollLeft<max-2||d<0&&box.scrollLeft>2))return;e.preventDefault();
+    const agora=performance.now();if(agora<trava)return;if(Math.sign(acum)!==d)acum=0;acum+=e.deltaY;if(Math.abs(acum)<40)return;acum=0;trava=agora+380;
+    const passo=cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:box.clientWidth,i=Math.round(box.scrollLeft/passo)+d;
+    box.scrollTo({left:Math.max(0,Math.min(max,i*passo)),behavior:Mola.reduzir()?"auto":"smooth"})},{passive:false});
 }
 })();

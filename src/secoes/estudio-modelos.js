@@ -1,14 +1,16 @@
 /* ---------- Estúdio 3D: modelos (sala, estante, escada, fliperama, TVs, letreiro, Diego e Amora) ----------
    Tudo em código com primitivas do Three.js, sem arquivos 3D. Unidades em metros: x para a direita, y para cima, z para a câmera.
-   window.acervoEstudioModelos.montar(T) devolve {cena, alvos, anima(t, dt, estado), luzTV}
-   - alvos: grupos com userData {nome, desc, rota} para o hover e o clique
-   - cada malha ganha arestas (LineSegments na camada 1) para o modo Máquina */
+   A cara de PS2 (materiais difusos, menos gomos, texturas de foto em 128 px, bola e fliperama de poucos polígonos) vem de estudio-ps2.js.
+   window.acervoEstudioModelos.montar(T) devolve {cena, alvos, anima(t, dt, estado), afagar, sombras}
+   - alvos: grupos com userData {nome, desc, rota} para o hover e o clique */
 (()=>{
 const COR_TELA=["#E8E8EC","#7C98FF","#D946EF","#4FC98A","#F59E0B"];
 
 function montar(T){
-  const cena=new T.Scene();cena.background=new T.Color("#060608");cena.fog=new T.Fog("#080a12",7,30);
-  const alvos=[],telas=[],semAresta=new Set(),linhasExtras=[],vivos=new Set(),sombras=[],LAMP=[[-1.2,1.5],[2.4,.5],[5.2,1.8]];
+  const PS=window.acervoPS2.P;T=acervoPS2.kit(T);
+  const cena=new T.Scene();cena.background=new T.Color(PS.fundo);cena.fog=new T.Fog(...PS.neblina);
+  /* semAresta: sobra do antigo modo Máquina (marcava o que não ganhava contorno); hoje não faz nada */
+  const alvos=[],telas=[],semAresta={add:o=>o},vivos=new Set(),sombras=[],LAMP=[[-1.2,1.5],[2.4,.5],[5.2,1.8]];
   /* vivo(): marca o que se mexe (posição, giro ou escala mudam no laço); o resto é fundido em poucas malhas no fim (fundir) */
   const vivo=(...os)=>{os.forEach(o=>vivos.add(o));return os[0]};
   const M=(cor,o={})=>new T.MeshStandardMaterial({color:cor,roughness:o.r??.85,metalness:o.m??0,emissive:o.e||"#000000",emissiveIntensity:o.ei??1});
@@ -19,8 +21,7 @@ function montar(T){
     aco:M("#2c2e34",{r:.38,m:.65}),plastico:M("#151518",{r:.5}),vidro:M("#0a0e13",{r:.08,m:.4}),concreto:Fosco("#29292d"),
     led:new T.MeshBasicMaterial({color:new T.Color("#ffb066").multiplyScalar(2.2)}),
     pele:M("#b88a6a",{r:.6}),camiseta:M("#1d1d22",{r:.9}),calca:M("#26303f",{r:.85}),tenis:M("#e9e6df",{r:.7}),cabelo:M("#1f1712",{r:.8}),
-    pelo:M("#141416",{r:.5}),focinho:M("#0b0b0c",{r:.25}),coleira:M("#F5C518",{r:.45,e:"#5a4300",ei:.4}),olho:M("#2a170c",{r:.1}),
-    linha:new T.LineBasicMaterial({color:"#f2f2f2",transparent:true,opacity:.9})};
+    pelo:M("#141416",{r:.5}),focinho:M("#0b0b0c",{r:.25}),coleira:M("#F5C518",{r:.45,e:"#5a4300",ei:.4}),olho:M("#2a170c",{r:.1})};
   const add=(geo,m,x,y,z,pai=cena)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;pai.add(o);return o};
   const caixa=(w,h,d,m,x,y,z,pai)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,pai);
   const grupo=(x,y,z,pai=cena)=>{const g=new T.Group();g.position.set(x,y,z);pai.add(g);return g};
@@ -35,23 +36,8 @@ function montar(T){
   const matTela=(tl,forca=1.5)=>{const m=new T.MeshBasicMaterial({map:tl.tx});m.color.setScalar(forca);return m};
   const alvo=(g,nome,desc,rota)=>{g.userData={nome,desc,rota};alvos.push(g);return g};
 
-  /* Sala: chão, paredes, teto com treliça */
-  const ruido=document.createElement("canvas");ruido.width=ruido.height=256;{const g=ruido.getContext("2d"),d=g.createImageData(256,256);
-    for(let i=0;i<d.data.length;i+=4){const v=20+Math.random()*26;d.data[i]=v;d.data[i+1]=v*.96;d.data[i+2]=v*1.04;d.data[i+3]=255}g.putImageData(d,0,0)}
-  const tapete=new T.CanvasTexture(ruido);tapete.wrapS=tapete.wrapT=T.RepeatWrapping;tapete.repeat.set(10,8);tapete.colorSpace=T.SRGBColorSpace;
-  mat.degrau.map=tapete;
+  /* Sala: chão, paredes, teto com treliça (as texturas entram em acervoPS2.vestir) */
   const cv=(w,f)=>{const c=document.createElement("canvas");c.width=c.height=w;f(c.getContext("2d"),w);const tx=new T.CanvasTexture(c);tx.wrapS=tx.wrapT=T.RepeatWrapping;return tx};
-  /* Chão de concreto polido: a aspereza varia em manchas, então cada luz se espelha de um jeito; juntas a cada 4 m */
-  const polido=cv(256,(g,w)=>{g.fillStyle="#787878";g.fillRect(0,0,w,w);
-    for(let i=0;i<90;i++){const x=Math.random()*w,y=Math.random()*w,r=14+Math.random()*46,gr=g.createRadialGradient(x,y,0,x,y,r),v=Math.random()<.5?40:190;
-      gr.addColorStop(0,`rgba(${v},${v},${v},.35)`);gr.addColorStop(1,`rgba(${v},${v},${v},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
-    g.fillStyle="#c8c8c8";g.fillRect(0,0,w,2);g.fillRect(0,0,2,w)});
-  polido.repeat.set(4,3);mat.chao.roughnessMap=polido;
-  /* Paredes de concreto aparente: painéis de 2 m com junta e os quatro furos da fôrma */
-  const painel=cv(512,(g,w)=>{g.fillStyle="#cfcfd4";g.fillRect(0,0,w,w);
-    for(let i=0;i<1400;i++){const v=Math.random()<.5?0:255;g.fillStyle=`rgba(${v},${v},${v},.035)`;g.fillRect(Math.random()*w,Math.random()*w,4+Math.random()*60,1+Math.random()*5)}
-    g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=4;g.strokeRect(0,0,w,w);g.fillStyle="rgba(0,0,0,.6)";[[.2,.2],[.8,.2],[.2,.8],[.8,.8]].forEach(([x,y])=>{g.beginPath();g.arc(x*w,y*w,8,0,7);g.fill()})});
-  painel.colorSpace=T.SRGBColorSpace;painel.repeat.set(8,4);mat.parede.map=painel;
   const chao=add(new T.PlaneGeometry(16,12),mat.chao,0,0,-.5);chao.rotation.x=-Math.PI/2;
   add(new T.PlaneGeometry(16,8),mat.parede,0,4,-5);
   const esq=add(new T.PlaneGeometry(12,8),mat.parede,-7,4,-.5);esq.rotation.y=Math.PI/2;
@@ -89,47 +75,19 @@ function montar(T){
     if(r>0){const l=caixa(.015,.012,cols*larg-.1,mat.led,.2,y0+r*altL-.035,z0+cols*larg/2,est);semAresta.add(l)}}
   const cores=(typeof SYS!=="undefined"?SYS:[]).map(s=>s.cor).filter(Boolean),nL=1300,tom=new T.Color();
   const livros=new T.InstancedMesh(new T.BoxGeometry(1,1,1),M("#ffffff",{r:.7}),nL);livros.castShadow=livros.receiveShadow=true;
-  const mtx=new T.Matrix4(),q=new T.Quaternion(),cc=new T.Color(),geoAr=[];let n=0;
+  const mtx=new T.Matrix4(),q=new T.Quaternion(),cc=new T.Color();let n=0;
   for(let r=0;r<lin&&n<nL;r++)for(let c=0;c<cols&&n<nL;c++){const tipo=(r*7+c*3)%11;if(tipo===0)continue;let z=z0+c*larg+.06;const fim=z0+(c+1)*larg-.1-(tipo%4===1?.26:0);
     while(z<fim&&n<nL){const w=.035+Math.random()*.035,h=.24+Math.random()*.16,inc=Math.random()<.12?.25:0;
       q.setFromEuler(new T.Euler(inc,0,0));const p=new T.Vector3(-.02,y0+r*altL+.02+h/2,z+w/2);mtx.compose(p,q,new T.Vector3(.24,h,w));
-      livros.setMatrixAt(n,mtx);livros.setColorAt(n,cc.set(cores[(n*7)%cores.length]||"#888").lerp(tom.set(n%3?"#24242a":"#ddd5c2"),n%13===0?.1:.6+Math.random()*.32));if(n%41===0)livros.setColorAt(n,cc.set("#F5C518"));geoAr.push(mtx.clone());n++;z+=w+.004+(inc?.03:0)}}
+      livros.setMatrixAt(n,mtx);livros.setColorAt(n,cc.set(cores[(n*7)%cores.length]||"#888").lerp(tom.set(n%3?"#24242a":"#ddd5c2"),n%13===0?.1:.6+Math.random()*.32));if(n%41===0)livros.setColorAt(n,cc.set("#F5C518"));n++;z+=w+.004+(inc?.03:0)}}
   livros.count=n;est.add(livros);
-  /* Arestas dos livros feitas à mão (o InstancedMesh não tem EdgesGeometry) */
-  {const base=new T.EdgesGeometry(new T.BoxGeometry(1,1,1)),pos=base.attributes.position,arr=[],v=new T.Vector3();
-    geoAr.forEach(m=>{for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(m);arr.push(v.x,v.y,v.z)}});
-    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(arr,3));const ls=new T.LineSegments(g,mat.linha);ls.layers.set(1);est.add(ls)}
 
   /* Arquibancada de carpete na frente da estante */
   [[4.3,0,.225],[3.3,.45,.675],[2.3,.9,1.125]].forEach(([w,,y],i)=>caixa(w,.45,3.9,mat.degrau,-6.95+w/2,y,1.6));
 
-  /* Fliperama na frente da escada, virado para a câmera: gabinete com o perfil clássico (base, painel de controle, tela inclinada,
-     letreiro), contorno de neon amarelo nas duas laterais, tela com jogo e luz própria no chão */
+  /* Fliperama na frente da escada, virado para a câmera (o modelo é o de poucos polígonos de estudio-ps2.js) */
   const fl=grupo(-2.35,0,-2.55);fl.rotation.y=.6;fl.scale.setScalar(1.15);
-  const PERFIL=[[-.35,0],[.36,0],[.36,.9],[.47,.98],[.45,1.04],[.2,1.1],[.14,1.62],[.25,1.66],[.25,1.92],[-.35,1.92]];
-  {const sh=new T.Shape();PERFIL.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));sh.closePath();
-    const geo=new T.ExtrudeGeometry(sh,{depth:.72,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2});geo.translate(0,0,-.36);
-    const gab=add(geo,M("#111114",{r:.35,m:.25}),0,0,0,fl);gab.rotation.y=-Math.PI/2;
-    const neon=new T.MeshBasicMaterial({color:new T.Color("#F5C518").multiplyScalar(2)});
-    [-.372,.372].forEach(x=>{const cam=new T.CurvePath();for(let i=0;i<PERFIL.length;i++){const p=PERFIL[i],q=PERFIL[(i+1)%PERFIL.length];cam.add(new T.LineCurve3(new T.Vector3(x,p[1],p[0]),new T.Vector3(x,q[1],q[0])))}
-      semAresta.add(add(new T.TubeGeometry(cam,160,.007,6,true),neon,0,0,0,fl))})}
-  const scrF=tela(160,128,(g,t)=>{g.fillStyle="#05050a";g.fillRect(0,0,160,128);
-    for(let i=0;i<34;i++){const y=(i*37+t*30*(1+i%3))%128;g.fillStyle=i%4?"#3b3b55":"#9aa6ff";g.fillRect((i*53)%160,y,1,1+i%2)}
-    g.fillStyle="#F5C518";g.font="16px Silkscreen, monospace";g.textAlign="center";g.fillText("ARCHIVE",80,46);
-    if(Math.floor(t*1.6)%2===0){g.fillStyle="#ffffff";g.font="8px Silkscreen, monospace";g.fillText("APERTE START",80,78)}
-    const ax=((t*34)%200)-20;g.fillStyle="#F5C518";[[0,0],[2,0],[0,1],[1,1],[2,1],[3,1],[0,2],[3,2]].forEach(([p,q])=>g.fillRect(ax+p*3,104+q*3,3,3));
-    g.globalAlpha=.16;g.fillStyle="#000";for(let y=0;y<128;y+=2)g.fillRect(0,y,160,1);g.globalAlpha=1});
-  const sc=add(new T.PlaneGeometry(.56,.44),matTela(scrF,1.7),0,1.36,.183,fl);sc.rotation.x=-.115;semAresta.add(sc);
-  const marq=tela(160,48,(g,t)=>{g.fillStyle="#140b00";g.fillRect(0,0,160,48);g.fillStyle=`rgba(245,197,24,${.86+.14*Math.sin(t*9)})`;g.font="22px Silkscreen, monospace";g.textAlign="center";g.fillText("DIDI'S",80,32)});
-  semAresta.add(add(new T.PlaneGeometry(.66,.22),matTela(marq,2.2),0,1.79,.258,fl));
-  /* Painel: manche e três botões */
-  const pnl=grupo(0,1.07,.33,fl);pnl.rotation.x=.22;
-  add(new T.CylinderGeometry(.012,.012,.1,8),mat.aco,-.16,.05,0,pnl);esfera(.032,new T.MeshStandardMaterial({color:"#e0332e",roughness:.3}),-.16,.11,0,pnl);
-  [[.02,"#F5C518"],[.12,"#7C98FF"],[.22,"#D946EF"]].forEach(([x,c])=>add(new T.CylinderGeometry(.026,.026,.025,16),new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.6}),x,.012,0,pnl));
-  /* Porta das fichas */
-  caixa(.3,.32,.01,M("#1b1b20",{r:.4,m:.4}),0,.45,.366,fl);
-  [-.06,.06].forEach(x=>semAresta.add(add(new T.PlaneGeometry(.035,.05),new T.MeshBasicMaterial({color:new T.Color("#ff3b2f").multiplyScalar(1.8)}),x,.5,.373,fl)));
-  const luzF=new T.PointLight("#ffc23a",3.2,3.4,2);luzF.position.set(0,1.2,.8);fl.add(luzF);
+  acervoPS2.fliperama({T,add,semAresta,tela,matTela},fl);
 
   /* Porta de vidro com a placa dos andares */
   const porta=grupo(.35,0,-4.94);
@@ -162,6 +120,7 @@ function montar(T){
 
   /* Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js) */
   const K={T,cena,M,mat,add,caixa,grupo,osso,esfera,tela,matTela,alvo,semAresta,vivo,lampadas:LAMP};
+  acervoPS2.vestir(K);
   const gente=window.acervoEstudioGente,pDiego=gente.diego(K),pAmora=gente.amora(K);
   const moveis=(window.acervoEstudioMoveis||[]).concat(window.acervoEstudioCenario||[]).map(f=>f(K)).filter(Boolean);
 
@@ -169,7 +128,7 @@ function montar(T){
   cena.add(new T.HemisphereLight("#667","#120c08",.85));
   [[-6.1,2.2,-2.6],[-6.1,3.8,.6],[-6.1,1.9,2.6]].forEach(p=>{const l=new T.PointLight("#ffa154",7,6.5,2);l.position.set(...p);cena.add(l)});
   const sol=new T.SpotLight("#cfd8ff",240,30,.42,.6,1.6);sol.position.set(5,9,7);sol.target.position.set(-2.2,0,1.2);sol.castShadow=true;
-  sol.shadow.mapSize.set(1024,1024);sol.shadow.bias=-.0004;sol.shadow.radius=4;cena.add(sol,sol.target);sombras.push({luz:sol,cada:3});
+  sol.shadow.mapSize.set(512,512);sol.shadow.bias=-.0004;sol.shadow.radius=1;cena.add(sol,sol.target);sombras.push({luz:sol,cada:3});
   /* A luz fria entra por uma janela de caixilho: o desenho dos vidros cai no chão e na arquibancada */
   sol.map=cv(256,(g,w)=>{g.fillStyle="#000";g.fillRect(0,0,w,w);g.fillStyle="#fff";for(let r=0;r<5;r++)for(let c=0;c<4;c++)g.fillRect(44+c*43,28+r*41,37,35)});
   const mancha=document.createElement("canvas");mancha.width=mancha.height=128;{const g=mancha.getContext("2d"),gr=g.createLinearGradient(0,0,128,0);
@@ -180,12 +139,7 @@ function montar(T){
   const pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pp,3));
   const poeira=new T.Points(pg,new T.PointsMaterial({color:"#fff3e0",size:.012,transparent:true,opacity:.09,depthWrite:false}));cena.add(poeira);semAresta.add(poeira);
 
-  /* Arestas para o modo Máquina */
-  cena.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||semAresta.has(o)||o.geometry.type==="PlaneGeometry"&&o.material===mat.parede)return;
-    const ls=new T.LineSegments(new T.EdgesGeometry(o.geometry,26),mat.linha);ls.layers.set(1);o.add(ls)});
-  /* Paredes e chão no modo Máquina: só o contorno da sala */
-  [[-7,0,-5,7.5,0,-5],[-7,0,-5,-7,0,5.5],[-7,0,-5,-7,7.6,-5],[7.5,0,-5,7.5,7.6,-5],[-7,7.6,-5,7.5,7.6,-5]].forEach(a=>linhasExtras.push(...a));
-  {const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(linhasExtras,3));const ls=new T.LineSegments(g,mat.linha);ls.layers.set(1);cena.add(ls)}
+  cena.traverse(o=>{o.isLight&&PS.luz(o)});
 
   /* Fusão: cada desenho separado custa caro para o navegador (centenas por quadro). Tudo que não se mexe sozinho é somado
      numa malha só por material, dentro do grupo mais próximo que se mexe (vivo) ou que é alvo de clique. O visual não muda. */
@@ -194,7 +148,7 @@ function montar(T){
     const limite=o=>o===cena||vivos.has(o)||alvos.includes(o),lotes=new Map(),m=new T.Matrix4(),nm=new T.Matrix3(),v=new T.Vector3(),tintas=new Map();
     /* Materiais lisos (sem textura, sem luz própria) que só mudam de cor viram um só: a cor vai para os vértices. Cada troca de
        material obriga o navegador a reenviar todas as luzes, então menos materiais pesa tanto quanto menos peças. */
-    const liso=q=>(q.type==="MeshStandardMaterial"||q.type==="MeshLambertMaterial")&&!q.map&&!q.emissiveMap&&!q.roughnessMap&&!q.metalnessMap&&!q.normalMap&&!q.bumpMap&&!q.alphaMap&&!q.aoMap
+    const liso=q=>(q.type==="MeshStandardMaterial"||q.type==="MeshLambertMaterial"||q.type==="MeshToonMaterial")&&!q.map&&!q.emissiveMap&&!q.roughnessMap&&!q.metalnessMap&&!q.normalMap&&!q.bumpMap&&!q.alphaMap&&!q.aoMap
       &&!q.transparent&&q.side===T.FrontSide&&!q.vertexColors&&q.emissive.r+q.emissive.g+q.emissive.b===0;
     const chave=q=>liso(q)?q.type+"/"+(q.roughness??1)+"/"+(q.metalness??0):q.id;
     const tinta=q=>{const k=chave(q);if(!tintas.has(k)){const n=q.clone();n.color.set("#ffffff");n.vertexColors=true;tintas.set(k,n)}return tintas.get(k)};

@@ -7,7 +7,7 @@ const pintar=(T,w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.he
 
 window.acervoEstudioCenario=[
 /* Cones de luz: a poeira no ar acende embaixo das duas lâmpadas que aparecem no quadro (some nas bordas e perto do chão).
-   Só a face da frente, para não pintar o mesmo pixel duas vezes. Camada 2: fica fora do modo Máquina */
+   Só a face da frente, para não pintar o mesmo pixel duas vezes */
 K=>{const{T,add,semAresta}=K;
   const m=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{cor:{value:new T.Color("#ffd9a8")}},
     vertexShader:`varying vec3 vN,vV;varying float vY;void main(){vY=uv.y;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,

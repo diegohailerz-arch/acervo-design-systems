@@ -1,23 +1,24 @@
 /* ---------- Estúdio 3D: renderização e interação ----------
-   - Renderiza a cena (estudio-modelos.js) em duas versões: Humano (materiais e luz, em HDR) e Máquina (arestas brancas com oclusão).
-   - O quadro final (brilho, lente, varredura entre os modos, pixelização e pó de pixels) é montado em estudio-pos.js.
+   - Renderiza a cena (estudio-modelos.js) em HDR e 448 linhas, sem suavização (a cara de PS2 vem de estudio-ps2.js).
+   - O quadro final (brilho, cor em 15 bits com pontilhado, grão, pixelização da entrada) é montado em estudio-pos.js.
    - Hover: seleção hachurada em volta do objeto com o destino; clique voa até ele e abre a seção (a Amora ganha carinho).
-   API: window.acervoEstudio3D.iniciar(el, THREE) -> {modo("humano"|"maquina"), parar()} */
+   API: window.acervoEstudio3D.iniciar(el, THREE) -> {parar(), pronto} */
 (()=>{
 
 function iniciar(el,T){
   const Mo=window.acervoEstudioModelos.montar(T),{cena,alvos}=Mo;
   const ren=new T.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
-  ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.setClearColor("#060608");
+  const PS=window.acervoPS2.P;
+  ren.shadowMap.enabled=true;ren.shadowMap.type=T.BasicShadowMap;ren.setClearColor("#060608");
   ren.info.autoReset=false;const cv=ren.domElement;cv.className="st-tela";el.prepend(cv);
   const cam=new T.PerspectiveCamera(38,1,.1,60);
-  const Pos=window.acervoEstudioPos.criar(T,ren),{A,B,U}=Pos;
-  const oclusor=new T.MeshBasicMaterial({color:"#000000",polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  const Pos=window.acervoEstudioPos.criar(T,ren,PS),{A,U}=Pos;
 
   /* Tamanho: acompanha o painel; pixel ratio limitado para manter 60 quadros */
   let W=1,H=1,nivel=0;const base=new T.Vector3(),olhar=new T.Vector3(),NIVEIS=[1,.84,.7,.58];
   const medir=()=>{W=el.clientWidth;H=el.clientHeight;const pr=Math.min(1.25,devicePixelRatio||1)*NIVEIS[nivel];ren.setPixelRatio(pr);ren.setSize(W,H,false);
-    cv.style.width=W+"px";cv.style.height=H+"px";Pos.medir(Math.round(W*pr),Math.round(H*pr));
+    cv.style.width=W+"px";cv.style.height=H+"px";/* A cena é desenhada em 448 linhas e esticada; só o quadro final sai na resolução da tela */
+    const hi=Math.min(Math.round(H*pr),PS.linhas);Pos.medir(Math.max(2,Math.round(hi*W/H)),hi,Math.round(W*pr),Math.round(H*pr));
     const asp=W/H;cam.aspect=asp;cam.fov=asp<.9?62:asp<1.3?54:50;cam.updateProjectionMatrix();
     /* Tela em pé: a câmera procura o Diego e a Amora */
     if(asp<.9){base.set(-.6,1.7,6.6);olhar.set(-2.6,1.6,-.6)}else{base.set(2.2,1.45,6.3);olhar.set(-1.2,2.05,-2.2)}};
@@ -26,10 +27,8 @@ function iniciar(el,T){
   /* Câmera: entra de longe e encosta; o ponteiro dá paralaxe com mola */
   // base e olhar são definidos em medir()
   const px=Mola.criar(0,"soft"),py=Mola.criar(0,"soft"),dolly=Mola.criar(1,[40,14]);dolly.alvo=0;
-  /* Estado das transições entre Humano e Máquina */
-  let modoAtual="maquina",tTroca=1.3,de=1,para=0,pixel=Mola.criar(26,[70,16]);pixel.alvo=1;
-  function modo(m){if(m===modoAtual&&tTroca<0)return;de=modoAtual==="maquina"?1:0;para=m==="maquina"?1:0;modoAtual=m;tTroca=t}
-  modoAtual="humano";de=1;para=0;tTroca=1.3;
+  /* Entrada: a imagem chega em blocos grandes e afina até o pixel */
+  const pixel=Mola.criar(26,[70,16]);pixel.alvo=1;
 
   /* Hover, etiquetas e clique */
   const ray=new T.Raycaster(),ptr=new T.Vector2(),sel=el.querySelector(".st-sel"),tag=el.querySelector(".st-tag");
@@ -118,17 +117,11 @@ function iniciar(el,T){
       let cx=0,cy=0;h.forEach(q=>{cx+=q[0];cy+=q[1]});cx/=h.length;cy/=h.length;tag.style.transform=`translate(${Math.max(70,Math.min(W-70,cx))}px,${Math.max(90,Math.min(H-70,cy))}px)`}
     posPinos();
     Mo.anima(t,dt,{mx:mouse?mouse.x:null,foco:foco?foco.userData.nome:null,quadro:q});
-    /* Varredura entre os modos */
-    const pt=Mola.t.clamp((t-tTroca)/1.5),varrendo=pt>0&&pt<1;
-    U.frente.value=pt<=0?-.1:Mola.t.io(pt)*1.2-.08;U.de.value=de;U.para.value=para;U.t.value=t;U.pix.value=pixel.x;
-    const precisaA=aquecendo||varrendo||para===0||pt<=0&&de===0,precisaB=aquecendo||varrendo||para===1||pt<=0&&de===1;
+    U.t.value=t;U.pix.value=pixel.x;
     /* Sombras: a luz principal (a única que faz sombra) refaz a sombra a cada 3 quadros; o que se mexe na cena é lento, não dá para notar */
     Mo.sombras.forEach(({luz,cada},i)=>{luz.shadow.needsUpdate=q<12||(q+i*7)%(cada*(nivel>1?2:1))===0});
-    if(precisaA){cam.layers.set(0);cam.layers.enable(2);ren.setRenderTarget(A);ren.render(cena,cam)}
-    if(precisaB){const sa=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;const bg=cena.background,fg=cena.fog;cena.background=null;cena.fog=null;
-      ren.setRenderTarget(B);ren.setClearColor("#020203");ren.clear();cam.layers.set(0);cena.overrideMaterial=oclusor;ren.render(cena,cam);
-      cena.overrideMaterial=null;ren.autoClear=false;cam.layers.set(1);ren.render(cena,cam);ren.autoClear=true;cena.background=bg;cena.fog=fg;ren.shadowMap.autoUpdate=sa}
-    if(precisaA)Pos.brilho();Pos.final();
+    cam.layers.set(0);cam.layers.enable(2);ren.setRenderTarget(A);ren.render(cena,cam);
+    Pos.brilho();Pos.final();
     if(!aquecendo)raf=requestAnimationFrame(quadro);
   }
   const ligar=()=>{if(!raf&&vivo&&naTela&&!document.hidden){ultimo=performance.now();raf=requestAnimationFrame(quadro)}};
@@ -137,8 +130,8 @@ function iniciar(el,T){
   const io=new IntersectionObserver(([e])=>{naTela=e.intersectionRatio>.12;naTela?ligar():desligar()},{threshold:[0,.12,.2]});io.observe(el);
   document.addEventListener("visibilitychange",vis);
   let pronto=Promise.resolve();
-  /* Movimento reduzido: um quadro parado já no modo Humano */
-  if(Mola.reduzir()){pixel.fixar(1);dolly.fixar(0);tTroca=-9;de=para=0;t=4;quadro(performance.now());desligar();naTela=false}
+  /* Movimento reduzido: um quadro parado */
+  if(Mola.reduzir()){pixel.fixar(1);dolly.fixar(0);t=4;quadro(performance.now());desligar();naTela=false}
   else{
     /* Preparo: os programas de luz e sombra levam segundos para compilar em placas integradas. Compilam fora da thread principal
        (a janela de carregamento continua animando) e um quadro de aquecimento desenha tudo uma vez, sem recorte de câmera,
@@ -152,8 +145,8 @@ function iniciar(el,T){
     cena.traverse(o=>{o.geometry&&o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{x.map&&x.map.dispose();x.dispose()})});
     Pos.descartar();ren.dispose();cv.remove()}
   iniciar.info=()=>({chamadas:ren.info.render.calls,triangulos:ren.info.render.triangles,geometrias:ren.info.memory.geometries,nivel,programas:ren.info.programs.length,larg:cv.width,alt:cv.height});
-  iniciar.dep={ren,cena,A,B,Mo,Pos,medir,nivel:n=>{if(n!=null){nivel=n;folga=1e9;medir()}return nivel}};
-  return{modo,parar,pronto};
+  iniciar.dep={ren,cena,A,Mo,Pos,medir,nivel:n=>{if(n!=null){nivel=n;folga=1e9;medir()}return nivel}};
+  return{parar,pronto};
 }
 window.acervoEstudio3D={iniciar,dep:()=>iniciar.dep,info:()=>iniciar.info&&iniciar.info()};
 })();

@@ -38,16 +38,7 @@
 .st-tag{position:absolute;left:0;top:0;z-index:4;translate:-50% -50%;pointer-events:none;white-space:nowrap;font:600 18px var(--display);letter-spacing:-.01em;color:#fff;
   text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);opacity:0;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
 .st-sel.vis,.st-tag.vis{opacity:1}
-.st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-modo,.st-palco.indo .st-sel,.st-palco.indo .st-tag{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
-
-/* Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende */
-.st-modo{position:absolute;left:50%;bottom:78px;translate:-50% 0;z-index:5;display:flex;align-items:center;padding:3px;border-radius:999px;
-  background:rgba(8,8,10,.78);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(var(--blur-large))}
-.st-modo button{all:unset;cursor:pointer;font:600 15px var(--display);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:9px 18px;border-radius:999px;
-  transition:color var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
-.st-modo button:hover{color:#fff}
-.st-modo button[aria-pressed="true"]{color:var(--st-amarelo);background:rgba(255,255,255,.07)}
-.st-modo button:focus-visible{outline:2px solid var(--st-amarelo);outline-offset:1px}
+.st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-sel,.st-palco.indo .st-tag{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
 
 /* Truques da Amora: corações em pixel e "AU!" sobem e somem */
 .st-festa{position:absolute;z-index:6;pointer-events:none;color:#ff5a8a;translate:-50% 0;animation:st-sobe 1.6s var(--ease-smooth-out) both}
@@ -58,7 +49,6 @@
 .st-falha{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:#f2f2f2;padding:24px}
 .st-falha span{font-family:var(--pixel);font-size:clamp(40px,8vw,88px)}
 .st-falha p{margin:0;color:rgba(255,255,255,.65);max-width:40ch}
-.st-palco.falhou .st-modo{display:none}
 
 /* Faixa estilo rauno.me: título, régua com indicador e cartões na horizontal; cada cartão tem o texto à esquerda e uma prévia viva à direita */
 .st-faixa{display:flex;flex-direction:column;gap:28px;padding:80px 10px 64px}

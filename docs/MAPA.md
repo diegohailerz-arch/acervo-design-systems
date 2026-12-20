@@ -3,26 +3,26 @@
 Gerado por `scripts/mapa.mjs` em cada build. Não edite à mão.
 Use `arquivo:linha` para abrir só o trecho que importa.
 
-## src/index.html (55 linhas)
+## src/index.html (50 linhas)
 
 - `src/index.html:10` __CSS__
-- `src/index.html:53` __JS__
+- `src/index.html:48` __JS__
 
-## src/base.css (219 linhas)
+## src/base.css (220 linhas)
 
-- `src/base.css:49` Menu completo: todas as seções em grupos, tema e som
-- `src/base.css:65` Larguras médias: some o status, depois os links (o menu ····· tem todos)
-- `src/base.css:69` Hero
-- `src/base.css:78` Stage: UI primitives with Figma-like selection
-- `src/base.css:105` Stat tiles
-- `src/base.css:113` Section
-- `src/base.css:121` List rows
-- `src/base.css:134` Filters
-- `src/base.css:145` Grid of cards (directories / components / portals)
-- `src/base.css:158` Checklist
-- `src/base.css:176` About
-- `src/base.css:183` Command palette
-- `src/base.css:194` Responsive
+- `src/base.css:50` Menu completo: todas as seções em grupos, tema e som
+- `src/base.css:66` Larguras médias: some o status, depois os links (o menu ····· tem todos)
+- `src/base.css:70` Hero
+- `src/base.css:79` Stage: UI primitives with Figma-like selection
+- `src/base.css:106` Stat tiles
+- `src/base.css:114` Section
+- `src/base.css:122` List rows
+- `src/base.css:135` Filters
+- `src/base.css:146` Grid of cards (directories / components / portals)
+- `src/base.css:159` Checklist
+- `src/base.css:177` About
+- `src/base.css:184` Command palette
+- `src/base.css:195` Responsive
 
 ## src/app.js (277 linhas)
 
@@ -277,25 +277,23 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estilos.js:35` comportamento #estilos
 - `src/secoes/estilos.js:36` Grupos dependem da fonte escolhida
 
-## src/secoes/estudio-3d.js (160 linhas)
+## src/secoes/estudio-3d.js (153 linhas)
 
 - `src/secoes/estudio-3d.js:8` função iniciar()
 - `src/secoes/estudio-3d.js:17` Tamanho: acompanha o painel; pixel ratio limitado para manter 60 quadros
-- `src/secoes/estudio-3d.js:22` Tela em pé: a câmera procura o Diego e a Amora
-- `src/secoes/estudio-3d.js:26` Câmera: entra de longe e encosta; o ponteiro dá paralaxe com mola
-- `src/secoes/estudio-3d.js:29` Estado das transições entre Humano e Máquina
-- `src/secoes/estudio-3d.js:31` função modo()
-- `src/secoes/estudio-3d.js:34` Hover, etiquetas e clique
-- `src/secoes/estudio-3d.js:52` Número de cada seção na mesma ordem do trilho e da barra lateral
-- `src/secoes/estudio-3d.js:63` Clique: voo da câmera até o objeto e passagem em pixels para a seção
-- `src/secoes/estudio-3d.js:64` função acionar()
-- `src/secoes/estudio-3d.js:73` função festa()
-- `src/secoes/estudio-3d.js:78` função latido()
-- `src/secoes/estudio-3d.js:102` Laço
-- `src/secoes/estudio-3d.js:106` função quadro()
-- `src/secoes/estudio-3d.js:121` Varredura entre os modos
-- `src/secoes/estudio-3d.js:140` Movimento reduzido: um quadro parado já no modo Humano
-- `src/secoes/estudio-3d.js:151` função parar()
+- `src/secoes/estudio-3d.js:23` Tela em pé: a câmera procura o Diego e a Amora
+- `src/secoes/estudio-3d.js:27` Câmera: entra de longe e encosta; o ponteiro dá paralaxe com mola
+- `src/secoes/estudio-3d.js:30` Entrada: a imagem chega em blocos grandes e afina até o pixel
+- `src/secoes/estudio-3d.js:33` Hover, etiquetas e clique
+- `src/secoes/estudio-3d.js:51` Número de cada seção na mesma ordem do trilho e da barra lateral
+- `src/secoes/estudio-3d.js:62` Clique: voo da câmera até o objeto e passagem em pixels para a seção
+- `src/secoes/estudio-3d.js:63` função acionar()
+- `src/secoes/estudio-3d.js:72` função festa()
+- `src/secoes/estudio-3d.js:77` função latido()
+- `src/secoes/estudio-3d.js:101` Laço
+- `src/secoes/estudio-3d.js:105` função quadro()
+- `src/secoes/estudio-3d.js:133` Movimento reduzido: um quadro parado
+- `src/secoes/estudio-3d.js:144` função parar()
 
 ## src/secoes/estudio-cenario.js (70 linhas)
 
@@ -303,58 +301,53 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-cenario.js:35` Plantas: vaso claro e folhas largas em hastes inclinadas (embaixo da escada e no mezanino)
 - `src/secoes/estudio-cenario.js:60` Mezanino: fita de LED na borda (acende o que está embaixo) e mesa com monitor
 
-## src/secoes/estudio-gente.js (198 linhas)
+## src/secoes/estudio-gente.js (199 linhas)
 
 - `src/secoes/estudio-gente.js:11` Textura de ruído fino (trama de tecido ou pelo), compartilhada
 - `src/secoes/estudio-gente.js:19` função tubo()
-- `src/secoes/estudio-gente.js:28` função atualizar()
-- `src/secoes/estudio-gente.js:40` Esfera esculpida: f(v) recebe o vértice unitário e devolve a escala [x,y,z] daquele ponto
-- `src/secoes/estudio-gente.js:41` função esculpir()
-- `src/secoes/estudio-gente.js:44` função diego()
-- `src/secoes/estudio-gente.js:58` Tênis: corpo arredondado (tubo achatado), biqueira e sola clara
-- `src/secoes/estudio-gente.js:86` Bigode fino e cavanhaque
-- `src/secoes/estudio-gente.js:96` Mão: palma arredondada, dedos dobrados, polegar e mindinho que se abrem no hang loose
-- `src/secoes/estudio-gente.js:106` Cigarro entre os dedos da mão direita: papel, filtro e brasa que acende no trago
-- `src/secoes/estudio-gente.js:143` função amora()
-- `src/secoes/estudio-gente.js:154` Pata de trás dobrada de lado: coxa cheia e a pata deitada no chão
-- `src/secoes/estudio-gente.js:158` Pata da frente esticada para a frente
-- `src/secoes/estudio-gente.js:161` Pescoço erguido, correntinha prateada com plaquinha
-- `src/secoes/estudio-gente.js:174` Rabo deitado no chão, curvado para o lado
+- `src/secoes/estudio-gente.js:29` função atualizar()
+- `src/secoes/estudio-gente.js:41` Esfera esculpida: f(v) recebe o vértice unitário e devolve a escala [x,y,z] daquele ponto
+- `src/secoes/estudio-gente.js:42` função esculpir()
+- `src/secoes/estudio-gente.js:45` função diego()
+- `src/secoes/estudio-gente.js:59` Tênis: corpo arredondado (tubo achatado), biqueira e sola clara
+- `src/secoes/estudio-gente.js:87` Bigode fino e cavanhaque
+- `src/secoes/estudio-gente.js:97` Mão: palma arredondada, dedos dobrados, polegar e mindinho que se abrem no hang loose
+- `src/secoes/estudio-gente.js:107` Cigarro entre os dedos da mão direita: papel, filtro e brasa que acende no trago
+- `src/secoes/estudio-gente.js:113` Fumaça: sprites macios na camada 2 que sobem da brasa e saem da boca depois do trago
+- `src/secoes/estudio-gente.js:144` função amora()
+- `src/secoes/estudio-gente.js:155` Pata de trás dobrada de lado: coxa cheia e a pata deitada no chão
+- `src/secoes/estudio-gente.js:159` Pata da frente esticada para a frente
+- `src/secoes/estudio-gente.js:162` Pescoço erguido, correntinha prateada com plaquinha
+- `src/secoes/estudio-gente.js:175` Rabo deitado no chão, curvado para o lado
 
-## src/secoes/estudio-modelos.js (248 linhas)
+## src/secoes/estudio-modelos.js (202 linhas)
 
 - `src/secoes/estudio-modelos.js:7` constante COR_TELA
 - `src/secoes/estudio-modelos.js:9` função montar()
-- `src/secoes/estudio-modelos.js:27` Osso: cápsula de a até b (pontos [x,y,z] no espaço do pai)
-- `src/secoes/estudio-modelos.js:32` Tela de canvas: textura que se redesenha no laço
-- `src/secoes/estudio-modelos.js:38` Sala: chão, paredes, teto com treliça
-- `src/secoes/estudio-modelos.js:50` Paredes de concreto aparente: painéis de 2 m com junta e os quatro furos da fôrma
-- `src/secoes/estudio-modelos.js:65` Luz de preenchimento na escada e na parede do fundo
-- `src/secoes/estudio-modelos.js:66` Contorno frio vindo da frente e da direita: separa os móveis escuros do fundo
-- `src/secoes/estudio-modelos.js:70` Mezanino com guarda-corpo
-- `src/secoes/estudio-modelos.js:75` Escada de aço sem espelho, encostada na parede do fundo
-- `src/secoes/estudio-modelos.js:98` Arestas dos livros feitas à mão (o InstancedMesh não tem EdgesGeometry)
-- `src/secoes/estudio-modelos.js:103` Arquibancada de carpete na frente da estante
-- `src/secoes/estudio-modelos.js:125` Painel: manche e três botões
-- `src/secoes/estudio-modelos.js:129` Porta das fichas
-- `src/secoes/estudio-modelos.js:134` Porta de vidro com a placa dos andares
-- `src/secoes/estudio-modelos.js:145` Letreiro ARCHIVE em neon embaixo do mezanino
-- `src/secoes/estudio-modelos.js:153` Parede de TVs passando os atos do campo de pixels
-- `src/secoes/estudio-modelos.js:163` Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js)
-- `src/secoes/estudio-modelos.js:178` Poeira flutuando no feixe de luz
-- `src/secoes/estudio-modelos.js:183` Arestas para o modo Máquina
-- `src/secoes/estudio-modelos.js:186` Paredes e chão no modo Máquina: só o contorno da sala
-- `src/secoes/estudio-modelos.js:225` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
-- `src/secoes/estudio-modelos.js:226` função anima()
-- `src/secoes/estudio-modelos.js:236` função desenharAto()
+- `src/secoes/estudio-modelos.js:28` Osso: cápsula de a até b (pontos [x,y,z] no espaço do pai)
+- `src/secoes/estudio-modelos.js:33` Tela de canvas: textura que se redesenha no laço
+- `src/secoes/estudio-modelos.js:39` Sala: chão, paredes, teto com treliça (as texturas entram em acervoPS2.vestir)
+- `src/secoes/estudio-modelos.js:51` Luz de preenchimento na escada e na parede do fundo
+- `src/secoes/estudio-modelos.js:52` Contorno frio vindo da frente e da direita: separa os móveis escuros do fundo
+- `src/secoes/estudio-modelos.js:56` Mezanino com guarda-corpo
+- `src/secoes/estudio-modelos.js:61` Escada de aço sem espelho, encostada na parede do fundo
+- `src/secoes/estudio-modelos.js:85` Arquibancada de carpete na frente da estante
+- `src/secoes/estudio-modelos.js:92` Porta de vidro com a placa dos andares
+- `src/secoes/estudio-modelos.js:103` Letreiro ARCHIVE em neon embaixo do mezanino
+- `src/secoes/estudio-modelos.js:111` Parede de TVs passando os atos do campo de pixels
+- `src/secoes/estudio-modelos.js:121` Diego, Amora e os móveis de cada seção (estudio-gente.js, estudio-moveis.js)
+- `src/secoes/estudio-modelos.js:137` Poeira flutuando no feixe de luz
+- `src/secoes/estudio-modelos.js:179` Animação: respiração, digitação, olhar, rabo e orelhas da Amora, telas e poeira
+- `src/secoes/estudio-modelos.js:180` função anima()
+- `src/secoes/estudio-modelos.js:190` função desenharAto()
 
-## src/secoes/estudio-moveis.js (47 linhas)
+## src/secoes/estudio-moveis.js (48 linhas)
 
 - `src/secoes/estudio-moveis.js:7` constante AMARELO
 - `src/secoes/estudio-moveis.js:11` Diretórios: fichário de biblioteca com gavetinhas e puxadores de latão
 - `src/secoes/estudio-moveis.js:17` Componentes: bancada com peças de interface em 3D (botão, switch, slider, checkbox, card)
 - `src/secoes/estudio-moveis.js:27` Animações: bola que quica com achatamento e esticamento (os princípios da animação)
-- `src/secoes/estudio-moveis.js:36` Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play
+- `src/secoes/estudio-moveis.js:37` Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play
 
 ## src/secoes/estudio-pagina.css (89 linhas)
 
@@ -373,26 +366,35 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-pagina.js:48` Régua com lupa e pontos do celular
 - `src/secoes/estudio-pagina.js:65` Índice do rodapé: abre a seção com a passagem em pixels, levando o número
 
-## src/secoes/estudio-pos.js (67 linhas)
+## src/secoes/estudio-pos.js (61 linhas)
 
 - `src/secoes/estudio-pos.js:8` constante VERT
 - `src/secoes/estudio-pos.js:9` constante CLARO
 - `src/secoes/estudio-pos.js:13` Gaussiana de 9 amostras feita com 5 leituras (aproveita o filtro linear da textura)
 - `src/secoes/estudio-pos.js:14` constante BORRA
 - `src/secoes/estudio-pos.js:19` constante FINAL
-- `src/secoes/estudio-pos.js:40` Faixa da varredura: blocos acesos na fronteira entre os dois mundos
-- `src/secoes/estudio-pos.js:46` função criar()
+- `src/secoes/estudio-pos.js:34` 15 bits: cada canal em "niv" degraus, com o pontilhado preso à grade de baixa resolução
+- `src/secoes/estudio-pos.js:38` função criar()
+- `src/secoes/estudio-pos.js:52` W×H: a cena em baixa resolução; Wf×Hf: o quadro final, na resolução da tela
 
-## src/secoes/estudio.css (120 linhas)
+## src/secoes/estudio-ps2.js (81 linhas)
+
+- `src/secoes/estudio-ps2.js:8` constante TEX
+- `src/secoes/estudio-ps2.js:22` função kit()
+- `src/secoes/estudio-ps2.js:37` função vestir()
+- `src/secoes/estudio-ps2.js:52` função fliperama()
+- `src/secoes/estudio-ps2.js:72` Bola amarela (120 polígonos, textura de 64 × 32 com a faixa clara em onda)
+- `src/secoes/estudio-ps2.js:73` função bola()
+
+## src/secoes/estudio.css (110 linhas)
 
 - `src/secoes/estudio.css:12` Painel 3D: sempre à noite, nos dois temas
 - `src/secoes/estudio.css:17` Título sobre a cena, com um degradê escuro para a leitura
 - `src/secoes/estudio.css:23` Marcadores: um ponto amarelo por seção principal; o nome aparece na seleção
-- `src/secoes/estudio.css:43` Humano / Máquina estilo basement: pílula escura, só o texto do modo ativo acende
-- `src/secoes/estudio.css:52` Truques da Amora: corações em pixel e "AU!" sobem e somem
-- `src/secoes/estudio.css:86` Prévias
+- `src/secoes/estudio.css:43` Truques da Amora: corações em pixel e "AU!" sobem e somem
+- `src/secoes/estudio.css:76` Prévias
 
-## src/secoes/estudio.js (128 linhas)
+## src/secoes/estudio.js (130 linhas)
 
 - `src/secoes/estudio.js:7` constante THREE_URL
 - `src/secoes/estudio.js:10` Número da seção: a mesma ordem das etiquetas do 3D e da passagem em pixels
@@ -401,12 +403,11 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio.js:15` Rodapé: esteira de monogramas, índice de todas as seções e a marca em pixel
 - `src/secoes/estudio.js:25` constante CARTOES
 - `src/secoes/estudio.js:39` página #inicio
-- `src/secoes/estudio.js:65` função telaMotion()
-- `src/secoes/estudio.js:80` comportamento #inicio
-- `src/secoes/estudio.js:84` Título: espera o estúdio (e a janela de carregamento) para entrar palavra por palavra
-- `src/secoes/estudio.js:87` 3D: janela de carregamento só na primeira visita da sessão
-- `src/secoes/estudio.js:111` função trilho()
-- `src/secoes/estudio.js:123` Roda do mouse na vertical vira rolagem horizontal enquanto houver cartão para os lados
+- `src/secoes/estudio.js:64` função telaMotion()
+- `src/secoes/estudio.js:79` comportamento #inicio
+- `src/secoes/estudio.js:83` Título: espera o estúdio (e a janela de carregamento) para entrar palavra por palavra
+- `src/secoes/estudio.js:86` 3D: janela de carregamento só na primeira visita da sessão
+- `src/secoes/estudio.js:108` função trilho()
 
 ## src/secoes/gif.css (19 linhas)
 
@@ -844,7 +845,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 | Arquivo | Itens | Por categoria |
 |---|---|---|
 | sistemas.json | 138 | big 22 · saas 34 · fin 11 · cons 18 · midia 4 · gov 16 · oss 33 · Brasil 5 |
-| diretorios.json | 265 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 6 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 57 · Inspiração 26 · UI kits e recursos 8 · Componentes animados 16 · Motion em design systems 22 · Ilustrações e 3D 10 · Transições 16 · Filme e direção 18 |
+| diretorios.json | 286 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 8 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 57 · Inspiração 29 · UI kits e recursos 9 · Componentes animados 18 · Motion em design systems 22 · Ilustrações e 3D 11 · Transições 16 · Filme e direção 18 · Skills para agentes 12 |
 | componentes.json | 102 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 | pecas.json | 192 | Câmera 11 · Visuais 14 · Efeitos 21 · Fundos 12 · Molduras de app 7 · Objetos 26 · Viradas 23 · Tipografia 43 · Interface 35 |

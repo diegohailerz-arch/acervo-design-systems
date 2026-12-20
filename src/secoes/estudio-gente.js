@@ -17,6 +17,7 @@ const trama=T=>{if(ruido)return ruido;const c=document.createElement("canvas");c
 /* Tubo afunilado: superfície contínua ao longo de uma curva Catmull-Rom pelos pontos, com o raio interpolado entre `raios`
    e tampas redondas. atualizar(pontos) refaz os vértices (para braços que se mexem). */
 function tubo(T,pai,pts,raios,mat,segL=26,segR=16){
+  if(T.poli){segL=Math.max(3,Math.round(segL*T.poli));segR=Math.max(5,Math.round(segR*T.poli))}/* modo PS2: menos gomos */
   const n=(segL+1)*(segR+1),pos=new Float32Array(n*3),idx=[];
   for(let i=0;i<segL;i++)for(let j=0;j<segR;j++){const a=i*(segR+1)+j,b=a+segR+1;idx.push(a,a+1,b,b,a+1,b+1)}
   const geo=new T.BufferGeometry();geo.setAttribute("position",new T.BufferAttribute(pos,3));geo.setIndex(idx);
@@ -109,7 +110,7 @@ function diego(K){
   add(new T.CylinderGeometry(.0058,.0058,.02,8),fisico("#c98a4b",{r:.7}),0,-.01,0,cig);
   const brasaM=new T.MeshBasicMaterial({color:new T.Color("#ff6a1a")}),brasa=add(new T.SphereGeometry(.0065,10,8),brasaM,0,.062,0,cig);semAresta.add(brasa);
   const luzB={intensity:0};
-  /* Fumaça: sprites macios na camada 2 (fora do modo Máquina) que sobem da brasa e saem da boca depois do trago */
+  /* Fumaça: sprites macios na camada 2 que sobem da brasa e saem da boca depois do trago */
   const fc=document.createElement("canvas");fc.width=fc.height=64;{const c=fc.getContext("2d"),gr=c.createRadialGradient(32,32,0,32,32,32);
     gr.addColorStop(0,"rgba(255,255,255,.9)");gr.addColorStop(.45,"rgba(255,255,255,.35)");gr.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=gr;c.fillRect(0,0,64,64)}
   const ft=new T.CanvasTexture(fc);

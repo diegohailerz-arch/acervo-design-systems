@@ -26,11 +26,12 @@ K=>{const{T,M,caixa,grupo,osso,esfera,alvo,mat}=K;const g=alvo(grupo(.15,0,-1.75
 
 /* Animações: bola que quica com achatamento e esticamento (os princípios da animação) */
 K=>{const{T,M,add,esfera,grupo,alvo}=K;const g=alvo(grupo(.95,0,1.55),"Animações","Bola quicando: molas e princípios","#animacoes");
-  const R=.17,bola=K.vivo(esfera(R,M(LARANJA,{r:.3}),0,R,0,g));K.bola=bola;bola.castShadow=false;
+  const R=.17,bola=K.vivo(acervoPS2.bola(K,R,g));K.bola=bola;bola.castShadow=false;
   /* Área de clique fixa e invisível em volta do caminho da bola: dá para clicar mesmo com ela no ar */
   const alvoBola=K.caixa(.9,1.9,.9,new T.MeshBasicMaterial({visible:false}),0,.95,0,g);alvoBola.castShadow=alvoBola.receiveShadow=false;K.semAresta.add(alvoBola);const sombra=add(new T.CircleGeometry(.2,24),new T.MeshBasicMaterial({color:"#000",transparent:true,opacity:.45}),0,.006,0,g);sombra.rotation.x=-Math.PI/2;K.semAresta.add(sombra);K.vivo(sombra);
   [[.0,AZUL],[.6,ROSA]].forEach(([d],i)=>{});
   return(t)=>{const p=(t*1.15)%1,h=4*p*(1-p),y=R+h*1.05,ch=p<.06||p>.94;bola.position.y=ch?R*.8:y;bola.scale.set(ch?1.18:1-h*.07,ch?.78:1+h*.1,ch?1.18:1-h*.07);
+    bola.rotation.y=t*1.6;
     const s=.55+.45*(1-h);sombra.scale.setScalar(s);sombra.material.opacity=.15+.35*(1-h)}},
 
 /* Launch videos: telão pendurado na frente do mezanino, com contagem regressiva e play */
