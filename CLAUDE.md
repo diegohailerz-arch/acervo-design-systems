@@ -92,4 +92,4 @@ git push                      # GitHub Pages republica em ~1 min
 
 Site público: https://diegohailerz-arch.github.io/acervo-design-systems/ · Repo: https://github.com/diegohailerz-arch/acervo-design-systems
 
-Depois republicar `dist/index.html` no artifact https://claude.ai/artifact/TopkmU8Bz539SYHumfWRYR (mesmo `url`, com `capabilities: {downloads: true}` já gravado).
+Depois republicar `dist/index.html` no artifact https://claude.ai/artifact/5h84dwpfZkeGKvaLj7Faau (mesmo `url`, com `capabilities: {downloads: true}` já gravado).
