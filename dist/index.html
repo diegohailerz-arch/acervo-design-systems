@@ -6736,6 +6736,26 @@ addEventListener("keydown",e=>{
   else if(e.key==="Enter"&&items[act]){items[act].click()}
 });
 
+/* Ícone da guia girando: o Chrome não anima GIF no favicon, então os 16 quadros da tira da .mark viram 16 PNGs de 64 px
+   (fundo em degradê com as cores do favicon parado) e o href do <link rel="icon"> troca a cada 100 ms, no passo da marca da barra.
+   Com a guia em segundo plano o navegador segura o temporizador em 1 troca por segundo; com movimento reduzido fica parado.
+   Na página inicial com a guia à vista o ícone não troca, para não disputar quadro com o estúdio 3D; volta a girar ao sair da guia. */
+(function(){
+  const link=document.querySelector('link[rel="icon"]'),mark=document.querySelector(".mark");
+  if(!link||!mark||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const m=/url\(["']?(data:[^"')]+)/.exec(getComputedStyle(mark).backgroundImage);if(!m)return;
+  const carrega=src=>new Promise((ok,erro)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=erro;i.src=src});
+  Promise.all([carrega(m[1]),carrega(link.href)]).then(([tira,parado])=>{
+    const L=tira.height,N=Math.round(tira.width/L),c=document.createElement("canvas");c.width=c.height=64;
+    const x=c.getContext("2d");x.imageSmoothingEnabled=false;
+    x.drawImage(parado,0,0,64,64);const cor=(px,py)=>{const d=x.getImageData(px,py,1,1).data;return `rgb(${d[0]},${d[1]},${d[2]})`};
+    const fundo=x.createRadialGradient(32,32,0,32,32,45);fundo.addColorStop(0,cor(3,32));fundo.addColorStop(1,cor(1,1));const quadros=[];
+    for(let i=0;i<N;i++){x.fillStyle=fundo;x.fillRect(0,0,64,64);x.drawImage(tira,i*L,0,L,L,4,4,56,56);quadros.push(c.toDataURL("image/png"))}
+    const naInicial=()=>{const h=location.hash.slice(1);return h==="inicio"||!V[h]};
+    let i=0;setInterval(()=>{if(naInicial()&&!document.hidden)return;link.href=quadros[i=(i+1)%N]},100);
+  }).catch(()=>{});
+})();
+
 </script>
 
-<!--acervo:b1bc1f8abb5d3941 2026-12-21T13:56:58.913Z-->
+<!--acervo:552238febd81b1e8 2026-12-21T17:07:07.456Z-->

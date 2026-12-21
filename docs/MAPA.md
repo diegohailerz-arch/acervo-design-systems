@@ -63,7 +63,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/app.js:250` bloco componentes()
 - `src/app.js:262` bloco checklist()
 
-## src/rotas.js (82 linhas)
+## src/rotas.js (102 linhas)
 
 - `src/rotas.js:1` Roteamento por hash, tema e busca geral (Ctrl+K). Roda depois das seções extras.
 - `src/rotas.js:3` função route()
