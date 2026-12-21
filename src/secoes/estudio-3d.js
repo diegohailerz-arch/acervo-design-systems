@@ -47,7 +47,7 @@ function iniciar(el,T){
     for(const q of p.slice().reverse()){while(hi.length>1&&x(hi[hi.length-2],hi[hi.length-1],q)<=0)hi.pop();hi.push(q)}
     return lo.slice(0,-1).concat(hi.slice(0,-1))};
   const poli=sel.querySelector("polygon");
-  const rotulo=g=>g.userData.nome==="Amora"?"[Brincar com a Amora]":g.userData.nome==="Diego"?"[Bolinhas de fumaça]":`[Abrir ${g.userData.rota==="#sobre"?"Sobre":g.userData.nome}]`;
+  const rotulo=g=>g.userData.nome==="Amora"?"[Brincar com a Amora]":g.userData.nome==="Diego"?"[Interagir com Diego]":`[Abrir ${g.userData.rota==="#sobre"?"Sobre":g.userData.nome}]`;
   /* Número de cada seção na mesma ordem do trilho e da barra lateral */
   const NUM={};ROUTES.filter(([id])=>!["inicio","sobre"].includes(id)).forEach(([id],i)=>NUM["#"+id]=String(i+1).padStart(2,"0"));
   const caixaPinos=document.createElement("div");caixaPinos.className="st-pinos";el.appendChild(caixaPinos);
