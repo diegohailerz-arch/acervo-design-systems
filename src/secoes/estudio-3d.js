@@ -48,6 +48,9 @@ function iniciar(el,T){
     return lo.slice(0,-1).concat(hi.slice(0,-1))};
   const poli=sel.querySelector("polygon");
   const rotulo=g=>g.userData.nome==="Amora"?"[Brincar com a Amora]":g.userData.nome==="Diego"?"[Interagir com Diego]":`[Abrir ${g.userData.rota==="#sobre"?"Sobre":g.userData.nome}]`;
+  /* O rótulo não pode cair atrás do título: mede o bloco de texto (direita e pé) a cada troca de foco e o rótulo desce para baixo dele */
+  let zona={r:0,b:0};
+  const medirTitulo=()=>{const o=el.getBoundingClientRect();let r=0,b=0;el.querySelectorAll(".st-titulo b,.st-titulo i,.st-lede").forEach(n=>{const c=n.getBoundingClientRect();r=Math.max(r,c.right-o.left);b=Math.max(b,c.bottom-o.top)});zona={r,b}};
   /* Número de cada seção na mesma ordem do trilho e da barra lateral */
   const NUM={};ROUTES.filter(([id])=>!["inicio","sobre"].includes(id)).forEach(([id],i)=>NUM["#"+id]=String(i+1).padStart(2,"0"));
   const caixaPinos=document.createElement("div");caixaPinos.className="st-pinos";el.appendChild(caixaPinos);
@@ -126,9 +129,10 @@ function iniciar(el,T){
     cam.lookAt(olharAtual);
     /* Hover: só quando o ponteiro se mexe (e uma conferida a cada 10 quadros); a etiqueta sob o ponteiro tem prioridade */
     if((mexeu&&q%2===0||q%10===0)&&!indo){mexeu=false;let novo=fixo;if(!novo&&mouse)novo=mirar();
-      if(novo!==foco){foco=novo;el.classList.toggle("aponta",!!foco);sel.classList.toggle("vis",!!foco);tag.classList.toggle("vis",!!foco);if(foco)tag.textContent=rotulo(foco)}}
+      if(novo!==foco){foco=novo;el.classList.toggle("aponta",!!foco);sel.classList.toggle("vis",!!foco);tag.classList.toggle("vis",!!foco);if(foco){tag.textContent=rotulo(foco);medirTitulo()}}}
     if(foco){const h=casco(foco),pts=h.map(q=>q.map(n=>n.toFixed(1)).join(",")).join(" ");if(pts!==poli._p){poli._p=pts;poli.setAttribute("points",pts)}
-      let cx=0,cy=0;h.forEach(q=>{cx+=q[0];cy+=q[1]});cx/=h.length;cy/=h.length;tag.style.transform=`translate(${Math.max(70,Math.min(W-70,cx))}px,${Math.max(90,Math.min(H-70,cy))}px)`}
+      let cx=0,cy=0;h.forEach(q=>{cx+=q[0];cy+=q[1]});cx/=h.length;cy/=h.length;const tx=Math.max(70,Math.min(W-70,cx));let ty=Math.max(90,Math.min(H-70,cy));if(tx-95<zona.r&&ty-18<zona.b)ty=Math.min(H-70,zona.b+26);
+      tag.style.transform=`translate(${tx}px,${ty}px)`}
     posPinos();
     Mo.anima(t,dt,{mx:mouse?mouse.x:null,foco:foco?foco.userData.nome:null,quadro:q});
     U.t.value=t;U.pix.value=pixel.x;

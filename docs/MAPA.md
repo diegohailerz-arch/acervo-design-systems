@@ -358,7 +358,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estilos.js:35` comportamento #estilos
 - `src/secoes/estilos.js:36` Grupos dependem da fonte escolhida
 
-## src/secoes/estudio-3d.js (167 linhas)
+## src/secoes/estudio-3d.js (171 linhas)
 
 - `src/secoes/estudio-3d.js:8` função iniciar()
 - `src/secoes/estudio-3d.js:17` Tamanho: acompanha o painel; pixel ratio limitado para manter 60 quadros
@@ -366,15 +366,15 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-3d.js:27` Câmera: entra de longe e encosta; o ponteiro dá paralaxe com mola
 - `src/secoes/estudio-3d.js:30` Entrada: a imagem chega em blocos grandes e afina até o pixel
 - `src/secoes/estudio-3d.js:33` Hover, etiquetas e clique
-- `src/secoes/estudio-3d.js:51` Número de cada seção na mesma ordem do trilho e da barra lateral
-- `src/secoes/estudio-3d.js:62` Clique: voo da câmera até o objeto e passagem em pixels para a seção
-- `src/secoes/estudio-3d.js:63` função acionar()
-- `src/secoes/estudio-3d.js:73` função festa()
-- `src/secoes/estudio-3d.js:78` função latido()
-- `src/secoes/estudio-3d.js:115` Laço
-- `src/secoes/estudio-3d.js:119` função quadro()
-- `src/secoes/estudio-3d.js:147` Movimento reduzido: um quadro parado
-- `src/secoes/estudio-3d.js:158` função parar()
+- `src/secoes/estudio-3d.js:54` Número de cada seção na mesma ordem do trilho e da barra lateral
+- `src/secoes/estudio-3d.js:65` Clique: voo da câmera até o objeto e passagem em pixels para a seção
+- `src/secoes/estudio-3d.js:66` função acionar()
+- `src/secoes/estudio-3d.js:76` função festa()
+- `src/secoes/estudio-3d.js:81` função latido()
+- `src/secoes/estudio-3d.js:118` Laço
+- `src/secoes/estudio-3d.js:122` função quadro()
+- `src/secoes/estudio-3d.js:151` Movimento reduzido: um quadro parado
+- `src/secoes/estudio-3d.js:162` função parar()
 
 ## src/secoes/estudio-cenario.js (64 linhas)
 
