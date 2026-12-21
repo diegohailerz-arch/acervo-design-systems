@@ -43,7 +43,7 @@ function esculpir(T,raio,f,seg=40){const g=new T.SphereGeometry(raio,seg,Math.ro
 
 function diego(K){
   const{T,add,grupo,alvo}=K,B=window.acervoDiegoModelo.montar(T.cru||T),{malha,osso}=B,E=1.78;
-  const g=alvo(grupo(-3.92,.9,1.25),"Diego","Oi! Quem faz o acervo","#sobre");g.rotation.y=Math.PI/2-.35;
+  const g=alvo(grupo(-3.92,.9,1.25),"Diego","Clique para ele soltar bolinhas de fumaça",null);g.rotation.y=Math.PI/2-.35;
   /* O grupo fica na altura do assento; o boneco desce até o quadril encostar nele. Fora da fusão: é a única malha com esqueleto */
   malha.scale.setScalar(E);malha.position.set(0,-.78,.1);malha.castShadow=malha.receiveShadow=true;malha.frustumCulled=false;malha.userData.solto=true;g.add(malha);
   /* Cigarro na mão direita (preso ao osso, por isso em unidades do boneco): papel, filtro e brasa que acende no trago */
@@ -57,10 +57,17 @@ function diego(K){
   const ft=new T.CanvasTexture(fc);
   const fumaca=Array.from({length:70},()=>{const m=new T.SpriteMaterial({map:ft,color:"#cfd3da",transparent:true,depthWrite:false,opacity:0}),sp=new T.Sprite(m);sp.visible=false;sp.layers.set(2);K.cena.add(sp);
     return{sp,v:new T.Vector3(),vida:0,t0:0,ini:.02,fim:.2,op:.3}});
+  /* Bolinhas de fumaça (clique nele): argolas que saem da boca uma atrás da outra, crescem e somem. Sprites na camada 2, como a fumaça */
+  const ac=document.createElement("canvas");ac.width=ac.height=64;{const c=ac.getContext("2d");c.strokeStyle="rgba(255,255,255,.28)";c.lineWidth=13;c.beginPath();c.arc(32,32,20,0,7);c.stroke();
+    c.strokeStyle="rgba(255,255,255,.95)";c.lineWidth=6;c.beginPath();c.arc(32,32,20,0,7);c.stroke()}
+  const at=new T.CanvasTexture(ac);
+  const aneis=Array.from({length:6},()=>{const sp=new T.Sprite(new T.SpriteMaterial({map:at,color:"#e4e7ec",transparent:true,depthWrite:false,opacity:0}));sp.visible=false;sp.layers.set(2);K.cena.add(sp);return{sp,v:new T.Vector3(),t0:0}});
+  let proxAnel=0,soprar=0,faltam=0;
   let prox=0;const pw=new T.Vector3(),bocaW=new T.Vector3(),fr=new T.Vector3(),qw=new T.Quaternion();
   const soltar=(p,vel,vida,ini,fim,op,t)=>{const q=fumaca[prox++%fumaca.length];q.sp.position.copy(p);q.v.copy(vel);q.vida=vida;q.t0=t;q.ini=ini;q.fim=fim;q.op=op;q.sp.visible=true};
   let k=0,ultFio=0,trago=-9,baforou=true;
-  return{atualiza(t,dt,st){
+  /* bolinhas(): dá um trago na hora e, quando a mão desce, solta três argolas */
+  return{bolinhas(t){if(soprar||faltam)return;trago=t;baforou=true;soprar=t+1.2;faltam=3},atualiza(t,dt,st){
     const sozinho=t%16>12.5&&t%16<14.6,alvoK=st.foco==="Diego"||sozinho?1:0;k+=(alvoK-k)*Math.min(1,dt*6);
     if(t-trago>7){trago=t;baforou=false}
     const pt=Math.min(1,(t-trago)/1.3),ida=pt<1?Math.sin(pt*Math.PI):0;
@@ -71,6 +78,11 @@ function diego(K){
     /* Baforada: sai da boca (na cabeça do boneco a frente é o eixo x do osso) */
     if(!baforou&&t-trago>1.8){baforou=true;osso.Head.updateWorldMatrix(true,false);osso.Head.localToWorld(bocaW.set(.07,.035,0));fr.set(1,0,0).applyQuaternion(osso.Head.getWorldQuaternion(qw));
       for(let i=0;i<14;i++)soltar(bocaW,fr.clone().multiplyScalar(.25+Math.random()*.2).add(new T.Vector3((Math.random()-.5)*.08,.05+Math.random()*.06,(Math.random()-.5)*.08)),2.2+Math.random(),.035,.3,.15,t+i*.04)}
+    if(faltam&&t>=soprar){faltam--;soprar=faltam?t+.4:0;osso.Head.updateWorldMatrix(true,false);osso.Head.localToWorld(bocaW.set(.07,.035,0));fr.set(1,0,0).applyQuaternion(osso.Head.getWorldQuaternion(qw));
+      const a=aneis[proxAnel++%aneis.length];a.sp.position.copy(bocaW);/* vão para o lado da sala (direita da tela), não na direção do rosto: de frente para a câmera uma ficaria em cima da outra */
+      a.v.set(.72,.1,-.22);a.t0=t;a.sp.visible=true}
+    aneis.forEach(a=>{if(!a.sp.visible)return;const p=(t-a.t0)/2.6;if(p>=1){a.sp.visible=false;return}
+      a.sp.position.addScaledVector(a.v,dt);a.v.multiplyScalar(1-dt*.35);const sc=.05+.34*Math.sqrt(p);a.sp.scale.set(sc,sc,1);a.sp.material.opacity=.6*Math.min(1,p*10)*(1-p)});
     fumaca.forEach(q=>{if(!q.sp.visible)return;const a=(t-q.t0)/q.vida;if(a<0)return;if(a>=1){q.sp.visible=false;return}
       q.sp.position.addScaledVector(q.v,dt);q.v.multiplyScalar(1-dt*.6);q.v.x+=Math.sin(t*1.3+q.t0)*dt*.02;
       const sc=q.ini+(q.fim-q.ini)*Math.sqrt(a);q.sp.scale.set(sc,sc,1);q.sp.material.opacity=q.op*Math.min(1,a*6)*(1-a)});

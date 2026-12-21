@@ -358,7 +358,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estilos.js:35` comportamento #estilos
 - `src/secoes/estilos.js:36` Grupos dependem da fonte escolhida
 
-## src/secoes/estudio-3d.js (153 linhas)
+## src/secoes/estudio-3d.js (154 linhas)
 
 - `src/secoes/estudio-3d.js:8` função iniciar()
 - `src/secoes/estudio-3d.js:17` Tamanho: acompanha o painel; pixel ratio limitado para manter 60 quadros
@@ -369,12 +369,12 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-3d.js:51` Número de cada seção na mesma ordem do trilho e da barra lateral
 - `src/secoes/estudio-3d.js:62` Clique: voo da câmera até o objeto e passagem em pixels para a seção
 - `src/secoes/estudio-3d.js:63` função acionar()
-- `src/secoes/estudio-3d.js:72` função festa()
-- `src/secoes/estudio-3d.js:77` função latido()
-- `src/secoes/estudio-3d.js:101` Laço
-- `src/secoes/estudio-3d.js:105` função quadro()
-- `src/secoes/estudio-3d.js:133` Movimento reduzido: um quadro parado
-- `src/secoes/estudio-3d.js:144` função parar()
+- `src/secoes/estudio-3d.js:73` função festa()
+- `src/secoes/estudio-3d.js:78` função latido()
+- `src/secoes/estudio-3d.js:102` Laço
+- `src/secoes/estudio-3d.js:106` função quadro()
+- `src/secoes/estudio-3d.js:134` Movimento reduzido: um quadro parado
+- `src/secoes/estudio-3d.js:145` função parar()
 
 ## src/secoes/estudio-cenario.js (64 linhas)
 
@@ -394,7 +394,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-diego.js:45` braço esquerdo: antebraço na coxa; no hang loose sobe ao lado da cabeça e balança
 - `src/secoes/estudio-diego.js:47` dedos: meio fechados em repouso; no hang loose só o polegar e o mindinho ficam abertos
 
-## src/secoes/estudio-gente.js (135 linhas)
+## src/secoes/estudio-gente.js (147 linhas)
 
 - `src/secoes/estudio-gente.js:10` Textura de ruído fino (trama de tecido ou pelo), compartilhada
 - `src/secoes/estudio-gente.js:18` função tubo()
@@ -403,12 +403,13 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-gente.js:41` função esculpir()
 - `src/secoes/estudio-gente.js:44` função diego()
 - `src/secoes/estudio-gente.js:54` Fumaça: sprites macios na camada 2 que sobem da brasa e saem da boca depois do trago
-- `src/secoes/estudio-gente.js:71` Baforada: sai da boca (na cabeça do boneco a frente é o eixo x do osso)
-- `src/secoes/estudio-gente.js:80` função amora()
-- `src/secoes/estudio-gente.js:91` Pata de trás dobrada de lado: coxa cheia e a pata deitada no chão
-- `src/secoes/estudio-gente.js:95` Pata da frente esticada para a frente
-- `src/secoes/estudio-gente.js:98` Pescoço erguido, correntinha prateada com plaquinha
-- `src/secoes/estudio-gente.js:111` Rabo deitado no chão, curvado para o lado
+- `src/secoes/estudio-gente.js:69` bolinhas(): dá um trago na hora e, quando a mão desce, solta três argolas
+- `src/secoes/estudio-gente.js:78` Baforada: sai da boca (na cabeça do boneco a frente é o eixo x do osso)
+- `src/secoes/estudio-gente.js:92` função amora()
+- `src/secoes/estudio-gente.js:103` Pata de trás dobrada de lado: coxa cheia e a pata deitada no chão
+- `src/secoes/estudio-gente.js:107` Pata da frente esticada para a frente
+- `src/secoes/estudio-gente.js:110` Pescoço erguido, correntinha prateada com plaquinha
+- `src/secoes/estudio-gente.js:123` Rabo deitado no chão, curvado para o lado
 
 ## src/secoes/estudio-modelos.js (199 linhas)
 
