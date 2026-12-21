@@ -59,12 +59,16 @@ function diego(K){
     return{sp,v:new T.Vector3(),vida:0,t0:0,ini:.02,fim:.2,op:.3}});
   let prox=0;const pw=new T.Vector3(),bocaW=new T.Vector3(),fr=new T.Vector3(),qw=new T.Quaternion();
   const soltar=(p,vel,vida,ini,fim,op,t)=>{const q=fumaca[prox++%fumaca.length];q.sp.position.copy(p);q.v.copy(vel);q.vida=vida;q.t0=t;q.ini=ini;q.fim=fim;q.op=op;q.sp.visible=true};
-  let k=0,ultFio=0,trago=-9,baforou=true;
-  return{atualiza(t,dt,st){
+  let k=0,ultFio=0,trago=-9,baforou=true,tq=null;
+  /* Truques bestas, escolhidos no menu que abre ao clicar nele (estudio-3d.js): [id, nome no menu, segundos] */
+  const TRUQUES=[["bug","Bug de pose",1.3],["coruja","Cabeça de coruja",1.3],["dab","Dab",1.4],["heli","Helicóptero",1.7]];
+  return{truques:TRUQUES,truque(n,t){const d=TRUQUES.find(x=>x[0]===n);if(d)tq={n,t0:t,dur:d[2]}},atualiza(t,dt,st){
+    let tr=null;if(tq){const p=(t-tq.t0)/tq.dur;if(p>=1)tq=null;else tr={n:tq.n,p}}
+    const bug=tr&&tr.n==="bug"?Math.min(1,tr.p/.08,(1-tr.p)/.08):0;malha.position.y=-.78+bug*.8;malha.rotation.y=bug?suave(tr.p)*Math.PI*2:0;
     const sozinho=t%16>12.5&&t%16<14.6,alvoK=st.foco==="Diego"||sozinho?1:0;k+=(alvoK-k)*Math.min(1,dt*6);
     if(t-trago>7){trago=t;baforou=false}
     const pt=Math.min(1,(t-trago)/1.3),ida=pt<1?Math.sin(pt*Math.PI):0;
-    B.posar({k,ida,t});
+    B.posar({k,ida,t,truque:tr});
     const forte=ida>.5?1:0;brasaM.color.setRGB(1,.35+.25*forte+.08*Math.sin(t*13),.08);
     brasa.getWorldPosition(pw);
     if(t-ultFio>.09){ultFio=t;soltar(pw,new T.Vector3((Math.random()-.5)*.02,.16+Math.random()*.05,(Math.random()-.5)*.02),2.6,.012,.12,.13,t)}

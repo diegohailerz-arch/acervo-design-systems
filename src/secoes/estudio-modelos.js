@@ -180,7 +180,7 @@ function montar(T){
     if(st.quadro%2===0)telas.forEach(tl=>{if(tl.estatica)return;tl.desenha(tl.g,t);tl.tx.needsUpdate=true});
     luzTV.intensity=4.2+Math.sin(t*7.3)*.5+Math.sin(t*17.1)*.3;
   }
-  return{cena,alvos,anima,afagar:pAmora.afagar,sombras};
+  return{cena,alvos,anima,afagar:pAmora.afagar,truque:pDiego.truque,truques:pDiego.truques,sombras};
 }
 
 /* Um ato do campo de pixels desenhado numa tela de TV pequena (fósforo claro sobre preto, com linhas de varredura) */
