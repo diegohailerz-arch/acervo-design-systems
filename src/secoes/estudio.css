@@ -97,7 +97,9 @@
 
 @media (max-width:860px){
   .st-hud{padding:18px 18px 70px}
-  .st-palco{height:clamp(420px,70vh,600px)}
+  /* No celular o palco ocupa a tela inteira abaixo da barra, de ponta a ponta, como um papel de parede */
+  body:has(.st-inicio){margin:0}
+  .st-palco{height:max(420px,calc(100svh - 56px))}
   .st-faixa{padding:48px 0 40px}
   .st-faixa-topo{padding:0 16px}
   .st-regua{display:none}

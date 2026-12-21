@@ -78,6 +78,7 @@ Meta: 60 quadros por segundo na página inicial. Mexeu no 3D ou em animação? R
 - **Luzes custam em todos os pixels e no tempo de compilação**: não adicione `PointLight`/`SpotLight`; use material emissivo (o brilho do pós-processamento faz o resto). Só a luz `sol` faz sombra. Superfícies foscas grandes usam `Fosco()` (difuso).
 - **Regulador de qualidade** (`regular()` em `estudio-3d.js`): se a média passar de 21 ms por quadro, a resolução interna do 3D desce (degraus em `NIVEIS`); o degrau fica guardado por um dia em `localStorage["st-nivel"]`. A cena em si é sempre desenhada em 448 linhas sem MSAA (`P.linhas` em `estudio-ps2.js`); o degrau só mexe no quadro final. Não suba as linhas nem o teto de pixel ratio (1,25) sem medir.
 - **Compilação**: `iniciar()` compila os programas fora da thread principal (`compileAsync`) e desenha um quadro de aquecimento antes de fechar a janela de carregamento; `estudio.js` espera `ctl.pronto`.
+- **Celular**: o palco ocupa a tela inteira e a câmera segue a inclinação do aparelho (`orient` em `estudio-3d.js`, com repouso que se ajusta sozinho); no iPhone o sensor só liga depois do primeiro toque e do aviso do sistema.
 - **Fora da tela não anima**: `pausarFora()` em `rotas.js` põe `.fora-da-tela` nos cards que saem da vista (pausa as animações em CSS). Laço em JavaScript novo (rAF, `setInterval`, biblioteca) tem de parar fora da tela e ao trocar de página (veja `aoVer`/`fins` em `laboratorio.js`).
 
 ## Fluxo de trabalho (sempre)

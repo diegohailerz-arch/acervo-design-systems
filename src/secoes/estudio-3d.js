@@ -21,7 +21,7 @@ function iniciar(el,T){
     const hi=Math.min(Math.round(H*pr),PS.linhas);Pos.medir(Math.max(2,Math.round(hi*W/H)),hi,Math.round(W*pr),Math.round(H*pr));
     const asp=W/H;cam.aspect=asp;cam.fov=asp<.9?62:asp<1.3?54:50;cam.updateProjectionMatrix();
     /* Tela em pé: a câmera procura o Diego e a Amora */
-    if(asp<.9){base.set(-.6,1.7,6.6);olhar.set(-2.6,1.6,-.6)}else{base.set(2.2,1.45,6.3);olhar.set(-1.2,2.05,-2.2)}};
+    if(asp<.9){base.set(-.9,1.7,6.9);olhar.set(-3.1,1.6,-.6)}else{base.set(2.2,1.45,6.3);olhar.set(-1.2,2.05,-2.2)}};
   const ro=new ResizeObserver(medir);ro.observe(el);medir();
 
   /* Câmera: entra de longe e encosta; o ponteiro dá paralaxe com mola */
@@ -86,6 +86,19 @@ function iniciar(el,T){
   el.addEventListener("pointermove",mv);el.addEventListener("pointerleave",sai);el.addEventListener("click",clique);
   const olharAtual=new T.Vector3();
 
+  /* Celular: inclinar o aparelho mexe a câmera, como o papel de parede com perspectiva do iPhone. A inclinação conta a partir de
+     uma posição de repouso que acompanha devagar o jeito de segurar (uns 4 s), então a cena sempre volta ao centro.
+     No iPhone o navegador só entrega o sensor depois de um toque e de o usuário aceitar o aviso do sistema. */
+  const toque=matchMedia("(pointer:coarse)").matches,AMP=toque?1.9:1;let giro=null,rep=null;
+  const orient=e=>{if(e.gamma==null||e.beta==null)return;const a=(screen.orientation&&screen.orientation.angle)||0;let x=e.gamma,y=e.beta;
+    if(a===90){x=e.beta;y=-e.gamma}else if(a===270||a===-90){x=-e.beta;y=e.gamma}
+    if(!rep)rep={x,y};rep.x+=(x-rep.x)*.004;rep.y+=(y-rep.y)*.004;
+    giro={x:Math.max(-1,Math.min(1,(x-rep.x)/16)),y:Math.max(-1,Math.min(1,(rep.y-y)/16))}};
+  const ligarGiro=()=>addEventListener("deviceorientation",orient);
+  const pedirGiro=()=>{DeviceOrientationEvent.requestPermission().then(r=>{if(r==="granted")ligarGiro()}).catch(()=>{})};
+  if(toque&&window.DeviceOrientationEvent&&!Mola.reduzir()){
+    if(typeof DeviceOrientationEvent.requestPermission==="function")document.addEventListener("click",pedirGiro,{once:true,capture:true});else ligarGiro()}
+
   /* Regulador de qualidade: mede o tempo real dos quadros em janelas de 30; se a máquina não dá conta (média acima de 21 ms,
      menos de 48 quadros por segundo), desce um degrau de resolução interna do 3D. O degrau fica guardado por um dia, para a
      próxima visita já abrir fluida; no dia seguinte tenta um degrau acima de novo. */
@@ -106,10 +119,10 @@ function iniciar(el,T){
   function quadro(agora){
     const bruto=agora-ultimo,dt=Math.max(0,Math.min(.05,bruto/1000));ultimo=agora;t+=dt;q++;regular(bruto);
     ren.info.reset();[px,py,dolly,pixel].forEach(m=>m.passo(dt));
-    if(!fixo){px.alvo=mouse&&!indo?mouse.x:0;py.alvo=mouse&&!indo?mouse.y:0}
+    if(!fixo){const m=indo?null:toque&&giro?giro:mouse;px.alvo=m?m.x:0;py.alvo=m?m.y:0}
     if(indo){const p=Mola.t.clamp((t-indo.t0)/.85),e=Mola.t.io(p);cam.position.lerpVectors(indo.de,indo.para,e);olharAtual.lerpVectors(indo.olhar0,indo.c,Math.min(1,e*1.4));pixel.alvo=p>.5?18:1}
     else{/* Parada: a câmera respira devagar, como na mão */
-      cam.position.set(base.x+px.x*.55+dolly.x*2.2+Math.sin(t*.21)*.09,base.y+py.x*.3+dolly.x*1.1+Math.sin(t*.17+1)*.04,base.z+dolly.x*3.4);olharAtual.set(olhar.x+px.x*.25,olhar.y+py.x*.12,olhar.z)}
+      cam.position.set(base.x+px.x*.55*AMP+dolly.x*2.2+Math.sin(t*.21)*.09,base.y+py.x*.3*AMP+dolly.x*1.1+Math.sin(t*.17+1)*.04,base.z+dolly.x*3.4);olharAtual.set(olhar.x+px.x*.25*AMP,olhar.y+py.x*.12*AMP,olhar.z)}
     cam.lookAt(olharAtual);
     /* Hover: só quando o ponteiro se mexe (e uma conferida a cada 10 quadros); a etiqueta sob o ponteiro tem prioridade */
     if((mexeu&&q%2===0||q%10===0)&&!indo){mexeu=false;let novo=fixo;if(!novo&&mouse)novo=mirar();
@@ -142,7 +155,7 @@ function iniciar(el,T){
     ren.setRenderTarget(A);/* compila já na variante usada de verdade (desenho no alvo HDR), senão tudo compilaria duas vezes */
     pronto=ren.compileAsync(cena,cam).catch(()=>{}).then(()=>{if(!vivo)return;aquecendo=true;cena.traverse(tudo);quadro(performance.now());cena.traverse(recorte);aquecendo=false;t=0;q=0;ligar()});
   }
-  function parar(){vivo=false;desligar();io.disconnect();ro.disconnect();document.removeEventListener("visibilitychange",vis);
+  function parar(){vivo=false;desligar();io.disconnect();ro.disconnect();document.removeEventListener("visibilitychange",vis);removeEventListener("deviceorientation",orient);document.removeEventListener("click",pedirGiro,{capture:true});
     cena.traverse(o=>{o.geometry&&o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{x.map&&x.map.dispose();x.dispose()})});
     Pos.descartar();ren.dispose();cv.remove()}
   iniciar.info=()=>({chamadas:ren.info.render.calls,triangulos:ren.info.render.triangles,geometrias:ren.info.memory.geometries,nivel,programas:ren.info.programs.length,larg:cv.width,alt:cv.height});

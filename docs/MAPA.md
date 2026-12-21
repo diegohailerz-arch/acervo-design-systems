@@ -358,7 +358,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estilos.js:35` comportamento #estilos
 - `src/secoes/estilos.js:36` Grupos dependem da fonte escolhida
 
-## src/secoes/estudio-3d.js (154 linhas)
+## src/secoes/estudio-3d.js (167 linhas)
 
 - `src/secoes/estudio-3d.js:8` função iniciar()
 - `src/secoes/estudio-3d.js:17` Tamanho: acompanha o painel; pixel ratio limitado para manter 60 quadros
@@ -371,10 +371,10 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-3d.js:63` função acionar()
 - `src/secoes/estudio-3d.js:73` função festa()
 - `src/secoes/estudio-3d.js:78` função latido()
-- `src/secoes/estudio-3d.js:102` Laço
-- `src/secoes/estudio-3d.js:106` função quadro()
-- `src/secoes/estudio-3d.js:134` Movimento reduzido: um quadro parado
-- `src/secoes/estudio-3d.js:145` função parar()
+- `src/secoes/estudio-3d.js:115` Laço
+- `src/secoes/estudio-3d.js:119` função quadro()
+- `src/secoes/estudio-3d.js:147` Movimento reduzido: um quadro parado
+- `src/secoes/estudio-3d.js:158` função parar()
 
 ## src/secoes/estudio-cenario.js (64 linhas)
 
@@ -474,7 +474,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-ps2.js:40` função vestir()
 - `src/secoes/estudio-ps2.js:53` função objetos()
 
-## src/secoes/estudio.css (110 linhas)
+## src/secoes/estudio.css (112 linhas)
 
 - `src/secoes/estudio.css:12` Painel 3D: sempre à noite, nos dois temas
 - `src/secoes/estudio.css:17` Título sobre a cena, com um degradê escuro para a leitura
