@@ -580,6 +580,41 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/graficos.js:254` página #graficos
 - `src/secoes/graficos.js:260` comportamento #graficos
 
+## src/secoes/interacoes-detalhes.css (149 linhas)
+
+- `src/secoes/interacoes-detalhes.css:1` Interações 29 a 38 (interacoes-detalhes.js): detalhes de acabamento. Prefixo ix-dt
+- `src/secoes/interacoes-detalhes.css:3` 29 Troca de ícone com desfoque
+- `src/secoes/interacoes-detalhes.css:18` 30 Entrada em cascata dividida
+- `src/secoes/interacoes-detalhes.css:31` 31 Raio concêntrico
+- `src/secoes/interacoes-detalhes.css:43` 32 Números tabulares
+- `src/secoes/interacoes-detalhes.css:54` 33 Menu que nasce do botão
+- `src/secoes/interacoes-detalhes.css:72` 34 Dicas agrupadas
+- `src/secoes/interacoes-detalhes.css:84` 35 Erro com tremida
+- `src/secoes/interacoes-detalhes.css:96` 36 Botão que espera do jeito certo
+- `src/secoes/interacoes-detalhes.css:107` 37 Tabela que vira cartões (container query: 7,5rem + 5rem + 5rem + espaços = 20rem)
+- `src/secoes/interacoes-detalhes.css:130` 38 Transição x keyframes
+- `src/secoes/interacoes-detalhes.css:147` Gravação quadro a quadro: o JS desenha cada quadro, sem transição nem keyframes por cima
+
+## src/secoes/interacoes-detalhes.js (150 linhas)
+
+- `src/secoes/interacoes-detalhes.js:10` constante COPIA
+- `src/secoes/interacoes-detalhes.js:11` constante ITENS
+- `src/secoes/interacoes-detalhes.js:16` 29. Troca de ícone com desfoque
+- `src/secoes/interacoes-detalhes.js:26` 30. Entrada em cascata dividida
+- `src/secoes/interacoes-detalhes.js:27` constante FRASE
+- `src/secoes/interacoes-detalhes.js:38` 31. Raio concêntrico
+- `src/secoes/interacoes-detalhes.js:51` 32. Números tabulares
+- `src/secoes/interacoes-detalhes.js:61` 33. Menu que nasce do botão
+- `src/secoes/interacoes-detalhes.js:74` 34. Dicas agrupadas
+- `src/secoes/interacoes-detalhes.js:75` constante FERR
+- `src/secoes/interacoes-detalhes.js:93` 35. Erro com tremida
+- `src/secoes/interacoes-detalhes.js:107` 36. Botão que espera do jeito certo
+- `src/secoes/interacoes-detalhes.js:113` Indicador só depois de 200 ms; uma vez à vista, fica pelo menos 400 ms
+- `src/secoes/interacoes-detalhes.js:123` 37. Tabela que vira cartões
+- `src/secoes/interacoes-detalhes.js:124` constante USINAS
+- `src/secoes/interacoes-detalhes.js:136` 38. Transição x keyframes
+- `src/secoes/interacoes-detalhes.js:137` constante VAI
+
 ## src/secoes/interacoes-mais.css (109 linhas)
 
 - `src/secoes/interacoes-mais.css:1` Interações 19 a 28 (interacoes-mais.js). Prefixo ix
@@ -958,7 +993,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 | Arquivo | Itens | Por categoria |
 |---|---|---|
 | sistemas.json | 138 | big 22 · saas 34 · fin 11 · cons 18 · midia 4 · gov 16 · oss 33 · Brasil 5 |
-| diretorios.json | 286 | Guia 9 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 8 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 57 · Inspiração 29 · UI kits e recursos 9 · Componentes animados 18 · Motion em design systems 22 · Ilustrações e 3D 11 · Transições 16 · Filme e direção 18 · Skills para agentes 12 |
+| diretorios.json | 295 | Guia 12 · Base de dados 6 · Componentes 13 · Checklist 3 · Tokens 5 · Cor e tipografia 8 · Ícones 10 · Acessibilidade 6 · Ferramentas 14 · Gráficos e calendários 20 · Animação e motion 57 · Inspiração 30 · UI kits e recursos 9 · Componentes animados 18 · Motion em design systems 22 · Ilustrações e 3D 11 · Transições 16 · Filme e direção 18 · Skills para agentes 17 |
 | componentes.json | 102 | — |
 | portais.json | 45 | Plataformas 6 · IA 4 · Produtividade e SaaS 12 · Pagamentos 5 · Infra e código 11 · Frameworks 7 |
 | pecas.json | 192 | Câmera 11 · Visuais 14 · Efeitos 21 · Fundos 12 · Molduras de app 7 · Objetos 26 · Viradas 23 · Tipografia 43 · Interface 35 |

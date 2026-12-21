@@ -1,6 +1,6 @@
 # Catálogo: Interações
 
-28 elementos · rota `#interacoes` · gerado por `scripts/catalogo.mjs` em cada build (não edite à mão).
+38 elementos · rota `#interacoes` · gerado por `scripts/catalogo.mjs` em cada build (não edite à mão).
 Caminhos relativos a `src/secoes/`. Abra só as faixas indicadas (`arquivo:início-fim`, linhas contadas a partir de 1).
 
 ## Vale para todos
@@ -8,7 +8,8 @@ Caminhos relativos a `src/secoes/`. Abra só as faixas indicadas (`arquivo:iníc
 - Cada elemento é um objeto `def({id, titulo, desc, mola, dur, html, init(el)})`: o HTML e o comportamento ficam juntos na mesma faixa. `init` devolve `{demo(t), reset()}` (usados só pela gravação de GIF: pode descartar).
 - Montagem da grade e ligação de cada `init` em `interacoes.js`: `interacoes.js:288-298`
 - Montagem da grade e ligação de cada `init` em `interacoes-mais.js`: `interacoes-mais.js:194-196`
-- CSS compartilhado (moldura do card e classes usadas por vários elementos: `.an-again` `.an-card` `.an-grid` `.an-hint` `.an-meta` `.an-stage`): `interacoes.css:1-3` `interacoes-mais.css:56` `animacoes.css:2-10,298-299`
+- Montagem da grade e ligação de cada `init` em `interacoes-detalhes.js`: `interacoes-detalhes.js:148-150`
+- CSS compartilhado (moldura do card e classes usadas por vários elementos: `.an-again` `.an-card` `.an-grid` `.an-hint` `.an-meta` `.an-stage` `.vt-btn`): `interacoes.css:1-3` `interacoes-mais.css:56,108` `interacoes-detalhes.css:24,52,59,90,136` `animacoes.css:2-10,298-299` `vitrine.css:155-158`
 - Tokens de cor e de movimento, `Mola` e `$`: seção "Kit compartilhado" do `README.md`.
 
 ## Elementos
@@ -39,7 +40,17 @@ Caminhos relativos a `src/secoes/`. Abra só as faixas indicadas (`arquivo:iníc
 | `tilt` | Cartão com inclinação 3D | Mova o ponteiro sobre o cartão: ele inclina em perspectiva e um brilho acompanha. | follow 900/50 · settle 280/22 | `interacoes-mais.js:83-98` | `interacoes.css:4-6` `interacoes-mais.css:37-42` |
 | `stars` | Avaliação por estrelas | Passe por cima para pré-visualizar e clique para dar a nota: as estrelas acendem em cascata e a nota aparece escrita. | pop 520/16 · cascata 45ms | `interacoes-mais.js:99-114` | `interacoes-mais.css:45-53` |
 | `acc` | Acordeão | Um item aberto por vez: a altura abre com mola, a seta gira e o texto entra logo depois. | soft 260/24 abre · lead 620/36 fecha | `interacoes-mais.js:115-128` | `interacoes-mais.css:56-62` |
-| `toast` | Avisos empilhados | Cada aviso novo entra por baixo e empurra os antigos para trás, menores. | settle 280/22 | `interacoes-mais.js:129-147` | `interacoes-mais.css:65-72,108` `vitrine.css:155-158` |
+| `toast` | Avisos empilhados | Cada aviso novo entra por baixo e empurra os antigos para trás, menores. | settle 280/22 | `interacoes-mais.js:129-147` | `interacoes-mais.css:65-72` |
 | `sheet` | Painel com degraus | Arraste a alça: o painel para no degrau mais perto, contando com a velocidade do gesto. | settle 280/22 · projeção de velocidade | `interacoes-mais.js:148-164` | `interacoes-mais.css:75-86` |
 | `send` | Botão com estados | Clique em Enviar: o botão encolhe num círculo que carrega e depois abre verde com um check. | lead 620/36 · pop 520/16 | `interacoes-mais.js:7,165-179` | `interacoes-mais.css:89-97` |
-| `cart` | Adicionar ao carrinho | O produto voa em arco até o carrinho, que balança ao receber; o número no selo pula a cada item. | voo 600ms · carrinho 300/8 · pop 520/16 | `interacoes-mais.js:6,11,180-192` | `interacoes-mais.css:100-108` `vitrine.css:155-158` |
+| `cart` | Adicionar ao carrinho | O produto voa em arco até o carrinho, que balança ao receber; o número no selo pula a cada item. | voo 600ms · carrinho 300/8 · pop 520/16 | `interacoes-mais.js:6,11,180-192` | `interacoes-mais.css:100-108` |
+| `dt-icone` | Troca de ícone com desfoque | Copiar vira check: os dois ícones ocupam a mesma célula e trocam com opacidade, escala 0,25 e desfoque de 4 px, e o rótulo troca junto. | 350ms · ease-smooth-out | `interacoes-detalhes.js:9-10,14,17-27` | `interacoes-detalhes.css:4-15,40-41,148` |
+| `dt-cascata` | Entrada em cascata dividida | Em vez de um bloco inteiro surgindo, o título entra palavra por palavra e depois o texto e os botões, cada um subindo 8 px e saindo de um desfoque de 8 px. | 900ms · passo 60ms | `interacoes-detalhes.js:28-38` | `interacoes-detalhes.css:19-28,148` |
+| `dt-raio` | Raio concêntrico | Caixa dentro de caixa com o mesmo raio parece apertada nos cantos. | settle 280/22 | `interacoes-detalhes.js:39-52` | `interacoes.css:127` `interacoes-detalhes.css:32-41` `vitrine.css:42-51` |
+| `dt-tabular` | Números tabulares | Na esquerda os dígitos têm larguras diferentes e o texto treme a cada segundo. | nenhuma, a largura é reservada | `interacoes-detalhes.js:8,53-61` | `interacoes-detalhes.css:44-52` |
+| `dt-menu` | Menu que nasce do botão | O menu cresce de 0,97 a partir do canto que encosta no botão: para baixo no de cima, para cima no de baixo. | 250ms abre · 150ms fecha | `interacoes-detalhes.js:62-75` | `interacoes-detalhes.css:55-69,148` |
+| `dt-dica` | Dicas agrupadas | A primeira dica espera meio segundo; enquanto uma está aberta, as vizinhas aparecem na hora e a caixa desliza até o próximo botão. | atraso 500ms · desliza 160ms | `interacoes-detalhes.js:9,76-94` | `interacoes.css:4-6` `interacoes-detalhes.css:73-81,148` |
+| `dt-tremer` | Erro com tremida | Mande sem um e-mail válido: o campo treme 6 px de um lado para o outro, a borda fica vermelha e a mensagem diz o que corrigir, ligada ao campo por aria-describedby. | tremida 320ms · volta em 3s | `interacoes-detalhes.js:8,95-107` | `interacoes-detalhes.css:85-94` |
+| `dt-espera` | Botão que espera do jeito certo | Resposta rápida não mostra carregando nenhum: o botão vai direto para Salvo. | atraso 200ms · mínimo 400ms | `interacoes-detalhes.js:9,14,108-124` | `interacoes.css:127` `interacoes-detalhes.css:97-104,148` `vitrine.css:42-51` |
+| `dt-tabela` | Tabela que vira cartões | Arraste a borda direita: quando as colunas deixam de caber (o ponto vem da soma das larguras mínimas, não do aparelho), cada linha vira um cartão com nome, valor e status, na mesma ordem. | container query a 20rem | `interacoes-detalhes.js:7,125-139` | `interacoes-detalhes.css:108-128` |
+| `dt-interromper` | Transição x keyframes | Clique várias vezes seguidas. | 500ms · ease-smooth-out | `interacoes-detalhes.js:140-146` | `interacoes-detalhes.css:131-145,148` |

@@ -19,7 +19,7 @@ const SECOES = [
   { nome: "graficos", titulo: "Gráficos", tipo: "graficos", js: ["graficos.js"], css: ["graficos.css", "vitrine.css"] },
   { nome: "animacoes", titulo: "Animações", tipo: "cards", js: ["animacoes.js", "animacoes-mais.js", "animacoes-bits.js", "animacoes-ponteiro.js"], css: ["animacoes.css", "animacoes-mais.css", "animacoes-bits.css", "animacoes-ponteiro.css", "vitrine.css"] },
   { nome: "transicoes", titulo: "Transições", tipo: "cards", js: ["transicoes.js"], css: ["transicoes.css", "animacoes.css", "vitrine.css"] },
-  { nome: "interacoes", titulo: "Interações", tipo: "def", js: ["interacoes.js", "interacoes-mais.js"], css: ["interacoes.css", "interacoes-mais.css", "animacoes.css", "vitrine.css"] },
+  { nome: "interacoes", titulo: "Interações", tipo: "def", js: ["interacoes.js", "interacoes-mais.js", "interacoes-detalhes.js"], css: ["interacoes.css", "interacoes-mais.css", "interacoes-detalhes.css", "animacoes.css", "vitrine.css"] },
   { nome: "laboratorio", titulo: "Laboratório", tipo: "cards", js: ["laboratorio.js"], css: ["laboratorio.css", "animacoes.css", "vitrine.css"] },
 ];
 const CASCA = ["an-card", "an-stage", "an-meta", "an-again", "an-grid", "an-hint"];   // moldura do card do acervo: quase nunca vai junto

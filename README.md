@@ -57,13 +57,13 @@ Tamanhos em tokens são estimativas (1 token a cada 3,3 caracteres), recalculada
 | Gráficos | 22 | `docs/catalogo/graficos.md` | ~1,2 mil | ~11 mil em 2 arquivos |
 | Animações | 64 | `docs/catalogo/animacoes.md` | ~4,2 mil | ~39 mil em 8 arquivos |
 | Transições | 12 | `docs/catalogo/transicoes.md` | ~1,1 mil | ~10 mil em 2 arquivos |
-| Interações | 28 | `docs/catalogo/interacoes.md` | ~2,1 mil | ~25 mil em 4 arquivos |
+| Interações | 38 | `docs/catalogo/interacoes.md` | ~2,9 mil | ~34 mil em 6 arquivos |
 | Laboratório | 12 | `docs/catalogo/laboratorio.md` | ~1,0 mil | ~8,2 mil em 2 arquivos |
 
 | Dados (um item por linha) | Itens | Página | Inteiro (não leia) | Campos bons para o Grep |
 |---|---|---|---|---|
 | `data/sistemas.json` | 138 | Sistemas | ~8,2 mil | `empresa` `nome` `cat` `br` `plataformas` |
-| `data/diretorios.json` | 286 | Diretórios e Motion | ~18 mil | `nome` `tipo` `desc` |
+| `data/diretorios.json` | 295 | Diretórios e Motion | ~19 mil | `nome` `tipo` `desc` |
 | `data/componentes.json` | 102 | Componentes | ~5,3 mil | `nome` `aka` `desc` |
 | `data/portais.json` | 45 | Portais dev | ~1,9 mil | `nome` `grupo` |
 | `data/checklist.json` | 8 | Checklist | ~1,5 mil | `titulo` |
@@ -84,7 +84,7 @@ Tamanhos em tokens são estimativas (1 token a cada 3,3 caracteres), recalculada
 | `Mola` (física de mola em JS) | `src/secoes/mola.js` (inteiro) | ~1,5 mil |
 | Tokens do site (`--bg --fg --accent`…) | `src/base.css:4-16` | ~300 |
 
-Para comparar: `dist/index.html` ~437 mil · `docs/MAPA.md` ~14 mil · `CLAUDE.md` ~5,5 mil.
+Para comparar: `dist/index.html` ~447 mil · `docs/MAPA.md` ~15 mil · `CLAUDE.md` ~5,5 mil.
 <!-- gerado:fim -->
 
 ## Como copiar um elemento
