@@ -1,10 +1,9 @@
-/* ---------- Estúdio 3D: Diego e Amora (referências: fotos dele e da Amora; pose e clima dos personagens da basement.studio) ----------
-   Modelagem por superfícies contínuas: braços, pernas, tronco da Amora e rabo são tubos que afinam ao longo de uma curva suave
-   (tubo()), em vez de cápsulas emendadas. Rosto esculpido a partir de uma esfera deformada. Tecido e pelo com brilho de veludo (sheen).
-   Diego: sentado na arquibancada, curvado, fumando (brasa acende no trago, fumaça sobe e sai da boca). Boné branco (copa acima da sobrancelha, para o rosto continuar aparecendo), cabelo escuro curto nas laterais, bigode fino e cavanhaque (como na foto de perfil dele), relógio no pulso esquerdo, camiseta preta,
-   calça cargo bege larga, tênis cinza. Faz "hang loose" com a mão esquerda no hover e às vezes sozinho.
-   Amora: filhote preta deitada de cabeça erguida, orelhas caídas, queixo claro, olhos castanhos, correntinha prateada; segue a bola
-   de Animações (K.bola) com a cabeça; hover inclina a cabeça e levanta as orelhas; clique: corações, e a cada três cliques late.
+/* ---------- Estúdio 3D: Diego e Amora ----------
+   Diego: modelo com esqueleto (estudio-diego.js), sentado na arquibancada, curvado, fumando (a brasa acende no trago, a fumaça sobe
+   e sai da boca). Faz "hang loose" com a mão esquerda no hover e às vezes sozinho. Camiseta clara, bermuda cargo escura e chinelo.
+   Amora: feita em código com superfícies contínuas (tubo()) e cabeça esculpida a partir de uma esfera. Filhote preta deitada de cabeça
+   erguida, orelhas caídas, queixo claro, olhos castanhos, correntinha prateada; segue a bola de Animações (K.bola) com a cabeça;
+   hover inclina a cabeça e levanta as orelhas; clique: corações, e a cada três cliques late.
    Cada função recebe o kit de estudio-modelos.js e devolve {atualiza(t, dt, estado)}; a Amora também devolve afagar(t). */
 (()=>{
 const lerp=(a,b,k)=>a+(b-a)*k,suave=x=>x*x*(3-2*x);
@@ -43,97 +42,34 @@ function esculpir(T,raio,f,seg=40){const g=new T.SphereGeometry(raio,seg,Math.ro
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).divideScalar(raio);const[a,b,c]=f(v);p.setXYZ(i,v.x*raio*a,v.y*raio*b,v.z*raio*c)}g.computeVertexNormals();return g}
 
 function diego(K){
-  const{T,add,caixa,grupo,esfera,alvo,semAresta}=K,tx=trama(T);
-  const fisico=(cor,o={})=>new T.MeshPhysicalMaterial({color:cor,roughness:o.r??.85,metalness:0,sheen:o.sh??0,sheenRoughness:.6,sheenColor:new T.Color(o.shc||"#888"),clearcoat:o.cc??0,clearcoatRoughness:.6,map:o.map||null});
-  const pele=fisico("#c8946e",{r:.5,sh:.35,shc:"#ffd2b0",cc:.15}),camis=fisico("#151518",{r:.95,sh:1,shc:"#4a4a55",map:tx}),
-    cargo=fisico("#bfa77b",{r:.95,sh:.8,shc:"#e9dcc0",map:tx}),costura=fisico("#a58e66",{r:.95,sh:.6,map:tx}),tenisM=fisico("#8a8f97",{r:.7,sh:.4,map:tx}),
-    sola=fisico("#efebe3",{r:.55}),bone=fisico("#eae2cf",{r:.9,sh:.9,shc:"#ffffff",map:tx}),logo=fisico("#2b3552",{r:.6}),cabelo=fisico("#16100c",{r:.75,sh:.5}),
-    escuro=fisico("#120c08",{r:.2,cc:1}),branco=fisico("#f3efe8",{r:.35}),sobr=fisico("#1a120d",{r:.9}),boca=fisico("#8a4a3c",{r:.6});
+  const{T,add,grupo,alvo}=K,B=window.acervoDiegoModelo.montar(T.cru||T),{malha,osso}=B,E=1.78;
   const g=alvo(grupo(-3.92,.9,1.25),"Diego","Oi! Quem faz o acervo","#sobre");g.rotation.y=Math.PI/2-.35;
-  const corpo=grupo(0,0,0,g);
-  /* Quadril e pernas: tubos contínuos do quadril ao tornozelo, largos como calça cargo, com bolsos laterais */
-  tubo(T,corpo,[[-.15,.1,-.03],[0,.11,-.05],[.15,.1,-.03]],[.12,.15,.12],cargo,10,20);
-  [-1,1].forEach(s=>{
-    tubo(T,corpo,[[s*.11,.11,-.01],[s*.14,.13,.22],[s*.17,.14,.43],[s*.19,-.08,.49],[s*.21,-.36,.52]],[.118,.108,.094,.092,.088],cargo,30,18);
-    const b=caixa(.05,.13,.14,costura,s*.25,.12,.24,corpo);b.rotation.set(0,s*.14,-s*.08);
-    /* Tênis: corpo arredondado (tubo achatado), biqueira e sola clara */
-    const tn=grupo(s*.215,-.43,.56,corpo);const pe=grupo(0,0,0,tn);pe.scale.set(1,.62,1);
-    tubo(T,pe,[[0,0,-.08],[0,.01,.04],[0,0,.17]],[.052,.056,.046],tenisM,12,16);
-    caixa(.115,.028,.29,sola,0,-.035,.04,tn);caixa(.07,.02,.05,sola,0,.012,-.075,tn)});
-  /* Tronco: torno com peito mais largo que a cintura, gola e barra da camiseta, curvado para a frente */
-  const tronco=K.vivo(grupo(0,.12,-.02,corpo));
-  const perfil=[[.001,0],[.15,0],[.16,.02],[.155,.1],[.165,.22],[.19,.35],[.2,.43],[.18,.5],[.11,.545],[.06,.56],[.001,.56]].map(([x,y])=>new T.Vector2(x,y));
-  const torso=add(new T.LatheGeometry(perfil,36),camis,0,0,0,tronco);torso.scale.set(1.13,1,.74);
-  const gola=add(new T.TorusGeometry(.05,.009,8,24),camis,0,.55,.005,tronco);gola.rotation.x=Math.PI/2-.2;
-  /* Pescoço e cabeça esculpida: maxilar mais estreito, queixo, nuca cheia, rosto levemente achatado na frente */
-  const pesc=grupo(0,.53,.02,tronco);tubo(T,pesc,[[0,-.02,0],[0,.05,.005],[0,.1,.012]],[.05,.047,.046],pele,8,14);
-  const cab=K.vivo(grupo(0,.11,.02,pesc));
-  add(esculpir(T,.1,v=>{const mand=v.y<0?1-.24*Math.pow(-v.y,1.3):1,queixo=v.y<-.55&&v.z>0?1.08:1;return[.9*mand,1.13,(v.z>0?.98:1.06)*queixo]}),pele,0,.06,0,cab);
-  const nariz=esfera(.018,pele,0,.052,.098,cab,[.75,1.15,1.25]);esfera(.012,pele,0,.038,.104,cab,[1.4,.8,1]);
-  [-1,1].forEach(s=>{
-    const or=add(new T.TorusGeometry(.017,.008,8,16,Math.PI*1.3),pele,s*.092,.058,-.004,cab);or.rotation.set(0,s*Math.PI/2,-.6);
-    esfera(.0115,branco,s*.034,.074,.087,cab,[1.25,.8,.6]);esfera(.0072,escuro,s*.034,.074,.094,cab);
-    const sb=add(new T.CapsuleGeometry(.004,.022,4,8),sobr,s*.035,.094,.09,cab);sb.rotation.z=Math.PI/2-s*.12});
-  const sorriso=add(new T.TorusGeometry(.021,.0045,6,16,Math.PI),boca,0,.012,.094,cab);sorriso.rotation.set(-.25,0,Math.PI);
-  /* Cabelo: laterais e nuca curtas (faixa que não passa pela frente do rosto), topo mais alto na testa e tufos que dão o volume ondulado */
-  add(new T.SphereGeometry(.105,24,14,Math.PI*.86,Math.PI*1.28,Math.PI*.2,Math.PI*.42),cabelo,0,.066,-.004,cab);
-  const topo=add(new T.SphereGeometry(.106,24,10,0,Math.PI*2,0,Math.PI*.34),cabelo,0,.074,-.008,cab);topo.scale.set(1,1.04,1.08);topo.rotation.x=-.3;
-  /* Boné branco: copa inclinada para trás (a borda da frente fica acima da sobrancelha), botão no topo e aba curta.
-     Branco fosco e um pouco abaixo do branco puro, para não estourar na luz da janela */
-  const bn=fisico("#d6d3cc",{r:.95});
-  const copa=add(new T.SphereGeometry(.111,28,14,0,Math.PI*2,0,Math.PI*.47),bn,0,.084,-.006,cab);copa.scale.set(1,.93,1.09);copa.rotation.x=-.1;
-  esfera(.009,bn,0,.19,-.016,cab);
-  const aba=add(new T.CylinderGeometry(.078,.078,.008,20),bn,0,.103,.108,cab);aba.scale.set(1.05,1,1);aba.rotation.x=.16;
-  /* Bigode fino e cavanhaque */
-  [-1,1].forEach(s=>{const b=add(new T.CapsuleGeometry(.0034,.015,4,8),sobr,s*.012,.031,.097,cab);b.rotation.z=Math.PI/2-s*.28});
-  esfera(.013,sobr,0,-.036,.083,cab,[1.25,1,.6]);
-  /* Braços: o esqueleto (ombro, cotovelo, mão) são grupos invisíveis; a pele e a manga são tubos refeitos a cada quadro */
-  const v=new T.Vector3(),w=new T.Vector3();
-  const bracos=[-1,1].map(s=>{const omb=grupo(s*.205,.47,0,tronco),cot=grupo(0,-.27,0,omb),mao=grupo(0,-.245,0,cot);
-    omb.rotation.order="ZXY";cot.rotation.order="ZXY";K.vivo(omb,cot,mao);
-    const braco=tubo(T,tronco,[[0,0,0],[0,-.1,0],[0,-.2,0],[0,-.3,0],[0,-.4,0]],[.052,.047,.041,.037,.033],pele,22,14);
-    const manga=tubo(T,tronco,[[0,.02,0],[0,-.06,0],[0,-.13,0]],[.068,.067,.064],camis,8,16);
-    braco.partes.concat(manga.partes).forEach(p=>{semAresta.add(p);p.userData.solto=true});
-    /* Mão: palma arredondada, dedos dobrados, polegar e mindinho que se abrem no hang loose */
-    esfera(.036,pele,0,-.03,0,mao,[1,1.25,.55]);
-    if(s>0)add(new T.TorusGeometry(.031,.008,8,16),escuro,0,.004,0,mao).rotation.x=Math.PI/2;
-    const dedos=grupo(0,-.07,.012,mao);[-.018,-.006,.006].forEach(x=>esfera(.011,pele,s*x,0,0,dedos,[1,1.6,1]));
-    const pol=grupo(-s*.03,-.02,.008,mao);tubo(T,pol,[[0,0,0],[-s*.02,-.022,.01],[-s*.035,-.04,.012]],[.011,.01,.009],pele,6,10);
-    const min=K.vivo(grupo(s*.026,-.06,0,mao));tubo(T,min,[[0,0,0],[s*.004,-.03,.004],[s*.006,-.055,.006]],[.009,.0085,.008],pele,6,10);
-    return{s,omb,cot,mao,braco,manga,min}});
-  const local=o=>tronco.worldToLocal(o.getWorldPosition(v)).toArray();
-  const refazBraco=b=>{tronco.updateMatrixWorld(true);const S=local(b.omb),E=local(b.cot),W=local(b.mao),m=(a,c,k)=>a.map((x,i)=>lerp(x,c[i],k));
-    b.braco.atualizar([S,m(S,E,.5),E,m(E,W,.5),W]);b.manga.atualizar([S,m(S,E,.25),m(S,E,.45)])};
-  /* Cigarro entre os dedos da mão direita: papel, filtro e brasa que acende no trago */
-  const cig=grupo(0,-.065,.03,bracos[0].mao);cig.rotation.set(.3,0,1.35);
-  add(new T.CylinderGeometry(.0055,.0055,.06,8),fisico("#f3f0ea",{r:.7}),0,.03,0,cig);
-  add(new T.CylinderGeometry(.0058,.0058,.02,8),fisico("#c98a4b",{r:.7}),0,-.01,0,cig);
-  const brasaM=new T.MeshBasicMaterial({color:new T.Color("#ff6a1a")}),brasa=add(new T.SphereGeometry(.0065,10,8),brasaM,0,.062,0,cig);semAresta.add(brasa);
-  const luzB={intensity:0};
+  /* O grupo fica na altura do assento; o boneco desce até o quadril encostar nele. Fora da fusão: é a única malha com esqueleto */
+  malha.scale.setScalar(E);malha.position.set(0,-.78,.1);malha.castShadow=malha.receiveShadow=true;malha.frustumCulled=false;malha.userData.solto=true;g.add(malha);
+  /* Cigarro na mão direita (preso ao osso, por isso em unidades do boneco): papel, filtro e brasa que acende no trago */
+  const fosco=c=>new T.MeshLambertMaterial({color:c}),cig=new T.Group();cig.scale.setScalar(1/E);cig.position.set(-.012,.062,.02);cig.rotation.set(1.2,0,.3);osso.RightHand.add(cig);
+  add(new T.CylinderGeometry(.0055,.0055,.06,8),fosco("#f3f0ea"),0,.03,0,cig);add(new T.CylinderGeometry(.0058,.0058,.02,8),fosco("#c98a4b"),0,-.01,0,cig);
+  const brasaM=new T.MeshBasicMaterial({color:new T.Color("#ff6a1a")}),brasa=add(new T.SphereGeometry(.0065,10,8),brasaM,0,.062,0,cig);
+  cig.traverse(o=>{o.userData.solto=true;o.castShadow=false});
   /* Fumaça: sprites macios na camada 2 que sobem da brasa e saem da boca depois do trago */
   const fc=document.createElement("canvas");fc.width=fc.height=64;{const c=fc.getContext("2d"),gr=c.createRadialGradient(32,32,0,32,32,32);
     gr.addColorStop(0,"rgba(255,255,255,.9)");gr.addColorStop(.45,"rgba(255,255,255,.35)");gr.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=gr;c.fillRect(0,0,64,64)}
   const ft=new T.CanvasTexture(fc);
   const fumaca=Array.from({length:70},()=>{const m=new T.SpriteMaterial({map:ft,color:"#cfd3da",transparent:true,depthWrite:false,opacity:0}),sp=new T.Sprite(m);sp.visible=false;sp.layers.set(2);K.cena.add(sp);
     return{sp,v:new T.Vector3(),vida:0,t0:0,ini:.02,fim:.2,op:.3}});
-  let prox=0;const pw=new T.Vector3(),bocaW=new T.Vector3();
+  let prox=0;const pw=new T.Vector3(),bocaW=new T.Vector3(),fr=new T.Vector3(),qw=new T.Quaternion();
   const soltar=(p,vel,vida,ini,fim,op,t)=>{const q=fumaca[prox++%fumaca.length];q.sp.position.copy(p);q.v.copy(vel);q.vida=vida;q.t0=t;q.ini=ini;q.fim=fim;q.op=op;q.sp.visible=true};
   let k=0,ultFio=0,trago=-9,baforou=true;
   return{atualiza(t,dt,st){
-    tronco.scale.y=1+Math.sin(t*1.9)*.007;
     const sozinho=t%16>12.5&&t%16<14.6,alvoK=st.foco==="Diego"||sozinho?1:0;k+=(alvoK-k)*Math.min(1,dt*6);
     if(t-trago>7){trago=t;baforou=false}
-    const pt=Math.min(1,(t-trago)/1.3),ida=pt<1?Math.sin(pt*Math.PI):0,[d,e]=bracos;
-    d.omb.rotation.x=lerp(-.62,-1.05,ida);d.omb.rotation.z=d.s*lerp(.22,.05,ida);d.cot.rotation.x=lerp(-2.05,-2.55,ida);d.cot.rotation.z=d.s*lerp(-.25,-.55,ida);
-    e.omb.rotation.x=lerp(-.55,-.42,k);e.omb.rotation.z=e.s*lerp(.2,1.15,k);e.cot.rotation.x=lerp(-1.2,0,k);e.cot.rotation.z=e.s*lerp(-.7,1.65+Math.sin(t*9)*.12*k,k);
-    e.mao.rotation.y=lerp(0,-e.s*1.2,k);e.min.rotation.z=lerp(.9*e.s,0,k);
-    tronco.rotation.x=lerp(.4,.18,k);
-    cab.rotation.x=lerp(.02+Math.sin(t*.5)*.03,-.12,Math.max(k,ida*.6));cab.rotation.y=lerp(Math.sin(t*.3)*.08,-.45,k);
-    bracos.forEach(refazBraco);
-    const forte=ida>.5?1:0;brasaM.color.setRGB(1,.35+.25*forte+.08*Math.sin(t*13),.08);luzB.intensity=.25+.9*forte;
+    const pt=Math.min(1,(t-trago)/1.3),ida=pt<1?Math.sin(pt*Math.PI):0;
+    B.posar({k,ida,t});
+    const forte=ida>.5?1:0;brasaM.color.setRGB(1,.35+.25*forte+.08*Math.sin(t*13),.08);
     brasa.getWorldPosition(pw);
     if(t-ultFio>.09){ultFio=t;soltar(pw,new T.Vector3((Math.random()-.5)*.02,.16+Math.random()*.05,(Math.random()-.5)*.02),2.6,.012,.12,.13,t)}
-    if(!baforou&&t-trago>1.8){baforou=true;cab.localToWorld(bocaW.set(0,.012,.11));const fr=new T.Vector3(0,0,1).applyQuaternion(cab.getWorldQuaternion(new T.Quaternion()));
+    /* Baforada: sai da boca (na cabeça do boneco a frente é o eixo x do osso) */
+    if(!baforou&&t-trago>1.8){baforou=true;osso.Head.updateWorldMatrix(true,false);osso.Head.localToWorld(bocaW.set(.07,.035,0));fr.set(1,0,0).applyQuaternion(osso.Head.getWorldQuaternion(qw));
       for(let i=0;i<14;i++)soltar(bocaW,fr.clone().multiplyScalar(.25+Math.random()*.2).add(new T.Vector3((Math.random()-.5)*.08,.05+Math.random()*.06,(Math.random()-.5)*.08)),2.2+Math.random(),.035,.3,.15,t+i*.04)}
     fumaca.forEach(q=>{if(!q.sp.visible)return;const a=(t-q.t0)/q.vida;if(a<0)return;if(a>=1){q.sp.visible=false;return}
       q.sp.position.addScaledVector(q.v,dt);q.v.multiplyScalar(1-dt*.6);q.v.x+=Math.sin(t*1.3+q.t0)*dt*.02;

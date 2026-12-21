@@ -381,24 +381,34 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-cenario.js:31` Plantas: vaso claro e folhas largas em hastes inclinadas (embaixo da escada e no mezanino)
 - `src/secoes/estudio-cenario.js:50` Mezanino: fita de LED na borda (acende o que está embaixo) e mesa com monitor
 
-## src/secoes/estudio-gente.js (199 linhas)
+## src/secoes/estudio-diego.js (55 linhas)
 
-- `src/secoes/estudio-gente.js:11` Textura de ruído fino (trama de tecido ou pelo), compartilhada
-- `src/secoes/estudio-gente.js:19` função tubo()
-- `src/secoes/estudio-gente.js:29` função atualizar()
-- `src/secoes/estudio-gente.js:41` Esfera esculpida: f(v) recebe o vértice unitário e devolve a escala [x,y,z] daquele ponto
-- `src/secoes/estudio-gente.js:42` função esculpir()
-- `src/secoes/estudio-gente.js:45` função diego()
-- `src/secoes/estudio-gente.js:59` Tênis: corpo arredondado (tubo achatado), biqueira e sola clara
-- `src/secoes/estudio-gente.js:87` Bigode fino e cavanhaque
-- `src/secoes/estudio-gente.js:97` Mão: palma arredondada, dedos dobrados, polegar e mindinho que se abrem no hang loose
-- `src/secoes/estudio-gente.js:107` Cigarro entre os dedos da mão direita: papel, filtro e brasa que acende no trago
-- `src/secoes/estudio-gente.js:113` Fumaça: sprites macios na camada 2 que sobem da brasa e saem da boca depois do trago
-- `src/secoes/estudio-gente.js:144` função amora()
-- `src/secoes/estudio-gente.js:155` Pata de trás dobrada de lado: coxa cheia e a pata deitada no chão
-- `src/secoes/estudio-gente.js:159` Pata da frente esticada para a frente
-- `src/secoes/estudio-gente.js:162` Pescoço erguido, correntinha prateada com plaquinha
-- `src/secoes/estudio-gente.js:175` Rabo deitado no chão, curvado para o lado
+- `src/secoes/estudio-diego.js:9` constante PAC
+- `src/secoes/estudio-diego.js:10` constante COR
+- `src/secoes/estudio-diego.js:13` função montar()
+- `src/secoes/estudio-diego.js:28` função criarPose()
+- `src/secoes/estudio-diego.js:31` giro em eixo do boneco: local novo = paiMundo^-1 · R · paiMundo · local
+- `src/secoes/estudio-diego.js:34` dobra de dedo: giro no eixo do próprio osso
+- `src/secoes/estudio-diego.js:39` sentado, curvado para a frente; o tronco respira
+- `src/secoes/estudio-diego.js:43` braço direito: antebraço na coxa; no trago a mão sobe até a boca
+- `src/secoes/estudio-diego.js:45` braço esquerdo: antebraço na coxa; no hang loose sobe ao lado da cabeça e balança
+- `src/secoes/estudio-diego.js:47` dedos: meio fechados em repouso; no hang loose só o polegar e o mindinho ficam abertos
+
+## src/secoes/estudio-gente.js (135 linhas)
+
+- `src/secoes/estudio-gente.js:10` Textura de ruído fino (trama de tecido ou pelo), compartilhada
+- `src/secoes/estudio-gente.js:18` função tubo()
+- `src/secoes/estudio-gente.js:28` função atualizar()
+- `src/secoes/estudio-gente.js:40` Esfera esculpida: f(v) recebe o vértice unitário e devolve a escala [x,y,z] daquele ponto
+- `src/secoes/estudio-gente.js:41` função esculpir()
+- `src/secoes/estudio-gente.js:44` função diego()
+- `src/secoes/estudio-gente.js:54` Fumaça: sprites macios na camada 2 que sobem da brasa e saem da boca depois do trago
+- `src/secoes/estudio-gente.js:71` Baforada: sai da boca (na cabeça do boneco a frente é o eixo x do osso)
+- `src/secoes/estudio-gente.js:80` função amora()
+- `src/secoes/estudio-gente.js:91` Pata de trás dobrada de lado: coxa cheia e a pata deitada no chão
+- `src/secoes/estudio-gente.js:95` Pata da frente esticada para a frente
+- `src/secoes/estudio-gente.js:98` Pescoço erguido, correntinha prateada com plaquinha
+- `src/secoes/estudio-gente.js:111` Rabo deitado no chão, curvado para o lado
 
 ## src/secoes/estudio-modelos.js (199 linhas)
 
