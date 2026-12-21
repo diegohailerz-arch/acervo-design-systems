@@ -47,7 +47,7 @@ function iniciar(el,T){
     for(const q of p.slice().reverse()){while(hi.length>1&&x(hi[hi.length-2],hi[hi.length-1],q)<=0)hi.pop();hi.push(q)}
     return lo.slice(0,-1).concat(hi.slice(0,-1))};
   const poli=sel.querySelector("polygon");
-  const rotulo=g=>g.userData.nome==="Amora"?"[Brincar com a Amora]":g.userData.nome==="Diego"?"[Animar o Diego]":`[Abrir ${g.userData.rota==="#sobre"?"Sobre":g.userData.nome}]`;
+  const rotulo=g=>g.userData.nome==="Amora"?"[Brincar com a Amora]":`[Abrir ${g.userData.rota==="#sobre"?"Sobre":g.userData.nome}]`;
   /* Número de cada seção na mesma ordem do trilho e da barra lateral */
   const NUM={};ROUTES.filter(([id])=>!["inicio","sobre"].includes(id)).forEach(([id],i)=>NUM["#"+id]=String(i+1).padStart(2,"0"));
   const caixaPinos=document.createElement("div");caixaPinos.className="st-pinos";el.appendChild(caixaPinos);
@@ -64,23 +64,9 @@ function iniciar(el,T){
     if(g.userData.nome==="Amora"){const tr=Mo.afagar(t);if(tr)festa(g,tr);return}
     const rota=g.userData.rota;if(!rota)return;
     if(Mola.reduzir()||!window.acervoPassagem){location.hash=rota;return}
-    /* Diego abre um menu de truques em vez de ir direto; a última linha do menu é que abre o Sobre */
-    if(g.userData.nome==="Diego"&&!acionar.direto){abrirMenu(g);return}
     const b=caixa(g),c=b.getCenter(new T.Vector3()),tam=b.getSize(new T.Vector3()).length(),dir=cam.position.clone().sub(c).normalize();
     indo={t0:t,de:cam.position.clone(),para:c.clone().add(dir.multiplyScalar(Math.max(1.3,tam*1.05))),olhar0:olharAtual.clone(),c};
     el.classList.add("indo");setTimeout(()=>acervoPassagem.ir(rota,g.userData.nome,NUM[rota]||""),380)}
-  /* Menu do Diego: lista de truques (vêm de estudio-gente.js) e, por último, o Sobre. Fecha com Esc ou clicando fora */
-  const menuD=document.createElement("div");menuD.className="st-truques";menuD.hidden=true;menuD.setAttribute("role","menu");menuD.setAttribute("aria-label","Animações do Diego");
-  menuD.innerHTML="<b>Diego</b>"+Mo.truques.map(([n,r])=>`<button type="button" role="menuitem" data-n="${n}">${r}</button>`).join("")+'<button type="button" role="menuitem" data-n="sobre">Abrir Sobre</button>';el.appendChild(menuD);
-  let gMenu=null;
-  const fecharMenu=()=>{menuD.hidden=true;gMenu=null};
-  function abrirMenu(g){const[x0,y0,x1]=projetar(g);gMenu=g;menuD.hidden=false;const mw=menuD.offsetWidth,mh=menuD.offsetHeight;
-    menuD.style.transform=`translate(${Math.round(Math.max(8,Math.min(W-mw-8,x1-30)))}px,${Math.round(Math.max(64,Math.min(H-mh-90,y0)))}px)`;menuD.querySelector("button").focus({preventScroll:true})}
-  menuD.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();
-    if(b.dataset.n==="sobre"){const g=gMenu;fecharMenu();acionar.direto=true;acionar(g);acionar.direto=false}else Mo.truque(b.dataset.n,t)});
-  menuD.addEventListener("keydown",e=>{if(e.key==="Escape")fecharMenu()});
-  /* Com o ponteiro no menu, a cena atrás dele não deve acender seleção nenhuma */
-  menuD.addEventListener("pointermove",e=>{e.stopPropagation();mouse=null});
   /* Truques da Amora: corações em pixel ou "AU! AU!" sobem de cima dela; latido sintetizado se o som do site estiver ligado */
   const CORACAO='<svg viewBox="0 0 7 6" width="21" height="18" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>';
   function festa(g,tr){el.classList.add("brinca");clearTimeout(festa.t);festa.t=setTimeout(()=>el.classList.remove("brinca"),2700);const b=caixa(g),c=b.getCenter(new T.Vector3());c.y=b.max.y;c.project(cam);const X=(c.x+1)/2*W,Y=(1-c.y)/2*H;
@@ -95,7 +81,7 @@ function iniciar(el,T){
   /* Raio: primeiro contra as caixas dos alvos (barato), depois só contra a geometria dos que a caixa acertou */
   const mirar=()=>{ptr.set(mouse.x,mouse.y);ray.setFromCamera(ptr,cam);const cand=alvos.filter(g=>ray.ray.intersectsBox(caixa(g)));const hit=cand.length?ray.intersectObjects(cand,true)[0]:null;return hit?achar(hit.object):null};
   const sai=()=>{mouse=null};
-  const clique=e=>{if(e.target.closest("button,a"))return;mv(e);const g=mirar();if(gMenu&&g!==gMenu)fecharMenu();if(g)acionar(g)};
+  const clique=e=>{if(e.target.closest("button,a"))return;mv(e);const g=mirar();if(g)acionar(g)};
   el.addEventListener("pointermove",mv);el.addEventListener("pointerleave",sai);el.addEventListener("click",clique);
   const olharAtual=new T.Vector3();
 

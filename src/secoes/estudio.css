@@ -40,15 +40,6 @@
 .st-sel.vis,.st-tag.vis{opacity:1}
 .st-palco.indo .st-hud,.st-palco.indo .st-pinos,.st-palco.indo .st-sel,.st-palco.indo .st-tag{opacity:0;transition:opacity var(--duration-quick) var(--ease-smooth-out)}
 
-/* Menu de truques do Diego: caixa de opções de jogo antigo, a linha em foco fica amarela */
-.st-truques{position:absolute;left:0;top:0;z-index:6;display:flex;flex-direction:column;min-width:200px;padding:6px;border:1px solid rgba(255,255,255,.3);background:rgba(8,8,10,.88);box-shadow:4px 4px 0 rgba(0,0,0,.55);
-  font:400 13px var(--pixel);letter-spacing:.04em;text-transform:uppercase;color:#f4f4f2}
-.st-truques[hidden]{display:none}
-.st-truques b{font-weight:400;color:var(--st-amarelo);padding:6px 8px 8px}
-.st-truques button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 8px;min-height:34px}
-.st-truques button:hover,.st-truques button:focus-visible{background:var(--st-amarelo);color:var(--st-amarelo-tinta)}
-.st-truques button[data-n="sobre"]{margin-top:4px;border-top:1px solid rgba(255,255,255,.22)}
-.st-palco.indo .st-truques{display:none}
 /* Truques da Amora: corações em pixel e "AU!" sobem e somem */
 .st-festa{position:absolute;z-index:6;pointer-events:none;color:#ff5a8a;translate:-50% 0;animation:st-sobe 1.6s var(--ease-smooth-out) both}
 .st-palco.brinca .st-sel,.st-palco.brinca .st-tag{opacity:0}
