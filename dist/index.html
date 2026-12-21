@@ -388,10 +388,12 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .st-card:hover .st-abrir svg{translate:5px 0}
 /* Prévias */
 .st-vis{position:relative;overflow:hidden;border-radius:12px;background:var(--st-noite);display:grid;place-items:center;min-width:0}
-.st-v-mono{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:24px}
-.st-v-mono span{width:clamp(44px,4.6vw,62px);aspect-ratio:1;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(14px,1.3vw,18px);
-  box-shadow:0 0 0 3px var(--st-noite);animation:st-flutua 5s var(--ease-io) infinite;animation-delay:calc(var(--i) * -.37s)}
-@keyframes st-flutua{50%{translate:0 -6px}}
+/* Sistemas: nome da empresa e do sistema (o acervo não usa logotipos de marca) com um ponto na cor dela */
+.st-v-sis{list-style:none;margin:0;padding:18px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.st-v-sis li{display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 28px;position:relative;border-radius:9px;background:rgba(255,255,255,.04);min-width:0}
+.st-v-sis i{position:absolute;left:11px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+.st-v-sis b{color:#f1f1ef;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.st-v-sis span{color:rgba(255,255,255,.5);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-v-lista{list-style:none;margin:0;padding:22px;width:100%;display:flex;flex-direction:column;gap:2px}
 .st-v-lista li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 12px;border-radius:9px;color:#f1f1ef;font-size:15px}
 .st-v-lista li:nth-child(2){background:rgba(245,197,24,.14)}
@@ -406,7 +408,19 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .st-v-vid span{position:relative;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#1e2747,#16171b);display:grid;place-items:center}
 .st-v-vid b{color:rgba(255,255,255,.55);font-size:18px}
 .st-v-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media (prefers-reduced-motion:reduce){.st-v-mono span,.st-v-anim *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.st-v-anim *{animation:none!important}}
+
+/* Toque: sem hover para revelar o nome, então cada marcador mostra "01 Sistemas" ao lado do ponto (vira para a esquerda perto da borda direita) */
+.st-dica-toque{display:none}
+@media (pointer:coarse){
+  .st-dica-mouse{display:none}
+  .st-dica-toque{display:inline}
+  .st-pino{width:auto;height:28px;display:flex;align-items:center;gap:6px;translate:-14px -50%;padding-left:9px}
+  .st-pino.esq{flex-direction:row-reverse;padding:0 9px 0 0;translate:calc(-100% + 14px) -50%}
+  .st-pino span{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:nowrap;font:400 11px var(--pixel);letter-spacing:.03em;text-transform:uppercase;
+    color:#fff;background:rgba(6,6,8,.72);padding:4px 7px 3px;border-radius:3px}
+  .st-pino.on span{background:var(--st-amarelo);color:var(--st-amarelo-tinta)}
+}
 
 @media (max-width:860px){
   .st-hud{padding:18px 18px 70px}
@@ -477,16 +491,48 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .st-pontos i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.45;transition:width var(--duration-fast) var(--mola-pop),opacity var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
 .st-pontos i.on{width:20px;border-radius:3px;opacity:1;background:var(--st-destaque)}
 
-/* Rodapé: esteira de monogramas, índice de todas as seções e a marca em pixel */
+/* Pronto para copiar: seis seções com botão Código, cada uma com uma prévia em CSS no palco escuro */
+.st-copia{padding:24px 18px 88px}
+.st-copia-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-bottom:26px}
+.st-copia-topo h2{margin:0;font-family:var(--display);font-size:clamp(32px,4.2vw,56px);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.st-copia-topo p{margin:0;max-width:46ch;color:var(--muted);font-size:16px;line-height:1.45;text-wrap:pretty}
+.st-copia-topo b{color:var(--fg);font-weight:600}
+.st-copia ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.st-cp{display:flex;flex-direction:column;gap:10px;height:100%;padding:10px;border-radius:16px;background:var(--soft);color:var(--fg);transition:background var(--duration-quick) var(--ease-smooth-out)}
+.st-cp:hover{background:color-mix(in srgb,var(--soft) 80%,var(--fg) 6%)}
+.st-cp:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.st-cp-vis{height:120px;border-radius:10px;background:var(--st-noite);display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.st-cp-txt{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:10px;padding:4px 8px 8px}
+.st-cp-txt small{font:500 13px var(--mono);color:var(--muted)}
+.st-cp-txt b{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.025em}
+.st-cp-txt span{font:700 21px var(--display);letter-spacing:-.04em;color:var(--st-destaque)}
+.st-cp-txt p{grid-column:1/-1;margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.4;text-wrap:pretty}
+.st-vivo .st-copia li{opacity:0;translate:0 var(--distance-medium)}
+.st-vivo .st-copia li.viu{opacity:1;translate:0 0;transition:opacity var(--duration-medium) var(--ease-smooth-out) calc(var(--k,0) * var(--duration-stagger)),translate var(--mola-soft-t) var(--mola-soft) calc(var(--k,0) * var(--duration-stagger))}
+/* Prévias: animações em laço com as curvas de mola dos tokens (cada trecho do keyframe usa a curva) */
+.st-p-animacoes i{width:12px;height:12px;border-radius:50%;background:var(--st-amarelo);animation:st-cp-onda 1.6s var(--ease-io) infinite;animation-delay:calc(var(--n,0) * 120ms)}
+.st-p-animacoes i:nth-child(2){--n:1}.st-p-animacoes i:nth-child(3){--n:2}.st-p-animacoes i:nth-child(4){--n:3}.st-p-animacoes i:nth-child(5){--n:4}
+@keyframes st-cp-onda{0%,60%,100%{translate:0 0;scale:1}30%{translate:0 -18px;scale:1.15}}
+.st-p-interacoes .trilho{position:relative;width:120px;height:6px;border-radius:3px;background:rgba(255,255,255,.16)}
+.st-p-interacoes .trilho i{position:absolute;left:-11px;top:-8px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5);animation:st-cp-desliza 2.6s var(--mola-pop) infinite}
+@keyframes st-cp-desliza{0%,12%{translate:0}46%,62%{translate:120px}96%,100%{translate:0}}
+.st-p-transicoes{position:relative}
+.st-p-transicoes span{position:absolute;width:84px;height:62px;border-radius:8px;background:var(--vt-s1);animation:st-cp-eixo 3s var(--mola-soft) infinite}
+.st-p-transicoes .b{background:var(--vt-s3);animation-delay:-1.5s}
+@keyframes st-cp-eixo{0%,35%{translate:0;opacity:1}50%{translate:-36px;opacity:0}50.01%,85%{translate:36px;opacity:0}100%{translate:0;opacity:1}}
+.st-p-graficos{align-items:flex-end;padding-bottom:24px}
+.st-p-graficos i{width:18px;height:64px;border-radius:4px 4px 0 0;background:var(--c);transform-origin:bottom;animation:st-cp-barra 2.8s var(--mola-settle) infinite;animation-delay:calc(var(--k) * 110ms)}
+@keyframes st-cp-barra{0%,8%{scale:1 .25}40%,70%{scale:1 calc(.35 + var(--k) * .16)}100%{scale:1 .25}}
+.st-p-vitrine .sw{position:relative;width:64px;height:38px;border-radius:19px;background:rgba(120,120,128,.4);animation:st-cp-liga 2.4s steps(1) infinite}
+.st-p-vitrine .sw i{position:absolute;left:3px;top:3px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);animation:st-cp-pino 2.4s var(--mola-pop) infinite}
+@keyframes st-cp-liga{0%{background:rgba(120,120,128,.4)}35%,85%{background:var(--vt-s4)}}
+@keyframes st-cp-pino{0%,30%{translate:0}40%,80%{translate:26px}90%,100%{translate:0}}
+.st-p-laboratorio svg{width:120px;height:76px;overflow:visible}
+.st-p-laboratorio ellipse{fill:none;stroke:var(--st-amarelo);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;rotate:-4deg;transform-origin:center;animation:st-cp-traco 2.8s var(--ease-smooth-out) infinite}
+@keyframes st-cp-traco{0%{stroke-dashoffset:1}45%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+
+/* Rodapé: índice de todas as seções e a marca em pixel */
 .st-fim{display:flex;flex-direction:column;gap:56px;padding:24px 0 0;overflow:hidden}
-.st-mural{display:flex;flex-direction:column;gap:12px;padding:6px 0;color:inherit;
-  -webkit-mask:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
-.st-esteira{display:flex;width:max-content;animation:st-esteira 70s linear infinite}
-.st-esteira.volta{animation-direction:reverse}
-.st-mural:hover .st-esteira{animation-play-state:paused}
-.st-esteira span{flex:none;width:64px;height:64px;margin-right:12px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;letter-spacing:-.02em}
-@keyframes st-esteira{to{translate:-50% 0}}
-.st-mural:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .st-indice{padding:0 18px}
 .st-indice h2{margin:0 0 22px;font-family:var(--display);font-size:clamp(32px,4.2vw,56px);font-weight:700;letter-spacing:-.045em;line-height:.95}
 .st-indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
@@ -507,10 +553,17 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
   .st-role{right:18px;bottom:80px}
   .st-pontos{display:flex}
   .st-indice ol{grid-template-columns:1fr}
-  .st-esteira span{width:52px;height:52px;font-size:15px}
+  .st-copia{padding:8px 16px 56px}
+  .st-copia ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .st-cp-vis{height:90px}
+  .st-cp-txt{grid-template-columns:1fr auto;padding:2px 4px 6px}
+  .st-cp-txt small{display:none}
+  .st-cp-txt b,.st-cp-txt span{font-size:17px}
+  .st-cp-txt p{font-size:13px}
   .st-fim{gap:40px}
 }
-@media (prefers-reduced-motion:reduce){.st-esteira,.st-role svg,.st-hud.entrou .st-titulo i{animation:none}}
+@media (prefers-reduced-motion:reduce){.st-p-laboratorio ellipse{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.st-cp-vis *,.st-role svg,.st-hud.entrou .st-titulo i{animation:none}}
 
 /* Vitrine: componentes no estilo das interfaces da Apple. Tokens próprios, escopados em .vt */
 :root{
@@ -3499,7 +3552,7 @@ function iniciar(el,T){
   const v3=new T.Vector3();
   const posPinos=()=>pinos.forEach(({g,b})=>{if(g===fixo){b.classList.add("on");return}const bx=caixa(g);v3.set((bx.min.x+bx.max.x)/2,bx.max.y-bx.min.y>2.5?(bx.min.y+bx.max.y)/2:bx.max.y+.08,(bx.min.z+bx.max.z)/2).project(cam);
     const X=(v3.x+1)/2*W,Y=(1-v3.y)/2*H,ok=v3.z<1&&X>14&&X<W-14&&Y>70&&Y<H-60,tr=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;
-    if(b._tr!==tr){b._tr=tr;b.style.transform=tr}if(b.hidden===ok)b.hidden=!ok;const on=foco===g;if(b._on!==on){b._on=on;b.classList.toggle("on",on)}});
+    if(b._tr!==tr){b._tr=tr;b.style.transform=tr;b.classList.toggle("esq",X>W*.6)}if(b.hidden===ok)b.hidden=!ok;const on=foco===g;if(b._on!==on){b._on=on;b.classList.toggle("on",on)}});
   /* Clique: voo da câmera até o objeto e passagem em pixels para a seção */
   function acionar(g){if(indo)return;
     if(g.userData.nome==="Amora"){const tr=Mo.afagar(t);if(tr)festa(g,tr);return}
@@ -3622,18 +3675,29 @@ const SETA_BAIXO='<svg width="10" height="14" viewBox="0 0 10 14" fill="currentC
 /* Odômetro: uma coluna de 0 a 9 por dígito; o CSS rola até o dígito certo quando o cartão aparece (o <u> invisível dá a largura do dígito final) */
 const digitos=n=>`<span class="st-vh">${n}</span>`+String(n).split("").map((d,i)=>`<span class="st-dig" style="--d:${d};--i:${i}" aria-hidden="true"><u>${d}</u><i>${"0123456789".split("").join("<br>")}</i></span>`).join("");
 /* Rodapé: esteira de monogramas, índice de todas as seções e a marca em pixel */
-const fim=()=>{const mono=s=>`<span style="--c:${s.cor}">${esc(initials(s.empresa))}</span>`,l=[...SYS.filter(x=>x.destaque),...SYS.filter(x=>!x.destaque)].slice(0,48);
-  const conta=(id,c)=>{try{return c||CONTA[id]||""}catch(e){return c||""}};
-  return `<section class="st-fim" aria-label="Todas as seções">
-    <a class="st-mural" href="#sistemas" aria-label="Ver os ${SYS.length} design systems"><div class="st-esteira" aria-hidden="true">${l.slice(0,24).map(mono).join("").repeat(2)}</div><div class="st-esteira volta" aria-hidden="true">${l.slice(24).map(mono).join("").repeat(2)}</div></a>
+const conta=(id,c)=>{try{return c||CONTA[id]||""}catch(e){return c||""}};
+/* Pronto para copiar: as seções de elementos com botão Código, cada uma com uma prévia em CSS (pausa fora da tela por pausarFora) */
+const COPIA=[["animacoes","Componentes animados, texto e fundos que reagem ao ponteiro.","<i></i><i></i><i></i><i></i><i></i>"],
+  ["interacoes","Microinterações com física de mola: arrastar, segurar, puxar.",'<span class="trilho"><i></i></span>'],
+  ["transicoes","Trocas de tela e de estado, do fade ao container transform.",'<span class="a"></span><span class="b"></span>'],
+  ["graficos","Gráficos em SVG sem biblioteca, com cores testadas para daltonismo.",[1,2,3,4].map(k=>`<i style="--c:var(--vt-s${k});--k:${k}"></i>`).join("")],
+  ["vitrine","Controles no estilo Apple: calendário, anéis, roda de horário.",'<span class="sw"><i></i></span>'],
+  ["laboratorio","O exemplo mínimo de dez bibliotecas de animação e 3D.",'<svg viewBox="0 0 64 40"><ellipse cx="32" cy="20" rx="28" ry="15" pathLength="1"/></svg>']];
+const totalCopia=()=>COPIA.reduce((s,[id])=>s+(+conta(id)||0),0);
+const copia=()=>`<section class="st-copia" aria-label="Elementos prontos para copiar">
+    <div class="st-copia-topo"><h2>Pronto para copiar</h2><p>${totalCopia()} elementos em HTML, CSS e JavaScript puros, sem framework. O botão <b>Código</b> de cada um baixa um arquivo que abre sozinho.</p></div>
+    <ul>${COPIA.map(([id,txt,vis])=>`<li><a class="st-cp" href="#${id}" data-r="${id}"><div class="st-cp-vis st-p-${id}" aria-hidden="true">${vis}</div>
+      <div class="st-cp-txt"><small>${NUM(id)}</small><b>${esc(nomeRota(id))}</b><span>${conta(id)}</span><p>${txt}</p></div></a></li>`).join("")}</ul>
+  </section>`;
+const fim=()=>`<section class="st-fim" aria-label="Todas as seções">
     <div class="st-indice"><h2>O acervo inteiro</h2><ol>${ROUTES.filter(([id])=>id!=="inicio").map(([id,nome,c])=>`<li><a href="#${id}" data-r="${id}"><small>${NUM(id)}</small><b>${esc(nome)}</b><span>${conta(id,c)}</span>${arrow}</a></li>`).join("")}</ol></div>
     <p class="st-assina">Feito por Diego Hailer, com a Lais e a Amora.</p>
     <p class="st-marca" aria-hidden="true">ARCHIVE</p>
-  </section>`};
+  </section>`;
 const thumbMux=v=>`https://image.mux.com/${v.mux}/thumbnail.webp?time=${v.thumbT||5}&width=320`;
 const CARTOES=()=>[
   ["sistemas",SYS.length,"design systems públicos, com site, código e Storybook.",
-    ()=>`<div class="st-v-mono">${[...SYS.filter(x=>x.destaque),...SYS.filter(x=>!x.destaque)].slice(0,12).map((x,i)=>`<span style="--c:${x.cor};--i:${i}" title="${esc(x.empresa)}">${esc(initials(x.empresa))}</span>`).join("")}</div>`],
+    ()=>`<ul class="st-v-sis">${[...SYS.filter(x=>x.destaque),...SYS.filter(x=>!x.destaque)].filter((x,i,a)=>a.findIndex(y=>y.empresa===x.empresa)===i).slice(0,10).map(x=>`<li style="--c:${x.cor}"><i></i><b>${esc(x.empresa)}</b><span>${esc(x.nome)}</span></li>`).join("")}</ul>`],
   ["diretorios",DIRS.length,"guias, tokens, ícones, acessibilidade e ferramentas.",
     ()=>`<ul class="st-v-lista">${DIRS.slice(0,6).map(d=>`<li><b>${esc(d.nome)}</b><span>${esc(d.tipo)}</span></li>`).join("")}</ul>`],
   ["componentes",COMPS.length,"padrões de componente com os nomes que cada sistema usa.",
@@ -3651,10 +3715,10 @@ V.inicio=()=>{
   <section class="st-inicio">
     <div class="st-palco" id="estudio">
       <div class="st-hud"><h1 class="st-titulo" aria-label="Didi's Design Systems Archive">${["Didi's","Design","Systems"].map((p,i)=>`<b style="--i:${i}" aria-hidden="true">${p}</b>`).join(" ")} <span aria-hidden="true">${[..."Archive"].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join("")}</span></h1>
-        <p class="st-lede" style="--i:4">Referências públicas de design systems, componentes e motion. Cada objeto do estúdio abre uma seção.</p></div>
+        <p class="st-lede" style="--i:4">${SYS.length} design systems, referências de motion e ${totalCopia()} elementos de interface prontos para copiar. <span class="st-dica-mouse">Cada objeto do estúdio abre uma seção.</span><span class="st-dica-toque">Toque num marcador para abrir a seção.</span></p></div>
       <svg class="st-sel" aria-hidden="true"><defs><pattern id="stHachura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs><polygon points=""/></svg><span class="st-tag" aria-hidden="true"></span>
       <div class="st-falha" hidden><span>ARCHIVE</span><p>Não deu para carregar o estúdio 3D agora. O resto da página funciona normalmente.</p></div>
-      <button type="button" class="st-role">Role ${SETA_BAIXO}</button><div class="st-costura" aria-hidden="true"></div>
+      <button type="button" class="st-role"><span class="st-dica-mouse">Role</span><span class="st-dica-toque">Ver as seções</span> ${SETA_BAIXO}</button><div class="st-costura" aria-hidden="true"></div>
     </div>
   </section>
   <section class="st-faixa" aria-label="Seções principais">
@@ -3666,7 +3730,7 @@ V.inicio=()=>{
         <div class="st-info"><h3><small>${NUM(id)}</small>${esc(nome)}</h3><p class="st-num">${qtd?digitos(qtd):""}</p><p class="st-frase">${frase}</p><span class="st-abrir">Abrir ${arrow}</span></div>
         <div class="st-vis" aria-hidden="true">${vis()}</div></a>`}).join("")}</div>
     <div class="st-pontos" aria-hidden="true">${"<i></i>".repeat(cs.length)}</div>
-  </section>${fim()}`;
+  </section>${copia()}${fim()}`;
 };
 
 /* Prévia de Motion: o ato Harmonia (John Whitney) do campo de pixels, rodando só enquanto o cartão aparece na tela */
@@ -3756,7 +3820,7 @@ function ligar(){
   /* Cascata e odômetro: a classe .viu entra quando o cartão (ou a linha do índice) aparece; --k é a ordem dentro do mesmo lote */
   if(!reduz)document.body.classList.add("st-vivo");
   const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(!e.isIntersecting)return;e.target.style.setProperty("--k",k++);e.target.classList.add("viu");io.unobserve(e.target)})},{threshold:.15});
-  cards.concat(qa(".st-indice li")).forEach(c=>io.observe(c));
+  cards.concat(qa(".st-indice li,.st-copia li")).forEach(c=>io.observe(c));
   fins.push(()=>{io.disconnect();document.body.classList.remove("st-vivo")});
 
   /* Inclinação 3D e "Abrir" magnético */
@@ -3801,8 +3865,8 @@ function ligar(){
   const role=q(".st-role");
   role&&role.addEventListener("click",()=>q(".st-faixa").scrollIntoView({behavior:reduz?"auto":"smooth",block:"start"}));
 
-  /* Índice do rodapé: abre a seção com a passagem em pixels, levando o número */
-  qa(".st-indice a").forEach(a=>a.addEventListener("click",e=>{if(!window.acervoPassagem||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  /* Índice do rodapé e "Pronto para copiar": abrem a seção com a passagem em pixels, levando o número */
+  qa(".st-indice a,.st-cp").forEach(a=>a.addEventListener("click",e=>{if(!window.acervoPassagem||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
     acervoPassagem.ir(a.getAttribute("href"),q("b",a).textContent,q("small",a).textContent)}));
   return()=>fins.forEach(f=>f());
 }
@@ -6672,7 +6736,7 @@ function route(){
 let ioFora=null;
 function pausarFora(view){
   ioFora&&ioFora.disconnect();ioFora=null;if(!("IntersectionObserver" in window))return;
-  const cards=view.querySelectorAll(".an-card,.vt-card,.gx-card,.ix-card,.ts-card,.lab-card,.st-card,.st-mural,.st-palco");if(!cards.length)return;
+  const cards=view.querySelectorAll(".an-card,.vt-card,.gx-card,.ix-card,.ts-card,.lab-card,.st-card,.st-cp,.st-palco");if(!cards.length)return;
   ioFora=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("fora-da-tela",!e.isIntersecting)),{rootMargin:"200px"});
   cards.forEach(c=>ioFora.observe(c));
 }
@@ -6758,4 +6822,4 @@ addEventListener("keydown",e=>{
 
 </script>
 
-<!--acervo:552238febd81b1e8 2026-12-21T17:07:07.456Z-->
+<!--acervo:a83dc4a1ca11bb91 2026-12-21T20:07:37.148Z-->

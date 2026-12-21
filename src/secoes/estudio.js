@@ -13,18 +13,29 @@ const SETA_BAIXO='<svg width="10" height="14" viewBox="0 0 10 14" fill="currentC
 /* Odômetro: uma coluna de 0 a 9 por dígito; o CSS rola até o dígito certo quando o cartão aparece (o <u> invisível dá a largura do dígito final) */
 const digitos=n=>`<span class="st-vh">${n}</span>`+String(n).split("").map((d,i)=>`<span class="st-dig" style="--d:${d};--i:${i}" aria-hidden="true"><u>${d}</u><i>${"0123456789".split("").join("<br>")}</i></span>`).join("");
 /* Rodapé: esteira de monogramas, índice de todas as seções e a marca em pixel */
-const fim=()=>{const mono=s=>`<span style="--c:${s.cor}">${esc(initials(s.empresa))}</span>`,l=[...SYS.filter(x=>x.destaque),...SYS.filter(x=>!x.destaque)].slice(0,48);
-  const conta=(id,c)=>{try{return c||CONTA[id]||""}catch(e){return c||""}};
-  return `<section class="st-fim" aria-label="Todas as seções">
-    <a class="st-mural" href="#sistemas" aria-label="Ver os ${SYS.length} design systems"><div class="st-esteira" aria-hidden="true">${l.slice(0,24).map(mono).join("").repeat(2)}</div><div class="st-esteira volta" aria-hidden="true">${l.slice(24).map(mono).join("").repeat(2)}</div></a>
+const conta=(id,c)=>{try{return c||CONTA[id]||""}catch(e){return c||""}};
+/* Pronto para copiar: as seções de elementos com botão Código, cada uma com uma prévia em CSS (pausa fora da tela por pausarFora) */
+const COPIA=[["animacoes","Componentes animados, texto e fundos que reagem ao ponteiro.","<i></i><i></i><i></i><i></i><i></i>"],
+  ["interacoes","Microinterações com física de mola: arrastar, segurar, puxar.",'<span class="trilho"><i></i></span>'],
+  ["transicoes","Trocas de tela e de estado, do fade ao container transform.",'<span class="a"></span><span class="b"></span>'],
+  ["graficos","Gráficos em SVG sem biblioteca, com cores testadas para daltonismo.",[1,2,3,4].map(k=>`<i style="--c:var(--vt-s${k});--k:${k}"></i>`).join("")],
+  ["vitrine","Controles no estilo Apple: calendário, anéis, roda de horário.",'<span class="sw"><i></i></span>'],
+  ["laboratorio","O exemplo mínimo de dez bibliotecas de animação e 3D.",'<svg viewBox="0 0 64 40"><ellipse cx="32" cy="20" rx="28" ry="15" pathLength="1"/></svg>']];
+const totalCopia=()=>COPIA.reduce((s,[id])=>s+(+conta(id)||0),0);
+const copia=()=>`<section class="st-copia" aria-label="Elementos prontos para copiar">
+    <div class="st-copia-topo"><h2>Pronto para copiar</h2><p>${totalCopia()} elementos em HTML, CSS e JavaScript puros, sem framework. O botão <b>Código</b> de cada um baixa um arquivo que abre sozinho.</p></div>
+    <ul>${COPIA.map(([id,txt,vis])=>`<li><a class="st-cp" href="#${id}" data-r="${id}"><div class="st-cp-vis st-p-${id}" aria-hidden="true">${vis}</div>
+      <div class="st-cp-txt"><small>${NUM(id)}</small><b>${esc(nomeRota(id))}</b><span>${conta(id)}</span><p>${txt}</p></div></a></li>`).join("")}</ul>
+  </section>`;
+const fim=()=>`<section class="st-fim" aria-label="Todas as seções">
     <div class="st-indice"><h2>O acervo inteiro</h2><ol>${ROUTES.filter(([id])=>id!=="inicio").map(([id,nome,c])=>`<li><a href="#${id}" data-r="${id}"><small>${NUM(id)}</small><b>${esc(nome)}</b><span>${conta(id,c)}</span>${arrow}</a></li>`).join("")}</ol></div>
     <p class="st-assina">Feito por Diego Hailer, com a Lais e a Amora.</p>
     <p class="st-marca" aria-hidden="true">ARCHIVE</p>
-  </section>`};
+  </section>`;
 const thumbMux=v=>`https://image.mux.com/${v.mux}/thumbnail.webp?time=${v.thumbT||5}&width=320`;
 const CARTOES=()=>[
   ["sistemas",SYS.length,"design systems públicos, com site, código e Storybook.",
-    ()=>`<div class="st-v-mono">${[...SYS.filter(x=>x.destaque),...SYS.filter(x=>!x.destaque)].slice(0,12).map((x,i)=>`<span style="--c:${x.cor};--i:${i}" title="${esc(x.empresa)}">${esc(initials(x.empresa))}</span>`).join("")}</div>`],
+    ()=>`<ul class="st-v-sis">${[...SYS.filter(x=>x.destaque),...SYS.filter(x=>!x.destaque)].filter((x,i,a)=>a.findIndex(y=>y.empresa===x.empresa)===i).slice(0,10).map(x=>`<li style="--c:${x.cor}"><i></i><b>${esc(x.empresa)}</b><span>${esc(x.nome)}</span></li>`).join("")}</ul>`],
   ["diretorios",DIRS.length,"guias, tokens, ícones, acessibilidade e ferramentas.",
     ()=>`<ul class="st-v-lista">${DIRS.slice(0,6).map(d=>`<li><b>${esc(d.nome)}</b><span>${esc(d.tipo)}</span></li>`).join("")}</ul>`],
   ["componentes",COMPS.length,"padrões de componente com os nomes que cada sistema usa.",
@@ -42,10 +53,10 @@ V.inicio=()=>{
   <section class="st-inicio">
     <div class="st-palco" id="estudio">
       <div class="st-hud"><h1 class="st-titulo" aria-label="Didi's Design Systems Archive">${["Didi's","Design","Systems"].map((p,i)=>`<b style="--i:${i}" aria-hidden="true">${p}</b>`).join(" ")} <span aria-hidden="true">${[..."Archive"].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join("")}</span></h1>
-        <p class="st-lede" style="--i:4">Referências públicas de design systems, componentes e motion. Cada objeto do estúdio abre uma seção.</p></div>
+        <p class="st-lede" style="--i:4">${SYS.length} design systems, referências de motion e ${totalCopia()} elementos de interface prontos para copiar. <span class="st-dica-mouse">Cada objeto do estúdio abre uma seção.</span><span class="st-dica-toque">Toque num marcador para abrir a seção.</span></p></div>
       <svg class="st-sel" aria-hidden="true"><defs><pattern id="stHachura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs><polygon points=""/></svg><span class="st-tag" aria-hidden="true"></span>
       <div class="st-falha" hidden><span>ARCHIVE</span><p>Não deu para carregar o estúdio 3D agora. O resto da página funciona normalmente.</p></div>
-      <button type="button" class="st-role">Role ${SETA_BAIXO}</button><div class="st-costura" aria-hidden="true"></div>
+      <button type="button" class="st-role"><span class="st-dica-mouse">Role</span><span class="st-dica-toque">Ver as seções</span> ${SETA_BAIXO}</button><div class="st-costura" aria-hidden="true"></div>
     </div>
   </section>
   <section class="st-faixa" aria-label="Seções principais">
@@ -57,7 +68,7 @@ V.inicio=()=>{
         <div class="st-info"><h3><small>${NUM(id)}</small>${esc(nome)}</h3><p class="st-num">${qtd?digitos(qtd):""}</p><p class="st-frase">${frase}</p><span class="st-abrir">Abrir ${arrow}</span></div>
         <div class="st-vis" aria-hidden="true">${vis()}</div></a>`}).join("")}</div>
     <div class="st-pontos" aria-hidden="true">${"<i></i>".repeat(cs.length)}</div>
-  </section>${fim()}`;
+  </section>${copia()}${fim()}`;
 };
 
 /* Prévia de Motion: o ato Harmonia (John Whitney) do campo de pixels, rodando só enquanto o cartão aparece na tela */

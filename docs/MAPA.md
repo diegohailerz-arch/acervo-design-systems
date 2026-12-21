@@ -438,12 +438,12 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 
 - `src/secoes/estudio-objetos.js:9` função criarKit()
 
-## src/secoes/estudio-pagina.css (89 linhas)
+## src/secoes/estudio-pagina.css (128 linhas)
 
 - `src/secoes/estudio-pagina.css:26` Cartões: número da seção, entrada em cascata e odômetro
 - `src/secoes/estudio-pagina.css:39` Prévia de Animações: posições de repouso (o movimento vem de estudio-pagina.js)
 - `src/secoes/estudio-pagina.css:48` Régua: lupa nos traços e indicador que acompanha com mola
-- `src/secoes/estudio-pagina.css:55` Rodapé: esteira de monogramas, índice de todas as seções e a marca em pixel
+- `src/secoes/estudio-pagina.css:95` Rodapé: índice de todas as seções e a marca em pixel
 
 ## src/secoes/estudio-pagina.js (72 linhas)
 
@@ -453,7 +453,6 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-pagina.js:34` Prévia de Animações: roda só enquanto o cartão aparece na tela
 - `src/secoes/estudio-pagina.js:40` Bola: parábola (gravidade) com esticamento no ar e achatamento no chão
 - `src/secoes/estudio-pagina.js:48` Régua com lupa e pontos do celular
-- `src/secoes/estudio-pagina.js:65` Índice do rodapé: abre a seção com a passagem em pixels, levando o número
 
 ## src/secoes/estudio-pos.js (61 linhas)
 
@@ -474,7 +473,7 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio-ps2.js:40` função vestir()
 - `src/secoes/estudio-ps2.js:53` função objetos()
 
-## src/secoes/estudio.css (112 linhas)
+## src/secoes/estudio.css (126 linhas)
 
 - `src/secoes/estudio.css:12` Painel 3D: sempre à noite, nos dois temas
 - `src/secoes/estudio.css:17` Título sobre a cena, com um degradê escuro para a leitura
@@ -482,20 +481,21 @@ Use `arquivo:linha` para abrir só o trecho que importa.
 - `src/secoes/estudio.css:43` Truques da Amora: corações em pixel e "AU!" sobem e somem
 - `src/secoes/estudio.css:76` Prévias
 
-## src/secoes/estudio.js (130 linhas)
+## src/secoes/estudio.js (141 linhas)
 
 - `src/secoes/estudio.js:7` constante THREE_URL
 - `src/secoes/estudio.js:10` Número da seção: a mesma ordem das etiquetas do 3D e da passagem em pixels
 - `src/secoes/estudio.js:11` constante NUM
 - `src/secoes/estudio.js:12` constante SETA_BAIXO
 - `src/secoes/estudio.js:15` Rodapé: esteira de monogramas, índice de todas as seções e a marca em pixel
-- `src/secoes/estudio.js:25` constante CARTOES
-- `src/secoes/estudio.js:39` página #inicio
-- `src/secoes/estudio.js:64` função telaMotion()
-- `src/secoes/estudio.js:79` comportamento #inicio
-- `src/secoes/estudio.js:83` Título: espera o estúdio (e a janela de carregamento) para entrar palavra por palavra
-- `src/secoes/estudio.js:86` 3D: janela de carregamento só na primeira visita da sessão
-- `src/secoes/estudio.js:108` função trilho()
+- `src/secoes/estudio.js:18` constante COPIA
+- `src/secoes/estudio.js:36` constante CARTOES
+- `src/secoes/estudio.js:50` página #inicio
+- `src/secoes/estudio.js:75` função telaMotion()
+- `src/secoes/estudio.js:90` comportamento #inicio
+- `src/secoes/estudio.js:94` Título: espera o estúdio (e a janela de carregamento) para entrar palavra por palavra
+- `src/secoes/estudio.js:97` 3D: janela de carregamento só na primeira visita da sessão
+- `src/secoes/estudio.js:119` função trilho()
 
 ## src/secoes/gif.css (19 linhas)
 

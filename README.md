@@ -84,7 +84,7 @@ Tamanhos em tokens são estimativas (1 token a cada 3,3 caracteres), recalculada
 | `Mola` (física de mola em JS) | `src/secoes/mola.js` (inteiro) | ~1,5 mil |
 | Tokens do site (`--bg --fg --accent`…) | `src/base.css:4-16` | ~300 |
 
-Para comparar: `dist/index.html` ~435 mil · `docs/MAPA.md` ~14 mil · `CLAUDE.md` ~5,5 mil.
+Para comparar: `dist/index.html` ~437 mil · `docs/MAPA.md` ~14 mil · `CLAUDE.md` ~5,5 mil.
 <!-- gerado:fim -->
 
 ## Como copiar um elemento

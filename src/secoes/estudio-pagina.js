@@ -17,7 +17,7 @@ function ligar(){
   /* Cascata e odômetro: a classe .viu entra quando o cartão (ou a linha do índice) aparece; --k é a ordem dentro do mesmo lote */
   if(!reduz)document.body.classList.add("st-vivo");
   const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(!e.isIntersecting)return;e.target.style.setProperty("--k",k++);e.target.classList.add("viu");io.unobserve(e.target)})},{threshold:.15});
-  cards.concat(qa(".st-indice li")).forEach(c=>io.observe(c));
+  cards.concat(qa(".st-indice li,.st-copia li")).forEach(c=>io.observe(c));
   fins.push(()=>{io.disconnect();document.body.classList.remove("st-vivo")});
 
   /* Inclinação 3D e "Abrir" magnético */
@@ -62,8 +62,8 @@ function ligar(){
   const role=q(".st-role");
   role&&role.addEventListener("click",()=>q(".st-faixa").scrollIntoView({behavior:reduz?"auto":"smooth",block:"start"}));
 
-  /* Índice do rodapé: abre a seção com a passagem em pixels, levando o número */
-  qa(".st-indice a").forEach(a=>a.addEventListener("click",e=>{if(!window.acervoPassagem||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  /* Índice do rodapé e "Pronto para copiar": abrem a seção com a passagem em pixels, levando o número */
+  qa(".st-indice a,.st-cp").forEach(a=>a.addEventListener("click",e=>{if(!window.acervoPassagem||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
     acervoPassagem.ir(a.getAttribute("href"),q("b",a).textContent,q("small",a).textContent)}));
   return()=>fins.forEach(f=>f());
 }

@@ -16,7 +16,7 @@ function route(){
 let ioFora=null;
 function pausarFora(view){
   ioFora&&ioFora.disconnect();ioFora=null;if(!("IntersectionObserver" in window))return;
-  const cards=view.querySelectorAll(".an-card,.vt-card,.gx-card,.ix-card,.ts-card,.lab-card,.st-card,.st-mural,.st-palco");if(!cards.length)return;
+  const cards=view.querySelectorAll(".an-card,.vt-card,.gx-card,.ix-card,.ts-card,.lab-card,.st-card,.st-cp,.st-palco");if(!cards.length)return;
   ioFora=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("fora-da-tela",!e.isIntersecting)),{rootMargin:"200px"});
   cards.forEach(c=>ioFora.observe(c));
 }

@@ -61,7 +61,7 @@ function iniciar(el,T){
   const v3=new T.Vector3();
   const posPinos=()=>pinos.forEach(({g,b})=>{if(g===fixo){b.classList.add("on");return}const bx=caixa(g);v3.set((bx.min.x+bx.max.x)/2,bx.max.y-bx.min.y>2.5?(bx.min.y+bx.max.y)/2:bx.max.y+.08,(bx.min.z+bx.max.z)/2).project(cam);
     const X=(v3.x+1)/2*W,Y=(1-v3.y)/2*H,ok=v3.z<1&&X>14&&X<W-14&&Y>70&&Y<H-60,tr=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;
-    if(b._tr!==tr){b._tr=tr;b.style.transform=tr}if(b.hidden===ok)b.hidden=!ok;const on=foco===g;if(b._on!==on){b._on=on;b.classList.toggle("on",on)}});
+    if(b._tr!==tr){b._tr=tr;b.style.transform=tr;b.classList.toggle("esq",X>W*.6)}if(b.hidden===ok)b.hidden=!ok;const on=foco===g;if(b._on!==on){b._on=on;b.classList.toggle("on",on)}});
   /* Clique: voo da câmera até o objeto e passagem em pixels para a seção */
   function acionar(g){if(indo)return;
     if(g.userData.nome==="Amora"){const tr=Mo.afagar(t);if(tr)festa(g,tr);return}
