@@ -22,7 +22,7 @@ def ferramentas():
     for f in os.listdir(AQUI):
         if f.endswith('.mjs') or f == 'package.json': shutil.copy(os.path.join(AQUI, f), d)
     if not os.path.isdir(d + '/node_modules/playwright-core'):
-        roda('npm', 'install', '--silent', '--no-audit', '--no-fund', cwd=d)
+        roda(shutil.which('npm') or 'npm', 'install', '--silent', '--no-audit', '--no-fund', cwd=d)
     return d
 
 def acervo(cache):
@@ -55,7 +55,7 @@ def montar(pasta, idioma=None):
     mod['scenes.json'] = json.dumps(S, ensure_ascii=False)
     for n, s in mod.items():
         if n.endswith('.js'):
-            r = subprocess.run(['node', '--check', '-'], input=s, text=True, capture_output=True)
+            r = subprocess.run(['node', '--check', '-'], input=s, text=True, encoding='utf-8', capture_output=True)
             if r.returncode: sys.exit(f'{n}: ' + r.stderr)
     sai = f'{pasta}/.saida/{idioma}'; shutil.rmtree(sai + '/docs', ignore_errors=True)
     for n, s in mod.items(): grava(f'{sai}/docs/modules/{n}.json', json.dumps({'kind': n.rsplit('.', 1)[1], 'text': s}, ensure_ascii=False))
@@ -82,7 +82,7 @@ def folha(M, em, col, nome='folha.jpg'):
     roda('node', M['cache'] + '/folha.mjs', M['sai'] + '/previa.html', f"{M['sai']}/{nome}", col, *(em or [f"0:{M['dur']}:{max(.5, M['dur'] / 20):.3f}"])); print('folha:', f"{M['sai']}/{nome}")
 
 def lufs(p):
-    e = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    e = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='replace').stderr
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
 
 def exportar(pasta, idioma):
