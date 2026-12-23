@@ -1,0 +1,13 @@
+#stage { --ground:#F7FAF3; --main:#5DB800; --ink:#10150C; --alert:#D91F11; --soft:#4B5967; color:var(--ink); font-family:var(--sans, system-ui, sans-serif) }
+.ground { position:absolute; inset:0; background:var(--ground); overflow:hidden }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:24px } .words > * { margin:0 }
+@layer film-reset { #stage * { box-sizing:border-box } :is(p,h1,h2,h3):is([class]) { margin:0 } }
+.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:72px; line-height:1.08; font-weight:700; letter-spacing:-.025em }
+.abs { position:absolute }
+.leg { left:130px; top:92px; width:1300px } .leg .line { white-space:nowrap }
+.veu { inset:0; background:radial-gradient(1250px 330px at 420px 70px, rgba(247,250,243,.97) 45%, rgba(247,250,243,0)) }
+.cartao { left:1130px; top:220px; background:#fff; border-radius:28px; padding:30px 40px; box-shadow:0 26px 60px rgba(16,21,12,.2); display:flex; flex-direction:column; gap:6px; white-space:nowrap }
+.cartao b { font-size:40px; letter-spacing:-.02em } .cartao span { font-size:30px; color:var(--soft) }
+.logo { left:710px; top:380px; width:500px; height:110px; object-fit:contain }
+.fim { left:160px; right:160px; top:550px; align-items:center; text-align:center }
+.nota { left:100px; right:100px; bottom:44px; text-align:center; font-size:26px; color:var(--soft) }

@@ -56,6 +56,7 @@ Se o Diego conectar um projeto a este repositório (para copiar componentes, ani
 | Contagem das seções na barra e no menu | `src/rotas.js` (`CONTA`/`contar()`: conta `vt-card`/`gx-card`/`gx-kpi`/`an-card` no HTML da view) |
 | Montagem da página e validação dos dados | `scripts/build.mjs` |
 | Catálogo de elementos (`docs/catalogo/<seção>.md`: uma linha por card, com as faixas de HTML, JS e CSS) e a tabela "Tamanhos" do `README.md` (entre `<!-- gerado:inicio -->` e `<!-- gerado:fim -->`) | `scripts/catalogo.mjs` (roda no build); lê `card("id","Título","Descrição",…)`, `def({id,titulo,desc,mola…})`, as funções de `graficos.js` e os `vt-card` de `vitrine.js`; liga o card ao JS pelos comentários `/* Nome */` do `AFTER` e pelos ids, e ao CSS pelas classes com prefixo; seção nova com cards entra em `SECOES`; o resto do README é escrito à mão |
+| Skill de filmes de produto (método, seis filmes estudados, filme-modelo, peças de movimento, biblioteca de sons e scripts de exportação) | `.claude/skills/filme-de-produto/`: `SKILL.md` é o roteiro de uso; o texto de cada assunto em `references/`; não entra no `dist/`. Usa o motor de `src/secoes/trilha.js` por `dist/index.html`: se mudar `acervoTrilha.wavBase64` ou o formato de `data/trilha-elementos.json`, rode `python3 .claude/skills/filme-de-produto/scripts/filme.py novo /tmp/teste` e depois `exportar /tmp/teste` |
 | Medição de fluidez da página inicial (último commit x pasta de trabalho, em três telas) | `scripts/fluidez.cjs` |
 
 ## Convenções

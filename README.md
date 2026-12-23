@@ -41,6 +41,7 @@ Regras de economia:
 | Linguagem visual para um vídeo (explicativo, motion design, traço, pintura) | `data/estilos.json` | Grep por `"grupo":"…"` ou palavra da descrição |
 | Estrutura de um vídeo de lançamento (capítulos, duração, brief) | `data/videos.json` | Grep por empresa ou por categoria em `cats` |
 | Som de interface ou trilha sintetizada | `data/sons.json`, `data/trilha-*.json` (pequenos) e `src/secoes/audio.js`, `trilha.js` | `docs/TRILHA.md` explica a trilha |
+| Fazer um filme de produto do começo ao fim (roteiro, 3D em código, som, MP4, idiomas) | `.claude/skills/filme-de-produto/SKILL.md` | leia o `SKILL.md`; ele aponta o resto |
 | Checklist de design system ou de revisão de movimento | `data/checklist.json` | pequeno, leia inteiro |
 | Qualquer outra coisa | `node scripts/buscar.mjs <termo>` | devolve `arquivo:linha` e 140 caracteres por ocorrência; `--dados` ou `--codigo` restringem |
 
@@ -84,7 +85,7 @@ Tamanhos em tokens são estimativas (1 token a cada 3,3 caracteres), recalculada
 | `Mola` (física de mola em JS) | `src/secoes/mola.js` (inteiro) | ~1,5 mil |
 | Tokens do site (`--bg --fg --accent`…) | `src/base.css:4-16` | ~300 |
 
-Para comparar: `dist/index.html` ~447 mil · `docs/MAPA.md` ~15 mil · `CLAUDE.md` ~5,5 mil.
+Para comparar: `dist/index.html` ~447 mil · `docs/MAPA.md` ~15 mil · `CLAUDE.md` ~5,7 mil.
 <!-- gerado:fim -->
 
 ## Como copiar um elemento

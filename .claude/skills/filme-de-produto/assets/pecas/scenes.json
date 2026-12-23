@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "stage": "final",
+  "prompt": "2",
+  "lang": "pt-BR",
+  "look": "Seis movimentos reutilizáveis, um por cena",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "background": "#F7FAF3",
+  "palettes": [
+    [
+      "#F7FAF3",
+      "#5DB800",
+      "#10150C",
+      "#D91F11"
+    ]
+  ],
+  "theirs": 1,
+  "brand": "given",
+  "fonts": {
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "display": {
+      "family": "Space Grotesk",
+      "or": "space-grotesk",
+      "weights": [
+        500,
+        700
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "objeto",
+      "name": "Um só objeto",
+      "dur": 3,
+      "desc": "Cartão escuro vira linha de lista; o cursor clica no botão."
+    },
+    {
+      "id": "rota",
+      "name": "Rota",
+      "dur": 3,
+      "desc": "Uma linha se desenha e um veículo a segue."
+    },
+    {
+      "id": "celulas",
+      "name": "Células",
+      "dur": 3,
+      "desc": "Horas em grade ficam vermelhas e viram uma barra proporcional."
+    },
+    {
+      "id": "blocos",
+      "name": "Blocos",
+      "dur": 3,
+      "desc": "Blocos saem do topo de uma curva e enchem uma caixa."
+    },
+    {
+      "id": "dia",
+      "name": "Dia",
+      "dur": 3,
+      "desc": "O sol nasce, desenha a curva e se põe."
+    },
+    {
+      "id": "terreno",
+      "name": "Terreno",
+      "dur": 3,
+      "desc": "Um painel plano se deita e vira planta em 3D."
+    }
+  ]
+}

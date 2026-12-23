@@ -1,0 +1,11 @@
+{
+  "id": "filme-modelo", "nome": "Filme-modelo", "dur": 12,
+  "desc": "Um som por evento da tela. Suspenso enquanto há problema, maior quando resolve.",
+  "eventos": [
+    [0, "cama-abre", 0.85], [0.15, "varredura", 0.6],
+    [2.6, "falha", 0.8], [2.7, "cama-quinta", 0.85],
+    [3.4, "mergulho-curto", 0.85], [5.05, "pouso", 0.8], [5.2, "sinal", 0.85],
+    [7.2, "sobe-voo", 0.6], [7.4, "religa", 0.85],
+    [9.9, "impacto", 0.8], [9.9, "cama-maior", 0.85], [9.95, "brilho-re", 0.8], [10.2, "motivo-maior", 0.8]
+  ]
+}

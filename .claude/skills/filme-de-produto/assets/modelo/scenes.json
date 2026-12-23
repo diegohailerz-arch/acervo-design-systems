@@ -1,0 +1,15 @@
+{
+  "v": 1, "stage": "final", "prompt": "2", "lang": "pt-BR",
+  "look": "Uma câmera só, em 3D, do conjunto até um item e de volta",
+  "width": 1920, "height": 1080, "fps": 60, "background": "#F7FAF3",
+  "palettes": [["#F7FAF3", "#5DB800", "#10150C", "#D91F11"]], "theirs": 1, "brand": "given",
+  "fonts": {
+    "sans": {"family": "Inter", "or": "instrument-sans", "weights": [400, 500, 600, 700]},
+    "display": {"family": "Space Grotesk", "or": "space-grotesk", "weights": [500, 700]}
+  },
+  "scenes": [
+    {"id": "todos", "name": "O conjunto", "dur": 3.4, "desc": "Campo de colunas em 3D; uma fica vermelha."},
+    {"id": "um", "name": "O item", "dur": 3.8, "desc": "A câmera desce até a coluna vermelha e um cartão aparece."},
+    {"id": "fim", "name": "Volta e marca", "dur": 4.8, "desc": "A câmera sobe, tudo verde, e a marca fecha."}
+  ]
+}
