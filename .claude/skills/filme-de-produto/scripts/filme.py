@@ -4,7 +4,7 @@
   filme.py novo <pasta> [--pecas]               copia o filme-modelo (ou a demonstração das peças de movimento)
   filme.py montar <pasta> [--idioma en]         gera .saida/<idioma>/previa.html e os documentos do artifact
   filme.py folha <pasta> [--idioma en] [--em 0:12:1 5.2 ...] [--colunas 4]
-  filme.py exportar <pasta> [--idioma en]       som + vídeo + medição, num MP4 dentro da pasta
+  filme.py exportar <pasta> [--idioma en] [--trilha som.wav]   som + vídeo + medição, num MP4 dentro da pasta
 """
 import argparse, base64, glob, json, os, re, shutil, subprocess, sys
 from datetime import datetime, timezone
@@ -85,13 +85,16 @@ def lufs(p):
     e = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='replace').stderr
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
 
-def exportar(pasta, idioma):
+def exportar(pasta, idioma, trilha=None):
     M = montar(pasta, idioma); sai, dur, fps, F, c = M['sai'], M['dur'], M['fps'], M['F'], M['cache']
-    cue = le(pasta + '/cue.json')
-    if cue['dur'] < dur - .01: print(f"Aviso: a cue dura {cue['dur']} s e o filme {dur} s")
-    tarde = [e for e in cue['eventos'] if e[0] > dur]
-    if tarde: print('Aviso: sons depois do fim do filme:', tarde)
-    roda('node', c + '/som.mjs', acervo(c), SKILL + '/assets/som/elementos.json', pasta + '/cue.json', sai + '/bruto.wav', pasta + '/elementos.json')
+    if trilha:   # trilha pronta (música própria, amostras): só o volume é acertado aqui
+        roda('ffmpeg', '-y', '-loglevel', 'error', '-i', trilha, '-ar', '48000', '-ac', '2', sai + '/bruto.wav')
+    else:
+        cue = le(pasta + '/cue.json')
+        if cue['dur'] < dur - .01: print(f"Aviso: a cue dura {cue['dur']} s e o filme {dur} s")
+        tarde = [e for e in cue['eventos'] if e[0] > dur]
+        if tarde: print('Aviso: sons depois do fim do filme:', tarde)
+        roda('node', c + '/som.mjs', acervo(c), SKILL + '/assets/som/elementos.json', pasta + '/cue.json', sai + '/bruto.wav', pasta + '/elementos.json')
     alvo = F.get('lufs', -14); g = alvo - lufs(sai + '/bruto.wav')
     for _ in range(3):   # o limitador come um pouco do ganho: mede e corrige
         roda('ffmpeg', '-y', '-loglevel', 'error', '-i', sai + '/bruto.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.82:attack=2:release=80:level=false,apad,atrim=0:{dur},afade=t=out:st={dur - .8:.3f}:d=0.8', '-ar', '48000', sai + '/trilha.wav')
@@ -112,7 +115,7 @@ def exportar(pasta, idioma):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('acao', choices=['novo', 'montar', 'folha', 'exportar']); p.add_argument('pasta')
-    p.add_argument('--idioma'); p.add_argument('--pecas', action='store_true'); p.add_argument('--em', nargs='+'); p.add_argument('--colunas', default='4')
+    p.add_argument('--idioma'); p.add_argument('--pecas', action='store_true'); p.add_argument('--em', nargs='+'); p.add_argument('--colunas', default='4'); p.add_argument('--trilha', help='WAV pronto no lugar da cue.json')
     a = p.parse_args(); a.pasta = a.pasta.rstrip('/')
     if a.acao == 'novo':
         if os.path.exists(a.pasta): sys.exit(a.pasta + ' já existe')
@@ -122,4 +125,4 @@ if __name__ == '__main__':
         print('criado:', a.pasta)
     elif a.acao == 'montar': montar(a.pasta, a.idioma)
     elif a.acao == 'folha': folha(montar(a.pasta, a.idioma), a.em, a.colunas)
-    else: exportar(a.pasta, a.idioma)
+    else: exportar(a.pasta, a.idioma, a.trilha)
